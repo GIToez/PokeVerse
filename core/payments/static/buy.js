@@ -4,6 +4,9 @@
   var status = document.getElementById('status');
   var pack = null;
   var done = false;
+  // The page's own error (expired link, PayPal refused the order...), so PayPal's generic
+  // onError doesn't hide it.
+  var lastError = '';
 
   function show(text, kind) {
     status.textContent = text || '';
@@ -50,9 +53,11 @@
       },
       createOrder: function () {
         show('');
+        lastError = '';
         return post('/api/orders', { t: config.token, pack: pack }).then(function (data) {
           return data.id;
         }).catch(function (error) {
+          lastError = error.message;
           show(error.message, 'error');
           throw error;
         });
@@ -80,8 +85,13 @@
       onCancel: function () {
         show('Payment cancelled. Nothing was charged.');
       },
-      onError: function () {
-        show('PayPal could not start the payment. Reload the page and try again.', 'error');
+      onError: function (err) {
+        var text = lastError || 'PayPal could not start the payment. Reload the page and try again.';
+        if (!lastError && err && err.message) {
+          text += ' (PayPal: ' + String(err.message).slice(0, 200) + ')';
+        }
+        lastError = '';
+        show(text, 'error');
       }
     }).render('#paypal-buttons').catch(function () {
       show('PayPal could not show its buttons. Reload the page and try again.', 'error');
