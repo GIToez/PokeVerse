@@ -296,6 +296,14 @@ if [ -n "$bot_pkg" ]; then
   endstep
 fi
 
+step "patch notes reach the Discord bot's inbox"
+python3 "$root/scripts/live/patch-notes.py" --self-test
+printf '%s' '{"id":"rehearsal-1","title":"Today","posts":["- Something new."]}' | ctl patch-notes-add rehearsal-1
+sudo -u pokeverse test -r /opt/pokeverse/discord/shared/data/patch-notes/inbox/rehearsal-1.json || fail "the draft is not in the bot's inbox"
+if printf '%s' '{"id":"other","posts":[]}' | ctl patch-notes-add rehearsal-2 2>/dev/null; then fail "an invalid draft was accepted"; fi
+sudo rm -f /opt/pokeverse/discord/shared/data/patch-notes/inbox/rehearsal-1.json
+endstep
+
 step "final status"
 deploy status
 if journal | grep -q "MYSQL ERROR"; then journal | grep "MYSQL ERROR" | sort | uniq -c; fail "database errors in the server log"; fi

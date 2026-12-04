@@ -119,6 +119,8 @@ check_ssh() {
 
 # --- packages ----------------------------------------------------------------------------
 server_release=""
+# The release that was live before this deployment (its commit starts the patch notes).
+previous_release=""
 unpack_server() {
   [ -f "${PV_SERVER_PACKAGE:-}" ] || fail "server package not found: ${PV_SERVER_PACKAGE:-}"
   tar -C "$work" -xzf "$PV_SERVER_PACKAGE"
@@ -131,6 +133,7 @@ upload_server() {
   step "Uploading release $server_release"
   local cur
   cur=$(remote "basename \"\$(readlink $REMOTE/current 2>/dev/null)\" 2>/dev/null || true")
+  previous_release=$cur
   if [ "$cur" = "$server_release" ]; then
     echo "Release $server_release is already active; not uploading it again"
     endstep
@@ -245,6 +248,37 @@ deploy_bot() {
   endstep
 }
 
+# Patch notes for players from the "Players" sections of the pull requests this release adds
+# (scripts/live/patch-notes.py). The Discord bot shows them to staff in #patch-notes-review; nothing
+# reaches players before someone presses Post there. Never fails the deployment.
+patch_notes() {
+  [ "${PV_PATCH_NOTES:-true}" = true ] || return 0
+  [ -n "${DISCORD_TOKEN:-}" ] || return 0
+  if [ -z "${GH_TOKEN:-}" ] || [ -z "${GITHUB_REPOSITORY:-}" ]; then
+    echo "Patch notes: no GitHub token, skipped"
+    return 0
+  fi
+  if [ -z "$previous_release" ] || [ "$previous_release" = "$server_release" ]; then
+    echo "Patch notes: no earlier release to compare with, skipped"
+    return 0
+  fi
+  step "Patch notes for players"
+  local draft=$work/patch-notes.json
+  if TZ=${PV_TIMEZONE:-UTC} python3 "$root/scripts/live/patch-notes.py" --repo "$GITHUB_REPOSITORY" \
+      --from "${previous_release##*-}" --to "${server_release##*-}" --release "$server_release" --out "$draft"; then
+    if [ -f "$draft" ]; then
+      if remote "$(printf '%q ' "$CTL" patch-notes-add "$server_release")" < "$draft"; then
+        echo "Waiting for staff in #patch-notes-review on Discord (Post or Discard)"
+      else
+        echo "::warning::the patch notes could not be handed to the Discord bot; the deployment is not affected"
+      fi
+    fi
+  else
+    echo "::warning::the patch notes were not made (see above); the deployment is not affected"
+  fi
+  endstep
+}
+
 # Checks from outside the server, like a player's client would connect.
 external_check() {
   step "Reachability from the internet ($PV_PUBLIC_HOST)"
@@ -306,6 +340,7 @@ case "$action" in
     endstep
     external_check
     deploy_bot
+    patch_notes
     step "Status"
     remote_ctl "$CTL" status
     endstep
