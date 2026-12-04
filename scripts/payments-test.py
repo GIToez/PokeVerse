@@ -178,6 +178,8 @@ def main():
           and "client-id=ci-paypal-client" in page, "buy page shows the packs and loads PayPal with the app's client id")
     check("paypal.com" in headers.get("Content-Security-Policy", "") and headers.get("Referrer-Policy") == "no-referrer",
           "buy page keeps the link out of referrers and limits scripts")
+    check('id="paypal"' not in page and "id='paypal'" not in page,
+          "no element on the buy page has the id paypal (it becomes window.paypal, and PayPal's script then refuses to load)")
     nonce = re.search(r'"nonce": "([^"]+)"', page)
     check(nonce is not None and ("'nonce-%s'" % nonce.group(1)) in headers.get("Content-Security-Policy", ""),
           "buy page gives PayPal's buttons the nonce its policy allows (without it no button shows)")
