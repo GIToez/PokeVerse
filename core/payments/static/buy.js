@@ -69,7 +69,7 @@
           }
           if (result.ok && !result.pending) {
             done = true;
-            document.getElementById('paypal').style.display = 'none';
+            document.getElementById('paypal-buttons').style.display = 'none';
             document.getElementById('packs').classList.add('done');
           }
           show(result.message, result.ok ? 'ok' : 'error');
@@ -83,10 +83,19 @@
       onError: function () {
         show('PayPal could not start the payment. Reload the page and try again.', 'error');
       }
-    }).render('#paypal').catch(function () {
+    }).render('#paypal-buttons').catch(function () {
       show('PayPal could not show its buttons. Reload the page and try again.', 'error');
     });
   }
+
+  // PayPal's script reports a bad setting (client id, currency) by throwing when it runs, so keep the first
+  // error it throws to show on the page.
+  var sdkError = '';
+  window.addEventListener('error', function (event) {
+    if (!sdkError && event.filename && event.filename.indexOf('paypal.com') !== -1) {
+      sdkError = String(event.message || '').replace(/^Uncaught (Error: )?/, '');
+    }
+  });
 
   var sdk = document.createElement('script');
   sdk.src = config.sdk;
@@ -96,7 +105,7 @@
   }
   sdk.onload = function () {
     if (!window.paypal || !window.paypal.Buttons) {
-      show('PayPal could not be loaded. Reload the page and try again.', 'error');
+      show('PayPal could not be loaded. Reload the page and try again.' + (sdkError ? ' (PayPal: ' + sdkError + ')' : ''), 'error');
       return;
     }
     buttons();

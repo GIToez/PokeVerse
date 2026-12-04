@@ -79,7 +79,7 @@ a { color: #ffcb05; }
   font-size: 11px;
   font-weight: 600;
 }
-#paypal { min-height: 48px; }
+#paypal-buttons { min-height: 48px; }
 .status { min-height: 22px; margin-top: 12px; font-weight: 600; }
 .status.ok { color: #7ee08f; }
 .status.error { color: #ff8f8f; }
