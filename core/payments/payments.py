@@ -627,7 +627,7 @@ class Service:
 
     # Page -----------------------------------------------------------------------------------------------
 
-    def buy_page(self, token):
+    def buy_page(self, token, nonce=""):
         conn = self.connect()
         try:
             with conn.cursor() as cur:
@@ -651,7 +651,7 @@ class Service:
                          '<span class="price">%s</span><span class="per">$%.2f each</span>%s</button>'
                          % (html.escape(pack["id"]), pack["orbs"], html.escape(money(pack["cents"], self.s.currency)), per,
                             '<span class="badge">%s</span>' % html.escape(pack["badge"]) if pack["badge"] else ""))
-        config = {"token": token, "sdk": "%s?%s" % (self.s.sdk_url, urllib.parse.urlencode(
+        config = {"token": token, "nonce": nonce, "sdk": "%s?%s" % (self.s.sdk_url, urllib.parse.urlencode(
             {"client-id": self.s.client_id, "currency": self.s.currency, "intent": "capture", "disable-funding": "paylater"}))}
         with open(os.path.join(HERE, "buy.html"), encoding="utf-8") as f:
             page = f.read()
@@ -686,9 +686,19 @@ class Service:
             return len(recent) <= REQUESTS_PER_MINUTE
 
 
-CSP = ("default-src 'self'; script-src 'self' https://*.paypal.com https://*.paypalobjects.com; "
-       "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com; "
-       "frame-src https://*.paypal.com; connect-src 'self' https://*.paypal.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+# PayPal's buttons write inline scripts into their frames, so script-src carries a nonce for each page
+# that the SDK gets as data-csp-nonce (https://developer.paypal.com/sdk/js/csp/). Without it the SDK
+# loads but no button appears.
+PAYPAL_HOSTS = "https://*.paypal.com https://*.paypalobjects.com https://*.venmo.com"
+
+
+def csp(nonce=None):
+    scripts = "'self' %s%s" % (PAYPAL_HOSTS, " 'nonce-%s'" % nonce if nonce else "")
+    return ("default-src 'self'; script-src %s; style-src 'self' 'unsafe-inline'; img-src 'self' data: %s; "
+            "frame-src 'self' %s; child-src 'self' %s; connect-src 'self' %s; base-uri 'none'; form-action 'none'; "
+            "frame-ancestors 'none'" % (scripts, PAYPAL_HOSTS, PAYPAL_HOSTS, PAYPAL_HOSTS, PAYPAL_HOSTS))
+
+
 STATIC = {"/buy.js": "application/javascript; charset=utf-8", "/buy.css": "text/css; charset=utf-8"}
 
 
@@ -707,7 +717,7 @@ def make_handler(service):
                 return forwarded.split(",")[-1].strip()
             return self.client_address[0]
 
-        def send(self, status, body, content_type="text/html; charset=utf-8", extra=None):
+        def send(self, status, body, content_type="text/html; charset=utf-8", extra=None, nonce=None):
             data = body.encode("utf-8") if isinstance(body, str) else body
             self.send_response(status)
             self.send_header("Content-Type", content_type)
@@ -715,7 +725,7 @@ def make_handler(service):
             self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", CSP)
+            self.send_header("Content-Security-Policy", csp(nonce))
             for key, value in (extra or {}).items():
                 self.send_header(key, value)
             self.end_headers()
@@ -740,8 +750,9 @@ def make_handler(service):
                         self.send(429, service.message_page("Slow down", "Too many requests. Wait a minute and try again."))
                         return
                     token = (urllib.parse.parse_qs(url.query).get("t") or [""])[0]
-                    status, page = service.buy_page(token)
-                    self.send(status, page)
+                    nonce = secrets.token_urlsafe(18)
+                    status, page = service.buy_page(token, nonce)
+                    self.send(status, page, nonce=nonce)
                 elif url.path in STATIC:
                     with open(os.path.join(HERE, "static", url.path[1:]), "rb") as f:
                         self.send(200, f.read(), STATIC[url.path], {"Cache-Control": "max-age=3600"})

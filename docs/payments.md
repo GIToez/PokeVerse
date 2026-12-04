@@ -73,7 +73,8 @@ or creates its webhook at start (logged as `PayPal webhook WH-... found/created`
   renews the certificate itself.
 - Links are single-account, expire in 30 minutes and are never written to a log (request
   logging is off; the Linux test checks the logs for the token).
-- The page sends a Content-Security-Policy that only allows PayPal's scripts and frames,
+- The page sends a Content-Security-Policy that only allows PayPal's scripts and frames (with a
+  new nonce for each page, passed to the SDK as `data-csp-nonce`: PayPal's buttons don't show without it),
   `Referrer-Policy: no-referrer` and `Cache-Control: no-store`.
 - 60 requests a minute per IP and 20 orders an hour per account.
 - The PayPal secret reaches the server through stdin (`pokeverse-ctl set-payments`) and lives
