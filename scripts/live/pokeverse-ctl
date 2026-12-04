@@ -26,6 +26,7 @@
 #   pokeverse-ctl payments-logs              last lines of the payment service log
 #   pokeverse-ctl discord-deploy <release>   install the Discord bot (settings on stdin, KEY=VALUE)
 #   pokeverse-ctl discord <check-config|check-bridge|setup|invite|status|logs>
+#   pokeverse-ctl patch-notes-add <release>  hand a patch notes draft (JSON on stdin) to the Discord bot
 set -euo pipefail
 umask 027
 
@@ -907,6 +908,23 @@ cmd_discord_deploy() {
   die "the bot did not stay up and was stopped (the game server is not affected)"
 }
 
+# The bot (PokeVerse-Discord, services/patchNotes) picks drafts up from its data/patch-notes/inbox
+# and shows them to staff in #patch-notes-review.
+cmd_patch_notes_add() {
+  local id=${1:?release id}
+  valid_id "$id"
+  local inbox=$BOT_HOME/shared/data/patch-notes/inbox
+  mkdir -p "$inbox"
+  local temp
+  temp=$(mktemp "$inbox/.draft.XXXXXX")
+  head -c 65536 > "$temp"
+  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["id"]==sys.argv[2] and d["posts"]' "$temp" "$id" \
+    || { rm -f "$temp"; die "the patch notes draft is not valid"; }
+  chmod 640 "$temp"
+  mv -f "$temp" "$inbox/$id.json"
+  log "Patch notes for $id are waiting for staff in #patch-notes-review"
+}
+
 cmd_discord() {
   local what=${1:-status}
   case "$what" in
@@ -941,5 +959,6 @@ case "$command" in
   logs) show_server_log ;;
   discord-deploy) cmd_discord_deploy "$@" ;;
   discord) cmd_discord "$@" ;;
-  *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  patch-notes-add) cmd_patch_notes_add "$@" ;;
+  *) sed -n '2,/^set -e/{/^#/p}' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

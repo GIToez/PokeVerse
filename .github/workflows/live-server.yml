@@ -274,6 +274,9 @@ jobs:
           vars.LIVE_AUTO_DEPLOY == 'true' && needs.rehearsal.result == 'success'))
     runs-on: ubuntu-24.04
     environment: production
+    permissions:
+      contents: read
+      pull-requests: read # patch notes: the "Players" sections of the pull requests a deploy ships
     concurrency:
       group: live-server-ovh
       cancel-in-progress: false
@@ -308,6 +311,9 @@ jobs:
       PV_PAYPAL_ENV: ${{ vars.PAYPAL_ENV || 'sandbox' }}
       PV_PAYPAL_WEBHOOK_ID: ${{ vars.PAYPAL_WEBHOOK_ID }}
       PV_PAYMENTS_HOST: ${{ vars.PAYMENTS_HOST || 'account.pokeverse.quest' }}
+      # Patch notes for staff to review in #patch-notes-review (docs/changelogs/README.md); PATCH_NOTES=false turns them off.
+      PV_PATCH_NOTES: ${{ vars.PATCH_NOTES || 'true' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check restore confirmation
         if: env.ACTION == 'restore' && inputs.confirm != 'RESTORE'
