@@ -1,0 +1,59 @@
+diff --git a/alc/alc.cpp b/alc/alc.cpp
+index 729f91ec..5104aafe 100644
+--- a/alc/alc.cpp
++++ b/alc/alc.cpp
+@@ -1761,7 +1761,7 @@ auto UpdateDeviceParams(gsl::not_null<al::Device*> device,
+          * configuration in aluInitEffectPanning.
+          */
+         std::ranges::for_each(context->mEffectSlotClusters
+-            | std::views::transform(&ContextBase::EffectSlotCluster::operator*)
++            | std::views::transform(al::dereference{})
+             | std::views::join, [](EffectSlotBase &slot)
+         {
+             slot.mWetBuffer.clear();
+diff --git a/alc/backends/pipewire.cpp b/alc/backends/pipewire.cpp
+index 7f925db5..eec035cc 100644
+--- a/alc/backends/pipewire.cpp
++++ b/alc/backends/pipewire.cpp
+@@ -1365,7 +1365,7 @@ void EventManager::removeCallback(u32 const id) noexcept
+     RemoveDevice(id);
+ 
+     auto node_end = std::ranges::remove_if(mNodeList, [id](NodeProxy const &node) noexcept
+-    { return node.mId == id; }, &std::unique_ptr<NodeProxy>::operator*);
++    { return node.mId == id; }, al::dereference{});
+     mNodeList.erase(node_end.begin(), node_end.end());
+ 
+     if(mDefaultMetadata && mDefaultMetadata->mId == id)
+diff --git a/alc/backends/wasapi.cpp b/alc/backends/wasapi.cpp
+index 25a24377..3fb32964 100644
+--- a/alc/backends/wasapi.cpp
++++ b/alc/backends/wasapi.cpp
+@@ -1433,9 +1433,9 @@ FORCE_ALIGN void WasapiPlayback::mixerProc(SpatialDevice const &audio)
+             {
+                 auto *buffer = LPBYTE{};
+                 auto size = UINT32{};
+-                obj.GetBuffer(&buffer, &size);
++                std::ignore = obj.GetBuffer(&buffer, &size);
+                 return buffer;
+-            }, &ComPtr<ISpatialAudioObject>::operator*);
++            }, al::dereference{});
+ 
+             if(!mResampler)
+                 mDevice->renderSamples(buffers, framesToDo);
+diff --git a/common/opthelpers.h b/common/opthelpers.h
+index 6f3ba7de..2604c9c4 100644
+--- a/common/opthelpers.h
++++ b/common/opthelpers.h
+@@ -68,6 +68,12 @@ template<typename T>
+ constexpr std::underlying_type_t<T> to_underlying(T e) noexcept
+ { return static_cast<std::underlying_type_t<T>>(e); }
+ 
++struct dereference {
++    template<typename T> [[nodiscard]] constexpr
++    auto operator()(T&& p) const noexcept(noexcept(*std::forward<T>(p))) -> decltype(auto)
++    { return *std::forward<T>(p); }
++};
++
+ /**
+  * Gets a not_null<T*> from a not_null<SmartPtr<T>>, hopefully avoiding ths
+  * extraneous null check from not_null's constructor.
