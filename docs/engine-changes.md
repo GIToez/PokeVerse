@@ -85,3 +85,4 @@ Rules for new engine changes:
 | `platform.h` | Android reports a mobile Android device. |
 | `application.cpp` | OS name `android` on Android (it also defines `__linux`), build revision from CI, ARM64 as the build architecture. |
 | `gitinfo.h`, `src/CMakeLists.txt` | Version label shows the CI run number and commit. |
+| `overlay-ports/openal-soft` | vcpkg's OpenAL Soft 1.25.1 port with upstream commit `7f9c6de` (no addresses of standard member functions in ranges calls), so it builds with MSVC 14.52 (Visual Studio 2026 on GitHub's Windows runners from December 2026). Drop it once the vcpkg baseline has openal-soft 1.25.2#1 or newer. |
