@@ -83,12 +83,24 @@
       onError: function () {
         show('PayPal could not start the payment. Reload the page and try again.', 'error');
       }
-    }).render('#paypal');
+    }).render('#paypal').catch(function () {
+      show('PayPal could not show its buttons. Reload the page and try again.', 'error');
+    });
   }
 
   var sdk = document.createElement('script');
   sdk.src = config.sdk;
-  sdk.onload = buttons;
+  if (config.nonce) {
+    sdk.setAttribute('data-csp-nonce', config.nonce);
+    sdk.nonce = config.nonce;
+  }
+  sdk.onload = function () {
+    if (!window.paypal || !window.paypal.Buttons) {
+      show('PayPal could not be loaded. Reload the page and try again.', 'error');
+      return;
+    }
+    buttons();
+  };
   sdk.onerror = function () {
     show('PayPal could not be loaded. Check your connection and reload the page.', 'error');
   };
