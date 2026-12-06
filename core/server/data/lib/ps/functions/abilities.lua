@@ -348,6 +348,20 @@ end
 
 -- Abilities Speed END
 
+-- While you're on your Pokemon (riding, flying, surfing, levitating) the Poke bar keeps it marked as
+-- the one in use ("USE"), like when it's out. Saving its stats as you get on sends its health instead,
+-- which took the client's Order button away with it, and Order on yourself is how you get off: phones
+-- have no other way (bug report "Mobile client pokemon orders").
+function doPlayerMarkMountOnBar(cid)
+    if (not isPlayer(cid) or not (isRiding(cid) or isFlying(cid) or isSurfing(cid) or isLevitating(cid))) then
+        return
+    end
+    local ball = getPlayerBall(cid)
+    if (ball and ball.uid and ball.uid > 0) then
+        doPlayerSendPokemonWindowUpdatePokemonIcon(cid, getFastcallNumber(ball.uid), 3, __L(cid, "USE"))
+    end
+end
+
 local function checkRide(cid, pokemon, playerPosition, ticks)
     if (isCreature(cid) and isCreature(pokemon)) then
         local toPosition = getCreaturePosition(cid)
@@ -356,6 +370,7 @@ local function checkRide(cid, pokemon, playerPosition, ticks)
                 doBallSaveStats(pokemon, getPlayerBall(cid).uid)
                 doRemoveCreature(pokemon)
                 setRidingStatus(cid, true)
+                doPlayerMarkMountOnBar(cid)
                 setPlayerVulnerable(cid, true)
                 doPlayerUpdateOutfit(cid)
                 setCreatureMaxMana(cid, 0)
@@ -404,6 +419,7 @@ local function checkFly(cid, pokemon, playerPosition, ticks)
                 doBallSaveStats(pokemon, getPlayerBall(cid).uid)
                 doRemoveCreature(pokemon)
                 setFlyingStatus(cid, true)
+                doPlayerMarkMountOnBar(cid)
                 setPlayerVulnerable(cid, true)
                 doPlayerUpdateOutfit(cid)
                 setCreatureMaxMana(cid, 0)
@@ -456,6 +472,7 @@ local function checkSurf(cid, pokemon, newPosition, playerPosition, ticks)
                 doBallSaveStats(pokemon, getPlayerBall(cid).uid)
                 doRemoveCreature(pokemon)
                 setSurfingStatus(cid, true)
+                doPlayerMarkMountOnBar(cid)
                 setPlayerVulnerable(cid, true)
                 doPlayerUpdateOutfit(cid)
                 setCreatureMaxMana(cid, 0)
@@ -927,6 +944,7 @@ local function checkLevitate(cid, pokemon, playerPosition, ticks)
                 doBallSaveStats(pokemon, getPlayerBall(cid).uid)
                 doRemoveCreature(pokemon)
                 setLevitatingStatus(cid, true)
+                doPlayerMarkMountOnBar(cid)
                 setPlayerVulnerable(cid, true)
                 doPlayerUpdateOutfit(cid)
                 setCreatureMaxMana(cid, 0)
