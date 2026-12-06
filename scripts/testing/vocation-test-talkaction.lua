@@ -643,6 +643,31 @@ function testMoveLists(cid)
         and getPokemonSkillRequiredLevel("Charmander", "Flamethrower") == 37, table.concat(charmander, ","))
 end
 
+-- Getting on your Pokemon keeps it marked in use on the Poke bar, so the Order button (the only way off
+-- on phones) stays beside it
+function testMountOrder(cid)
+    local sent = {}
+    local send, ball, riding = doPlayerSendPokemonWindowUpdatePokemonIcon, getPlayerBall, isRiding
+    doPlayerSendPokemonWindowUpdatePokemonIcon = function(target, number, color, text)
+        sent[#sent + 1] = text
+    end
+    local ok, err = pcall(function()
+        isRiding = function() return false end
+        doPlayerMarkMountOnBar(cid)
+        check("mount: nothing changes on the Poke bar when you're not on your Pokemon", #sent == 0, table.concat(sent, ","))
+        local fake = doCreateItemEx(2160, 1)
+        getPlayerBall = function() return { uid = fake, itemid = 2160 } end
+        isRiding = function() return true end
+        doPlayerMarkMountOnBar(cid)
+        check("mount: riding keeps the Pokemon marked USE on the Poke bar, so Order stays", sent[1] == __L(cid, "USE"), table.concat(sent, ","))
+        doRemoveItem(fake)
+    end)
+    doPlayerSendPokemonWindowUpdatePokemonIcon, getPlayerBall, isRiding = send, ball, riding
+    if (not ok) then
+        check("mount: the Poke bar test ran", false, tostring(err))
+    end
+end
+
 local function testAdmin(cid)
     local sent, broadcasts = {}, {}
     local opcode, access, broadcast = doSendPlayerExtendedOpcode, getPlayerAccess, doBroadcastMessage
@@ -5854,7 +5879,7 @@ function onSay(cid, words, param, channel)
     local tests = {
         { "ranks", testRanks }, { "trials", testTrials },
         { "trainer card", function() testTrainerCard(cid, friend) end }, { "outfits", function() quietly(function() testOutfits(cid) end) end }, { "ace", testAce }, { "catcher odds", testCatcherOdds },
-        { "incubator", withoutCalendarBonuses(testBreederIncubator) }, { "daycare", testDaycare }, { "pokemon shop", testPokemonShop }, { "move lists", testMoveLists }, { "held items", testHeldItems }, { "shiny event", withoutCalendarBonuses(testShinyEvent) }, { "admin", withoutCalendarBonuses(testAdmin) }, { "quests", testQuests }, { "calendar", testCalendar }, { "halloween", testHalloween }, { "world boss", testWorldBoss }, { "summer chests", testSummerChests }, { "anniversary boss", testAnniversaryBoss }, { "anniversary npcs", testAnniversaryNpcs }, { "event shop", testEventShop }, { "server restart", testServerRestart }, { "decoration items", testDecorationItems }, { "seasons", testSeasons }, { "hints", testHints }, { "weather", function() testWeather(cid, arena) end }, { "decorations", testDecorations }, { "hand decorations", testHandDecorations }, { "ball slot", testBallSlotUse }, { "pokemon outfit", testPokemonOutfit }, { "tmnt blastoise", testTurtleBlastoise }, { "habitat", testPokemonHabitat }, { "analyser", testAnalyser }, { "mega items", testMegaItems }, { "bag", testBag }, { "mega forms", withoutMegaBurst(testMegaForms) }, { "more megas", withoutMegaBurst(testMoreMegas) }, { "mega drops", testMegaDrops }, { "mega quest", testMegaQuest }, { "mega gauge", withoutMegaBurst(testMegaGauge) }, { "running shoes", testRunningShoes }, { "legendaries", function() testLegendaries(cid, friend, arena) end }, { "move info", function() testMoveInfo(cid, arena) end }, { "duel wilds", function() testDuelWilds(cid, arena) end }, { "baby call", function() testBabyCall(cid, arena) end }, { "poketrader", function() testPokeTrader(cid, friend) end }, { "ranger", function() testRanger(cid, arena) end },
+        { "incubator", withoutCalendarBonuses(testBreederIncubator) }, { "daycare", testDaycare }, { "pokemon shop", testPokemonShop }, { "move lists", testMoveLists }, { "mount order", testMountOrder }, { "held items", testHeldItems }, { "shiny event", withoutCalendarBonuses(testShinyEvent) }, { "admin", withoutCalendarBonuses(testAdmin) }, { "quests", testQuests }, { "calendar", testCalendar }, { "halloween", testHalloween }, { "world boss", testWorldBoss }, { "summer chests", testSummerChests }, { "anniversary boss", testAnniversaryBoss }, { "anniversary npcs", testAnniversaryNpcs }, { "event shop", testEventShop }, { "server restart", testServerRestart }, { "decoration items", testDecorationItems }, { "seasons", testSeasons }, { "hints", testHints }, { "weather", function() testWeather(cid, arena) end }, { "decorations", testDecorations }, { "hand decorations", testHandDecorations }, { "ball slot", testBallSlotUse }, { "pokemon outfit", testPokemonOutfit }, { "tmnt blastoise", testTurtleBlastoise }, { "habitat", testPokemonHabitat }, { "analyser", testAnalyser }, { "mega items", testMegaItems }, { "bag", testBag }, { "mega forms", withoutMegaBurst(testMegaForms) }, { "more megas", withoutMegaBurst(testMoreMegas) }, { "mega drops", testMegaDrops }, { "mega quest", testMegaQuest }, { "mega gauge", withoutMegaBurst(testMegaGauge) }, { "running shoes", testRunningShoes }, { "legendaries", function() testLegendaries(cid, friend, arena) end }, { "move info", function() testMoveInfo(cid, arena) end }, { "duel wilds", function() testDuelWilds(cid, arena) end }, { "baby call", function() testBabyCall(cid, arena) end }, { "poketrader", function() testPokeTrader(cid, friend) end }, { "ranger", function() testRanger(cid, arena) end },
         { "angler", testAngler }, { "angler spot", function() testAnglerSpot(cid, arena) end },
         { "medic", function()
             if (isPlayer(friend)) then

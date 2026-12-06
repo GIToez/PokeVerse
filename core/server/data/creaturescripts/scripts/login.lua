@@ -129,6 +129,8 @@ function onLogin(cid)
             end
         end
 		
+		-- still on your Pokemon: mark it in use on the Poke bar once it's filled, so Order can get you off
+		addEvent(function() if (isPlayer(cid)) then doPlayerMarkMountOnBar(cid) end end, 2000)
 		if (isRiding(cid) or isSurfing(cid) or isDiving(cid)) then
             doPlayerUpdateOutfit(cid)
 
