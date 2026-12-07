@@ -51,7 +51,7 @@ The same files live in the repository as `core/database/*.sql` and
 
 ## Building locally
 
-Windows, in an MSYS2 MINGW64 shell with the packages listed in the workflow:
+Windows, in an MSYS2 UCRT64 shell with the packages listed in the workflow:
 
 ```bash
 cmake -S core/server -B build/server -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build/server

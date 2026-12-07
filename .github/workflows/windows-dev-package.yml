@@ -39,22 +39,22 @@ jobs:
 
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             unzip
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-lua51
-            mingw-w64-x86_64-gmp
-            mingw-w64-x86_64-sqlite3
-            mingw-w64-x86_64-libmariadbclient
-            mingw-w64-x86_64-libxml2
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-zlib
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-lua51
+            mingw-w64-ucrt-x86_64-gmp
+            mingw-w64-ucrt-x86_64-sqlite3
+            mingw-w64-ucrt-x86_64-libmariadbclient
+            mingw-w64-ucrt-x86_64-libxml2
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-zlib
 
       - name: Build server
         run: |
@@ -77,10 +77,10 @@ jobs:
 
       - name: Collect Mesa software OpenGL for the CI client test (not shipped)
         run: |
-          pacman -S --needed --noconfirm mingw-w64-x86_64-mesa
+          pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-mesa
           mkdir -p ci-mesa
-          cp /mingw64/bin/opengl32.dll /mingw64/bin/libgallium_wgl.dll ci-mesa/
-          ldd ci-mesa/*.dll | awk '{print $3}' | grep -i '^/mingw64/' | sort -u | xargs -r cp -n -t ci-mesa/
+          cp /ucrt64/bin/opengl32.dll /ucrt64/bin/libgallium_wgl.dll ci-mesa/
+          ldd ci-mesa/*.dll | awk '{print $3}' | grep -i '^/ucrt64/' | sort -u | xargs -r cp -n -t ci-mesa/
 
       - uses: actions/upload-artifact@v4
         with:
