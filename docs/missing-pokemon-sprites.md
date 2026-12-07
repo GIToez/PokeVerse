@@ -9,28 +9,28 @@ Mystery Dungeon sprites are a stand-in: they're about 1.3× smaller than our out
 
 | Gen | Missing | 6500 pack | Mystery Dungeon (needs updating) | No sprite at all |
 |---|---|---|---|---|
-| 5 (Unova) | 156 | 132 | 23 | 1 |
-| 6 (Kalos) | 72 | 5 | 65 | 2 |
+| 5 (Unova) | 156 | 133 | 22 | 1 |
+| 6 (Kalos) | 72 | 6 | 65 | 1 |
 | 7 (Alola) | 88 | 4 | 79 | 5 |
 | 8 (Galar) | 96 | 3 | 88 | 5 |
 | 9 (Paldea) | 120 | 0 | 95 | 25 |
-| **All** | 532 | 144 | 350 | 38 |
+| **All** | 532 | 146 | 349 | 37 |
 
 ## No sprite at all
 
 These have neither a pack sprite nor a Mystery Dungeon one. They need art before they can go in.
 
 - **Gen 5:** #520 Tranquill
-- **Gen 6:** #668 Pyroar, #683 Aromatisse
+- **Gen 6:** #683 Aromatisse
 - **Gen 7:** #732 Trumbeak, #733 Toucannon, #735 Gumshoos, #756 Shiinotic, #765 Oranguru
 - **Gen 8:** #838 Carkol, #839 Coalossal, #866 Mr. Rime, #870 Falinks, #893 Zarude
 - **Gen 9:** #929 Dolliv, #931 Squawkabilly, #942 Maschiff, #943 Mabosstiff, #944 Shroodle, #945 Grafaiai, #947 Brambleghast, #949 Toedscruel, #950 Klawf, #954 Rabsca, #956 Espathra, #973 Flamigo, #986 Brute Bonnet, #990 Iron Treads, #993 Iron Jugulis, #999 Gimmighoul, #1001 Wo-Chien, #1002 Chien-Pao, #1003 Ting-Lu, #1008 Miraidon, #1014 Okidogi, #1020 Gouging Fire, #1021 Raging Bolt, #1022 Iron Boulder, #1023 Iron Crown
 
 ## On Mystery Dungeon sprites (need updating)
 
-### Gen 5 (23)
+### Gen 5 (22)
 
-#505 Watchog, #517 Munna, #518 Musharna, #519 Pidove, #521 Unfezant, #532 Timburr, #543 Venipede, #544 Whirlipede, #545 Scolipede, #546 Cottonee, #550 Basculin, #551 Sandile, #562 Yamask, #579 Reuniclus, #604 Eelektross, #608 Lampent, #635 Hydreigon, #641 Tornadus, #642 Thundurus, #643 Reshiram, #645 Landorus, #648 Meloetta, #649 Genesect
+#505 Watchog, #517 Munna, #518 Musharna, #519 Pidove, #521 Unfezant, #543 Venipede, #544 Whirlipede, #545 Scolipede, #546 Cottonee, #550 Basculin, #551 Sandile, #562 Yamask, #579 Reuniclus, #604 Eelektross, #608 Lampent, #635 Hydreigon, #641 Tornadus, #642 Thundurus, #643 Reshiram, #645 Landorus, #648 Meloetta, #649 Genesect
 
 ### Gen 6 (65)
 
@@ -47,6 +47,7 @@ These have neither a pack sprite nor a Mystery Dungeon one. They need art before
 ### Gen 9 (95)
 
 #906 Sprigatito, #907 Floragato, #908 Meowscarada, #909 Fuecoco, #910 Crocalor, #911 Skeledirge, #912 Quaxly, #913 Quaxwell, #914 Quaquaval, #915 Lechonk, #916 Oinkologne, #917 Tarountula, #918 Spidops, #919 Nymble, #920 Lokix, #921 Pawmi, #922 Pawmo, #923 Pawmot, #924 Tandemaus, #925 Maushold, #926 Fidough, #927 Dachsbun, #928 Smoliv, #930 Arboliva, #932 Nacli, #933 Naclstack, #934 Garganacl, #935 Charcadet, #936 Armarouge, #937 Ceruledge, #938 Tadbulb, #939 Bellibolt, #940 Wattrel, #941 Kilowattrel, #946 Bramblin, #948 Toedscool, #951 Capsakid, #952 Scovillain, #953 Rellor, #955 Flittle, #957 Tinkatink, #958 Tinkatuff, #959 Tinkaton, #960 Wiglett, #961 Wugtrio, #962 Bombirdier, #963 Finizen, #964 Palafin, #965 Varoom, #966 Revavroom, #967 Cyclizar, #968 Orthworm, #969 Glimmet, #970 Glimmora, #971 Greavard, #972 Houndstone, #974 Cetoddle, #975 Cetitan, #976 Veluza, #977 Dondozo, #978 Tatsugiri, #979 Annihilape, #980 Clodsire, #981 Farigiraf, #982 Dudunsparce, #983 Kingambit, #984 Great Tusk, #985 Scream Tail, #987 Flutter Mane, #988 Slither Wing, #989 Sandy Shocks, #991 Iron Bundle, #992 Iron Hands, #994 Iron Moth, #995 Iron Thorns, #996 Frigibax, #997 Arctibax, #998 Baxcalibur, #1000 Gholdengo, #1004 Chi-Yu, #1005 Roaring Moon, #1006 Iron Valiant, #1007 Koraidon, #1009 Walking Wake, #1010 Iron Leaves, #1011 Dipplin, #1012 Poltchageist, #1013 Sinistcha, #1015 Munkidori, #1016 Fezandipiti, #1017 Ogerpon, #1018 Archaludon, #1019 Hydrapple, #1024 Terapagos, #1025 Pecharunt
+
 ## Pack sheets rejected
 
 Kept here so nobody picks them again. Pack file numbers are from the sorted Drive folder.
@@ -54,12 +55,12 @@ Kept here so nobody picks them again. Pack file numbers are from the sorted Driv
 | Pokémon | Pack # | Why |
 |---|---|---|
 | #517 Munna | 6492 | Not this Pokémon |
-| #532 Timburr | 4100 | Not this Pokémon |
+| #532 Timburr | 4100 | Not this Pokémon; use #7621 (#6439 is also Timburr) |
 | #643 Reshiram | 6070 | Not this Pokémon |
 | #649 Genesect | 6172 | Not this Pokémon |
 | #660 Diggersby | 5978 | Not this Pokémon |
 | #662 Fletchinder | 5191 | Not this Pokémon |
-| #668 Pyroar | 6060 | Not this Pokémon |
+| #668 Pyroar | 6060 | Not this Pokémon (Scar from The Lion King); use #7053 |
 | #675 Pangoro | 3053 | Not this Pokémon |
 | #708 Phantump | 4155 | Not this Pokémon |
 | #715 Noivern | 20 | Not this Pokémon |
@@ -90,4 +91,5 @@ Kept here so nobody picks them again. Pack file numbers are from the sorted Driv
 - #646 Kyurem (pack #4094): green recoloured to the official grey and ice blue.
 - #612 Haxorus (pack #6453): the pack calls it a recolour, but the colours match the official ones.
 - Druddigon (#4915), Ferrothorn (#4903) and Archeops (#4880) have 96×64 frames, not square ones: cut them at that size when importing.
+- #668 Pyroar (pack #7053) is the female; the official default is the male, so male and female look different.
 - The Mega Diancie sheet (#1683) can be used if Mega Diancie is ever added.
