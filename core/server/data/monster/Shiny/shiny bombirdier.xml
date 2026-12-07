@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Bombirdier" nickname="Bombirdier" nameDescription="a Shiny Bombirdier" race="blood" experience="15" speed="282" manacost="0" minLevel="70" maxLevel="80">
+	<health now="70" max="70"/>
+	<look type="5143" corpse="33997"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="1220" skill="24" attack="103"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="85"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="BOMBIRDIER!"/>
+	</voices>
+	
+<loot><item id="12096" countmax="1" chance="83333"/><item id="12100" countmax="9" chance="97222"/><item id="14477" countmax="1" chance="11666"/><item id="14515" countmax="1" chance="23333"/><item id="12138" countmax="1" chance="23333"/><item id="14492" countmax="1" chance="11666"/><item id="12230" countmax="1" chance="25"/><item id="12234" countmax="1" chance="25"/><item id="14464" countmax="5" chance="7500"/><item id="34777" countmax="1" chance="100"/><item id="23521" countmax="1" chance="20"/><item id="23517" countmax="1" chance="20"/></loot></monster>

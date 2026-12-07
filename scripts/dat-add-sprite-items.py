@@ -10,6 +10,7 @@ With --frames N, every N icons in a row are the animation frames of one item (li
 bar faces, 4 frames). Prints the client id each item got.
 """
 import importlib.util
+import itertools
 import os
 import struct
 import sys
@@ -61,7 +62,8 @@ def main():
     # make_still ends with width, height, layers, pattern x, y, z and frames (all 1)
     head = still[:-1] + bytes([frames])
     used = footprints.used_sprites(data)
-    free = (s for s in range(1, max(used)) if s not in used)
+    # unused ids first, then new ones after the last (data.spr grows)
+    free = itertools.chain((s for s in range(1, max(used)) if s not in used), itertools.count(max(used) + 1))
     new_sprites, things = {}, []
     for n in range(len(icons) // frames):
         group = icons[n * frames:(n + 1) * frames]

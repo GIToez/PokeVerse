@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Klang" nickname="Klang" nameDescription="a Shiny Klang" race="blood" experience="10" speed="250" manacost="0" minLevel="40" maxLevel="50" sex="2">
+	<health now="60" max="60"/>
+	<look type="4848" corpse="33407"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2000" skill="24" attack="80"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="95"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="KLANG!"/>
+	</voices>
+	
+<loot><item id="12138" countmax="1" chance="15555"/><item id="12140" countmax="1" chance="25925"/><item id="13308" countmax="1" chance="14957"/><item id="14493" countmax="1" chance="11111"/><item id="14500" countmax="1" chance="19444"/><item id="14519" countmax="1" chance="5555"/><item id="28874" countmax="1" chance="12962"/><item id="28877" countmax="1" chance="4861"/><item id="28888" countmax="1" chance="9722"/><item id="12234" countmax="1" chance="25"/><item id="17814" countmax="1" chance="25"/><item id="34437" countmax="1" chance="100"/></loot></monster>

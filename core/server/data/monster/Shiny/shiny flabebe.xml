@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Flabebe" nickname="Flabebe" nameDescription="a Shiny Flabebe" race="blood" experience="5" speed="242" manacost="0" minLevel="20" maxLevel="30" sex="0">
+	<health now="44" max="44"/>
+	<look type="4905" corpse="33521"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2381" skill="24" attack="38"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="39"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="FLABEBE!"/>
+	</voices>
+	
+<loot><item id="12096" countmax="1" chance="19047"/><item id="12130" countmax="1" chance="5333"/><item id="12150" countmax="1" chance="6060"/><item id="12121" countmax="1" chance="6060"/><item id="14474" countmax="1" chance="1666"/><item id="17805" countmax="1" chance="2666"/><item id="34506" countmax="1" chance="100"/><item id="23946" countmax="1" chance="2"/></loot></monster>

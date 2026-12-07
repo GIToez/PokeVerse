@@ -55,8 +55,10 @@ local function updateItem(item, status)
         itemId = (15798 - 151) + id
     elseif (id <= 386) then
         itemId = (27108 - 251) + id
-    else
+    elseif (id <= 493) then
         itemId = (29206 - 387) + id
+    else
+        itemId = NEWGEN_DEX_TILES and NEWGEN_DEX_TILES[id] or UNKNOWN_ITEMID
     end
 
     item:setItemId(((status ~= ITEM_STATUS.UNKNOWN and status ~= ITEM_STATUS.CATCHED and
@@ -103,14 +105,21 @@ function onPokedexUpdate(pokemonNumber, status)
     end
 end
 
-function onPokedexStatus(status)
-    for k, v in pairs(status) do
-        local item = g_ui.createWidget('Item', panel)
-        item:setId(k)
-        item:setMargin(0)
-        item:setVirtual(true)
+-- a number after #493 with no tile is not in the game yet: no square for it
+local function inGame(number)
+    return number <= 493 or (NEWGEN_DEX_TILES and NEWGEN_DEX_TILES[number]) ~= nil
+end
 
-        updateItem(item, v)
+function onPokedexStatus(status)
+    for k, v in ipairs(status) do
+        if inGame(k) then
+            local item = g_ui.createWidget('Item', panel)
+            item:setId(k)
+            item:setMargin(0)
+            item:setVirtual(true)
+
+            updateItem(item, v)
+        end
     end
 
     if (#status <= 151) then

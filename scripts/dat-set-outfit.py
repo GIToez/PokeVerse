@@ -13,6 +13,7 @@ ones go on sprite ids no thing uses, so nothing else changes. Use it for looks t
 e.g. Latias (1559) and Latios (1560).
 """
 import importlib.util
+import itertools
 import os
 import struct
 import sys
@@ -83,7 +84,8 @@ def main():
             print('new outfit %d for %s' % (look, os.path.basename(sheet)))
         pairs.append((int(look), sheet))
     used = footprints.used_sprites(bytes(data))
-    free = (s for s in range(1, max(used)) if s not in used)
+    # unused ids first, then new ones after the last (data.spr grows)
+    free = itertools.chain((s for s in range(1, max(used)) if s not in used), itertools.count(max(used) + 1))
     new_sprites = {}
     for look, sheet in sorted(pairs, reverse=True):
         spans = outfit_spans(bytes(data))

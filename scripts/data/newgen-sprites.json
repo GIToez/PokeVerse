@@ -1,0 +1,2274 @@
+{
+ "494": {
+  "name": "Victini",
+  "source": "pack",
+  "pack": 7729,
+  "recoloured": false
+ },
+ "495": {
+  "name": "Snivy",
+  "source": "pack",
+  "pack": 4333,
+  "recoloured": false
+ },
+ "496": {
+  "name": "Servine",
+  "source": "pack",
+  "pack": 4815,
+  "recoloured": false
+ },
+ "497": {
+  "name": "Serperior",
+  "source": "pack",
+  "pack": 4816,
+  "recoloured": false
+ },
+ "498": {
+  "name": "Tepig",
+  "source": "pack",
+  "pack": 4336,
+  "recoloured": false
+ },
+ "499": {
+  "name": "Pignite",
+  "source": "pack",
+  "pack": 4337,
+  "recoloured": false
+ },
+ "500": {
+  "name": "Emboar",
+  "source": "pack",
+  "pack": 4338,
+  "recoloured": false
+ },
+ "501": {
+  "name": "Oshawott",
+  "source": "pack",
+  "pack": 4330,
+  "recoloured": false
+ },
+ "502": {
+  "name": "Dewott",
+  "source": "pack",
+  "pack": 4823,
+  "recoloured": false
+ },
+ "503": {
+  "name": "Samurott",
+  "source": "pack",
+  "pack": 4332,
+  "recoloured": false
+ },
+ "504": {
+  "name": "Patrat",
+  "source": "pack",
+  "pack": 4825,
+  "recoloured": false
+ },
+ "505": {
+  "name": "Watchog",
+  "source": "mystery-dungeon"
+ },
+ "506": {
+  "name": "Lillipup",
+  "source": "pack",
+  "pack": 4828,
+  "recoloured": false
+ },
+ "507": {
+  "name": "Herdier",
+  "source": "pack",
+  "pack": 4827,
+  "recoloured": false
+ },
+ "508": {
+  "name": "Stoutland",
+  "source": "pack",
+  "pack": 4829,
+  "recoloured": false
+ },
+ "509": {
+  "name": "Purrloin",
+  "source": "pack",
+  "pack": 4830,
+  "recoloured": false
+ },
+ "510": {
+  "name": "Liepard",
+  "source": "pack",
+  "pack": 4832,
+  "recoloured": false
+ },
+ "511": {
+  "name": "Pansage",
+  "source": "pack",
+  "pack": 4833,
+  "recoloured": false
+ },
+ "512": {
+  "name": "Simisage",
+  "source": "pack",
+  "pack": 4834,
+  "recoloured": false
+ },
+ "513": {
+  "name": "Pansear",
+  "source": "pack",
+  "pack": 4835,
+  "recoloured": false
+ },
+ "514": {
+  "name": "Simisear",
+  "source": "pack",
+  "pack": 4836,
+  "recoloured": false
+ },
+ "515": {
+  "name": "Panpour",
+  "source": "pack",
+  "pack": 4837,
+  "recoloured": false
+ },
+ "516": {
+  "name": "Simipour",
+  "source": "pack",
+  "pack": 4839,
+  "recoloured": false
+ },
+ "517": {
+  "name": "Munna",
+  "source": "mystery-dungeon"
+ },
+ "518": {
+  "name": "Musharna",
+  "source": "mystery-dungeon"
+ },
+ "519": {
+  "name": "Pidove",
+  "source": "mystery-dungeon"
+ },
+ "521": {
+  "name": "Unfezant",
+  "source": "mystery-dungeon"
+ },
+ "522": {
+  "name": "Blitzle",
+  "source": "pack",
+  "pack": 4116,
+  "recoloured": false
+ },
+ "523": {
+  "name": "Zebstrika",
+  "source": "pack",
+  "pack": 4842,
+  "recoloured": false
+ },
+ "524": {
+  "name": "Roggenrola",
+  "source": "pack",
+  "pack": 4845,
+  "recoloured": false
+ },
+ "525": {
+  "name": "Boldore",
+  "source": "pack",
+  "pack": 4846,
+  "recoloured": false
+ },
+ "526": {
+  "name": "Gigalith",
+  "source": "pack",
+  "pack": 4847,
+  "recoloured": false
+ },
+ "527": {
+  "name": "Woobat",
+  "source": "pack",
+  "pack": 4849,
+  "recoloured": false
+ },
+ "528": {
+  "name": "Swoobat",
+  "source": "pack",
+  "pack": 4850,
+  "recoloured": false
+ },
+ "529": {
+  "name": "Drilbur",
+  "source": "pack",
+  "pack": 4851,
+  "recoloured": false
+ },
+ "530": {
+  "name": "Excadrill",
+  "source": "pack",
+  "pack": 4852,
+  "recoloured": false
+ },
+ "531": {
+  "name": "Audino",
+  "source": "pack",
+  "pack": 4853,
+  "recoloured": false
+ },
+ "532": {
+  "name": "Timburr",
+  "source": "pack",
+  "pack": 7621,
+  "recoloured": false
+ },
+ "533": {
+  "name": "Gurdurr",
+  "source": "pack",
+  "pack": 6433,
+  "recoloured": false
+ },
+ "534": {
+  "name": "Conkeldurr",
+  "source": "pack",
+  "pack": 6143,
+  "recoloured": false
+ },
+ "535": {
+  "name": "Tympole",
+  "source": "pack",
+  "pack": 4854,
+  "recoloured": false
+ },
+ "536": {
+  "name": "Palpitoad",
+  "source": "pack",
+  "pack": 4856,
+  "recoloured": false
+ },
+ "537": {
+  "name": "Seismitoad",
+  "source": "pack",
+  "pack": 4858,
+  "recoloured": false
+ },
+ "538": {
+  "name": "Throh",
+  "source": "pack",
+  "pack": 4861,
+  "recoloured": false
+ },
+ "539": {
+  "name": "Sawk",
+  "source": "pack",
+  "pack": 4862,
+  "recoloured": false
+ },
+ "540": {
+  "name": "Sewaddle",
+  "source": "pack",
+  "pack": 4864,
+  "recoloured": false
+ },
+ "541": {
+  "name": "Swadloon",
+  "source": "pack",
+  "pack": 4863,
+  "recoloured": false
+ },
+ "542": {
+  "name": "Leavanny",
+  "source": "pack",
+  "pack": 4865,
+  "recoloured": false
+ },
+ "543": {
+  "name": "Venipede",
+  "source": "mystery-dungeon"
+ },
+ "544": {
+  "name": "Whirlipede",
+  "source": "mystery-dungeon"
+ },
+ "545": {
+  "name": "Scolipede",
+  "source": "mystery-dungeon"
+ },
+ "546": {
+  "name": "Cottonee",
+  "source": "mystery-dungeon"
+ },
+ "547": {
+  "name": "Whimsicott",
+  "source": "pack",
+  "pack": 7797,
+  "recoloured": false
+ },
+ "548": {
+  "name": "Petilil",
+  "source": "pack",
+  "pack": 4866,
+  "recoloured": false
+ },
+ "549": {
+  "name": "Lilligant",
+  "source": "pack",
+  "pack": 4867,
+  "recoloured": false
+ },
+ "550": {
+  "name": "Basculin",
+  "source": "mystery-dungeon"
+ },
+ "551": {
+  "name": "Sandile",
+  "source": "mystery-dungeon"
+ },
+ "552": {
+  "name": "Krokorok",
+  "source": "pack",
+  "pack": 7806,
+  "recoloured": false
+ },
+ "553": {
+  "name": "Krookodile",
+  "source": "pack",
+  "pack": 7805,
+  "recoloured": false
+ },
+ "554": {
+  "name": "Darumaka",
+  "source": "pack",
+  "pack": 4869,
+  "recoloured": false
+ },
+ "555": {
+  "name": "Darmanitan",
+  "source": "pack",
+  "pack": 4870,
+  "recoloured": false
+ },
+ "556": {
+  "name": "Maractus",
+  "source": "pack",
+  "pack": 7811,
+  "recoloured": false
+ },
+ "557": {
+  "name": "Dwebble",
+  "source": "pack",
+  "pack": 7814,
+  "recoloured": false
+ },
+ "558": {
+  "name": "Crustle",
+  "source": "pack",
+  "pack": 6145,
+  "recoloured": false
+ },
+ "559": {
+  "name": "Scraggy",
+  "source": "pack",
+  "pack": 4872,
+  "recoloured": false
+ },
+ "560": {
+  "name": "Scrafty",
+  "source": "pack",
+  "pack": 4874,
+  "recoloured": false
+ },
+ "561": {
+  "name": "Sigilyph",
+  "source": "pack",
+  "pack": 4873,
+  "recoloured": false
+ },
+ "562": {
+  "name": "Yamask",
+  "source": "mystery-dungeon"
+ },
+ "563": {
+  "name": "Cofagrigus",
+  "source": "pack",
+  "pack": 4812,
+  "recoloured": false
+ },
+ "564": {
+  "name": "Tirtouga",
+  "source": "pack",
+  "pack": 4877,
+  "recoloured": false
+ },
+ "565": {
+  "name": "Carracosta",
+  "source": "pack",
+  "pack": 4878,
+  "recoloured": false
+ },
+ "566": {
+  "name": "Archen",
+  "source": "pack",
+  "pack": 4879,
+  "recoloured": false
+ },
+ "567": {
+  "name": "Archeops",
+  "source": "pack",
+  "pack": 4880,
+  "recoloured": false
+ },
+ "568": {
+  "name": "Trubbish",
+  "source": "pack",
+  "pack": 4881,
+  "recoloured": false
+ },
+ "569": {
+  "name": "Garbodor",
+  "source": "pack",
+  "pack": 4882,
+  "recoloured": false
+ },
+ "570": {
+  "name": "Zorua",
+  "source": "pack",
+  "pack": 4883,
+  "recoloured": false
+ },
+ "571": {
+  "name": "Zoroark",
+  "source": "pack",
+  "pack": 4884,
+  "recoloured": false
+ },
+ "572": {
+  "name": "Minccino",
+  "source": "pack",
+  "pack": 7828,
+  "recoloured": false
+ },
+ "573": {
+  "name": "Cinccino",
+  "source": "pack",
+  "pack": 7829,
+  "recoloured": false
+ },
+ "574": {
+  "name": "Gothita",
+  "source": "pack",
+  "pack": 4885,
+  "recoloured": false
+ },
+ "575": {
+  "name": "Gothorita",
+  "source": "pack",
+  "pack": 4886,
+  "recoloured": false
+ },
+ "576": {
+  "name": "Gothitelle",
+  "source": "pack",
+  "pack": 4887,
+  "recoloured": false
+ },
+ "577": {
+  "name": "Solosis",
+  "source": "pack",
+  "pack": 4888,
+  "recoloured": false
+ },
+ "578": {
+  "name": "Duosion",
+  "source": "pack",
+  "pack": 4889,
+  "recoloured": false
+ },
+ "579": {
+  "name": "Reuniclus",
+  "source": "mystery-dungeon"
+ },
+ "580": {
+  "name": "Ducklett",
+  "source": "pack",
+  "pack": 7836,
+  "recoloured": false
+ },
+ "581": {
+  "name": "Swanna",
+  "source": "pack",
+  "pack": 7625,
+  "recoloured": false
+ },
+ "582": {
+  "name": "Vanillite",
+  "source": "pack",
+  "pack": 7840,
+  "recoloured": false
+ },
+ "583": {
+  "name": "Vanillish",
+  "source": "pack",
+  "pack": 7839,
+  "recoloured": false
+ },
+ "584": {
+  "name": "Vanilluxe",
+  "source": "pack",
+  "pack": 7841,
+  "recoloured": false
+ },
+ "585": {
+  "name": "Deerling",
+  "source": "pack",
+  "pack": 4892,
+  "recoloured": false
+ },
+ "586": {
+  "name": "Sawsbuck",
+  "source": "pack",
+  "pack": 4897,
+  "recoloured": false
+ },
+ "587": {
+  "name": "Emolga",
+  "source": "pack",
+  "pack": 7850,
+  "recoloured": false
+ },
+ "588": {
+  "name": "Karrablast",
+  "source": "pack",
+  "pack": 7851,
+  "recoloured": false
+ },
+ "589": {
+  "name": "Escavalier",
+  "source": "pack",
+  "pack": 7852,
+  "recoloured": false
+ },
+ "590": {
+  "name": "Foongus",
+  "source": "pack",
+  "pack": 7854,
+  "recoloured": false
+ },
+ "591": {
+  "name": "Amoonguss",
+  "source": "pack",
+  "pack": 7855,
+  "recoloured": false
+ },
+ "592": {
+  "name": "Frillish",
+  "source": "pack",
+  "pack": 7857,
+  "recoloured": false
+ },
+ "593": {
+  "name": "Jellicent",
+  "source": "pack",
+  "pack": 7859,
+  "recoloured": false
+ },
+ "594": {
+  "name": "Alomomola",
+  "source": "pack",
+  "pack": 7862,
+  "recoloured": false
+ },
+ "595": {
+  "name": "Joltik",
+  "source": "pack",
+  "pack": 4899,
+  "recoloured": false
+ },
+ "596": {
+  "name": "Galvantula",
+  "source": "pack",
+  "pack": 4900,
+  "recoloured": false
+ },
+ "597": {
+  "name": "Ferroseed",
+  "source": "pack",
+  "pack": 4902,
+  "recoloured": false
+ },
+ "598": {
+  "name": "Ferrothorn",
+  "source": "pack",
+  "pack": 4903,
+  "recoloured": false
+ },
+ "599": {
+  "name": "Klink",
+  "source": "pack",
+  "pack": 7869,
+  "recoloured": false
+ },
+ "600": {
+  "name": "Klang",
+  "source": "pack",
+  "pack": 7870,
+  "recoloured": false
+ },
+ "601": {
+  "name": "Klinklang",
+  "source": "pack",
+  "pack": 6157,
+  "recoloured": false
+ },
+ "602": {
+  "name": "Tynamo",
+  "source": "pack",
+  "pack": 7872,
+  "recoloured": false
+ },
+ "603": {
+  "name": "Eelektrik",
+  "source": "pack",
+  "pack": 4906,
+  "recoloured": false
+ },
+ "604": {
+  "name": "Eelektross",
+  "source": "mystery-dungeon"
+ },
+ "605": {
+  "name": "Elgyem",
+  "source": "pack",
+  "pack": 7875,
+  "recoloured": false
+ },
+ "606": {
+  "name": "Beheeyem",
+  "source": "pack",
+  "pack": 7876,
+  "recoloured": false
+ },
+ "607": {
+  "name": "Litwick",
+  "source": "pack",
+  "pack": 4907,
+  "recoloured": false
+ },
+ "608": {
+  "name": "Lampent",
+  "source": "mystery-dungeon"
+ },
+ "609": {
+  "name": "Chandelure",
+  "source": "pack",
+  "pack": 4808,
+  "recoloured": false
+ },
+ "610": {
+  "name": "Axew",
+  "source": "pack",
+  "pack": 7883,
+  "recoloured": false
+ },
+ "611": {
+  "name": "Fraxure",
+  "source": "pack",
+  "pack": 7882,
+  "recoloured": false
+ },
+ "612": {
+  "name": "Haxorus",
+  "source": "pack",
+  "pack": 6453,
+  "recoloured": false
+ },
+ "613": {
+  "name": "Cubchoo",
+  "source": "pack",
+  "pack": 4911,
+  "recoloured": false
+ },
+ "614": {
+  "name": "Beartic",
+  "source": "pack",
+  "pack": 4912,
+  "recoloured": false
+ },
+ "615": {
+  "name": "Cryogonal",
+  "source": "pack",
+  "pack": 4914,
+  "recoloured": false
+ },
+ "616": {
+  "name": "Shelmet",
+  "source": "pack",
+  "pack": 7890,
+  "recoloured": false
+ },
+ "617": {
+  "name": "Accelgor",
+  "source": "pack",
+  "pack": 7892,
+  "recoloured": false
+ },
+ "618": {
+  "name": "Stunfisk",
+  "source": "pack",
+  "pack": 7894,
+  "recoloured": false
+ },
+ "619": {
+  "name": "Mienfoo",
+  "source": "pack",
+  "pack": 7897,
+  "recoloured": false
+ },
+ "620": {
+  "name": "Mienshao",
+  "source": "pack",
+  "pack": 7898,
+  "recoloured": false
+ },
+ "621": {
+  "name": "Druddigon",
+  "source": "pack",
+  "pack": 4915,
+  "recoloured": false
+ },
+ "622": {
+  "name": "Golett",
+  "source": "pack",
+  "pack": 4916,
+  "recoloured": false
+ },
+ "623": {
+  "name": "Golurk",
+  "source": "pack",
+  "pack": 4076,
+  "recoloured": false
+ },
+ "624": {
+  "name": "Pawniard",
+  "source": "pack",
+  "pack": 7902,
+  "recoloured": false
+ },
+ "625": {
+  "name": "Bisharp",
+  "source": "pack",
+  "pack": 7903,
+  "recoloured": false
+ },
+ "626": {
+  "name": "Bouffalant",
+  "source": "pack",
+  "pack": 4918,
+  "recoloured": false
+ },
+ "627": {
+  "name": "Rufflet",
+  "source": "pack",
+  "pack": 7906,
+  "recoloured": false
+ },
+ "628": {
+  "name": "Braviary",
+  "source": "pack",
+  "pack": 7907,
+  "recoloured": false
+ },
+ "629": {
+  "name": "Vullaby",
+  "source": "pack",
+  "pack": 7909,
+  "recoloured": false
+ },
+ "630": {
+  "name": "Mandibuzz",
+  "source": "pack",
+  "pack": 7910,
+  "recoloured": false
+ },
+ "631": {
+  "name": "Heatmor",
+  "source": "pack",
+  "pack": 7911,
+  "recoloured": false
+ },
+ "632": {
+  "name": "Durant",
+  "source": "pack",
+  "pack": 7912,
+  "recoloured": false
+ },
+ "633": {
+  "name": "Deino",
+  "source": "pack",
+  "pack": 4920,
+  "recoloured": false
+ },
+ "634": {
+  "name": "Zweilous",
+  "source": "pack",
+  "pack": 4921,
+  "recoloured": false
+ },
+ "635": {
+  "name": "Hydreigon",
+  "source": "mystery-dungeon"
+ },
+ "636": {
+  "name": "Larvesta",
+  "source": "pack",
+  "pack": 4924,
+  "recoloured": false
+ },
+ "637": {
+  "name": "Volcarona",
+  "source": "pack",
+  "pack": 4925,
+  "recoloured": false
+ },
+ "638": {
+  "name": "Cobalion",
+  "source": "pack",
+  "pack": 309,
+  "recoloured": false
+ },
+ "639": {
+  "name": "Terrakion",
+  "source": "pack",
+  "pack": 310,
+  "recoloured": false
+ },
+ "640": {
+  "name": "Virizion",
+  "source": "pack",
+  "pack": 306,
+  "recoloured": false
+ },
+ "641": {
+  "name": "Tornadus",
+  "source": "mystery-dungeon"
+ },
+ "642": {
+  "name": "Thundurus",
+  "source": "mystery-dungeon"
+ },
+ "643": {
+  "name": "Reshiram",
+  "source": "mystery-dungeon"
+ },
+ "644": {
+  "name": "Zekrom",
+  "source": "pack",
+  "pack": 1610,
+  "recoloured": false
+ },
+ "645": {
+  "name": "Landorus",
+  "source": "mystery-dungeon"
+ },
+ "646": {
+  "name": "Kyurem",
+  "source": "pack",
+  "pack": 4094,
+  "recoloured": true
+ },
+ "647": {
+  "name": "Keldeo",
+  "source": "pack",
+  "pack": 7626,
+  "recoloured": false
+ },
+ "648": {
+  "name": "Meloetta",
+  "source": "mystery-dungeon"
+ },
+ "649": {
+  "name": "Genesect",
+  "source": "mystery-dungeon"
+ },
+ "650": {
+  "name": "Chespin",
+  "source": "mystery-dungeon"
+ },
+ "651": {
+  "name": "Quilladin",
+  "source": "mystery-dungeon"
+ },
+ "652": {
+  "name": "Chesnaught",
+  "source": "mystery-dungeon"
+ },
+ "653": {
+  "name": "Fennekin",
+  "source": "mystery-dungeon"
+ },
+ "654": {
+  "name": "Braixen",
+  "source": "mystery-dungeon"
+ },
+ "655": {
+  "name": "Delphox",
+  "source": "mystery-dungeon"
+ },
+ "656": {
+  "name": "Froakie",
+  "source": "mystery-dungeon"
+ },
+ "657": {
+  "name": "Frogadier",
+  "source": "mystery-dungeon"
+ },
+ "658": {
+  "name": "Greninja",
+  "source": "pack",
+  "pack": 7608,
+  "recoloured": false
+ },
+ "659": {
+  "name": "Bunnelby",
+  "source": "mystery-dungeon"
+ },
+ "660": {
+  "name": "Diggersby",
+  "source": "mystery-dungeon"
+ },
+ "661": {
+  "name": "Fletchling",
+  "source": "mystery-dungeon"
+ },
+ "662": {
+  "name": "Fletchinder",
+  "source": "mystery-dungeon"
+ },
+ "663": {
+  "name": "Talonflame",
+  "source": "mystery-dungeon"
+ },
+ "664": {
+  "name": "Scatterbug",
+  "source": "mystery-dungeon"
+ },
+ "665": {
+  "name": "Spewpa",
+  "source": "mystery-dungeon"
+ },
+ "666": {
+  "name": "Vivillon",
+  "source": "mystery-dungeon"
+ },
+ "667": {
+  "name": "Litleo",
+  "source": "mystery-dungeon"
+ },
+ "668": {
+  "name": "Pyroar",
+  "source": "pack",
+  "pack": 7053,
+  "recoloured": false
+ },
+ "669": {
+  "name": "Flab\u00e9b\u00e9",
+  "source": "mystery-dungeon"
+ },
+ "670": {
+  "name": "Floette",
+  "source": "mystery-dungeon"
+ },
+ "671": {
+  "name": "Florges",
+  "source": "mystery-dungeon"
+ },
+ "672": {
+  "name": "Skiddo",
+  "source": "mystery-dungeon"
+ },
+ "673": {
+  "name": "Gogoat",
+  "source": "pack",
+  "pack": 6092,
+  "recoloured": false
+ },
+ "674": {
+  "name": "Pancham",
+  "source": "mystery-dungeon"
+ },
+ "675": {
+  "name": "Pangoro",
+  "source": "mystery-dungeon"
+ },
+ "676": {
+  "name": "Furfrou",
+  "source": "mystery-dungeon"
+ },
+ "677": {
+  "name": "Espurr",
+  "source": "mystery-dungeon"
+ },
+ "678": {
+  "name": "Meowstic",
+  "source": "mystery-dungeon"
+ },
+ "679": {
+  "name": "Honedge",
+  "source": "mystery-dungeon"
+ },
+ "680": {
+  "name": "Doublade",
+  "source": "mystery-dungeon"
+ },
+ "681": {
+  "name": "Aegislash",
+  "source": "mystery-dungeon"
+ },
+ "682": {
+  "name": "Spritzee",
+  "source": "mystery-dungeon"
+ },
+ "684": {
+  "name": "Swirlix",
+  "source": "mystery-dungeon"
+ },
+ "685": {
+  "name": "Slurpuff",
+  "source": "mystery-dungeon"
+ },
+ "686": {
+  "name": "Inkay",
+  "source": "mystery-dungeon"
+ },
+ "687": {
+  "name": "Malamar",
+  "source": "mystery-dungeon"
+ },
+ "688": {
+  "name": "Binacle",
+  "source": "mystery-dungeon"
+ },
+ "689": {
+  "name": "Barbaracle",
+  "source": "mystery-dungeon"
+ },
+ "690": {
+  "name": "Skrelp",
+  "source": "mystery-dungeon"
+ },
+ "691": {
+  "name": "Dragalge",
+  "source": "mystery-dungeon"
+ },
+ "692": {
+  "name": "Clauncher",
+  "source": "mystery-dungeon"
+ },
+ "693": {
+  "name": "Clawitzer",
+  "source": "mystery-dungeon"
+ },
+ "694": {
+  "name": "Helioptile",
+  "source": "mystery-dungeon"
+ },
+ "695": {
+  "name": "Heliolisk",
+  "source": "mystery-dungeon"
+ },
+ "696": {
+  "name": "Tyrunt",
+  "source": "mystery-dungeon"
+ },
+ "697": {
+  "name": "Tyrantrum",
+  "source": "mystery-dungeon"
+ },
+ "698": {
+  "name": "Amaura",
+  "source": "mystery-dungeon"
+ },
+ "699": {
+  "name": "Aurorus",
+  "source": "mystery-dungeon"
+ },
+ "700": {
+  "name": "Sylveon",
+  "source": "pack",
+  "pack": 6087,
+  "recoloured": false
+ },
+ "701": {
+  "name": "Hawlucha",
+  "source": "mystery-dungeon"
+ },
+ "702": {
+  "name": "Dedenne",
+  "source": "mystery-dungeon"
+ },
+ "703": {
+  "name": "Carbink",
+  "source": "mystery-dungeon"
+ },
+ "704": {
+  "name": "Goomy",
+  "source": "mystery-dungeon"
+ },
+ "705": {
+  "name": "Sliggoo",
+  "source": "mystery-dungeon"
+ },
+ "706": {
+  "name": "Goodra",
+  "source": "mystery-dungeon"
+ },
+ "707": {
+  "name": "Klefki",
+  "source": "mystery-dungeon"
+ },
+ "708": {
+  "name": "Phantump",
+  "source": "mystery-dungeon"
+ },
+ "709": {
+  "name": "Trevenant",
+  "source": "mystery-dungeon"
+ },
+ "710": {
+  "name": "Pumpkaboo",
+  "source": "mystery-dungeon"
+ },
+ "711": {
+  "name": "Gourgeist",
+  "source": "mystery-dungeon"
+ },
+ "712": {
+  "name": "Bergmite",
+  "source": "mystery-dungeon"
+ },
+ "713": {
+  "name": "Avalugg",
+  "source": "mystery-dungeon"
+ },
+ "714": {
+  "name": "Noibat",
+  "source": "mystery-dungeon"
+ },
+ "715": {
+  "name": "Noivern",
+  "source": "mystery-dungeon"
+ },
+ "716": {
+  "name": "Xerneas",
+  "source": "mystery-dungeon"
+ },
+ "717": {
+  "name": "Yveltal",
+  "source": "mystery-dungeon"
+ },
+ "718": {
+  "name": "Zygarde",
+  "source": "pack",
+  "pack": 4130,
+  "recoloured": false
+ },
+ "719": {
+  "name": "Diancie",
+  "source": "mystery-dungeon"
+ },
+ "720": {
+  "name": "Hoopa",
+  "source": "mystery-dungeon"
+ },
+ "721": {
+  "name": "Volcanion",
+  "source": "pack",
+  "pack": 304,
+  "recoloured": false
+ },
+ "722": {
+  "name": "Rowlet",
+  "source": "mystery-dungeon"
+ },
+ "723": {
+  "name": "Dartrix",
+  "source": "pack",
+  "pack": 7603,
+  "recoloured": false
+ },
+ "724": {
+  "name": "Decidueye",
+  "source": "pack",
+  "pack": 7604,
+  "recoloured": false
+ },
+ "725": {
+  "name": "Litten",
+  "source": "mystery-dungeon"
+ },
+ "726": {
+  "name": "Torracat",
+  "source": "mystery-dungeon"
+ },
+ "727": {
+  "name": "Incineroar",
+  "source": "mystery-dungeon"
+ },
+ "728": {
+  "name": "Popplio",
+  "source": "mystery-dungeon"
+ },
+ "729": {
+  "name": "Brionne",
+  "source": "mystery-dungeon"
+ },
+ "730": {
+  "name": "Primarina",
+  "source": "mystery-dungeon"
+ },
+ "731": {
+  "name": "Pikipek",
+  "source": "mystery-dungeon"
+ },
+ "734": {
+  "name": "Yungoos",
+  "source": "mystery-dungeon"
+ },
+ "736": {
+  "name": "Grubbin",
+  "source": "mystery-dungeon"
+ },
+ "737": {
+  "name": "Charjabug",
+  "source": "mystery-dungeon"
+ },
+ "738": {
+  "name": "Vikavolt",
+  "source": "mystery-dungeon"
+ },
+ "739": {
+  "name": "Crabrawler",
+  "source": "mystery-dungeon"
+ },
+ "740": {
+  "name": "Crabominable",
+  "source": "mystery-dungeon"
+ },
+ "741": {
+  "name": "Oricorio",
+  "source": "mystery-dungeon"
+ },
+ "742": {
+  "name": "Cutiefly",
+  "source": "mystery-dungeon"
+ },
+ "743": {
+  "name": "Ribombee",
+  "source": "mystery-dungeon"
+ },
+ "744": {
+  "name": "Rockruff",
+  "source": "mystery-dungeon"
+ },
+ "745": {
+  "name": "Lycanroc",
+  "source": "mystery-dungeon"
+ },
+ "746": {
+  "name": "Wishiwashi",
+  "source": "mystery-dungeon"
+ },
+ "747": {
+  "name": "Mareanie",
+  "source": "mystery-dungeon"
+ },
+ "748": {
+  "name": "Toxapex",
+  "source": "mystery-dungeon"
+ },
+ "749": {
+  "name": "Mudbray",
+  "source": "mystery-dungeon"
+ },
+ "750": {
+  "name": "Mudsdale",
+  "source": "mystery-dungeon"
+ },
+ "751": {
+  "name": "Dewpider",
+  "source": "mystery-dungeon"
+ },
+ "752": {
+  "name": "Araquanid",
+  "source": "mystery-dungeon"
+ },
+ "753": {
+  "name": "Fomantis",
+  "source": "mystery-dungeon"
+ },
+ "754": {
+  "name": "Lurantis",
+  "source": "mystery-dungeon"
+ },
+ "755": {
+  "name": "Morelull",
+  "source": "mystery-dungeon"
+ },
+ "757": {
+  "name": "Salandit",
+  "source": "mystery-dungeon"
+ },
+ "758": {
+  "name": "Salazzle",
+  "source": "mystery-dungeon"
+ },
+ "759": {
+  "name": "Stufful",
+  "source": "mystery-dungeon"
+ },
+ "760": {
+  "name": "Bewear",
+  "source": "mystery-dungeon"
+ },
+ "761": {
+  "name": "Bounsweet",
+  "source": "mystery-dungeon"
+ },
+ "762": {
+  "name": "Steenee",
+  "source": "mystery-dungeon"
+ },
+ "763": {
+  "name": "Tsareena",
+  "source": "mystery-dungeon"
+ },
+ "764": {
+  "name": "Comfey",
+  "source": "mystery-dungeon"
+ },
+ "766": {
+  "name": "Passimian",
+  "source": "mystery-dungeon"
+ },
+ "767": {
+  "name": "Wimpod",
+  "source": "mystery-dungeon"
+ },
+ "768": {
+  "name": "Golisopod",
+  "source": "mystery-dungeon"
+ },
+ "769": {
+  "name": "Sandygast",
+  "source": "mystery-dungeon"
+ },
+ "770": {
+  "name": "Palossand",
+  "source": "mystery-dungeon"
+ },
+ "771": {
+  "name": "Pyukumuku",
+  "source": "mystery-dungeon"
+ },
+ "772": {
+  "name": "Type: Null",
+  "source": "mystery-dungeon"
+ },
+ "773": {
+  "name": "Silvally",
+  "source": "pack",
+  "pack": 7512,
+  "recoloured": false
+ },
+ "774": {
+  "name": "Minior",
+  "source": "mystery-dungeon"
+ },
+ "775": {
+  "name": "Komala",
+  "source": "mystery-dungeon"
+ },
+ "776": {
+  "name": "Turtonator",
+  "source": "mystery-dungeon"
+ },
+ "777": {
+  "name": "Togedemaru",
+  "source": "mystery-dungeon"
+ },
+ "778": {
+  "name": "Mimikyu",
+  "source": "mystery-dungeon"
+ },
+ "779": {
+  "name": "Bruxish",
+  "source": "mystery-dungeon"
+ },
+ "780": {
+  "name": "Drampa",
+  "source": "mystery-dungeon"
+ },
+ "781": {
+  "name": "Dhelmise",
+  "source": "mystery-dungeon"
+ },
+ "782": {
+  "name": "Jangmo-o",
+  "source": "mystery-dungeon"
+ },
+ "783": {
+  "name": "Hakamo-o",
+  "source": "mystery-dungeon"
+ },
+ "784": {
+  "name": "Kommo-o",
+  "source": "mystery-dungeon"
+ },
+ "785": {
+  "name": "Tapu Koko",
+  "source": "mystery-dungeon"
+ },
+ "786": {
+  "name": "Tapu Lele",
+  "source": "mystery-dungeon"
+ },
+ "787": {
+  "name": "Tapu Bulu",
+  "source": "mystery-dungeon"
+ },
+ "788": {
+  "name": "Tapu Fini",
+  "source": "mystery-dungeon"
+ },
+ "789": {
+  "name": "Cosmog",
+  "source": "mystery-dungeon"
+ },
+ "790": {
+  "name": "Cosmoem",
+  "source": "mystery-dungeon"
+ },
+ "791": {
+  "name": "Solgaleo",
+  "source": "pack",
+  "pack": 7098,
+  "recoloured": false
+ },
+ "792": {
+  "name": "Lunala",
+  "source": "mystery-dungeon"
+ },
+ "793": {
+  "name": "Nihilego",
+  "source": "mystery-dungeon"
+ },
+ "794": {
+  "name": "Buzzwole",
+  "source": "mystery-dungeon"
+ },
+ "795": {
+  "name": "Pheromosa",
+  "source": "mystery-dungeon"
+ },
+ "796": {
+  "name": "Xurkitree",
+  "source": "mystery-dungeon"
+ },
+ "797": {
+  "name": "Celesteela",
+  "source": "mystery-dungeon"
+ },
+ "798": {
+  "name": "Kartana",
+  "source": "mystery-dungeon"
+ },
+ "799": {
+  "name": "Guzzlord",
+  "source": "mystery-dungeon"
+ },
+ "800": {
+  "name": "Necrozma",
+  "source": "mystery-dungeon"
+ },
+ "801": {
+  "name": "Magearna",
+  "source": "mystery-dungeon"
+ },
+ "802": {
+  "name": "Marshadow",
+  "source": "mystery-dungeon"
+ },
+ "803": {
+  "name": "Poipole",
+  "source": "mystery-dungeon"
+ },
+ "804": {
+  "name": "Naganadel",
+  "source": "mystery-dungeon"
+ },
+ "805": {
+  "name": "Stakataka",
+  "source": "mystery-dungeon"
+ },
+ "806": {
+  "name": "Blacephalon",
+  "source": "mystery-dungeon"
+ },
+ "807": {
+  "name": "Zeraora",
+  "source": "mystery-dungeon"
+ },
+ "808": {
+  "name": "Meltan",
+  "source": "mystery-dungeon"
+ },
+ "809": {
+  "name": "Melmetal",
+  "source": "mystery-dungeon"
+ },
+ "810": {
+  "name": "Grookey",
+  "source": "mystery-dungeon"
+ },
+ "811": {
+  "name": "Thwackey",
+  "source": "mystery-dungeon"
+ },
+ "812": {
+  "name": "Rillaboom",
+  "source": "mystery-dungeon"
+ },
+ "813": {
+  "name": "Scorbunny",
+  "source": "pack",
+  "pack": 8153,
+  "recoloured": false
+ },
+ "814": {
+  "name": "Raboot",
+  "source": "mystery-dungeon"
+ },
+ "815": {
+  "name": "Cinderace",
+  "source": "pack",
+  "pack": 7606,
+  "recoloured": false
+ },
+ "816": {
+  "name": "Sobble",
+  "source": "mystery-dungeon"
+ },
+ "817": {
+  "name": "Drizzile",
+  "source": "mystery-dungeon"
+ },
+ "818": {
+  "name": "Inteleon",
+  "source": "mystery-dungeon"
+ },
+ "819": {
+  "name": "Skwovet",
+  "source": "mystery-dungeon"
+ },
+ "820": {
+  "name": "Greedent",
+  "source": "mystery-dungeon"
+ },
+ "821": {
+  "name": "Rookidee",
+  "source": "mystery-dungeon"
+ },
+ "822": {
+  "name": "Corvisquire",
+  "source": "mystery-dungeon"
+ },
+ "823": {
+  "name": "Corviknight",
+  "source": "mystery-dungeon"
+ },
+ "824": {
+  "name": "Blipbug",
+  "source": "mystery-dungeon"
+ },
+ "825": {
+  "name": "Dottler",
+  "source": "mystery-dungeon"
+ },
+ "826": {
+  "name": "Orbeetle",
+  "source": "mystery-dungeon"
+ },
+ "827": {
+  "name": "Nickit",
+  "source": "mystery-dungeon"
+ },
+ "828": {
+  "name": "Thievul",
+  "source": "mystery-dungeon"
+ },
+ "829": {
+  "name": "Gossifleur",
+  "source": "mystery-dungeon"
+ },
+ "830": {
+  "name": "Eldegoss",
+  "source": "mystery-dungeon"
+ },
+ "831": {
+  "name": "Wooloo",
+  "source": "mystery-dungeon"
+ },
+ "832": {
+  "name": "Dubwool",
+  "source": "mystery-dungeon"
+ },
+ "833": {
+  "name": "Chewtle",
+  "source": "mystery-dungeon"
+ },
+ "834": {
+  "name": "Drednaw",
+  "source": "mystery-dungeon"
+ },
+ "835": {
+  "name": "Yamper",
+  "source": "mystery-dungeon"
+ },
+ "836": {
+  "name": "Boltund",
+  "source": "mystery-dungeon"
+ },
+ "837": {
+  "name": "Rolycoly",
+  "source": "mystery-dungeon"
+ },
+ "840": {
+  "name": "Applin",
+  "source": "mystery-dungeon"
+ },
+ "841": {
+  "name": "Flapple",
+  "source": "mystery-dungeon"
+ },
+ "842": {
+  "name": "Appletun",
+  "source": "mystery-dungeon"
+ },
+ "843": {
+  "name": "Silicobra",
+  "source": "mystery-dungeon"
+ },
+ "844": {
+  "name": "Sandaconda",
+  "source": "mystery-dungeon"
+ },
+ "845": {
+  "name": "Cramorant",
+  "source": "mystery-dungeon"
+ },
+ "846": {
+  "name": "Arrokuda",
+  "source": "mystery-dungeon"
+ },
+ "847": {
+  "name": "Barraskewda",
+  "source": "mystery-dungeon"
+ },
+ "848": {
+  "name": "Toxel",
+  "source": "mystery-dungeon"
+ },
+ "849": {
+  "name": "Toxtricity",
+  "source": "mystery-dungeon"
+ },
+ "850": {
+  "name": "Sizzlipede",
+  "source": "mystery-dungeon"
+ },
+ "851": {
+  "name": "Centiskorch",
+  "source": "mystery-dungeon"
+ },
+ "852": {
+  "name": "Clobbopus",
+  "source": "mystery-dungeon"
+ },
+ "853": {
+  "name": "Grapploct",
+  "source": "mystery-dungeon"
+ },
+ "854": {
+  "name": "Sinistea",
+  "source": "mystery-dungeon"
+ },
+ "855": {
+  "name": "Polteageist",
+  "source": "mystery-dungeon"
+ },
+ "856": {
+  "name": "Hatenna",
+  "source": "mystery-dungeon"
+ },
+ "857": {
+  "name": "Hattrem",
+  "source": "mystery-dungeon"
+ },
+ "858": {
+  "name": "Hatterene",
+  "source": "mystery-dungeon"
+ },
+ "859": {
+  "name": "Impidimp",
+  "source": "mystery-dungeon"
+ },
+ "860": {
+  "name": "Morgrem",
+  "source": "mystery-dungeon"
+ },
+ "861": {
+  "name": "Grimmsnarl",
+  "source": "mystery-dungeon"
+ },
+ "862": {
+  "name": "Obstagoon",
+  "source": "mystery-dungeon"
+ },
+ "863": {
+  "name": "Perrserker",
+  "source": "mystery-dungeon"
+ },
+ "864": {
+  "name": "Cursola",
+  "source": "mystery-dungeon"
+ },
+ "865": {
+  "name": "Sirfetch\u2019d",
+  "source": "mystery-dungeon"
+ },
+ "867": {
+  "name": "Runerigus",
+  "source": "mystery-dungeon"
+ },
+ "868": {
+  "name": "Milcery",
+  "source": "mystery-dungeon"
+ },
+ "869": {
+  "name": "Alcremie",
+  "source": "mystery-dungeon"
+ },
+ "871": {
+  "name": "Pincurchin",
+  "source": "mystery-dungeon"
+ },
+ "872": {
+  "name": "Snom",
+  "source": "mystery-dungeon"
+ },
+ "873": {
+  "name": "Frosmoth",
+  "source": "mystery-dungeon"
+ },
+ "874": {
+  "name": "Stonjourner",
+  "source": "mystery-dungeon"
+ },
+ "875": {
+  "name": "Eiscue",
+  "source": "mystery-dungeon"
+ },
+ "876": {
+  "name": "Indeedee",
+  "source": "mystery-dungeon"
+ },
+ "877": {
+  "name": "Morpeko",
+  "source": "mystery-dungeon"
+ },
+ "878": {
+  "name": "Cufant",
+  "source": "mystery-dungeon"
+ },
+ "879": {
+  "name": "Copperajah",
+  "source": "mystery-dungeon"
+ },
+ "880": {
+  "name": "Dracozolt",
+  "source": "mystery-dungeon"
+ },
+ "881": {
+  "name": "Arctozolt",
+  "source": "mystery-dungeon"
+ },
+ "882": {
+  "name": "Dracovish",
+  "source": "mystery-dungeon"
+ },
+ "883": {
+  "name": "Arctovish",
+  "source": "mystery-dungeon"
+ },
+ "884": {
+  "name": "Duraludon",
+  "source": "mystery-dungeon"
+ },
+ "885": {
+  "name": "Dreepy",
+  "source": "mystery-dungeon"
+ },
+ "886": {
+  "name": "Drakloak",
+  "source": "mystery-dungeon"
+ },
+ "887": {
+  "name": "Dragapult",
+  "source": "mystery-dungeon"
+ },
+ "888": {
+  "name": "Zacian",
+  "source": "mystery-dungeon"
+ },
+ "889": {
+  "name": "Zamazenta",
+  "source": "mystery-dungeon"
+ },
+ "890": {
+  "name": "Eternatus",
+  "source": "mystery-dungeon"
+ },
+ "891": {
+  "name": "Kubfu",
+  "source": "mystery-dungeon"
+ },
+ "892": {
+  "name": "Urshifu",
+  "source": "mystery-dungeon"
+ },
+ "894": {
+  "name": "Regieleki",
+  "source": "mystery-dungeon"
+ },
+ "895": {
+  "name": "Regidrago",
+  "source": "mystery-dungeon"
+ },
+ "896": {
+  "name": "Glastrier",
+  "source": "mystery-dungeon"
+ },
+ "897": {
+  "name": "Spectrier",
+  "source": "mystery-dungeon"
+ },
+ "898": {
+  "name": "Calyrex",
+  "source": "mystery-dungeon"
+ },
+ "899": {
+  "name": "Wyrdeer",
+  "source": "mystery-dungeon"
+ },
+ "900": {
+  "name": "Kleavor",
+  "source": "mystery-dungeon"
+ },
+ "901": {
+  "name": "Ursaluna",
+  "source": "mystery-dungeon"
+ },
+ "902": {
+  "name": "Basculegion",
+  "source": "mystery-dungeon"
+ },
+ "903": {
+  "name": "Sneasler",
+  "source": "mystery-dungeon"
+ },
+ "904": {
+  "name": "Overqwil",
+  "source": "pack",
+  "pack": 6210,
+  "recoloured": true
+ },
+ "905": {
+  "name": "Enamorus",
+  "source": "mystery-dungeon"
+ },
+ "906": {
+  "name": "Sprigatito",
+  "source": "mystery-dungeon"
+ },
+ "907": {
+  "name": "Floragato",
+  "source": "mystery-dungeon"
+ },
+ "908": {
+  "name": "Meowscarada",
+  "source": "mystery-dungeon"
+ },
+ "909": {
+  "name": "Fuecoco",
+  "source": "mystery-dungeon"
+ },
+ "910": {
+  "name": "Crocalor",
+  "source": "mystery-dungeon"
+ },
+ "911": {
+  "name": "Skeledirge",
+  "source": "mystery-dungeon"
+ },
+ "912": {
+  "name": "Quaxly",
+  "source": "mystery-dungeon"
+ },
+ "913": {
+  "name": "Quaxwell",
+  "source": "mystery-dungeon"
+ },
+ "914": {
+  "name": "Quaquaval",
+  "source": "mystery-dungeon"
+ },
+ "915": {
+  "name": "Lechonk",
+  "source": "mystery-dungeon"
+ },
+ "916": {
+  "name": "Oinkologne",
+  "source": "mystery-dungeon"
+ },
+ "917": {
+  "name": "Tarountula",
+  "source": "mystery-dungeon"
+ },
+ "918": {
+  "name": "Spidops",
+  "source": "mystery-dungeon"
+ },
+ "919": {
+  "name": "Nymble",
+  "source": "mystery-dungeon"
+ },
+ "920": {
+  "name": "Lokix",
+  "source": "mystery-dungeon"
+ },
+ "921": {
+  "name": "Pawmi",
+  "source": "mystery-dungeon"
+ },
+ "922": {
+  "name": "Pawmo",
+  "source": "mystery-dungeon"
+ },
+ "923": {
+  "name": "Pawmot",
+  "source": "mystery-dungeon"
+ },
+ "924": {
+  "name": "Tandemaus",
+  "source": "mystery-dungeon"
+ },
+ "925": {
+  "name": "Maushold",
+  "source": "mystery-dungeon"
+ },
+ "926": {
+  "name": "Fidough",
+  "source": "mystery-dungeon"
+ },
+ "927": {
+  "name": "Dachsbun",
+  "source": "mystery-dungeon"
+ },
+ "928": {
+  "name": "Smoliv",
+  "source": "mystery-dungeon"
+ },
+ "930": {
+  "name": "Arboliva",
+  "source": "mystery-dungeon"
+ },
+ "932": {
+  "name": "Nacli",
+  "source": "mystery-dungeon"
+ },
+ "933": {
+  "name": "Naclstack",
+  "source": "mystery-dungeon"
+ },
+ "934": {
+  "name": "Garganacl",
+  "source": "mystery-dungeon"
+ },
+ "935": {
+  "name": "Charcadet",
+  "source": "mystery-dungeon"
+ },
+ "936": {
+  "name": "Armarouge",
+  "source": "mystery-dungeon"
+ },
+ "937": {
+  "name": "Ceruledge",
+  "source": "mystery-dungeon"
+ },
+ "938": {
+  "name": "Tadbulb",
+  "source": "mystery-dungeon"
+ },
+ "939": {
+  "name": "Bellibolt",
+  "source": "mystery-dungeon"
+ },
+ "940": {
+  "name": "Wattrel",
+  "source": "mystery-dungeon"
+ },
+ "941": {
+  "name": "Kilowattrel",
+  "source": "mystery-dungeon"
+ },
+ "946": {
+  "name": "Bramblin",
+  "source": "mystery-dungeon"
+ },
+ "948": {
+  "name": "Toedscool",
+  "source": "mystery-dungeon"
+ },
+ "951": {
+  "name": "Capsakid",
+  "source": "mystery-dungeon"
+ },
+ "952": {
+  "name": "Scovillain",
+  "source": "mystery-dungeon"
+ },
+ "953": {
+  "name": "Rellor",
+  "source": "mystery-dungeon"
+ },
+ "955": {
+  "name": "Flittle",
+  "source": "mystery-dungeon"
+ },
+ "957": {
+  "name": "Tinkatink",
+  "source": "mystery-dungeon"
+ },
+ "958": {
+  "name": "Tinkatuff",
+  "source": "mystery-dungeon"
+ },
+ "959": {
+  "name": "Tinkaton",
+  "source": "mystery-dungeon"
+ },
+ "960": {
+  "name": "Wiglett",
+  "source": "mystery-dungeon"
+ },
+ "961": {
+  "name": "Wugtrio",
+  "source": "mystery-dungeon"
+ },
+ "962": {
+  "name": "Bombirdier",
+  "source": "mystery-dungeon"
+ },
+ "963": {
+  "name": "Finizen",
+  "source": "mystery-dungeon"
+ },
+ "964": {
+  "name": "Palafin",
+  "source": "mystery-dungeon"
+ },
+ "965": {
+  "name": "Varoom",
+  "source": "mystery-dungeon"
+ },
+ "966": {
+  "name": "Revavroom",
+  "source": "mystery-dungeon"
+ },
+ "967": {
+  "name": "Cyclizar",
+  "source": "mystery-dungeon"
+ },
+ "968": {
+  "name": "Orthworm",
+  "source": "mystery-dungeon"
+ },
+ "969": {
+  "name": "Glimmet",
+  "source": "mystery-dungeon"
+ },
+ "970": {
+  "name": "Glimmora",
+  "source": "mystery-dungeon"
+ },
+ "971": {
+  "name": "Greavard",
+  "source": "mystery-dungeon"
+ },
+ "972": {
+  "name": "Houndstone",
+  "source": "mystery-dungeon"
+ },
+ "974": {
+  "name": "Cetoddle",
+  "source": "mystery-dungeon"
+ },
+ "975": {
+  "name": "Cetitan",
+  "source": "mystery-dungeon"
+ },
+ "976": {
+  "name": "Veluza",
+  "source": "mystery-dungeon"
+ },
+ "977": {
+  "name": "Dondozo",
+  "source": "mystery-dungeon"
+ },
+ "978": {
+  "name": "Tatsugiri",
+  "source": "mystery-dungeon"
+ },
+ "979": {
+  "name": "Annihilape",
+  "source": "mystery-dungeon"
+ },
+ "980": {
+  "name": "Clodsire",
+  "source": "mystery-dungeon"
+ },
+ "981": {
+  "name": "Farigiraf",
+  "source": "mystery-dungeon"
+ },
+ "982": {
+  "name": "Dudunsparce",
+  "source": "mystery-dungeon"
+ },
+ "983": {
+  "name": "Kingambit",
+  "source": "mystery-dungeon"
+ },
+ "984": {
+  "name": "Great Tusk",
+  "source": "mystery-dungeon"
+ },
+ "985": {
+  "name": "Scream Tail",
+  "source": "mystery-dungeon"
+ },
+ "987": {
+  "name": "Flutter Mane",
+  "source": "mystery-dungeon"
+ },
+ "988": {
+  "name": "Slither Wing",
+  "source": "mystery-dungeon"
+ },
+ "989": {
+  "name": "Sandy Shocks",
+  "source": "mystery-dungeon"
+ },
+ "991": {
+  "name": "Iron Bundle",
+  "source": "mystery-dungeon"
+ },
+ "992": {
+  "name": "Iron Hands",
+  "source": "mystery-dungeon"
+ },
+ "994": {
+  "name": "Iron Moth",
+  "source": "mystery-dungeon"
+ },
+ "995": {
+  "name": "Iron Thorns",
+  "source": "mystery-dungeon"
+ },
+ "996": {
+  "name": "Frigibax",
+  "source": "mystery-dungeon"
+ },
+ "997": {
+  "name": "Arctibax",
+  "source": "mystery-dungeon"
+ },
+ "998": {
+  "name": "Baxcalibur",
+  "source": "mystery-dungeon"
+ },
+ "1000": {
+  "name": "Gholdengo",
+  "source": "mystery-dungeon"
+ },
+ "1004": {
+  "name": "Chi-Yu",
+  "source": "mystery-dungeon"
+ },
+ "1005": {
+  "name": "Roaring Moon",
+  "source": "mystery-dungeon"
+ },
+ "1006": {
+  "name": "Iron Valiant",
+  "source": "mystery-dungeon"
+ },
+ "1007": {
+  "name": "Koraidon",
+  "source": "mystery-dungeon"
+ },
+ "1009": {
+  "name": "Walking Wake",
+  "source": "mystery-dungeon"
+ },
+ "1010": {
+  "name": "Iron Leaves",
+  "source": "mystery-dungeon"
+ },
+ "1011": {
+  "name": "Dipplin",
+  "source": "mystery-dungeon"
+ },
+ "1012": {
+  "name": "Poltchageist",
+  "source": "mystery-dungeon"
+ },
+ "1013": {
+  "name": "Sinistcha",
+  "source": "mystery-dungeon"
+ },
+ "1015": {
+  "name": "Munkidori",
+  "source": "mystery-dungeon"
+ },
+ "1016": {
+  "name": "Fezandipiti",
+  "source": "mystery-dungeon"
+ },
+ "1017": {
+  "name": "Ogerpon",
+  "source": "mystery-dungeon"
+ },
+ "1018": {
+  "name": "Archaludon",
+  "source": "mystery-dungeon"
+ },
+ "1019": {
+  "name": "Hydrapple",
+  "source": "mystery-dungeon"
+ },
+ "1024": {
+  "name": "Terapagos",
+  "source": "mystery-dungeon"
+ },
+ "1025": {
+  "name": "Pecharunt",
+  "source": "mystery-dungeon"
+ }
+}

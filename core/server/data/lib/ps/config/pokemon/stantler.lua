@@ -11,7 +11,7 @@ POKEMON["Stantler"] = {
     dexPortrait = 15881,
     fastcallPortrait = 16081,
     catchStorage = 16234,
-    evolutions = {},
+    evolutions = { { name = "Wyrdeer", requiredLevel = 40 } },
     description = "Those who stare at its antlers will gradually lose control of their senses and be unable to stand.",
     skills = { "Tackle", 1, "Astonish", 7, "Hypnosis", 10, "Stomp", 13, "Sand-Attack", 16, "Take Down", 21, "Confuse Ray", 23, "Calm Mind", 27, "Role Play", 33, "Zen Headbutt", 38, "Jump Kick", 43, "Captivate", 50 },
     abilities = { "Find", "Flash", "Ride", "Headbutt" },

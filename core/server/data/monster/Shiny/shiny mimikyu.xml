@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Mimikyu" nickname="Mimikyu" nameDescription="a Shiny Mimikyu" race="blood" experience="10" speed="296" manacost="0" minLevel="40" maxLevel="50">
+	<health now="55" max="55"/>
+	<look type="5000" corpse="33711"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="1042" skill="24" attack="90"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="80"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="MIMIKYU!"/>
+	</voices>
+	
+<loot><item id="12146" countmax="1" chance="19444"/><item id="14481" countmax="1" chance="17500"/><item id="14476" countmax="1" chance="21875"/><item id="14499" countmax="1" chance="12500"/><item id="18082" countmax="1" chance="25"/><item id="12235" countmax="1" chance="25"/><item id="34609" countmax="1" chance="100"/></loot></monster>

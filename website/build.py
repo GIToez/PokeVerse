@@ -45,7 +45,8 @@ TYPE_COLORS = {
     "Rock": "#b6a136", "Ghost": "#735797", "Dragon": "#6f35fc", "Dark": "#705746",
     "Steel": "#b7b7ce", "Fairy": "#d685ad",
 }
-GENERATIONS = ((1, 151, "Kanto"), (152, 251, "Johto"), (252, 386, "Hoenn"), (387, 493, "Sinnoh"))
+GENERATIONS = ((1, 151, "Kanto"), (152, 251, "Johto"), (252, 386, "Hoenn"), (387, 493, "Sinnoh"),
+               (494, 649, "Unova"), (650, 721, "Kalos"), (722, 809, "Alola"), (810, 905, "Galar"), (906, 1025, "Paldea"))
 ABILITY_FIXES = {"Strenght": "Strength", "RockMSmash": "Rock Smash"}
 TRAILER_YOUTUBE_ID = "H0JQXUN76M4"
 
@@ -366,7 +367,7 @@ class Site:
 </section>
 
 <section class="wrap grid-3 facts">
-  <div class="panel"><span class="big">{species_count}</span><span>Pokémon from generations 1 to 3</span></div>
+  <div class="panel"><span class="big">{species_count}</span><span>Pokémon species</span></div>
   <div class="panel"><span class="big">{move_count}</span><span>moves to learn, from Tackle to Hyper Beam</span></div>
   <div class="panel"><span class="big">3</span><span>clients: Windows, Linux and Android</span></div>
 </section>

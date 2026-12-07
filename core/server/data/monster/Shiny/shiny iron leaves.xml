@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Iron Leaves" nickname="Iron Leaves" nameDescription="a Shiny Iron Leaves" race="blood" experience="15" speed="304" manacost="0" minLevel="70" maxLevel="80" sex="2">
+	<health now="90" max="90"/>
+	<look type="5180" corpse="34071"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="962" skill="24" attack="130"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="88"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="IRON LEAVES!"/>
+	</voices>
+	
+<loot><item id="12091" countmax="1" chance="15432"/><item id="12102" countmax="4" chance="92592"/><item id="13304" countmax="1" chance="10288"/><item id="13309" countmax="1" chance="10288"/><item id="14466" countmax="1" chance="55555"/><item id="14467" countmax="1" chance="11111"/><item id="14487" countmax="1" chance="55555"/><item id="14510" countmax="1" chance="27777"/><item id="17802" countmax="1" chance="13888"/><item id="12231" countmax="1" chance="50"/><item id="14464" countmax="5" chance="7500"/><item id="34816" countmax="1" chance="100"/><item id="18085" countmax="1" chance="20"/><item id="23520" countmax="1" chance="20"/></loot></monster>

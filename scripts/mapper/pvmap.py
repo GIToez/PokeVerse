@@ -454,13 +454,23 @@ def encode_sprite(rgba):
 
 
 def write_sprites(path, out, sprites):
-    """Copies a .spr to out with the given {sprite id: RGBA bytes} replaced.
+    """Copies a .spr to out with the given {sprite id: RGBA bytes} replaced or added.
 
     The new sprites go on the end of the file and their offsets point there; the old bytes stay
-    behind unused, so every other sprite keeps its offset."""
+    behind unused, so every other sprite keeps its offset. Ids past the file's last sprite make
+    the offset table longer: the sprites already there then move down by its growth, and their
+    offsets with them."""
     with open(path, 'rb') as src, open(out, 'wb') as dst:
-        count = struct.unpack('<II', src.read(8))[1]
-        src.seek(0)
+        signature, count = struct.unpack('<II', src.read(8))
+        new_count = max([count] + list(sprites))
+        if new_count == count:
+            src.seek(0)
+        else:
+            grow = 4 * (new_count - count)
+            table = struct.unpack('<%dI' % count, src.read(4 * count))
+            table = [off + grow if off else 0 for off in table] + [0] * (new_count - count)
+            dst.write(struct.pack('<II', signature, new_count))
+            dst.write(struct.pack('<%dI' % new_count, *table))
         while True:
             chunk = src.read(1 << 24)
             if not chunk:
@@ -469,7 +479,7 @@ def write_sprites(path, out, sprites):
         end = dst.tell()
         offsets = {}
         for sid in sorted(sprites):
-            if not 0 < sid <= count:
+            if not 0 < sid <= new_count:
                 raise ValueError('sprite %d is not in the file' % sid)
             offsets[sid] = end
             data = encode_sprite(sprites[sid])

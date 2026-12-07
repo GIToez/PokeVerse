@@ -970,7 +970,8 @@ function getPlayerIndividualCaughts(cid)
         r = 0
         if (getPlayerCaughts(cid) > 0) then -- Otherwise this is a new player
             for i = 1, POKEMON_NUMBER do
-                if (getPlayerPokemonCaughts(cid, getPokemonNameByNumber(i)) > 0) then
+                local name = getPokemonNameByNumber(i)
+                if (name and getPlayerPokemonCaughts(cid, name) > 0) then
                     r = r + 1
                 end
             end

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Pyroar" nameDescription="a Pyroar" race="blood" experience="10" speed="306" manacost="0" minLevel="40" maxLevel="50">
+	<health now="86" max="86"/>
+	<look type="4422" corpse="32555"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="943" skill="24" attack="68"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="72"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="PYROAR!"/>
+	</voices>
+	
+<loot><item id="12229" countmax="1" chance="50"/><item id="34505" countmax="1" chance="100"/><item id="18083" countmax="1" chance="20"/><item id="23515" countmax="1" chance="20"/></loot></monster>
