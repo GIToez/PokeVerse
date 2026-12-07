@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Assembles the PokeVerse Windows development package.
-# Runs in an MSYS2 MINGW64 shell after the server is built.
+# Runs in an MSYS2 UCRT64 shell after the server is built.
 #
 #   scripts/package-windows.sh <server build dir> <mariadb winx64 zip> <output dir>
 #
@@ -19,7 +19,7 @@ mkdir -p "$out"
 # Copies the MinGW DLLs a program needs (system DLLs from C:\Windows are skipped).
 copy_dlls() {
   local dest=$1; shift
-  ldd "$@" | awk '{print $3}' | grep -i '^/mingw64/' | sort -u | while read -r dll; do
+  ldd "$@" | awk '{print $3}' | grep -i '^/ucrt64/' | sort -u | while read -r dll; do
     cp -n "$dll" "$dest/"
   done
 }
