@@ -18,8 +18,10 @@ local function faceItemId(number)
         return 15647 + number
     elseif number <= 386 then
         return 26857 + number
+    elseif number <= 493 then
+        return 28819 + number
     end
-    return 28819 + number
+    return NEWGEN_FACES and NEWGEN_FACES[number] or 0
 end
 
 local function showCaughtFace(item, status)

@@ -30,6 +30,7 @@ local CONFIG = {
         "Regirock", "Regice", "Registeel", "Latias", "Latios",
         "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys",
         "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus",
+        "Victini", "Cobalion", "Terrakion", "Virizion", "Tornadus", "Thundurus", "Reshiram", "Zekrom", "Landorus", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Type Null", "Silvally", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Necrozma", "Magearna", "Marshadow", "Zeraora", "Meltan", "Melmetal", "Zacian", "Zamazenta", "Eternatus", "Kubfu", "Urshifu", "Regieleki", "Regidrago", "Glastrier", "Spectrier", "Calyrex", "Enamorus", "Chi-Yu", "Koraidon", "Munkidori", "Fezandipiti", "Ogerpon", "Terapagos", "Pecharunt",
         "Boss Articuno", "Frozen Boss Articuno", "Boss Zapdos", "Boss Moltres", "Final Mewtwo",
     },
 

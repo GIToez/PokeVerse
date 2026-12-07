@@ -7534,6 +7534,7431 @@ local POKEMON = {
             { name = "meadow plate", countmax = 5, chance = 100000 },
         }
     },
+    ["Victini"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "victini doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Snivy"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "snivy doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Servine"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "servine doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Serperior"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "serperior doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tepig"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "tepig doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Pignite"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "pignite doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Emboar"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "emboar doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Oshawott"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "oshawott doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dewott"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "dewott doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Samurott"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "samurott doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Patrat"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "patrat doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Watchog"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "watchog doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Lillipup"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "lillipup doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Herdier"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "love plate", countmax = 1, chance = 25 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "herdier doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Stoutland"] = {
+        profit = 60,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "cutting fang" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 100 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "stoutland doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 20 },
+        }
+    },
+    ["Purrloin"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "purrloin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Liepard"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "liepard doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pansage"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "pansage doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Simisage"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "simisage doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pansear"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "pansear doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Simisear"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "simisear doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Panpour"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "panpour doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Simipour"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "simipour doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Munna"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "munna doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Musharna"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "musharna doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pidove"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "pidove doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Unfezant"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "unfezant doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Blitzle"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "blitzle doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Zebstrika"] = {
+        profit = 35,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "golden gear wheel" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "zebstrika doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Roggenrola"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "roggenrola doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Boldore"] = {
+        profit = 0,
+        loots = {
+            { name = "boldore doll", countmax = 1, chance = 100 },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "stone plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Gigalith"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "gigalith doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Woobat"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "woobat doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Swoobat"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "swoobat doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Drilbur"] = {
+        profit = 8,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "drilbur doll", countmax = 1, chance = 100 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Excadrill"] = {
+        profit = 35,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "excadrill doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Audino"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "audino doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Timburr"] = {
+        profit = 8,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 2 },
+            { name = "timburr doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Gurdurr"] = {
+        profit = 25,
+        loots = {
+            { name = "stone orb" },
+            { name = "box gloves" },
+            { name = "fist plate", countmax = 1, chance = 50 },
+            { name = "gurdurr doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Conkeldurr"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "conkeldurr doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Tympole"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tympole doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Palpitoad"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "palpitoad doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Seismitoad"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "seismitoad doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Throh"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "box gloves" },
+            { name = "fist plate", countmax = 1, chance = 100 },
+            { name = "throh doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Sawk"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "box gloves" },
+            { name = "fist plate", countmax = 1, chance = 100 },
+            { name = "sawk doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Sewaddle"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "sewaddle doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Swadloon"] = {
+        profit = 25,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "swadloon doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Leavanny"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "leavanny doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Venipede"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "venipede doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Whirlipede"] = {
+        profit = 25,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "whirlipede doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Scolipede"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "scolipede doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cottonee"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "cottonee doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Whimsicott"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "whimsicott doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Petilil"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "petilil doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Lilligant"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "lilligant doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Basculin"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "basculin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Sandile"] = {
+        profit = 8,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "sandile doll", countmax = 1, chance = 100 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Krokorok"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "cutting fang" },
+            { name = "horn" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "krokorok doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Krookodile"] = {
+        profit = 60,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "krookodile doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Darumaka"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "darumaka doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Darmanitan"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "darmanitan doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Maractus"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "toxic plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "maractus doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 20 },
+        }
+    },
+    ["Dwebble"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "dwebble doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Crustle"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "crustle doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Scraggy"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "scraggy doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Scrafty"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "scrafty doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sigilyph"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "sigilyph doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Yamask"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "yamask doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Cofagrigus"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "cofagrigus doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tirtouga"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tirtouga doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Carracosta"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "carracosta doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Archen"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "archen doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Archeops"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "archeops doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Trubbish"] = {
+        profit = 8,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "petrified goo" },
+            { name = "toxic plate", countmax = 1, chance = 2 },
+            { name = "trubbish doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Garbodor"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "bottle of poison" },
+            { name = "cutting fang" },
+            { name = "venon pendant" },
+            { name = "cookie", countmax = 5, chance = 3000 },
+            { name = "lemon", countmax = 5, chance = 3000 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "garbodor doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Zorua"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "zorua doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Zoroark"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "zoroark doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Minccino"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "minccino doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Cinccino"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cinccino doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Gothita"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "gothita doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Gothorita"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "pixie plate", countmax = 1, chance = 1 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "gothorita doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Gothitelle"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "black diamond" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "gothitelle doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Solosis"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "solosis doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Duosion"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "pixie plate", countmax = 1, chance = 1 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "duosion doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Reuniclus"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "black diamond" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "reuniclus doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Ducklett"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "ducklett doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Swanna"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "swanna doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Vanillite"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 2 },
+            { name = "vanillite doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Vanillish"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "vanillish doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Vanilluxe"] = {
+        profit = 60,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "vanilluxe doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 10 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+        }
+    },
+    ["Deerling"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "deerling doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Sawsbuck"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "sawsbuck doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Emolga"] = {
+        profit = 35,
+        loots = {
+            { name = "screw" },
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "hard nail" },
+            { name = "gear wheel" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "emolga doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+        }
+    },
+    ["Karrablast"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "karrablast doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Escavalier"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "escavalier doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Foongus"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "foongus doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Amoonguss"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "amoonguss doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Frillish"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "frillish doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Jellicent"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "jellicent doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Alomomola"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "alomomola doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Joltik"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "joltik doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Galvantula"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "galvantula doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Ferroseed"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "ferroseed doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Ferrothorn"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "ferrothorn doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Klink"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 2 },
+            { name = "iron plate", countmax = 1, chance = 2 },
+            { name = "klink doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Klang"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "rare sandbag" },
+            { name = "bone toothpick" },
+            { name = "golden gear wheel" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "klang doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Klinklang"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "bone toothpick" },
+            { name = "golden gear wheel" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "klinklang doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+        }
+    },
+    ["Tynamo"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "tynamo doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Eelektrik"] = {
+        profit = 25,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 25 },
+            { name = "eelektrik doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+        }
+    },
+    ["Eelektross"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "eelektross doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Elgyem"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "elgyem doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Beheeyem"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "beheeyem doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Litwick"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "litwick doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Lampent"] = {
+        profit = 8,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "spooky plate", countmax = 1, chance = 2 },
+            { name = "lampent doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Chandelure"] = {
+        profit = 60,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "cursed hand" },
+            { name = "petrified scream" },
+            { name = "night orb" },
+            { name = "old bandage", countmax = 1, chance = 4166 },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "chandelure doll", countmax = 1, chance = 100 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Axew"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "axew doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Fraxure"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "fraxure doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 25 },
+        }
+    },
+    ["Haxorus"] = {
+        profit = 0,
+        loots = {
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "haxorus doll", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cubchoo"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 2 },
+            { name = "cubchoo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Beartic"] = {
+        profit = 35,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "beartic doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 20 },
+        }
+    },
+    ["Cryogonal"] = {
+        profit = 25,
+        loots = {
+            { name = "ice cub" },
+            { name = "feather" },
+            { name = "colourful feather" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "love plate", countmax = 1, chance = 25 },
+            { name = "ice cream cone (crispy chocolate chips)", countmax = 5, chance = 5000 },
+            { name = "ice cream cone (blue-barian)", countmax = 5, chance = 5000 },
+            { name = "ice cream cone (chilly cherry)", countmax = 5, chance = 5000 },
+            { name = "cryogonal doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Shelmet"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "shelmet doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Accelgor"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "accelgor doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Stunfisk"] = {
+        profit = 35,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "heavy stone" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "lightweight fabric", countmax = 1, chance = 83333 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "stunfisk doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 20 },
+        }
+    },
+    ["Mienfoo"] = {
+        profit = 8,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 2 },
+            { name = "mienfoo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Mienshao"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 50 },
+            { name = "mienshao doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Druddigon"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "druddigon doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 25 },
+        }
+    },
+    ["Golett"] = {
+        profit = 8,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "golett doll", countmax = 1, chance = 100 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Golurk"] = {
+        profit = 35,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "golurk doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pawniard"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "pawniard doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Bisharp"] = {
+        profit = 35,
+        loots = {
+            { name = "cutting fang" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "bright hair" },
+            { name = "hard claws" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "bisharp doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Bouffalant"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "bouffalant doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Rufflet"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "rufflet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Braviary"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "braviary doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Vullaby"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "vullaby doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Mandibuzz"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "mandibuzz doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Heatmor"] = {
+        profit = 35,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "fire pendant" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "healing oil", countmax = 1, chance = 4166 },
+            { name = "flame plate", countmax = 1, chance = 100 },
+            { name = "heatmor doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Durant"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "insect antenna" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "durant doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Deino"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "deino doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Zweilous"] = {
+        profit = 60,
+        loots = {
+            { name = "shadow orb" },
+            { name = "cutting fang" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "dark feather" },
+            { name = "hard claws" },
+            { name = "dread plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "zweilous doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Hydreigon"] = {
+        profit = 60,
+        loots = {
+            { name = "shadow orb" },
+            { name = "cutting fang" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "luminous orb" },
+            { name = "dread plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hydreigon doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+        }
+    },
+    ["Larvesta"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "larvesta doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Volcarona"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "volcarona doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cobalion"] = {
+        profit = 100,
+        loots = {
+            { name = "iron plate", countmax = 1, chance = 100 },
+            { name = "cobalion doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 100 },
+        }
+    },
+    ["Terrakion"] = {
+        profit = 100,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "terrakion doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 100 },
+        }
+    },
+    ["Virizion"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "virizion doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Tornadus"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tornadus doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Thundurus"] = {
+        profit = 0,
+        loots = {
+            { name = "thundurus doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Reshiram"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "reshiram doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Zekrom"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "zekrom doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Landorus"] = {
+        profit = 100,
+        loots = {
+            { name = "earth plate", countmax = 1, chance = 100 },
+            { name = "landorus doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 100 },
+        }
+    },
+    ["Kyurem"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "kyurem doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Keldeo"] = {
+        profit = 100,
+        loots = {
+            { name = "splash plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "keldeo doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 100 },
+        }
+    },
+    ["Meloetta"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "meloetta doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Genesect"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "genesect doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Chespin"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "chespin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Quilladin"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "quilladin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Chesnaught"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "chesnaught doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Fennekin"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "fennekin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Braixen"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "braixen doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Delphox"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "delphox doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Froakie"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "froakie doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Frogadier"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "frogadier doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Greninja"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "greninja doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Bunnelby"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "bunnelby doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Diggersby"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "diggersby doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Fletchling"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "fletchling doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Fletchinder"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "fletchinder doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Talonflame"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "talonflame doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Scatterbug"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "scatterbug doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Spewpa"] = {
+        profit = 25,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "spewpa doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Vivillon"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "vivillon doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Litleo"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "litleo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Pyroar"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "pyroar doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Flabebe"] = {
+        profit = 8,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "decorative ribbon" },
+            { name = "flabebe doll", countmax = 1, chance = 100 },
+            { name = "pixie plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Floette"] = {
+        profit = 35,
+        loots = {
+            { name = "comb" },
+            { name = "black diamond" },
+            { name = "coral comb" },
+            { name = "melon", countmax = 1, chance = 5000 },
+            { name = "white orb", countmax = 1, chance = 6250 },
+            { name = "pixie plate", countmax = 1, chance = 100 },
+            { name = "floette doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Florges"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "florges doll", countmax = 1, chance = 100 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Skiddo"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "skiddo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Gogoat"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "gogoat doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pancham"] = {
+        profit = 8,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 2 },
+            { name = "pancham doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Pangoro"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 50 },
+            { name = "pangoro doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Furfrou"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "furfrou doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Espurr"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "espurr doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Meowstic"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "meowstic doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Honedge"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 2 },
+            { name = "iron plate", countmax = 1, chance = 2 },
+            { name = "honedge doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Doublade"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "rare sandbag" },
+            { name = "bone toothpick" },
+            { name = "golden gear wheel" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "doublade doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Aegislash"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "bone toothpick" },
+            { name = "golden gear wheel" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "aegislash doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+        }
+    },
+    ["Spritzee"] = {
+        profit = 35,
+        loots = {
+            { name = "comb" },
+            { name = "black diamond" },
+            { name = "coral comb" },
+            { name = "melon", countmax = 1, chance = 5000 },
+            { name = "white orb", countmax = 1, chance = 6250 },
+            { name = "pixie plate", countmax = 1, chance = 100 },
+            { name = "spritzee doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Swirlix"] = {
+        profit = 8,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "decorative ribbon" },
+            { name = "swirlix doll", countmax = 1, chance = 100 },
+            { name = "pixie plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Slurpuff"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "slurpuff doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Inkay"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "inkay doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Malamar"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "malamar doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Binacle"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "binacle doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Barbaracle"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "barbaracle doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Skrelp"] = {
+        profit = 8,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "petrified goo" },
+            { name = "toxic plate", countmax = 1, chance = 2 },
+            { name = "skrelp doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dragalge"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "bottle of poison" },
+            { name = "cutting fang" },
+            { name = "venon pendant" },
+            { name = "cookie", countmax = 5, chance = 3000 },
+            { name = "lemon", countmax = 5, chance = 3000 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "dragalge doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Clauncher"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "clauncher doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Clawitzer"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "clawitzer doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Helioptile"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "helioptile doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Heliolisk"] = {
+        profit = 35,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "golden gear wheel" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "heliolisk doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tyrunt"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "tyrunt doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Tyrantrum"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "tyrantrum doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Amaura"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "amaura doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Aurorus"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "aurorus doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sylveon"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "sylveon doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Hawlucha"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "hawlucha doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Dedenne"] = {
+        profit = 35,
+        loots = {
+            { name = "screw" },
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "hard nail" },
+            { name = "gear wheel" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "dedenne doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+        }
+    },
+    ["Carbink"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "carbink doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Goomy"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "acorn" },
+            { name = "exotic feather" },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "goomy doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sliggoo"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "sliggoo doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Goodra"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "goodra doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Klefki"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "black diamond" },
+            { name = "grey-blue powder" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "klefki doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Phantump"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "phantump doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Trevenant"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "trevenant doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pumpkaboo"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "pumpkaboo doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Gourgeist"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "gourgeist doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Bergmite"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 2 },
+            { name = "bergmite doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Avalugg"] = {
+        profit = 35,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "avalugg doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 20 },
+        }
+    },
+    ["Noibat"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "noibat doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Noivern"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "prismatic quartz" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "iron plate", countmax = 1, chance = 1 },
+            { name = "noivern doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Xerneas"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "xerneas doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Yveltal"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "yveltal doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Zygarde"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "zygarde doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Diancie"] = {
+        profit = 100,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "diancie doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 100 },
+        }
+    },
+    ["Hoopa"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hoopa doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Volcanion"] = {
+        profit = 0,
+        loots = {
+            { name = "volcanion doll", countmax = 1, chance = 100 },
+            { name = "flame plate", countmax = 5, chance = 100000 },
+            { name = "sky plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Rowlet"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "rowlet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dartrix"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "dartrix doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Decidueye"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "decidueye doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Litten"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "litten doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Torracat"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "torracat doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Incineroar"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "incineroar doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Popplio"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "popplio doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Brionne"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "brionne doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Primarina"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "primarina doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pikipek"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "pikipek doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Yungoos"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "yungoos doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Grubbin"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "grubbin doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Charjabug"] = {
+        profit = 25,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "charjabug doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Vikavolt"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "vikavolt doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Crabrawler"] = {
+        profit = 8,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 2 },
+            { name = "crabrawler doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Crabominable"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 50 },
+            { name = "crabominable doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Oricorio"] = {
+        profit = 35,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "fire pendant" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "healing oil", countmax = 1, chance = 4166 },
+            { name = "flame plate", countmax = 1, chance = 100 },
+            { name = "oricorio doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Cutiefly"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "cutiefly doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Ribombee"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "ribombee doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Rockruff"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "rockruff doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Lycanroc"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "lycanroc doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Wishiwashi"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "wishiwashi doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Mareanie"] = {
+        profit = 8,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "petrified goo" },
+            { name = "toxic plate", countmax = 1, chance = 2 },
+            { name = "mareanie doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Toxapex"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "bottle of poison" },
+            { name = "cutting fang" },
+            { name = "venon pendant" },
+            { name = "cookie", countmax = 5, chance = 3000 },
+            { name = "lemon", countmax = 5, chance = 3000 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "toxapex doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Mudbray"] = {
+        profit = 8,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "mudbray doll", countmax = 1, chance = 100 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Mudsdale"] = {
+        profit = 35,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "mudsdale doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Dewpider"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "dewpider doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Araquanid"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "araquanid doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Fomantis"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "fomantis doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Lurantis"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "lurantis doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Morelull"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "toxic plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "morelull doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 20 },
+        }
+    },
+    ["Salandit"] = {
+        profit = 8,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "petrified goo" },
+            { name = "toxic plate", countmax = 1, chance = 2 },
+            { name = "salandit doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Salazzle"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "bottle of poison" },
+            { name = "cutting fang" },
+            { name = "venon pendant" },
+            { name = "cookie", countmax = 5, chance = 3000 },
+            { name = "lemon", countmax = 5, chance = 3000 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "salazzle doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Stufful"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "stufful doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Bewear"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "bewear doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Bounsweet"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "bounsweet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Steenee"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "steenee doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Tsareena"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tsareena doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Comfey"] = {
+        profit = 35,
+        loots = {
+            { name = "comb" },
+            { name = "black diamond" },
+            { name = "coral comb" },
+            { name = "melon", countmax = 1, chance = 5000 },
+            { name = "white orb", countmax = 1, chance = 6250 },
+            { name = "pixie plate", countmax = 1, chance = 100 },
+            { name = "comfey doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Passimian"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "box gloves" },
+            { name = "fist plate", countmax = 1, chance = 100 },
+            { name = "passimian doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Wimpod"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "wimpod doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Golisopod"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "golisopod doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sandygast"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "sandygast doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Palossand"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "palossand doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Pyukumuku"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "pyukumuku doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Type Null"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "type null doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Silvally"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "silvally doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Minior"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "minior doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Komala"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "komala doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Turtonator"] = {
+        profit = 35,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "fire pendant" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "healing oil", countmax = 1, chance = 4166 },
+            { name = "flame plate", countmax = 1, chance = 100 },
+            { name = "turtonator doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Togedemaru"] = {
+        profit = 35,
+        loots = {
+            { name = "screw" },
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "hard nail" },
+            { name = "gear wheel" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "togedemaru doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+        }
+    },
+    ["Mimikyu"] = {
+        profit = 35,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "cursed hand" },
+            { name = "petrified scream" },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "toxic plate", countmax = 1, chance = 25 },
+            { name = "mimikyu doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Bruxish"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "bruxish doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Drampa"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "drampa doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Dhelmise"] = {
+        profit = 60,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "cursed hand" },
+            { name = "petrified scream" },
+            { name = "night orb" },
+            { name = "old bandage", countmax = 1, chance = 4166 },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "dhelmise doll", countmax = 1, chance = 100 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Jangmo-o"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "acorn" },
+            { name = "exotic feather" },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "jangmo-o doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Hakamo-o"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hakamo-o doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Kommo-o"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "kommo-o doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Tapu Koko"] = {
+        profit = 0,
+        loots = {
+            { name = "tapu koko doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Tapu Lele"] = {
+        profit = 0,
+        loots = {
+            { name = "tapu lele doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Tapu Bulu"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tapu bulu doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Tapu Fini"] = {
+        profit = 0,
+        loots = {
+            { name = "tapu fini doll", countmax = 1, chance = 100 },
+            { name = "splash plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Cosmog"] = {
+        profit = 0,
+        loots = {
+            { name = "cosmog doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Cosmoem"] = {
+        profit = 0,
+        loots = {
+            { name = "cosmoem doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Solgaleo"] = {
+        profit = 0,
+        loots = {
+            { name = "solgaleo doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Lunala"] = {
+        profit = 0,
+        loots = {
+            { name = "lunala doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Nihilego"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "nihilego doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Buzzwole"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "buzzwole doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pheromosa"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "pheromosa doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Xurkitree"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "xurkitree doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Celesteela"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "golden gear wheel" },
+            { name = "prismatic quartz" },
+            { name = "spark sphere" },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "celesteela doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Kartana"] = {
+        profit = 25,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "kartana doll", countmax = 1, chance = 100 },
+            { name = "Sun Stone", countmax = 1, chance = 20 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+        }
+    },
+    ["Guzzlord"] = {
+        profit = 60,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "cutting fang" },
+            { name = "eternal flames" },
+            { name = "night orb" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "guzzlord doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Necrozma"] = {
+        profit = 0,
+        loots = {
+            { name = "necrozma doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Magearna"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "iron plate", countmax = 1, chance = 100 },
+            { name = "magearna doll", countmax = 1, chance = 100 },
+            { name = "Metal Coat", countmax = 1, chance = 200 },
+            { name = "held metal coat", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Marshadow"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "marshadow doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Poipole"] = {
+        profit = 8,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "petrified goo" },
+            { name = "toxic plate", countmax = 1, chance = 2 },
+            { name = "poipole doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Naganadel"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "bottle of poison" },
+            { name = "cutting fang" },
+            { name = "venon pendant" },
+            { name = "cookie", countmax = 5, chance = 3000 },
+            { name = "lemon", countmax = 5, chance = 3000 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "naganadel doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Stakataka"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "stakataka doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Blacephalon"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "stone orb" },
+            { name = "flame orb" },
+            { name = "magma stone" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "battle stone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "blacephalon doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Zeraora"] = {
+        profit = 0,
+        loots = {
+            { name = "zeraora doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Meltan"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "iron plate", countmax = 1, chance = 100 },
+            { name = "meltan doll", countmax = 1, chance = 100 },
+            { name = "Metal Coat", countmax = 1, chance = 200 },
+            { name = "held metal coat", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Melmetal"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "iron plate", countmax = 1, chance = 100 },
+            { name = "melmetal doll", countmax = 1, chance = 100 },
+            { name = "Metal Coat", countmax = 1, chance = 200 },
+            { name = "held metal coat", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Grookey"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "grookey doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Thwackey"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "thwackey doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Rillaboom"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "rillaboom doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Scorbunny"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "scorbunny doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Raboot"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "raboot doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cinderace"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "cinderace doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sobble"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "sobble doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Drizzile"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "drizzile doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Inteleon"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "inteleon doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Skwovet"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "skwovet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Greedent"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "greedent doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Rookidee"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "rookidee doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Corvisquire"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "corvisquire doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 25 },
+        }
+    },
+    ["Corviknight"] = {
+        profit = 60,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "corviknight doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 10 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+        }
+    },
+    ["Blipbug"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "blipbug doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Dottler"] = {
+        profit = 25,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "dottler doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Orbeetle"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "orbeetle doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Nickit"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "nickit doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Thievul"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "sharp beak" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "thievul doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Gossifleur"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "gossifleur doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Eldegoss"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "eldegoss doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Wooloo"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "wooloo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dubwool"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "dubwool doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Chewtle"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "chewtle doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Drednaw"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "drednaw doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Yamper"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "yamper doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Boltund"] = {
+        profit = 35,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "golden gear wheel" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "boltund doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Rolycoly"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "rolycoly doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Applin"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "applin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Flapple"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "flapple doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Appletun"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "appletun doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Silicobra"] = {
+        profit = 8,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "silicobra doll", countmax = 1, chance = 100 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Sandaconda"] = {
+        profit = 35,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "sandaconda doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cramorant"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "cramorant doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Arrokuda"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "arrokuda doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Barraskewda"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "barraskewda doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Toxel"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "toxel doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Toxtricity"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "toxtricity doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Sizzlipede"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "sizzlipede doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Centiskorch"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "centiskorch doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Clobbopus"] = {
+        profit = 8,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 2 },
+            { name = "clobbopus doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Grapploct"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "fist plate", countmax = 1, chance = 50 },
+            { name = "grapploct doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 20 }
+        }
+    },
+    ["Sinistea"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "sinistea doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Polteageist"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "polteageist doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Hatenna"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hatenna doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Hattrem"] = {
+        profit = 8,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "pixie plate", countmax = 1, chance = 1 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hattrem doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Hatterene"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "black diamond" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 50 },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hatterene doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Impidimp"] = {
+        profit = 25,
+        loots = {
+            { name = "ball of wool" },
+            { name = "razor fang" },
+            { name = "cutting fang" },
+            { name = "exquisite silk" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "frozen tear" },
+            { name = "icicle" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "impidimp doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Morgrem"] = {
+        profit = 35,
+        loots = {
+            { name = "cutting fang" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "bright hair" },
+            { name = "hard claws" },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "morgrem doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Grimmsnarl"] = {
+        profit = 60,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "cutting fang" },
+            { name = "eternal flames" },
+            { name = "night orb" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "grimmsnarl doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Obstagoon"] = {
+        profit = 60,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "cutting fang" },
+            { name = "eternal flames" },
+            { name = "night orb" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "obstagoon doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Perrserker"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "black diamond" },
+            { name = "grey-blue powder" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "perrserker doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cursola"] = {
+        profit = 60,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "cursed hand" },
+            { name = "petrified scream" },
+            { name = "night orb" },
+            { name = "old bandage", countmax = 1, chance = 4166 },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "cursola doll", countmax = 1, chance = 100 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sirfetchd"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "sirfetchd doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Runerigus"] = {
+        profit = 35,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "heavy stone" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "lightweight fabric", countmax = 1, chance = 83333 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "runerigus doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 20 },
+        }
+    },
+    ["Milcery"] = {
+        profit = 8,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "decorative ribbon" },
+            { name = "milcery doll", countmax = 1, chance = 100 },
+            { name = "pixie plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Alcremie"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "alcremie doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pincurchin"] = {
+        profit = 35,
+        loots = {
+            { name = "screw" },
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "hard nail" },
+            { name = "gear wheel" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "pincurchin doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+        }
+    },
+    ["Snom"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 2 },
+            { name = "snom doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Frosmoth"] = {
+        profit = 35,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "frosmoth doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 20 },
+        }
+    },
+    ["Stonjourner"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "stonjourner doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Eiscue"] = {
+        profit = 35,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "eiscue doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Indeedee"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "indeedee doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Morpeko"] = {
+        profit = 35,
+        loots = {
+            { name = "screw" },
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "hard nail" },
+            { name = "gear wheel" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "iron plate", countmax = 1, chance = 50 },
+            { name = "morpeko doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+        }
+    },
+    ["Cufant"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 2 },
+            { name = "iron plate", countmax = 1, chance = 2 },
+            { name = "cufant doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Copperajah"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "prismatic quartz" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "iron plate", countmax = 1, chance = 1 },
+            { name = "copperajah doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dracozolt"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "dracozolt doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Arctozolt"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "arctozolt doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Dracovish"] = {
+        profit = 60,
+        loots = {
+            { name = "water gem" },
+            { name = "water pendant" },
+            { name = "black sludge" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "dracovish doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+        }
+    },
+    ["Arctovish"] = {
+        profit = 60,
+        loots = {
+            { name = "water gem" },
+            { name = "water pendant" },
+            { name = "black sludge" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "arctovish doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+        }
+    },
+    ["Duraludon"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 2 },
+            { name = "iron plate", countmax = 1, chance = 2 },
+            { name = "duraludon doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Dreepy"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "acorn" },
+            { name = "exotic feather" },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "dreepy doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Drakloak"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "drakloak doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Dragapult"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "dragapult doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Zacian"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "zacian doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Zamazenta"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "zamazenta doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Eternatus"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "eternatus doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Kubfu"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "kubfu doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Urshifu"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "urshifu doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Regieleki"] = {
+        profit = 0,
+        loots = {
+            { name = "regieleki doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 5, chance = 100000 },
+        }
+    },
+    ["Regidrago"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "regidrago doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Glastrier"] = {
+        profit = 100,
+        loots = {
+            { name = "icicle plate", countmax = 1, chance = 100 },
+            { name = "glastrier doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 100 },
+        }
+    },
+    ["Spectrier"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "spectrier doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Calyrex"] = {
+        profit = 0,
+        loots = {
+            { name = "calyrex doll", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 10, chance = 100000 },
+            { name = "sky plate", countmax = 10, chance = 100000 },
+        }
+    },
+    ["Wyrdeer"] = {
+        profit = 35,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "wyrdeer doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Kleavor"] = {
+        profit = 60,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "sandbag" },
+            { name = "heavy stone" },
+            { name = "sample of sand wasp honey" },
+            { name = "shadow rock" },
+            { name = "battle stone" },
+            { name = "insect plate", countmax = 1, chance = 50 },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "kleavor doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Ursaluna"] = {
+        profit = 60,
+        loots = {
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "sandbag" },
+            { name = "rare sandbag" },
+            { name = "clay lump" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "ursaluna doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Basculegion"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "basculegion doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Sneasler"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "sneasler doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Overqwil"] = {
+        profit = 60,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "cutting fang" },
+            { name = "eternal flames" },
+            { name = "night orb" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "overqwil doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Enamorus"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "enamorus doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Sprigatito"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "sprigatito doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Floragato"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "floragato doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Meowscarada"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "meowscarada doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Fuecoco"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "fuecoco doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Crocalor"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "crocalor doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Skeledirge"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "skeledirge doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Quaxly"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "quaxly doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Quaxwell"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "quaxwell doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Quaquaval"] = {
+        profit = 60,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "lion's mane flower" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "quaquaval doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 10 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "Water Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Lechonk"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "lechonk doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Oinkologne"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "oinkologne doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Tarountula"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "tarountula doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Spidops"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "spidops doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Nymble"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "beetle carapace" },
+            { name = "nymble doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "earth plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Lokix"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "big mushroom" },
+            { name = "acorn" },
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "grey-blue powder" },
+            { name = "lokix doll", countmax = 1, chance = 100 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "spooky plate", countmax = 1, chance = 25 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pawmi"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "pawmi doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Pawmo"] = {
+        profit = 25,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 25 },
+            { name = "pawmo doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 10 },
+        }
+    },
+    ["Pawmot"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "pawmot doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tandemaus"] = {
+        profit = 8,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "love plate", countmax = 1, chance = 2 },
+            { name = "sky plate", countmax = 1, chance = 2 },
+            { name = "tandemaus doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Maushold"] = {
+        profit = 35,
+        loots = {
+            { name = "bunch of wheat" },
+            { name = "bunch of sugar cane" },
+            { name = "bamboo leaves" },
+            { name = "antlers" },
+            { name = "bamboo stick" },
+            { name = "iron loadstone" },
+            { name = "love plate", countmax = 1, chance = 50 },
+            { name = "maushold doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Fidough"] = {
+        profit = 8,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "decorative ribbon" },
+            { name = "fidough doll", countmax = 1, chance = 100 },
+            { name = "pixie plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Dachsbun"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "royal feather" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "dachsbun doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Smoliv"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "toxic plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "smoliv doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 20 },
+        }
+    },
+    ["Arboliva"] = {
+        profit = 25,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "arboliva doll", countmax = 1, chance = 100 },
+            { name = "Sun Stone", countmax = 1, chance = 20 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+        }
+    },
+    ["Nacli"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "nacli doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Naclstack"] = {
+        profit = 0,
+        loots = {
+            { name = "naclstack doll", countmax = 1, chance = 100 },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "stone plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Garganacl"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "garganacl doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Charcadet"] = {
+        profit = 8,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "stone orb" },
+            { name = "rare sandbag" },
+            { name = "flame plate", countmax = 1, chance = 2 },
+            { name = "earth plate", countmax = 1, chance = 2 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "charcadet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Armarouge"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "armarouge doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Ceruledge"] = {
+        profit = 0,
+        loots = {
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "ceruledge doll", countmax = 1, chance = 100 },
+            { name = "Fire Stone", countmax = 1, chance = 20 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tadbulb"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "tadbulb doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Bellibolt"] = {
+        profit = 35,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "golden gear wheel" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "bellibolt doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Wattrel"] = {
+        profit = 8,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "wattrel doll", countmax = 1, chance = 100 },
+            { name = "zap plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Kilowattrel"] = {
+        profit = 35,
+        loots = {
+            { name = "electrizer" },
+            { name = "metal spike" },
+            { name = "gear wheel" },
+            { name = "hard nail" },
+            { name = "piece of royal steel" },
+            { name = "magnet" },
+            { name = "golden gear wheel" },
+            { name = "frozen lightning" },
+            { name = "zap plate", countmax = 1, chance = 50 },
+            { name = "kilowattrel doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Bramblin"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "bottle of poison" },
+            { name = "venon pendant" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "toxic plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "bramblin doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held poison barb", countmax = 1, chance = 20 },
+        }
+    },
+    ["Toedscool"] = {
+        profit = 35,
+        loots = {
+            { name = "thick club" },
+            { name = "rare sandbag" },
+            { name = "shadow rock" },
+            { name = "heavy stone" },
+            { name = "onigiri", countmax = 3, chance = 3000 },
+            { name = "lightweight fabric", countmax = 1, chance = 83333 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "toedscool doll", countmax = 1, chance = 100 },
+            { name = "held soft sand", countmax = 1, chance = 20 },
+        }
+    },
+    ["Capsakid"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "capsakid doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Scovillain"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "scovillain doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Rellor"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "insect antenna" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "sky plate", countmax = 1, chance = 25 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "rellor doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Flittle"] = {
+        profit = 60,
+        loots = {
+            { name = "twisted spoon" },
+            { name = "shadow orb" },
+            { name = "linearly guided hypnose pendant" },
+            { name = "cutting fang" },
+            { name = "luminous orb" },
+            { name = "plasmatic lightning" },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "flittle doll", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tinkatink"] = {
+        profit = 8,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "decorative ribbon" },
+            { name = "tinkatink doll", countmax = 1, chance = 100 },
+            { name = "pixie plate", countmax = 1, chance = 2 },
+        }
+    },
+    ["Tinkatuff"] = {
+        profit = 35,
+        loots = {
+            { name = "comb" },
+            { name = "black diamond" },
+            { name = "coral comb" },
+            { name = "melon", countmax = 1, chance = 5000 },
+            { name = "white orb", countmax = 1, chance = 6250 },
+            { name = "pixie plate", countmax = 1, chance = 100 },
+            { name = "tinkatuff doll", countmax = 1, chance = 100 },
+            { name = "Moon Stone", countmax = 1, chance = 20 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tinkaton"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "tinkaton doll", countmax = 1, chance = 100 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Wiglett"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "wiglett doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Wugtrio"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "wugtrio doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Bombirdier"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "bombirdier doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Finizen"] = {
+        profit = 8,
+        loots = {
+            { name = "water gem" },
+            { name = "splash plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "finizen doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Palafin"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "blue sphere" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "palafin doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "Prism Scale", countmax = 1, chance = 20 },
+        }
+    },
+    ["Varoom"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 2 },
+            { name = "iron plate", countmax = 1, chance = 2 },
+            { name = "varoom doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Revavroom"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "prismatic quartz" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "iron plate", countmax = 1, chance = 1 },
+            { name = "revavroom doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Cyclizar"] = {
+        profit = 0,
+        loots = {
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "cyclizar doll", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Orthworm"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "piece of royal steel" },
+            { name = "black diamond" },
+            { name = "grey-blue powder" },
+            { name = "pixie plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "orthworm doll", countmax = 1, chance = 100 },
+            { name = "held metal coat", countmax = 1, chance = 10 },
+            { name = "held pink bow", countmax = 1, chance = 10 },
+        }
+    },
+    ["Glimmet"] = {
+        profit = 8,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 1 },
+            { name = "insect plate", countmax = 1, chance = 1 },
+            { name = "glimmet doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Glimmora"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "night orb" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "pot of moss mug" },
+            { name = "sample of sand wasp honey" },
+            { name = "hard claws" },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "glimmora doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Greavard"] = {
+        profit = 8,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "greavard doll", countmax = 1, chance = 100 },
+            { name = "toxic plate", countmax = 1, chance = 1 },
+            { name = "spooky plate", countmax = 1, chance = 1 },
+        }
+    },
+    ["Houndstone"] = {
+        profit = 35,
+        loots = {
+            { name = "shadow orb" },
+            { name = "reaper cloth" },
+            { name = "cursed hand" },
+            { name = "energy soil" },
+            { name = "essence of a bad dream" },
+            { name = "petrified scream" },
+            { name = "black orb" },
+            { name = "luminous orb" },
+            { name = "astral source" },
+            { name = "grey-blue powder" },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "houndstone doll", countmax = 1, chance = 100 },
+            { name = "held spell tag", countmax = 1, chance = 20 },
+        }
+    },
+    ["Cetoddle"] = {
+        profit = 8,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 2 },
+            { name = "cetoddle doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Cetitan"] = {
+        profit = 35,
+        loots = {
+            { name = "ice cub" },
+            { name = "flawless ice crystal" },
+            { name = "icicle" },
+            { name = "giant ice cube" },
+            { name = "frozen tear" },
+            { name = "galatic scale" },
+            { name = "icicle plate", countmax = 1, chance = 50 },
+            { name = "cetitan doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 20 },
+        }
+    },
+    ["Veluza"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "water gem" },
+            { name = "cutting fang" },
+            { name = "pot of water" },
+            { name = "stone orb" },
+            { name = "heavy stone" },
+            { name = "splash plate", countmax = 1, chance = 25 },
+            { name = "stone plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "veluza doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Dondozo"] = {
+        profit = 60,
+        loots = {
+            { name = "water gem" },
+            { name = "water pendant" },
+            { name = "black sludge" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "dondozo doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+        }
+    },
+    ["Tatsugiri"] = {
+        profit = 35,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "tatsugiri doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 25 },
+        }
+    },
+    ["Annihilape"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "annihilape doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Clodsire"] = {
+        profit = 35,
+        loots = {
+            { name = "bottle of poison" },
+            { name = "tooth" },
+            { name = "venon pendant" },
+            { name = "cutting fang" },
+            { name = "insect skin", countmax = 1, chance = 8333 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "clodsire doll", countmax = 1, chance = 100 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+        }
+    },
+    ["Farigiraf"] = {
+        profit = 60,
+        loots = {
+            { name = "horn" },
+            { name = "decorative ribbon" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "love plate", countmax = 1, chance = 100 },
+            { name = "farigiraf doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 10 },
+        }
+    },
+    ["Dudunsparce"] = {
+        profit = 60,
+        loots = {
+            { name = "bitten apple" },
+            { name = "bamboo leaves" },
+            { name = "bunch of wheat" },
+            { name = "acorn" },
+            { name = "bamboo stick" },
+            { name = "cutting fang" },
+            { name = "forbidden fruit" },
+            { name = "hard claws" },
+            { name = "love plate", countmax = 1, chance = 100 },
+            { name = "cookie", countmax = 5, chance = 5000 },
+            { name = "red apple", countmax = 5, chance = 5000 },
+            { name = "dudunsparce doll", countmax = 1, chance = 100 },
+            { name = "held silk scarf", countmax = 1, chance = 20 },
+        }
+    },
+    ["Kingambit"] = {
+        profit = 60,
+        loots = {
+            { name = "fire element" },
+            { name = "pot of lava" },
+            { name = "flame orb" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "cutting fang" },
+            { name = "eternal flames" },
+            { name = "night orb" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "blazing bone" },
+            { name = "coal" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "kingambit doll", countmax = 1, chance = 100 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "held charcoal", countmax = 1, chance = 10 },
+        }
+    },
+    ["Great Tusk"] = {
+        profit = 60,
+        loots = {
+            { name = "stone orb" },
+            { name = "horn" },
+            { name = "cutting fang" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "lightweight fabric", countmax = 1, chance = 83333 },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "earth plate", countmax = 1, chance = 50 },
+            { name = "great tusk doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held soft sand", countmax = 1, chance = 10 },
+        }
+    },
+    ["Scream Tail"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "scream tail doll", countmax = 1, chance = 100 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Flutter Mane"] = {
+        profit = 60,
+        loots = {
+            { name = "reaper cloth" },
+            { name = "essence of a bad dream" },
+            { name = "cursed hand" },
+            { name = "petrified scream" },
+            { name = "night orb" },
+            { name = "old bandage", countmax = 1, chance = 4166 },
+            { name = "spooky plate", countmax = 1, chance = 50 },
+            { name = "toxic plate", countmax = 1, chance = 50 },
+            { name = "flutter mane doll", countmax = 1, chance = 100 },
+            { name = "held poison barb", countmax = 1, chance = 10 },
+            { name = "held spell tag", countmax = 1, chance = 10 },
+        }
+    },
+    ["Slither Wing"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of moss mug" },
+            { name = "bamboo leaves" },
+            { name = "sample of sand wasp honey" },
+            { name = "bamboo stick" },
+            { name = "insect plate", countmax = 1, chance = 25 },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "slither wing doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held silver powder", countmax = 1, chance = 10 },
+        }
+    },
+    ["Sandy Shocks"] = {
+        profit = 60,
+        loots = {
+            { name = "electrizer" },
+            { name = "bamboo leaves" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "bamboo stick" },
+            { name = "wool" },
+            { name = "zap plate", countmax = 1, chance = 100 },
+            { name = "blueberry", countmax = 5, chance = 5000 },
+            { name = "sandy shocks doll", countmax = 1, chance = 100 },
+            { name = "held magnet", countmax = 1, chance = 20 },
+        }
+    },
+    ["Iron Bundle"] = {
+        profit = 25,
+        loots = {
+            { name = "ice cub" },
+            { name = "feather" },
+            { name = "colourful feather" },
+            { name = "flawless ice crystal" },
+            { name = "frost charm" },
+            { name = "icicle plate", countmax = 1, chance = 25 },
+            { name = "love plate", countmax = 1, chance = 25 },
+            { name = "ice cream cone (crispy chocolate chips)", countmax = 5, chance = 5000 },
+            { name = "ice cream cone (blue-barian)", countmax = 5, chance = 5000 },
+            { name = "ice cream cone (chilly cherry)", countmax = 5, chance = 5000 },
+            { name = "iron bundle doll", countmax = 1, chance = 100 },
+            { name = "held never melt ice", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Iron Hands"] = {
+        profit = 35,
+        loots = {
+            { name = "box gloves" },
+            { name = "bandage" },
+            { name = "twisted spoon" },
+            { name = "night orb" },
+            { name = "astral glyph" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "plasmatic lightning" },
+            { name = "fist plate", countmax = 1, chance = 25 },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "iron hands doll", countmax = 1, chance = 100 },
+            { name = "held black belt", countmax = 1, chance = 10 },
+            { name = "held twisted spoon", countmax = 1, chance = 10 },
+        }
+    },
+    ["Iron Moth"] = {
+        profit = 35,
+        loots = {
+            { name = "pot of lava" },
+            { name = "fire element" },
+            { name = "stone orb" },
+            { name = "flame orb" },
+            { name = "magma stone" },
+            { name = "magmarizer" },
+            { name = "burning heart" },
+            { name = "eternal flames" },
+            { name = "heavy stone" },
+            { name = "shadow rock" },
+            { name = "fire pendant" },
+            { name = "fire orb" },
+            { name = "battle stone" },
+            { name = "coal" },
+            { name = "pot of flames" },
+            { name = "flame plate", countmax = 1, chance = 50 },
+            { name = "stone plate", countmax = 1, chance = 50 },
+            { name = "lava cookie", countmax = 5, chance = 5000 },
+            { name = "iron moth doll", countmax = 1, chance = 100 },
+            { name = "held charcoal", countmax = 1, chance = 20 },
+            { name = "held hard stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Iron Thorns"] = {
+        profit = 0,
+        loots = {
+            { name = "stone plate", countmax = 1, chance = 100 },
+            { name = "sky plate", countmax = 1, chance = 100 },
+            { name = "iron thorns doll", countmax = 1, chance = 100 },
+            { name = "held hard stone", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Frigibax"] = {
+        profit = 35,
+        loots = {
+            { name = "feather" },
+            { name = "bunch of sugar cane" },
+            { name = "bunch of wheat" },
+            { name = "colourful feather" },
+            { name = "downy feather" },
+            { name = "light feather" },
+            { name = "royal feather" },
+            { name = "acorn" },
+            { name = "exotic feather" },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "frigibax doll", countmax = 1, chance = 100 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+        }
+    },
+    ["Arctibax"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "arctibax doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Baxcalibur"] = {
+        profit = 60,
+        loots = {
+            { name = "sandbag" },
+            { name = "stone orb" },
+            { name = "shadow rock" },
+            { name = "rare sandbag" },
+            { name = "battle stone" },
+            { name = "clay lump" },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "baxcalibur doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Gholdengo"] = {
+        profit = 35,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "huge chunk of crude iron" },
+            { name = "golden gear wheel" },
+            { name = "prismatic quartz" },
+            { name = "spark sphere" },
+            { name = "mind plate", countmax = 1, chance = 25 },
+            { name = "iron plate", countmax = 1, chance = 25 },
+            { name = "gholdengo doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Chi-Yu"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "chi-yu doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Roaring Moon"] = {
+        profit = 0,
+        loots = {
+            { name = "draco plate", countmax = 1, chance = 50 },
+            { name = "sky plate", countmax = 1, chance = 50 },
+            { name = "roaring moon doll", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 10 },
+            { name = "held sharp beak", countmax = 1, chance = 10 },
+        }
+    },
+    ["Iron Valiant"] = {
+        profit = 35,
+        loots = {
+            { name = "razor fang" },
+            { name = "ruby" },
+            { name = "thick club" },
+            { name = "comb" },
+            { name = "coral comb" },
+            { name = "pixie plate", countmax = 1, chance = 50 },
+            { name = "iron valiant doll", countmax = 1, chance = 100 },
+            { name = "held pink bow", countmax = 1, chance = 20 },
+        }
+    },
+    ["Koraidon"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "koraidon doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Walking Wake"] = {
+        profit = 60,
+        loots = {
+            { name = "water gem" },
+            { name = "water pendant" },
+            { name = "black sludge" },
+            { name = "splash plate", countmax = 1, chance = 50 },
+            { name = "walking wake doll", countmax = 1, chance = 100 },
+            { name = "held mystic water", countmax = 1, chance = 20 },
+        }
+    },
+    ["Iron Leaves"] = {
+        profit = 25,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "iron leaves doll", countmax = 1, chance = 100 },
+            { name = "Sun Stone", countmax = 1, chance = 20 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+        }
+    },
+    ["Dipplin"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "forbidden fruit" },
+            { name = "meadow plate", countmax = 1, chance = 25 },
+            { name = "dread plate", countmax = 1, chance = 25 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "dipplin doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Poltchageist"] = {
+        profit = 8,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 2 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "poltchageist doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Sinistcha"] = {
+        profit = 35,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "night orb" },
+            { name = "black orb" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "lion's mane flower" },
+            { name = "sharp razor" },
+            { name = "thorn seed" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "sinistcha doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 20 },
+            { name = "held black glasses", countmax = 1, chance = 20 },
+        }
+    },
+    ["Munkidori"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "munkidori doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Fezandipiti"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "fezandipiti doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Ogerpon"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "ogerpon doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Archaludon"] = {
+        profit = 8,
+        loots = {
+            { name = "stone orb" },
+            { name = "magnet" },
+            { name = "metal spike" },
+            { name = "prismatic quartz" },
+            { name = "mind plate", countmax = 1, chance = 1 },
+            { name = "iron plate", countmax = 1, chance = 1 },
+            { name = "archaludon doll", countmax = 1, chance = 100 },
+        }
+    },
+    ["Hydrapple"] = {
+        profit = 60,
+        loots = {
+            { name = "leaf" },
+            { name = "seed" },
+            { name = "gracidea" },
+            { name = "revival herb" },
+            { name = "bamboo leaves" },
+            { name = "bunch of ripe rice" },
+            { name = "frostbite herb" },
+            { name = "leaf pendant" },
+            { name = "cure herb" },
+            { name = "tropical leaf" },
+            { name = "dark claws" },
+            { name = "dark crystal" },
+            { name = "astral source" },
+            { name = "forbidden fruit" },
+            { name = "grey-blue powder" },
+            { name = "exotic feather" },
+            { name = "sharp razor" },
+            { name = "meadow plate", countmax = 1, chance = 50 },
+            { name = "dread plate", countmax = 1, chance = 50 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "hydrapple doll", countmax = 1, chance = 100 },
+            { name = "held miracle seed", countmax = 1, chance = 10 },
+            { name = "held black glasses", countmax = 1, chance = 10 },
+            { name = "Leaf Stone", countmax = 1, chance = 20 },
+        }
+    },
+    ["Terapagos"] = {
+        profit = 100,
+        loots = {
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "terapagos doll", countmax = 1, chance = 100 },
+            { name = "draco plate", countmax = 1, chance = 100 },
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "held dragon fang", countmax = 1, chance = 100 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
+    ["Pecharunt"] = {
+        profit = 100,
+        loots = {
+            { name = "mind plate", countmax = 1, chance = 100 },
+            { name = "onigiri", countmax = 5, chance = 5000 },
+            { name = "pecharunt doll", countmax = 1, chance = 100 },
+            { name = "Soothe Bell", countmax = 1, chance = 20 },
+            { name = "held twisted spoon", countmax = 1, chance = 100 },
+        }
+    },
     --[[["Shiny Bulbasaur"] = {
            profit = 0,
            loots = {

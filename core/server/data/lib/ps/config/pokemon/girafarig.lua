@@ -11,7 +11,7 @@ POKEMON["Girafarig"] = {
     dexPortrait = 15850,
     fastcallPortrait = 16050,
     catchStorage = 16203,
-    evolutions = {},
+    evolutions = { { name = "Farigiraf", requiredLevel = 40 } },
     description = "Its tail, which also contains a small brain, may bite on its own if it notices an alluring smell.",
     skills = { "Tackle", 1, "Astonish", 1, "Growl", 1, "Confusion", 1, "Assurance", 10, "Stomp", 14, "Psybeam", 19, "Agility", 23, "Double Hit", 28, "Zen Headbutt", 32, "Crunch", 37, "Nasty Plot", 46, "Psychic", 50 },
     abilities = { POKEMON_ABILITIES.STRENGTH, "Find", "Flash", "Rock Smash", "Ride", "Headbutt", "Blink", "Teleport" },

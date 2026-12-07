@@ -447,7 +447,7 @@ TrainerCard.data = function(cid, target)
         hidden[#hidden + 1] = "playTime"
     end
     if (own or not hides(target, "stats")) then
-        data.stats = { caught = getPlayerCaughts(target), dex = getPlayerTotalDexedPokemons(target), dexTotal = POKEMON_NUMBER,
+        data.stats = { caught = getPlayerCaughts(target), dex = getPlayerTotalDexedPokemons(target), dexTotal = POKEMON_SPECIES,
                        unique = math.max(0, tonumber(getPlayerStorageValue(target, playersStorages.individualCaughts)) or 0),
                        shinies = statistic(target, PLAYER_STATISTIC_IDS.CATCH_SHINY_POKEMON),
                        tournaments = statistic(target, PLAYER_STATISTIC_IDS.WIN_TOURNAMENT),
@@ -550,7 +550,7 @@ TrainerCard.lookup = function(guid, cid)
     if (hidden("stats")) then
         card.hidden[#card.hidden + 1] = "stats"
     else
-        card.dex = { seen = number(playersStorages.pokemonsDexeds), total = POKEMON_NUMBER }
+        card.dex = { seen = number(playersStorages.pokemonsDexeds), total = POKEMON_SPECIES }
     end
     local trophies = JSON.array()
     if (hidden("trophies")) then

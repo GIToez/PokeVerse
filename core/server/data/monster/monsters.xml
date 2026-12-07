@@ -477,6 +477,501 @@
 	<monster name="Darkrai" file="Pokemons/darkrai.xml"/>	
 	<monster name="Shaymin" file="Pokemons/shaymin.xml"/>	
 	<monster name="Arceus" file="Pokemons/arceus.xml"/>	
+	<monster name="Victini" file="Pokemons/victini.xml"/>	
+	<monster name="Snivy" file="Pokemons/snivy.xml"/>	
+	<monster name="Servine" file="Pokemons/servine.xml"/>	
+	<monster name="Serperior" file="Pokemons/serperior.xml"/>	
+	<monster name="Tepig" file="Pokemons/tepig.xml"/>	
+	<monster name="Pignite" file="Pokemons/pignite.xml"/>	
+	<monster name="Emboar" file="Pokemons/emboar.xml"/>	
+	<monster name="Oshawott" file="Pokemons/oshawott.xml"/>	
+	<monster name="Dewott" file="Pokemons/dewott.xml"/>	
+	<monster name="Samurott" file="Pokemons/samurott.xml"/>	
+	<monster name="Patrat" file="Pokemons/patrat.xml"/>	
+	<monster name="Watchog" file="Pokemons/watchog.xml"/>	
+	<monster name="Lillipup" file="Pokemons/lillipup.xml"/>	
+	<monster name="Herdier" file="Pokemons/herdier.xml"/>	
+	<monster name="Stoutland" file="Pokemons/stoutland.xml"/>	
+	<monster name="Purrloin" file="Pokemons/purrloin.xml"/>	
+	<monster name="Liepard" file="Pokemons/liepard.xml"/>	
+	<monster name="Pansage" file="Pokemons/pansage.xml"/>	
+	<monster name="Simisage" file="Pokemons/simisage.xml"/>	
+	<monster name="Pansear" file="Pokemons/pansear.xml"/>	
+	<monster name="Simisear" file="Pokemons/simisear.xml"/>	
+	<monster name="Panpour" file="Pokemons/panpour.xml"/>	
+	<monster name="Simipour" file="Pokemons/simipour.xml"/>	
+	<monster name="Munna" file="Pokemons/munna.xml"/>	
+	<monster name="Musharna" file="Pokemons/musharna.xml"/>	
+	<monster name="Pidove" file="Pokemons/pidove.xml"/>	
+	<monster name="Unfezant" file="Pokemons/unfezant.xml"/>	
+	<monster name="Blitzle" file="Pokemons/blitzle.xml"/>	
+	<monster name="Zebstrika" file="Pokemons/zebstrika.xml"/>	
+	<monster name="Roggenrola" file="Pokemons/roggenrola.xml"/>	
+	<monster name="Boldore" file="Pokemons/boldore.xml"/>	
+	<monster name="Gigalith" file="Pokemons/gigalith.xml"/>	
+	<monster name="Woobat" file="Pokemons/woobat.xml"/>	
+	<monster name="Swoobat" file="Pokemons/swoobat.xml"/>	
+	<monster name="Drilbur" file="Pokemons/drilbur.xml"/>	
+	<monster name="Excadrill" file="Pokemons/excadrill.xml"/>	
+	<monster name="Audino" file="Pokemons/audino.xml"/>	
+	<monster name="Timburr" file="Pokemons/timburr.xml"/>	
+	<monster name="Gurdurr" file="Pokemons/gurdurr.xml"/>	
+	<monster name="Conkeldurr" file="Pokemons/conkeldurr.xml"/>	
+	<monster name="Tympole" file="Pokemons/tympole.xml"/>	
+	<monster name="Palpitoad" file="Pokemons/palpitoad.xml"/>	
+	<monster name="Seismitoad" file="Pokemons/seismitoad.xml"/>	
+	<monster name="Throh" file="Pokemons/throh.xml"/>	
+	<monster name="Sawk" file="Pokemons/sawk.xml"/>	
+	<monster name="Sewaddle" file="Pokemons/sewaddle.xml"/>	
+	<monster name="Swadloon" file="Pokemons/swadloon.xml"/>	
+	<monster name="Leavanny" file="Pokemons/leavanny.xml"/>	
+	<monster name="Venipede" file="Pokemons/venipede.xml"/>	
+	<monster name="Whirlipede" file="Pokemons/whirlipede.xml"/>	
+	<monster name="Scolipede" file="Pokemons/scolipede.xml"/>	
+	<monster name="Cottonee" file="Pokemons/cottonee.xml"/>	
+	<monster name="Whimsicott" file="Pokemons/whimsicott.xml"/>	
+	<monster name="Petilil" file="Pokemons/petilil.xml"/>	
+	<monster name="Lilligant" file="Pokemons/lilligant.xml"/>	
+	<monster name="Basculin" file="Pokemons/basculin.xml"/>	
+	<monster name="Sandile" file="Pokemons/sandile.xml"/>	
+	<monster name="Krokorok" file="Pokemons/krokorok.xml"/>	
+	<monster name="Krookodile" file="Pokemons/krookodile.xml"/>	
+	<monster name="Darumaka" file="Pokemons/darumaka.xml"/>	
+	<monster name="Darmanitan" file="Pokemons/darmanitan.xml"/>	
+	<monster name="Maractus" file="Pokemons/maractus.xml"/>	
+	<monster name="Dwebble" file="Pokemons/dwebble.xml"/>	
+	<monster name="Crustle" file="Pokemons/crustle.xml"/>	
+	<monster name="Scraggy" file="Pokemons/scraggy.xml"/>	
+	<monster name="Scrafty" file="Pokemons/scrafty.xml"/>	
+	<monster name="Sigilyph" file="Pokemons/sigilyph.xml"/>	
+	<monster name="Yamask" file="Pokemons/yamask.xml"/>	
+	<monster name="Cofagrigus" file="Pokemons/cofagrigus.xml"/>	
+	<monster name="Tirtouga" file="Pokemons/tirtouga.xml"/>	
+	<monster name="Carracosta" file="Pokemons/carracosta.xml"/>	
+	<monster name="Archen" file="Pokemons/archen.xml"/>	
+	<monster name="Archeops" file="Pokemons/archeops.xml"/>	
+	<monster name="Trubbish" file="Pokemons/trubbish.xml"/>	
+	<monster name="Garbodor" file="Pokemons/garbodor.xml"/>	
+	<monster name="Zorua" file="Pokemons/zorua.xml"/>	
+	<monster name="Zoroark" file="Pokemons/zoroark.xml"/>	
+	<monster name="Minccino" file="Pokemons/minccino.xml"/>	
+	<monster name="Cinccino" file="Pokemons/cinccino.xml"/>	
+	<monster name="Gothita" file="Pokemons/gothita.xml"/>	
+	<monster name="Gothorita" file="Pokemons/gothorita.xml"/>	
+	<monster name="Gothitelle" file="Pokemons/gothitelle.xml"/>	
+	<monster name="Solosis" file="Pokemons/solosis.xml"/>	
+	<monster name="Duosion" file="Pokemons/duosion.xml"/>	
+	<monster name="Reuniclus" file="Pokemons/reuniclus.xml"/>	
+	<monster name="Ducklett" file="Pokemons/ducklett.xml"/>	
+	<monster name="Swanna" file="Pokemons/swanna.xml"/>	
+	<monster name="Vanillite" file="Pokemons/vanillite.xml"/>	
+	<monster name="Vanillish" file="Pokemons/vanillish.xml"/>	
+	<monster name="Vanilluxe" file="Pokemons/vanilluxe.xml"/>	
+	<monster name="Deerling" file="Pokemons/deerling.xml"/>	
+	<monster name="Sawsbuck" file="Pokemons/sawsbuck.xml"/>	
+	<monster name="Emolga" file="Pokemons/emolga.xml"/>	
+	<monster name="Karrablast" file="Pokemons/karrablast.xml"/>	
+	<monster name="Escavalier" file="Pokemons/escavalier.xml"/>	
+	<monster name="Foongus" file="Pokemons/foongus.xml"/>	
+	<monster name="Amoonguss" file="Pokemons/amoonguss.xml"/>	
+	<monster name="Frillish" file="Pokemons/frillish.xml"/>	
+	<monster name="Jellicent" file="Pokemons/jellicent.xml"/>	
+	<monster name="Alomomola" file="Pokemons/alomomola.xml"/>	
+	<monster name="Joltik" file="Pokemons/joltik.xml"/>	
+	<monster name="Galvantula" file="Pokemons/galvantula.xml"/>	
+	<monster name="Ferroseed" file="Pokemons/ferroseed.xml"/>	
+	<monster name="Ferrothorn" file="Pokemons/ferrothorn.xml"/>	
+	<monster name="Klink" file="Pokemons/klink.xml"/>	
+	<monster name="Klang" file="Pokemons/klang.xml"/>	
+	<monster name="Klinklang" file="Pokemons/klinklang.xml"/>	
+	<monster name="Tynamo" file="Pokemons/tynamo.xml"/>	
+	<monster name="Eelektrik" file="Pokemons/eelektrik.xml"/>	
+	<monster name="Eelektross" file="Pokemons/eelektross.xml"/>	
+	<monster name="Elgyem" file="Pokemons/elgyem.xml"/>	
+	<monster name="Beheeyem" file="Pokemons/beheeyem.xml"/>	
+	<monster name="Litwick" file="Pokemons/litwick.xml"/>	
+	<monster name="Lampent" file="Pokemons/lampent.xml"/>	
+	<monster name="Chandelure" file="Pokemons/chandelure.xml"/>	
+	<monster name="Axew" file="Pokemons/axew.xml"/>	
+	<monster name="Fraxure" file="Pokemons/fraxure.xml"/>	
+	<monster name="Haxorus" file="Pokemons/haxorus.xml"/>	
+	<monster name="Cubchoo" file="Pokemons/cubchoo.xml"/>	
+	<monster name="Beartic" file="Pokemons/beartic.xml"/>	
+	<monster name="Cryogonal" file="Pokemons/cryogonal.xml"/>	
+	<monster name="Shelmet" file="Pokemons/shelmet.xml"/>	
+	<monster name="Accelgor" file="Pokemons/accelgor.xml"/>	
+	<monster name="Stunfisk" file="Pokemons/stunfisk.xml"/>	
+	<monster name="Mienfoo" file="Pokemons/mienfoo.xml"/>	
+	<monster name="Mienshao" file="Pokemons/mienshao.xml"/>	
+	<monster name="Druddigon" file="Pokemons/druddigon.xml"/>	
+	<monster name="Golett" file="Pokemons/golett.xml"/>	
+	<monster name="Golurk" file="Pokemons/golurk.xml"/>	
+	<monster name="Pawniard" file="Pokemons/pawniard.xml"/>	
+	<monster name="Bisharp" file="Pokemons/bisharp.xml"/>	
+	<monster name="Bouffalant" file="Pokemons/bouffalant.xml"/>	
+	<monster name="Rufflet" file="Pokemons/rufflet.xml"/>	
+	<monster name="Braviary" file="Pokemons/braviary.xml"/>	
+	<monster name="Vullaby" file="Pokemons/vullaby.xml"/>	
+	<monster name="Mandibuzz" file="Pokemons/mandibuzz.xml"/>	
+	<monster name="Heatmor" file="Pokemons/heatmor.xml"/>	
+	<monster name="Durant" file="Pokemons/durant.xml"/>	
+	<monster name="Deino" file="Pokemons/deino.xml"/>	
+	<monster name="Zweilous" file="Pokemons/zweilous.xml"/>	
+	<monster name="Hydreigon" file="Pokemons/hydreigon.xml"/>	
+	<monster name="Larvesta" file="Pokemons/larvesta.xml"/>	
+	<monster name="Volcarona" file="Pokemons/volcarona.xml"/>	
+	<monster name="Cobalion" file="Pokemons/cobalion.xml"/>	
+	<monster name="Terrakion" file="Pokemons/terrakion.xml"/>	
+	<monster name="Virizion" file="Pokemons/virizion.xml"/>	
+	<monster name="Tornadus" file="Pokemons/tornadus.xml"/>	
+	<monster name="Thundurus" file="Pokemons/thundurus.xml"/>	
+	<monster name="Reshiram" file="Pokemons/reshiram.xml"/>	
+	<monster name="Zekrom" file="Pokemons/zekrom.xml"/>	
+	<monster name="Landorus" file="Pokemons/landorus.xml"/>	
+	<monster name="Kyurem" file="Pokemons/kyurem.xml"/>	
+	<monster name="Keldeo" file="Pokemons/keldeo.xml"/>	
+	<monster name="Meloetta" file="Pokemons/meloetta.xml"/>	
+	<monster name="Genesect" file="Pokemons/genesect.xml"/>	
+	<monster name="Chespin" file="Pokemons/chespin.xml"/>	
+	<monster name="Quilladin" file="Pokemons/quilladin.xml"/>	
+	<monster name="Chesnaught" file="Pokemons/chesnaught.xml"/>	
+	<monster name="Fennekin" file="Pokemons/fennekin.xml"/>	
+	<monster name="Braixen" file="Pokemons/braixen.xml"/>	
+	<monster name="Delphox" file="Pokemons/delphox.xml"/>	
+	<monster name="Froakie" file="Pokemons/froakie.xml"/>	
+	<monster name="Frogadier" file="Pokemons/frogadier.xml"/>	
+	<monster name="Greninja" file="Pokemons/greninja.xml"/>	
+	<monster name="Bunnelby" file="Pokemons/bunnelby.xml"/>	
+	<monster name="Diggersby" file="Pokemons/diggersby.xml"/>	
+	<monster name="Fletchling" file="Pokemons/fletchling.xml"/>	
+	<monster name="Fletchinder" file="Pokemons/fletchinder.xml"/>	
+	<monster name="Talonflame" file="Pokemons/talonflame.xml"/>	
+	<monster name="Scatterbug" file="Pokemons/scatterbug.xml"/>	
+	<monster name="Spewpa" file="Pokemons/spewpa.xml"/>	
+	<monster name="Vivillon" file="Pokemons/vivillon.xml"/>	
+	<monster name="Litleo" file="Pokemons/litleo.xml"/>	
+	<monster name="Pyroar" file="Pokemons/pyroar.xml"/>	
+	<monster name="Flabebe" file="Pokemons/flabebe.xml"/>	
+	<monster name="Floette" file="Pokemons/floette.xml"/>	
+	<monster name="Florges" file="Pokemons/florges.xml"/>	
+	<monster name="Skiddo" file="Pokemons/skiddo.xml"/>	
+	<monster name="Gogoat" file="Pokemons/gogoat.xml"/>	
+	<monster name="Pancham" file="Pokemons/pancham.xml"/>	
+	<monster name="Pangoro" file="Pokemons/pangoro.xml"/>	
+	<monster name="Furfrou" file="Pokemons/furfrou.xml"/>	
+	<monster name="Espurr" file="Pokemons/espurr.xml"/>	
+	<monster name="Meowstic" file="Pokemons/meowstic.xml"/>	
+	<monster name="Honedge" file="Pokemons/honedge.xml"/>	
+	<monster name="Doublade" file="Pokemons/doublade.xml"/>	
+	<monster name="Aegislash" file="Pokemons/aegislash.xml"/>	
+	<monster name="Spritzee" file="Pokemons/spritzee.xml"/>	
+	<monster name="Swirlix" file="Pokemons/swirlix.xml"/>	
+	<monster name="Slurpuff" file="Pokemons/slurpuff.xml"/>	
+	<monster name="Inkay" file="Pokemons/inkay.xml"/>	
+	<monster name="Malamar" file="Pokemons/malamar.xml"/>	
+	<monster name="Binacle" file="Pokemons/binacle.xml"/>	
+	<monster name="Barbaracle" file="Pokemons/barbaracle.xml"/>	
+	<monster name="Skrelp" file="Pokemons/skrelp.xml"/>	
+	<monster name="Dragalge" file="Pokemons/dragalge.xml"/>	
+	<monster name="Clauncher" file="Pokemons/clauncher.xml"/>	
+	<monster name="Clawitzer" file="Pokemons/clawitzer.xml"/>	
+	<monster name="Helioptile" file="Pokemons/helioptile.xml"/>	
+	<monster name="Heliolisk" file="Pokemons/heliolisk.xml"/>	
+	<monster name="Tyrunt" file="Pokemons/tyrunt.xml"/>	
+	<monster name="Tyrantrum" file="Pokemons/tyrantrum.xml"/>	
+	<monster name="Amaura" file="Pokemons/amaura.xml"/>	
+	<monster name="Aurorus" file="Pokemons/aurorus.xml"/>	
+	<monster name="Sylveon" file="Pokemons/sylveon.xml"/>	
+	<monster name="Hawlucha" file="Pokemons/hawlucha.xml"/>	
+	<monster name="Dedenne" file="Pokemons/dedenne.xml"/>	
+	<monster name="Carbink" file="Pokemons/carbink.xml"/>	
+	<monster name="Goomy" file="Pokemons/goomy.xml"/>	
+	<monster name="Sliggoo" file="Pokemons/sliggoo.xml"/>	
+	<monster name="Goodra" file="Pokemons/goodra.xml"/>	
+	<monster name="Klefki" file="Pokemons/klefki.xml"/>	
+	<monster name="Phantump" file="Pokemons/phantump.xml"/>	
+	<monster name="Trevenant" file="Pokemons/trevenant.xml"/>	
+	<monster name="Pumpkaboo" file="Pokemons/pumpkaboo.xml"/>	
+	<monster name="Gourgeist" file="Pokemons/gourgeist.xml"/>	
+	<monster name="Bergmite" file="Pokemons/bergmite.xml"/>	
+	<monster name="Avalugg" file="Pokemons/avalugg.xml"/>	
+	<monster name="Noibat" file="Pokemons/noibat.xml"/>	
+	<monster name="Noivern" file="Pokemons/noivern.xml"/>	
+	<monster name="Xerneas" file="Pokemons/xerneas.xml"/>	
+	<monster name="Yveltal" file="Pokemons/yveltal.xml"/>	
+	<monster name="Zygarde" file="Pokemons/zygarde.xml"/>	
+	<monster name="Diancie" file="Pokemons/diancie.xml"/>	
+	<monster name="Hoopa" file="Pokemons/hoopa.xml"/>	
+	<monster name="Volcanion" file="Pokemons/volcanion.xml"/>	
+	<monster name="Rowlet" file="Pokemons/rowlet.xml"/>	
+	<monster name="Dartrix" file="Pokemons/dartrix.xml"/>	
+	<monster name="Decidueye" file="Pokemons/decidueye.xml"/>	
+	<monster name="Litten" file="Pokemons/litten.xml"/>	
+	<monster name="Torracat" file="Pokemons/torracat.xml"/>	
+	<monster name="Incineroar" file="Pokemons/incineroar.xml"/>	
+	<monster name="Popplio" file="Pokemons/popplio.xml"/>	
+	<monster name="Brionne" file="Pokemons/brionne.xml"/>	
+	<monster name="Primarina" file="Pokemons/primarina.xml"/>	
+	<monster name="Pikipek" file="Pokemons/pikipek.xml"/>	
+	<monster name="Yungoos" file="Pokemons/yungoos.xml"/>	
+	<monster name="Grubbin" file="Pokemons/grubbin.xml"/>	
+	<monster name="Charjabug" file="Pokemons/charjabug.xml"/>	
+	<monster name="Vikavolt" file="Pokemons/vikavolt.xml"/>	
+	<monster name="Crabrawler" file="Pokemons/crabrawler.xml"/>	
+	<monster name="Crabominable" file="Pokemons/crabominable.xml"/>	
+	<monster name="Oricorio" file="Pokemons/oricorio.xml"/>	
+	<monster name="Cutiefly" file="Pokemons/cutiefly.xml"/>	
+	<monster name="Ribombee" file="Pokemons/ribombee.xml"/>	
+	<monster name="Rockruff" file="Pokemons/rockruff.xml"/>	
+	<monster name="Lycanroc" file="Pokemons/lycanroc.xml"/>	
+	<monster name="Wishiwashi" file="Pokemons/wishiwashi.xml"/>	
+	<monster name="Mareanie" file="Pokemons/mareanie.xml"/>	
+	<monster name="Toxapex" file="Pokemons/toxapex.xml"/>	
+	<monster name="Mudbray" file="Pokemons/mudbray.xml"/>	
+	<monster name="Mudsdale" file="Pokemons/mudsdale.xml"/>	
+	<monster name="Dewpider" file="Pokemons/dewpider.xml"/>	
+	<monster name="Araquanid" file="Pokemons/araquanid.xml"/>	
+	<monster name="Fomantis" file="Pokemons/fomantis.xml"/>	
+	<monster name="Lurantis" file="Pokemons/lurantis.xml"/>	
+	<monster name="Morelull" file="Pokemons/morelull.xml"/>	
+	<monster name="Salandit" file="Pokemons/salandit.xml"/>	
+	<monster name="Salazzle" file="Pokemons/salazzle.xml"/>	
+	<monster name="Stufful" file="Pokemons/stufful.xml"/>	
+	<monster name="Bewear" file="Pokemons/bewear.xml"/>	
+	<monster name="Bounsweet" file="Pokemons/bounsweet.xml"/>	
+	<monster name="Steenee" file="Pokemons/steenee.xml"/>	
+	<monster name="Tsareena" file="Pokemons/tsareena.xml"/>	
+	<monster name="Comfey" file="Pokemons/comfey.xml"/>	
+	<monster name="Passimian" file="Pokemons/passimian.xml"/>	
+	<monster name="Wimpod" file="Pokemons/wimpod.xml"/>	
+	<monster name="Golisopod" file="Pokemons/golisopod.xml"/>	
+	<monster name="Sandygast" file="Pokemons/sandygast.xml"/>	
+	<monster name="Palossand" file="Pokemons/palossand.xml"/>	
+	<monster name="Pyukumuku" file="Pokemons/pyukumuku.xml"/>	
+	<monster name="Type Null" file="Pokemons/type null.xml"/>	
+	<monster name="Silvally" file="Pokemons/silvally.xml"/>	
+	<monster name="Minior" file="Pokemons/minior.xml"/>	
+	<monster name="Komala" file="Pokemons/komala.xml"/>	
+	<monster name="Turtonator" file="Pokemons/turtonator.xml"/>	
+	<monster name="Togedemaru" file="Pokemons/togedemaru.xml"/>	
+	<monster name="Mimikyu" file="Pokemons/mimikyu.xml"/>	
+	<monster name="Bruxish" file="Pokemons/bruxish.xml"/>	
+	<monster name="Drampa" file="Pokemons/drampa.xml"/>	
+	<monster name="Dhelmise" file="Pokemons/dhelmise.xml"/>	
+	<monster name="Jangmo-o" file="Pokemons/jangmo-o.xml"/>	
+	<monster name="Hakamo-o" file="Pokemons/hakamo-o.xml"/>	
+	<monster name="Kommo-o" file="Pokemons/kommo-o.xml"/>	
+	<monster name="Tapu Koko" file="Pokemons/tapu koko.xml"/>	
+	<monster name="Tapu Lele" file="Pokemons/tapu lele.xml"/>	
+	<monster name="Tapu Bulu" file="Pokemons/tapu bulu.xml"/>	
+	<monster name="Tapu Fini" file="Pokemons/tapu fini.xml"/>	
+	<monster name="Cosmog" file="Pokemons/cosmog.xml"/>	
+	<monster name="Cosmoem" file="Pokemons/cosmoem.xml"/>	
+	<monster name="Solgaleo" file="Pokemons/solgaleo.xml"/>	
+	<monster name="Lunala" file="Pokemons/lunala.xml"/>	
+	<monster name="Nihilego" file="Pokemons/nihilego.xml"/>	
+	<monster name="Buzzwole" file="Pokemons/buzzwole.xml"/>	
+	<monster name="Pheromosa" file="Pokemons/pheromosa.xml"/>	
+	<monster name="Xurkitree" file="Pokemons/xurkitree.xml"/>	
+	<monster name="Celesteela" file="Pokemons/celesteela.xml"/>	
+	<monster name="Kartana" file="Pokemons/kartana.xml"/>	
+	<monster name="Guzzlord" file="Pokemons/guzzlord.xml"/>	
+	<monster name="Necrozma" file="Pokemons/necrozma.xml"/>	
+	<monster name="Magearna" file="Pokemons/magearna.xml"/>	
+	<monster name="Marshadow" file="Pokemons/marshadow.xml"/>	
+	<monster name="Poipole" file="Pokemons/poipole.xml"/>	
+	<monster name="Naganadel" file="Pokemons/naganadel.xml"/>	
+	<monster name="Stakataka" file="Pokemons/stakataka.xml"/>	
+	<monster name="Blacephalon" file="Pokemons/blacephalon.xml"/>	
+	<monster name="Zeraora" file="Pokemons/zeraora.xml"/>	
+	<monster name="Meltan" file="Pokemons/meltan.xml"/>	
+	<monster name="Melmetal" file="Pokemons/melmetal.xml"/>	
+	<monster name="Grookey" file="Pokemons/grookey.xml"/>	
+	<monster name="Thwackey" file="Pokemons/thwackey.xml"/>	
+	<monster name="Rillaboom" file="Pokemons/rillaboom.xml"/>	
+	<monster name="Scorbunny" file="Pokemons/scorbunny.xml"/>	
+	<monster name="Raboot" file="Pokemons/raboot.xml"/>	
+	<monster name="Cinderace" file="Pokemons/cinderace.xml"/>	
+	<monster name="Sobble" file="Pokemons/sobble.xml"/>	
+	<monster name="Drizzile" file="Pokemons/drizzile.xml"/>	
+	<monster name="Inteleon" file="Pokemons/inteleon.xml"/>	
+	<monster name="Skwovet" file="Pokemons/skwovet.xml"/>	
+	<monster name="Greedent" file="Pokemons/greedent.xml"/>	
+	<monster name="Rookidee" file="Pokemons/rookidee.xml"/>	
+	<monster name="Corvisquire" file="Pokemons/corvisquire.xml"/>	
+	<monster name="Corviknight" file="Pokemons/corviknight.xml"/>	
+	<monster name="Blipbug" file="Pokemons/blipbug.xml"/>	
+	<monster name="Dottler" file="Pokemons/dottler.xml"/>	
+	<monster name="Orbeetle" file="Pokemons/orbeetle.xml"/>	
+	<monster name="Nickit" file="Pokemons/nickit.xml"/>	
+	<monster name="Thievul" file="Pokemons/thievul.xml"/>	
+	<monster name="Gossifleur" file="Pokemons/gossifleur.xml"/>	
+	<monster name="Eldegoss" file="Pokemons/eldegoss.xml"/>	
+	<monster name="Wooloo" file="Pokemons/wooloo.xml"/>	
+	<monster name="Dubwool" file="Pokemons/dubwool.xml"/>	
+	<monster name="Chewtle" file="Pokemons/chewtle.xml"/>	
+	<monster name="Drednaw" file="Pokemons/drednaw.xml"/>	
+	<monster name="Yamper" file="Pokemons/yamper.xml"/>	
+	<monster name="Boltund" file="Pokemons/boltund.xml"/>	
+	<monster name="Rolycoly" file="Pokemons/rolycoly.xml"/>	
+	<monster name="Applin" file="Pokemons/applin.xml"/>	
+	<monster name="Flapple" file="Pokemons/flapple.xml"/>	
+	<monster name="Appletun" file="Pokemons/appletun.xml"/>	
+	<monster name="Silicobra" file="Pokemons/silicobra.xml"/>	
+	<monster name="Sandaconda" file="Pokemons/sandaconda.xml"/>	
+	<monster name="Cramorant" file="Pokemons/cramorant.xml"/>	
+	<monster name="Arrokuda" file="Pokemons/arrokuda.xml"/>	
+	<monster name="Barraskewda" file="Pokemons/barraskewda.xml"/>	
+	<monster name="Toxel" file="Pokemons/toxel.xml"/>	
+	<monster name="Toxtricity" file="Pokemons/toxtricity.xml"/>	
+	<monster name="Sizzlipede" file="Pokemons/sizzlipede.xml"/>	
+	<monster name="Centiskorch" file="Pokemons/centiskorch.xml"/>	
+	<monster name="Clobbopus" file="Pokemons/clobbopus.xml"/>	
+	<monster name="Grapploct" file="Pokemons/grapploct.xml"/>	
+	<monster name="Sinistea" file="Pokemons/sinistea.xml"/>	
+	<monster name="Polteageist" file="Pokemons/polteageist.xml"/>	
+	<monster name="Hatenna" file="Pokemons/hatenna.xml"/>	
+	<monster name="Hattrem" file="Pokemons/hattrem.xml"/>	
+	<monster name="Hatterene" file="Pokemons/hatterene.xml"/>	
+	<monster name="Impidimp" file="Pokemons/impidimp.xml"/>	
+	<monster name="Morgrem" file="Pokemons/morgrem.xml"/>	
+	<monster name="Grimmsnarl" file="Pokemons/grimmsnarl.xml"/>	
+	<monster name="Obstagoon" file="Pokemons/obstagoon.xml"/>	
+	<monster name="Perrserker" file="Pokemons/perrserker.xml"/>	
+	<monster name="Cursola" file="Pokemons/cursola.xml"/>	
+	<monster name="Sirfetchd" file="Pokemons/sirfetchd.xml"/>	
+	<monster name="Runerigus" file="Pokemons/runerigus.xml"/>	
+	<monster name="Milcery" file="Pokemons/milcery.xml"/>	
+	<monster name="Alcremie" file="Pokemons/alcremie.xml"/>	
+	<monster name="Pincurchin" file="Pokemons/pincurchin.xml"/>	
+	<monster name="Snom" file="Pokemons/snom.xml"/>	
+	<monster name="Frosmoth" file="Pokemons/frosmoth.xml"/>	
+	<monster name="Stonjourner" file="Pokemons/stonjourner.xml"/>	
+	<monster name="Eiscue" file="Pokemons/eiscue.xml"/>	
+	<monster name="Indeedee" file="Pokemons/indeedee.xml"/>	
+	<monster name="Morpeko" file="Pokemons/morpeko.xml"/>	
+	<monster name="Cufant" file="Pokemons/cufant.xml"/>	
+	<monster name="Copperajah" file="Pokemons/copperajah.xml"/>	
+	<monster name="Dracozolt" file="Pokemons/dracozolt.xml"/>	
+	<monster name="Arctozolt" file="Pokemons/arctozolt.xml"/>	
+	<monster name="Dracovish" file="Pokemons/dracovish.xml"/>	
+	<monster name="Arctovish" file="Pokemons/arctovish.xml"/>	
+	<monster name="Duraludon" file="Pokemons/duraludon.xml"/>	
+	<monster name="Dreepy" file="Pokemons/dreepy.xml"/>	
+	<monster name="Drakloak" file="Pokemons/drakloak.xml"/>	
+	<monster name="Dragapult" file="Pokemons/dragapult.xml"/>	
+	<monster name="Zacian" file="Pokemons/zacian.xml"/>	
+	<monster name="Zamazenta" file="Pokemons/zamazenta.xml"/>	
+	<monster name="Eternatus" file="Pokemons/eternatus.xml"/>	
+	<monster name="Kubfu" file="Pokemons/kubfu.xml"/>	
+	<monster name="Urshifu" file="Pokemons/urshifu.xml"/>	
+	<monster name="Regieleki" file="Pokemons/regieleki.xml"/>	
+	<monster name="Regidrago" file="Pokemons/regidrago.xml"/>	
+	<monster name="Glastrier" file="Pokemons/glastrier.xml"/>	
+	<monster name="Spectrier" file="Pokemons/spectrier.xml"/>	
+	<monster name="Calyrex" file="Pokemons/calyrex.xml"/>	
+	<monster name="Wyrdeer" file="Pokemons/wyrdeer.xml"/>	
+	<monster name="Kleavor" file="Pokemons/kleavor.xml"/>	
+	<monster name="Ursaluna" file="Pokemons/ursaluna.xml"/>	
+	<monster name="Basculegion" file="Pokemons/basculegion.xml"/>	
+	<monster name="Sneasler" file="Pokemons/sneasler.xml"/>	
+	<monster name="Overqwil" file="Pokemons/overqwil.xml"/>	
+	<monster name="Enamorus" file="Pokemons/enamorus.xml"/>	
+	<monster name="Sprigatito" file="Pokemons/sprigatito.xml"/>	
+	<monster name="Floragato" file="Pokemons/floragato.xml"/>	
+	<monster name="Meowscarada" file="Pokemons/meowscarada.xml"/>	
+	<monster name="Fuecoco" file="Pokemons/fuecoco.xml"/>	
+	<monster name="Crocalor" file="Pokemons/crocalor.xml"/>	
+	<monster name="Skeledirge" file="Pokemons/skeledirge.xml"/>	
+	<monster name="Quaxly" file="Pokemons/quaxly.xml"/>	
+	<monster name="Quaxwell" file="Pokemons/quaxwell.xml"/>	
+	<monster name="Quaquaval" file="Pokemons/quaquaval.xml"/>	
+	<monster name="Lechonk" file="Pokemons/lechonk.xml"/>	
+	<monster name="Oinkologne" file="Pokemons/oinkologne.xml"/>	
+	<monster name="Tarountula" file="Pokemons/tarountula.xml"/>	
+	<monster name="Spidops" file="Pokemons/spidops.xml"/>	
+	<monster name="Nymble" file="Pokemons/nymble.xml"/>	
+	<monster name="Lokix" file="Pokemons/lokix.xml"/>	
+	<monster name="Pawmi" file="Pokemons/pawmi.xml"/>	
+	<monster name="Pawmo" file="Pokemons/pawmo.xml"/>	
+	<monster name="Pawmot" file="Pokemons/pawmot.xml"/>	
+	<monster name="Tandemaus" file="Pokemons/tandemaus.xml"/>	
+	<monster name="Maushold" file="Pokemons/maushold.xml"/>	
+	<monster name="Fidough" file="Pokemons/fidough.xml"/>	
+	<monster name="Dachsbun" file="Pokemons/dachsbun.xml"/>	
+	<monster name="Smoliv" file="Pokemons/smoliv.xml"/>	
+	<monster name="Arboliva" file="Pokemons/arboliva.xml"/>	
+	<monster name="Nacli" file="Pokemons/nacli.xml"/>	
+	<monster name="Naclstack" file="Pokemons/naclstack.xml"/>	
+	<monster name="Garganacl" file="Pokemons/garganacl.xml"/>	
+	<monster name="Charcadet" file="Pokemons/charcadet.xml"/>	
+	<monster name="Armarouge" file="Pokemons/armarouge.xml"/>	
+	<monster name="Ceruledge" file="Pokemons/ceruledge.xml"/>	
+	<monster name="Tadbulb" file="Pokemons/tadbulb.xml"/>	
+	<monster name="Bellibolt" file="Pokemons/bellibolt.xml"/>	
+	<monster name="Wattrel" file="Pokemons/wattrel.xml"/>	
+	<monster name="Kilowattrel" file="Pokemons/kilowattrel.xml"/>	
+	<monster name="Bramblin" file="Pokemons/bramblin.xml"/>	
+	<monster name="Toedscool" file="Pokemons/toedscool.xml"/>	
+	<monster name="Capsakid" file="Pokemons/capsakid.xml"/>	
+	<monster name="Scovillain" file="Pokemons/scovillain.xml"/>	
+	<monster name="Rellor" file="Pokemons/rellor.xml"/>	
+	<monster name="Flittle" file="Pokemons/flittle.xml"/>	
+	<monster name="Tinkatink" file="Pokemons/tinkatink.xml"/>	
+	<monster name="Tinkatuff" file="Pokemons/tinkatuff.xml"/>	
+	<monster name="Tinkaton" file="Pokemons/tinkaton.xml"/>	
+	<monster name="Wiglett" file="Pokemons/wiglett.xml"/>	
+	<monster name="Wugtrio" file="Pokemons/wugtrio.xml"/>	
+	<monster name="Bombirdier" file="Pokemons/bombirdier.xml"/>	
+	<monster name="Finizen" file="Pokemons/finizen.xml"/>	
+	<monster name="Palafin" file="Pokemons/palafin.xml"/>	
+	<monster name="Varoom" file="Pokemons/varoom.xml"/>	
+	<monster name="Revavroom" file="Pokemons/revavroom.xml"/>	
+	<monster name="Cyclizar" file="Pokemons/cyclizar.xml"/>	
+	<monster name="Orthworm" file="Pokemons/orthworm.xml"/>	
+	<monster name="Glimmet" file="Pokemons/glimmet.xml"/>	
+	<monster name="Glimmora" file="Pokemons/glimmora.xml"/>	
+	<monster name="Greavard" file="Pokemons/greavard.xml"/>	
+	<monster name="Houndstone" file="Pokemons/houndstone.xml"/>	
+	<monster name="Cetoddle" file="Pokemons/cetoddle.xml"/>	
+	<monster name="Cetitan" file="Pokemons/cetitan.xml"/>	
+	<monster name="Veluza" file="Pokemons/veluza.xml"/>	
+	<monster name="Dondozo" file="Pokemons/dondozo.xml"/>	
+	<monster name="Tatsugiri" file="Pokemons/tatsugiri.xml"/>	
+	<monster name="Annihilape" file="Pokemons/annihilape.xml"/>	
+	<monster name="Clodsire" file="Pokemons/clodsire.xml"/>	
+	<monster name="Farigiraf" file="Pokemons/farigiraf.xml"/>	
+	<monster name="Dudunsparce" file="Pokemons/dudunsparce.xml"/>	
+	<monster name="Kingambit" file="Pokemons/kingambit.xml"/>	
+	<monster name="Great Tusk" file="Pokemons/great tusk.xml"/>	
+	<monster name="Scream Tail" file="Pokemons/scream tail.xml"/>	
+	<monster name="Flutter Mane" file="Pokemons/flutter mane.xml"/>	
+	<monster name="Slither Wing" file="Pokemons/slither wing.xml"/>	
+	<monster name="Sandy Shocks" file="Pokemons/sandy shocks.xml"/>	
+	<monster name="Iron Bundle" file="Pokemons/iron bundle.xml"/>	
+	<monster name="Iron Hands" file="Pokemons/iron hands.xml"/>	
+	<monster name="Iron Moth" file="Pokemons/iron moth.xml"/>	
+	<monster name="Iron Thorns" file="Pokemons/iron thorns.xml"/>	
+	<monster name="Frigibax" file="Pokemons/frigibax.xml"/>	
+	<monster name="Arctibax" file="Pokemons/arctibax.xml"/>	
+	<monster name="Baxcalibur" file="Pokemons/baxcalibur.xml"/>	
+	<monster name="Gholdengo" file="Pokemons/gholdengo.xml"/>	
+	<monster name="Chi-Yu" file="Pokemons/chi-yu.xml"/>	
+	<monster name="Roaring Moon" file="Pokemons/roaring moon.xml"/>	
+	<monster name="Iron Valiant" file="Pokemons/iron valiant.xml"/>	
+	<monster name="Koraidon" file="Pokemons/koraidon.xml"/>	
+	<monster name="Walking Wake" file="Pokemons/walking wake.xml"/>	
+	<monster name="Iron Leaves" file="Pokemons/iron leaves.xml"/>	
+	<monster name="Dipplin" file="Pokemons/dipplin.xml"/>	
+	<monster name="Poltchageist" file="Pokemons/poltchageist.xml"/>	
+	<monster name="Sinistcha" file="Pokemons/sinistcha.xml"/>	
+	<monster name="Munkidori" file="Pokemons/munkidori.xml"/>	
+	<monster name="Fezandipiti" file="Pokemons/fezandipiti.xml"/>	
+	<monster name="Ogerpon" file="Pokemons/ogerpon.xml"/>	
+	<monster name="Archaludon" file="Pokemons/archaludon.xml"/>	
+	<monster name="Hydrapple" file="Pokemons/hydrapple.xml"/>	
+	<monster name="Terapagos" file="Pokemons/terapagos.xml"/>	
+	<monster name="Pecharunt" file="Pokemons/pecharunt.xml"/>	
 	<monster name="Dusclops" file="Pokemons/dusclops.xml"/>	
 	<monster name="Spheal" file="Pokemons/spheal.xml"/>	
 	<monster name="Absol" file="Pokemons/absol.xml"/>	
@@ -1022,6 +1517,448 @@
 	<monster name="Shiny Dusknoir" file="Shiny/shiny dusknoir.xml"/>	
 	<monster name="Shiny Froslass" file="Shiny/shiny froslass.xml"/>	
 	<monster name="Shiny Rotom" file="Shiny/shiny rotom.xml"/>	
+	<monster name="Shiny Snivy" file="Shiny/shiny snivy.xml"/>	
+	<monster name="Shiny Servine" file="Shiny/shiny servine.xml"/>	
+	<monster name="Shiny Serperior" file="Shiny/shiny serperior.xml"/>	
+	<monster name="Shiny Tepig" file="Shiny/shiny tepig.xml"/>	
+	<monster name="Shiny Pignite" file="Shiny/shiny pignite.xml"/>	
+	<monster name="Shiny Emboar" file="Shiny/shiny emboar.xml"/>	
+	<monster name="Shiny Oshawott" file="Shiny/shiny oshawott.xml"/>	
+	<monster name="Shiny Dewott" file="Shiny/shiny dewott.xml"/>	
+	<monster name="Shiny Samurott" file="Shiny/shiny samurott.xml"/>	
+	<monster name="Shiny Patrat" file="Shiny/shiny patrat.xml"/>	
+	<monster name="Shiny Watchog" file="Shiny/shiny watchog.xml"/>	
+	<monster name="Shiny Lillipup" file="Shiny/shiny lillipup.xml"/>	
+	<monster name="Shiny Herdier" file="Shiny/shiny herdier.xml"/>	
+	<monster name="Shiny Stoutland" file="Shiny/shiny stoutland.xml"/>	
+	<monster name="Shiny Purrloin" file="Shiny/shiny purrloin.xml"/>	
+	<monster name="Shiny Liepard" file="Shiny/shiny liepard.xml"/>	
+	<monster name="Shiny Pansage" file="Shiny/shiny pansage.xml"/>	
+	<monster name="Shiny Simisage" file="Shiny/shiny simisage.xml"/>	
+	<monster name="Shiny Pansear" file="Shiny/shiny pansear.xml"/>	
+	<monster name="Shiny Simisear" file="Shiny/shiny simisear.xml"/>	
+	<monster name="Shiny Panpour" file="Shiny/shiny panpour.xml"/>	
+	<monster name="Shiny Simipour" file="Shiny/shiny simipour.xml"/>	
+	<monster name="Shiny Munna" file="Shiny/shiny munna.xml"/>	
+	<monster name="Shiny Musharna" file="Shiny/shiny musharna.xml"/>	
+	<monster name="Shiny Pidove" file="Shiny/shiny pidove.xml"/>	
+	<monster name="Shiny Unfezant" file="Shiny/shiny unfezant.xml"/>	
+	<monster name="Shiny Blitzle" file="Shiny/shiny blitzle.xml"/>	
+	<monster name="Shiny Zebstrika" file="Shiny/shiny zebstrika.xml"/>	
+	<monster name="Shiny Roggenrola" file="Shiny/shiny roggenrola.xml"/>	
+	<monster name="Shiny Boldore" file="Shiny/shiny boldore.xml"/>	
+	<monster name="Shiny Gigalith" file="Shiny/shiny gigalith.xml"/>	
+	<monster name="Shiny Woobat" file="Shiny/shiny woobat.xml"/>	
+	<monster name="Shiny Swoobat" file="Shiny/shiny swoobat.xml"/>	
+	<monster name="Shiny Drilbur" file="Shiny/shiny drilbur.xml"/>	
+	<monster name="Shiny Excadrill" file="Shiny/shiny excadrill.xml"/>	
+	<monster name="Shiny Audino" file="Shiny/shiny audino.xml"/>	
+	<monster name="Shiny Timburr" file="Shiny/shiny timburr.xml"/>	
+	<monster name="Shiny Gurdurr" file="Shiny/shiny gurdurr.xml"/>	
+	<monster name="Shiny Conkeldurr" file="Shiny/shiny conkeldurr.xml"/>	
+	<monster name="Shiny Tympole" file="Shiny/shiny tympole.xml"/>	
+	<monster name="Shiny Palpitoad" file="Shiny/shiny palpitoad.xml"/>	
+	<monster name="Shiny Seismitoad" file="Shiny/shiny seismitoad.xml"/>	
+	<monster name="Shiny Throh" file="Shiny/shiny throh.xml"/>	
+	<monster name="Shiny Sawk" file="Shiny/shiny sawk.xml"/>	
+	<monster name="Shiny Sewaddle" file="Shiny/shiny sewaddle.xml"/>	
+	<monster name="Shiny Swadloon" file="Shiny/shiny swadloon.xml"/>	
+	<monster name="Shiny Leavanny" file="Shiny/shiny leavanny.xml"/>	
+	<monster name="Shiny Venipede" file="Shiny/shiny venipede.xml"/>	
+	<monster name="Shiny Whirlipede" file="Shiny/shiny whirlipede.xml"/>	
+	<monster name="Shiny Scolipede" file="Shiny/shiny scolipede.xml"/>	
+	<monster name="Shiny Cottonee" file="Shiny/shiny cottonee.xml"/>	
+	<monster name="Shiny Whimsicott" file="Shiny/shiny whimsicott.xml"/>	
+	<monster name="Shiny Petilil" file="Shiny/shiny petilil.xml"/>	
+	<monster name="Shiny Lilligant" file="Shiny/shiny lilligant.xml"/>	
+	<monster name="Shiny Basculin" file="Shiny/shiny basculin.xml"/>	
+	<monster name="Shiny Sandile" file="Shiny/shiny sandile.xml"/>	
+	<monster name="Shiny Krokorok" file="Shiny/shiny krokorok.xml"/>	
+	<monster name="Shiny Krookodile" file="Shiny/shiny krookodile.xml"/>	
+	<monster name="Shiny Darumaka" file="Shiny/shiny darumaka.xml"/>	
+	<monster name="Shiny Darmanitan" file="Shiny/shiny darmanitan.xml"/>	
+	<monster name="Shiny Maractus" file="Shiny/shiny maractus.xml"/>	
+	<monster name="Shiny Dwebble" file="Shiny/shiny dwebble.xml"/>	
+	<monster name="Shiny Crustle" file="Shiny/shiny crustle.xml"/>	
+	<monster name="Shiny Scraggy" file="Shiny/shiny scraggy.xml"/>	
+	<monster name="Shiny Scrafty" file="Shiny/shiny scrafty.xml"/>	
+	<monster name="Shiny Sigilyph" file="Shiny/shiny sigilyph.xml"/>	
+	<monster name="Shiny Yamask" file="Shiny/shiny yamask.xml"/>	
+	<monster name="Shiny Cofagrigus" file="Shiny/shiny cofagrigus.xml"/>	
+	<monster name="Shiny Tirtouga" file="Shiny/shiny tirtouga.xml"/>	
+	<monster name="Shiny Carracosta" file="Shiny/shiny carracosta.xml"/>	
+	<monster name="Shiny Archen" file="Shiny/shiny archen.xml"/>	
+	<monster name="Shiny Archeops" file="Shiny/shiny archeops.xml"/>	
+	<monster name="Shiny Trubbish" file="Shiny/shiny trubbish.xml"/>	
+	<monster name="Shiny Garbodor" file="Shiny/shiny garbodor.xml"/>	
+	<monster name="Shiny Zorua" file="Shiny/shiny zorua.xml"/>	
+	<monster name="Shiny Zoroark" file="Shiny/shiny zoroark.xml"/>	
+	<monster name="Shiny Minccino" file="Shiny/shiny minccino.xml"/>	
+	<monster name="Shiny Cinccino" file="Shiny/shiny cinccino.xml"/>	
+	<monster name="Shiny Gothita" file="Shiny/shiny gothita.xml"/>	
+	<monster name="Shiny Gothorita" file="Shiny/shiny gothorita.xml"/>	
+	<monster name="Shiny Gothitelle" file="Shiny/shiny gothitelle.xml"/>	
+	<monster name="Shiny Solosis" file="Shiny/shiny solosis.xml"/>	
+	<monster name="Shiny Duosion" file="Shiny/shiny duosion.xml"/>	
+	<monster name="Shiny Reuniclus" file="Shiny/shiny reuniclus.xml"/>	
+	<monster name="Shiny Ducklett" file="Shiny/shiny ducklett.xml"/>	
+	<monster name="Shiny Swanna" file="Shiny/shiny swanna.xml"/>	
+	<monster name="Shiny Vanillite" file="Shiny/shiny vanillite.xml"/>	
+	<monster name="Shiny Vanillish" file="Shiny/shiny vanillish.xml"/>	
+	<monster name="Shiny Vanilluxe" file="Shiny/shiny vanilluxe.xml"/>	
+	<monster name="Shiny Deerling" file="Shiny/shiny deerling.xml"/>	
+	<monster name="Shiny Sawsbuck" file="Shiny/shiny sawsbuck.xml"/>	
+	<monster name="Shiny Emolga" file="Shiny/shiny emolga.xml"/>	
+	<monster name="Shiny Karrablast" file="Shiny/shiny karrablast.xml"/>	
+	<monster name="Shiny Escavalier" file="Shiny/shiny escavalier.xml"/>	
+	<monster name="Shiny Foongus" file="Shiny/shiny foongus.xml"/>	
+	<monster name="Shiny Amoonguss" file="Shiny/shiny amoonguss.xml"/>	
+	<monster name="Shiny Frillish" file="Shiny/shiny frillish.xml"/>	
+	<monster name="Shiny Jellicent" file="Shiny/shiny jellicent.xml"/>	
+	<monster name="Shiny Alomomola" file="Shiny/shiny alomomola.xml"/>	
+	<monster name="Shiny Joltik" file="Shiny/shiny joltik.xml"/>	
+	<monster name="Shiny Galvantula" file="Shiny/shiny galvantula.xml"/>	
+	<monster name="Shiny Ferroseed" file="Shiny/shiny ferroseed.xml"/>	
+	<monster name="Shiny Ferrothorn" file="Shiny/shiny ferrothorn.xml"/>	
+	<monster name="Shiny Klink" file="Shiny/shiny klink.xml"/>	
+	<monster name="Shiny Klang" file="Shiny/shiny klang.xml"/>	
+	<monster name="Shiny Klinklang" file="Shiny/shiny klinklang.xml"/>	
+	<monster name="Shiny Tynamo" file="Shiny/shiny tynamo.xml"/>	
+	<monster name="Shiny Eelektrik" file="Shiny/shiny eelektrik.xml"/>	
+	<monster name="Shiny Eelektross" file="Shiny/shiny eelektross.xml"/>	
+	<monster name="Shiny Elgyem" file="Shiny/shiny elgyem.xml"/>	
+	<monster name="Shiny Beheeyem" file="Shiny/shiny beheeyem.xml"/>	
+	<monster name="Shiny Litwick" file="Shiny/shiny litwick.xml"/>	
+	<monster name="Shiny Lampent" file="Shiny/shiny lampent.xml"/>	
+	<monster name="Shiny Chandelure" file="Shiny/shiny chandelure.xml"/>	
+	<monster name="Shiny Axew" file="Shiny/shiny axew.xml"/>	
+	<monster name="Shiny Fraxure" file="Shiny/shiny fraxure.xml"/>	
+	<monster name="Shiny Haxorus" file="Shiny/shiny haxorus.xml"/>	
+	<monster name="Shiny Cubchoo" file="Shiny/shiny cubchoo.xml"/>	
+	<monster name="Shiny Beartic" file="Shiny/shiny beartic.xml"/>	
+	<monster name="Shiny Cryogonal" file="Shiny/shiny cryogonal.xml"/>	
+	<monster name="Shiny Shelmet" file="Shiny/shiny shelmet.xml"/>	
+	<monster name="Shiny Accelgor" file="Shiny/shiny accelgor.xml"/>	
+	<monster name="Shiny Stunfisk" file="Shiny/shiny stunfisk.xml"/>	
+	<monster name="Shiny Mienfoo" file="Shiny/shiny mienfoo.xml"/>	
+	<monster name="Shiny Mienshao" file="Shiny/shiny mienshao.xml"/>	
+	<monster name="Shiny Druddigon" file="Shiny/shiny druddigon.xml"/>	
+	<monster name="Shiny Golett" file="Shiny/shiny golett.xml"/>	
+	<monster name="Shiny Golurk" file="Shiny/shiny golurk.xml"/>	
+	<monster name="Shiny Pawniard" file="Shiny/shiny pawniard.xml"/>	
+	<monster name="Shiny Bisharp" file="Shiny/shiny bisharp.xml"/>	
+	<monster name="Shiny Bouffalant" file="Shiny/shiny bouffalant.xml"/>	
+	<monster name="Shiny Rufflet" file="Shiny/shiny rufflet.xml"/>	
+	<monster name="Shiny Braviary" file="Shiny/shiny braviary.xml"/>	
+	<monster name="Shiny Vullaby" file="Shiny/shiny vullaby.xml"/>	
+	<monster name="Shiny Mandibuzz" file="Shiny/shiny mandibuzz.xml"/>	
+	<monster name="Shiny Heatmor" file="Shiny/shiny heatmor.xml"/>	
+	<monster name="Shiny Durant" file="Shiny/shiny durant.xml"/>	
+	<monster name="Shiny Deino" file="Shiny/shiny deino.xml"/>	
+	<monster name="Shiny Zweilous" file="Shiny/shiny zweilous.xml"/>	
+	<monster name="Shiny Hydreigon" file="Shiny/shiny hydreigon.xml"/>	
+	<monster name="Shiny Larvesta" file="Shiny/shiny larvesta.xml"/>	
+	<monster name="Shiny Volcarona" file="Shiny/shiny volcarona.xml"/>	
+	<monster name="Shiny Chespin" file="Shiny/shiny chespin.xml"/>	
+	<monster name="Shiny Quilladin" file="Shiny/shiny quilladin.xml"/>	
+	<monster name="Shiny Chesnaught" file="Shiny/shiny chesnaught.xml"/>	
+	<monster name="Shiny Fennekin" file="Shiny/shiny fennekin.xml"/>	
+	<monster name="Shiny Braixen" file="Shiny/shiny braixen.xml"/>	
+	<monster name="Shiny Delphox" file="Shiny/shiny delphox.xml"/>	
+	<monster name="Shiny Froakie" file="Shiny/shiny froakie.xml"/>	
+	<monster name="Shiny Frogadier" file="Shiny/shiny frogadier.xml"/>	
+	<monster name="Shiny Greninja" file="Shiny/shiny greninja.xml"/>	
+	<monster name="Shiny Bunnelby" file="Shiny/shiny bunnelby.xml"/>	
+	<monster name="Shiny Diggersby" file="Shiny/shiny diggersby.xml"/>	
+	<monster name="Shiny Fletchling" file="Shiny/shiny fletchling.xml"/>	
+	<monster name="Shiny Fletchinder" file="Shiny/shiny fletchinder.xml"/>	
+	<monster name="Shiny Talonflame" file="Shiny/shiny talonflame.xml"/>	
+	<monster name="Shiny Scatterbug" file="Shiny/shiny scatterbug.xml"/>	
+	<monster name="Shiny Spewpa" file="Shiny/shiny spewpa.xml"/>	
+	<monster name="Shiny Vivillon" file="Shiny/shiny vivillon.xml"/>	
+	<monster name="Shiny Litleo" file="Shiny/shiny litleo.xml"/>	
+	<monster name="Shiny Pyroar" file="Shiny/shiny pyroar.xml"/>	
+	<monster name="Shiny Flabebe" file="Shiny/shiny flabebe.xml"/>	
+	<monster name="Shiny Floette" file="Shiny/shiny floette.xml"/>	
+	<monster name="Shiny Florges" file="Shiny/shiny florges.xml"/>	
+	<monster name="Shiny Skiddo" file="Shiny/shiny skiddo.xml"/>	
+	<monster name="Shiny Gogoat" file="Shiny/shiny gogoat.xml"/>	
+	<monster name="Shiny Pancham" file="Shiny/shiny pancham.xml"/>	
+	<monster name="Shiny Pangoro" file="Shiny/shiny pangoro.xml"/>	
+	<monster name="Shiny Furfrou" file="Shiny/shiny furfrou.xml"/>	
+	<monster name="Shiny Espurr" file="Shiny/shiny espurr.xml"/>	
+	<monster name="Shiny Meowstic" file="Shiny/shiny meowstic.xml"/>	
+	<monster name="Shiny Honedge" file="Shiny/shiny honedge.xml"/>	
+	<monster name="Shiny Doublade" file="Shiny/shiny doublade.xml"/>	
+	<monster name="Shiny Aegislash" file="Shiny/shiny aegislash.xml"/>	
+	<monster name="Shiny Spritzee" file="Shiny/shiny spritzee.xml"/>	
+	<monster name="Shiny Swirlix" file="Shiny/shiny swirlix.xml"/>	
+	<monster name="Shiny Slurpuff" file="Shiny/shiny slurpuff.xml"/>	
+	<monster name="Shiny Inkay" file="Shiny/shiny inkay.xml"/>	
+	<monster name="Shiny Malamar" file="Shiny/shiny malamar.xml"/>	
+	<monster name="Shiny Binacle" file="Shiny/shiny binacle.xml"/>	
+	<monster name="Shiny Barbaracle" file="Shiny/shiny barbaracle.xml"/>	
+	<monster name="Shiny Skrelp" file="Shiny/shiny skrelp.xml"/>	
+	<monster name="Shiny Dragalge" file="Shiny/shiny dragalge.xml"/>	
+	<monster name="Shiny Clauncher" file="Shiny/shiny clauncher.xml"/>	
+	<monster name="Shiny Clawitzer" file="Shiny/shiny clawitzer.xml"/>	
+	<monster name="Shiny Helioptile" file="Shiny/shiny helioptile.xml"/>	
+	<monster name="Shiny Heliolisk" file="Shiny/shiny heliolisk.xml"/>	
+	<monster name="Shiny Tyrunt" file="Shiny/shiny tyrunt.xml"/>	
+	<monster name="Shiny Tyrantrum" file="Shiny/shiny tyrantrum.xml"/>	
+	<monster name="Shiny Amaura" file="Shiny/shiny amaura.xml"/>	
+	<monster name="Shiny Aurorus" file="Shiny/shiny aurorus.xml"/>	
+	<monster name="Shiny Sylveon" file="Shiny/shiny sylveon.xml"/>	
+	<monster name="Shiny Hawlucha" file="Shiny/shiny hawlucha.xml"/>	
+	<monster name="Shiny Dedenne" file="Shiny/shiny dedenne.xml"/>	
+	<monster name="Shiny Carbink" file="Shiny/shiny carbink.xml"/>	
+	<monster name="Shiny Goomy" file="Shiny/shiny goomy.xml"/>	
+	<monster name="Shiny Sliggoo" file="Shiny/shiny sliggoo.xml"/>	
+	<monster name="Shiny Goodra" file="Shiny/shiny goodra.xml"/>	
+	<monster name="Shiny Klefki" file="Shiny/shiny klefki.xml"/>	
+	<monster name="Shiny Phantump" file="Shiny/shiny phantump.xml"/>	
+	<monster name="Shiny Trevenant" file="Shiny/shiny trevenant.xml"/>	
+	<monster name="Shiny Pumpkaboo" file="Shiny/shiny pumpkaboo.xml"/>	
+	<monster name="Shiny Gourgeist" file="Shiny/shiny gourgeist.xml"/>	
+	<monster name="Shiny Bergmite" file="Shiny/shiny bergmite.xml"/>	
+	<monster name="Shiny Avalugg" file="Shiny/shiny avalugg.xml"/>	
+	<monster name="Shiny Noibat" file="Shiny/shiny noibat.xml"/>	
+	<monster name="Shiny Noivern" file="Shiny/shiny noivern.xml"/>	
+	<monster name="Shiny Rowlet" file="Shiny/shiny rowlet.xml"/>	
+	<monster name="Shiny Dartrix" file="Shiny/shiny dartrix.xml"/>	
+	<monster name="Shiny Decidueye" file="Shiny/shiny decidueye.xml"/>	
+	<monster name="Shiny Litten" file="Shiny/shiny litten.xml"/>	
+	<monster name="Shiny Torracat" file="Shiny/shiny torracat.xml"/>	
+	<monster name="Shiny Incineroar" file="Shiny/shiny incineroar.xml"/>	
+	<monster name="Shiny Popplio" file="Shiny/shiny popplio.xml"/>	
+	<monster name="Shiny Brionne" file="Shiny/shiny brionne.xml"/>	
+	<monster name="Shiny Primarina" file="Shiny/shiny primarina.xml"/>	
+	<monster name="Shiny Pikipek" file="Shiny/shiny pikipek.xml"/>	
+	<monster name="Shiny Yungoos" file="Shiny/shiny yungoos.xml"/>	
+	<monster name="Shiny Grubbin" file="Shiny/shiny grubbin.xml"/>	
+	<monster name="Shiny Charjabug" file="Shiny/shiny charjabug.xml"/>	
+	<monster name="Shiny Vikavolt" file="Shiny/shiny vikavolt.xml"/>	
+	<monster name="Shiny Crabrawler" file="Shiny/shiny crabrawler.xml"/>	
+	<monster name="Shiny Crabominable" file="Shiny/shiny crabominable.xml"/>	
+	<monster name="Shiny Oricorio" file="Shiny/shiny oricorio.xml"/>	
+	<monster name="Shiny Cutiefly" file="Shiny/shiny cutiefly.xml"/>	
+	<monster name="Shiny Ribombee" file="Shiny/shiny ribombee.xml"/>	
+	<monster name="Shiny Rockruff" file="Shiny/shiny rockruff.xml"/>	
+	<monster name="Shiny Lycanroc" file="Shiny/shiny lycanroc.xml"/>	
+	<monster name="Shiny Wishiwashi" file="Shiny/shiny wishiwashi.xml"/>	
+	<monster name="Shiny Mareanie" file="Shiny/shiny mareanie.xml"/>	
+	<monster name="Shiny Toxapex" file="Shiny/shiny toxapex.xml"/>	
+	<monster name="Shiny Mudbray" file="Shiny/shiny mudbray.xml"/>	
+	<monster name="Shiny Mudsdale" file="Shiny/shiny mudsdale.xml"/>	
+	<monster name="Shiny Dewpider" file="Shiny/shiny dewpider.xml"/>	
+	<monster name="Shiny Araquanid" file="Shiny/shiny araquanid.xml"/>	
+	<monster name="Shiny Fomantis" file="Shiny/shiny fomantis.xml"/>	
+	<monster name="Shiny Lurantis" file="Shiny/shiny lurantis.xml"/>	
+	<monster name="Shiny Morelull" file="Shiny/shiny morelull.xml"/>	
+	<monster name="Shiny Salandit" file="Shiny/shiny salandit.xml"/>	
+	<monster name="Shiny Salazzle" file="Shiny/shiny salazzle.xml"/>	
+	<monster name="Shiny Stufful" file="Shiny/shiny stufful.xml"/>	
+	<monster name="Shiny Bewear" file="Shiny/shiny bewear.xml"/>	
+	<monster name="Shiny Bounsweet" file="Shiny/shiny bounsweet.xml"/>	
+	<monster name="Shiny Steenee" file="Shiny/shiny steenee.xml"/>	
+	<monster name="Shiny Tsareena" file="Shiny/shiny tsareena.xml"/>	
+	<monster name="Shiny Comfey" file="Shiny/shiny comfey.xml"/>	
+	<monster name="Shiny Passimian" file="Shiny/shiny passimian.xml"/>	
+	<monster name="Shiny Wimpod" file="Shiny/shiny wimpod.xml"/>	
+	<monster name="Shiny Golisopod" file="Shiny/shiny golisopod.xml"/>	
+	<monster name="Shiny Sandygast" file="Shiny/shiny sandygast.xml"/>	
+	<monster name="Shiny Palossand" file="Shiny/shiny palossand.xml"/>	
+	<monster name="Shiny Pyukumuku" file="Shiny/shiny pyukumuku.xml"/>	
+	<monster name="Shiny Minior" file="Shiny/shiny minior.xml"/>	
+	<monster name="Shiny Komala" file="Shiny/shiny komala.xml"/>	
+	<monster name="Shiny Turtonator" file="Shiny/shiny turtonator.xml"/>	
+	<monster name="Shiny Togedemaru" file="Shiny/shiny togedemaru.xml"/>	
+	<monster name="Shiny Mimikyu" file="Shiny/shiny mimikyu.xml"/>	
+	<monster name="Shiny Bruxish" file="Shiny/shiny bruxish.xml"/>	
+	<monster name="Shiny Drampa" file="Shiny/shiny drampa.xml"/>	
+	<monster name="Shiny Dhelmise" file="Shiny/shiny dhelmise.xml"/>	
+	<monster name="Shiny Jangmo-o" file="Shiny/shiny jangmo-o.xml"/>	
+	<monster name="Shiny Hakamo-o" file="Shiny/shiny hakamo-o.xml"/>	
+	<monster name="Shiny Kommo-o" file="Shiny/shiny kommo-o.xml"/>	
+	<monster name="Shiny Nihilego" file="Shiny/shiny nihilego.xml"/>	
+	<monster name="Shiny Buzzwole" file="Shiny/shiny buzzwole.xml"/>	
+	<monster name="Shiny Pheromosa" file="Shiny/shiny pheromosa.xml"/>	
+	<monster name="Shiny Xurkitree" file="Shiny/shiny xurkitree.xml"/>	
+	<monster name="Shiny Celesteela" file="Shiny/shiny celesteela.xml"/>	
+	<monster name="Shiny Kartana" file="Shiny/shiny kartana.xml"/>	
+	<monster name="Shiny Guzzlord" file="Shiny/shiny guzzlord.xml"/>	
+	<monster name="Shiny Poipole" file="Shiny/shiny poipole.xml"/>	
+	<monster name="Shiny Naganadel" file="Shiny/shiny naganadel.xml"/>	
+	<monster name="Shiny Stakataka" file="Shiny/shiny stakataka.xml"/>	
+	<monster name="Shiny Blacephalon" file="Shiny/shiny blacephalon.xml"/>	
+	<monster name="Shiny Grookey" file="Shiny/shiny grookey.xml"/>	
+	<monster name="Shiny Thwackey" file="Shiny/shiny thwackey.xml"/>	
+	<monster name="Shiny Rillaboom" file="Shiny/shiny rillaboom.xml"/>	
+	<monster name="Shiny Scorbunny" file="Shiny/shiny scorbunny.xml"/>	
+	<monster name="Shiny Raboot" file="Shiny/shiny raboot.xml"/>	
+	<monster name="Shiny Cinderace" file="Shiny/shiny cinderace.xml"/>	
+	<monster name="Shiny Sobble" file="Shiny/shiny sobble.xml"/>	
+	<monster name="Shiny Drizzile" file="Shiny/shiny drizzile.xml"/>	
+	<monster name="Shiny Inteleon" file="Shiny/shiny inteleon.xml"/>	
+	<monster name="Shiny Skwovet" file="Shiny/shiny skwovet.xml"/>	
+	<monster name="Shiny Greedent" file="Shiny/shiny greedent.xml"/>	
+	<monster name="Shiny Rookidee" file="Shiny/shiny rookidee.xml"/>	
+	<monster name="Shiny Corvisquire" file="Shiny/shiny corvisquire.xml"/>	
+	<monster name="Shiny Corviknight" file="Shiny/shiny corviknight.xml"/>	
+	<monster name="Shiny Blipbug" file="Shiny/shiny blipbug.xml"/>	
+	<monster name="Shiny Dottler" file="Shiny/shiny dottler.xml"/>	
+	<monster name="Shiny Orbeetle" file="Shiny/shiny orbeetle.xml"/>	
+	<monster name="Shiny Nickit" file="Shiny/shiny nickit.xml"/>	
+	<monster name="Shiny Thievul" file="Shiny/shiny thievul.xml"/>	
+	<monster name="Shiny Gossifleur" file="Shiny/shiny gossifleur.xml"/>	
+	<monster name="Shiny Eldegoss" file="Shiny/shiny eldegoss.xml"/>	
+	<monster name="Shiny Wooloo" file="Shiny/shiny wooloo.xml"/>	
+	<monster name="Shiny Dubwool" file="Shiny/shiny dubwool.xml"/>	
+	<monster name="Shiny Chewtle" file="Shiny/shiny chewtle.xml"/>	
+	<monster name="Shiny Drednaw" file="Shiny/shiny drednaw.xml"/>	
+	<monster name="Shiny Yamper" file="Shiny/shiny yamper.xml"/>	
+	<monster name="Shiny Boltund" file="Shiny/shiny boltund.xml"/>	
+	<monster name="Shiny Rolycoly" file="Shiny/shiny rolycoly.xml"/>	
+	<monster name="Shiny Applin" file="Shiny/shiny applin.xml"/>	
+	<monster name="Shiny Flapple" file="Shiny/shiny flapple.xml"/>	
+	<monster name="Shiny Appletun" file="Shiny/shiny appletun.xml"/>	
+	<monster name="Shiny Silicobra" file="Shiny/shiny silicobra.xml"/>	
+	<monster name="Shiny Sandaconda" file="Shiny/shiny sandaconda.xml"/>	
+	<monster name="Shiny Cramorant" file="Shiny/shiny cramorant.xml"/>	
+	<monster name="Shiny Arrokuda" file="Shiny/shiny arrokuda.xml"/>	
+	<monster name="Shiny Barraskewda" file="Shiny/shiny barraskewda.xml"/>	
+	<monster name="Shiny Toxel" file="Shiny/shiny toxel.xml"/>	
+	<monster name="Shiny Toxtricity" file="Shiny/shiny toxtricity.xml"/>	
+	<monster name="Shiny Sizzlipede" file="Shiny/shiny sizzlipede.xml"/>	
+	<monster name="Shiny Centiskorch" file="Shiny/shiny centiskorch.xml"/>	
+	<monster name="Shiny Clobbopus" file="Shiny/shiny clobbopus.xml"/>	
+	<monster name="Shiny Grapploct" file="Shiny/shiny grapploct.xml"/>	
+	<monster name="Shiny Sinistea" file="Shiny/shiny sinistea.xml"/>	
+	<monster name="Shiny Polteageist" file="Shiny/shiny polteageist.xml"/>	
+	<monster name="Shiny Hatenna" file="Shiny/shiny hatenna.xml"/>	
+	<monster name="Shiny Hattrem" file="Shiny/shiny hattrem.xml"/>	
+	<monster name="Shiny Hatterene" file="Shiny/shiny hatterene.xml"/>	
+	<monster name="Shiny Impidimp" file="Shiny/shiny impidimp.xml"/>	
+	<monster name="Shiny Morgrem" file="Shiny/shiny morgrem.xml"/>	
+	<monster name="Shiny Grimmsnarl" file="Shiny/shiny grimmsnarl.xml"/>	
+	<monster name="Shiny Obstagoon" file="Shiny/shiny obstagoon.xml"/>	
+	<monster name="Shiny Perrserker" file="Shiny/shiny perrserker.xml"/>	
+	<monster name="Shiny Cursola" file="Shiny/shiny cursola.xml"/>	
+	<monster name="Shiny Sirfetchd" file="Shiny/shiny sirfetchd.xml"/>	
+	<monster name="Shiny Runerigus" file="Shiny/shiny runerigus.xml"/>	
+	<monster name="Shiny Milcery" file="Shiny/shiny milcery.xml"/>	
+	<monster name="Shiny Alcremie" file="Shiny/shiny alcremie.xml"/>	
+	<monster name="Shiny Pincurchin" file="Shiny/shiny pincurchin.xml"/>	
+	<monster name="Shiny Snom" file="Shiny/shiny snom.xml"/>	
+	<monster name="Shiny Frosmoth" file="Shiny/shiny frosmoth.xml"/>	
+	<monster name="Shiny Stonjourner" file="Shiny/shiny stonjourner.xml"/>	
+	<monster name="Shiny Eiscue" file="Shiny/shiny eiscue.xml"/>	
+	<monster name="Shiny Indeedee" file="Shiny/shiny indeedee.xml"/>	
+	<monster name="Shiny Morpeko" file="Shiny/shiny morpeko.xml"/>	
+	<monster name="Shiny Cufant" file="Shiny/shiny cufant.xml"/>	
+	<monster name="Shiny Copperajah" file="Shiny/shiny copperajah.xml"/>	
+	<monster name="Shiny Dracozolt" file="Shiny/shiny dracozolt.xml"/>	
+	<monster name="Shiny Arctozolt" file="Shiny/shiny arctozolt.xml"/>	
+	<monster name="Shiny Dracovish" file="Shiny/shiny dracovish.xml"/>	
+	<monster name="Shiny Arctovish" file="Shiny/shiny arctovish.xml"/>	
+	<monster name="Shiny Duraludon" file="Shiny/shiny duraludon.xml"/>	
+	<monster name="Shiny Dreepy" file="Shiny/shiny dreepy.xml"/>	
+	<monster name="Shiny Drakloak" file="Shiny/shiny drakloak.xml"/>	
+	<monster name="Shiny Dragapult" file="Shiny/shiny dragapult.xml"/>	
+	<monster name="Shiny Wyrdeer" file="Shiny/shiny wyrdeer.xml"/>	
+	<monster name="Shiny Kleavor" file="Shiny/shiny kleavor.xml"/>	
+	<monster name="Shiny Ursaluna" file="Shiny/shiny ursaluna.xml"/>	
+	<monster name="Shiny Basculegion" file="Shiny/shiny basculegion.xml"/>	
+	<monster name="Shiny Sneasler" file="Shiny/shiny sneasler.xml"/>	
+	<monster name="Shiny Overqwil" file="Shiny/shiny overqwil.xml"/>	
+	<monster name="Shiny Sprigatito" file="Shiny/shiny sprigatito.xml"/>	
+	<monster name="Shiny Floragato" file="Shiny/shiny floragato.xml"/>	
+	<monster name="Shiny Meowscarada" file="Shiny/shiny meowscarada.xml"/>	
+	<monster name="Shiny Fuecoco" file="Shiny/shiny fuecoco.xml"/>	
+	<monster name="Shiny Crocalor" file="Shiny/shiny crocalor.xml"/>	
+	<monster name="Shiny Skeledirge" file="Shiny/shiny skeledirge.xml"/>	
+	<monster name="Shiny Quaxly" file="Shiny/shiny quaxly.xml"/>	
+	<monster name="Shiny Quaxwell" file="Shiny/shiny quaxwell.xml"/>	
+	<monster name="Shiny Quaquaval" file="Shiny/shiny quaquaval.xml"/>	
+	<monster name="Shiny Lechonk" file="Shiny/shiny lechonk.xml"/>	
+	<monster name="Shiny Oinkologne" file="Shiny/shiny oinkologne.xml"/>	
+	<monster name="Shiny Tarountula" file="Shiny/shiny tarountula.xml"/>	
+	<monster name="Shiny Spidops" file="Shiny/shiny spidops.xml"/>	
+	<monster name="Shiny Nymble" file="Shiny/shiny nymble.xml"/>	
+	<monster name="Shiny Lokix" file="Shiny/shiny lokix.xml"/>	
+	<monster name="Shiny Pawmi" file="Shiny/shiny pawmi.xml"/>	
+	<monster name="Shiny Pawmo" file="Shiny/shiny pawmo.xml"/>	
+	<monster name="Shiny Pawmot" file="Shiny/shiny pawmot.xml"/>	
+	<monster name="Shiny Tandemaus" file="Shiny/shiny tandemaus.xml"/>	
+	<monster name="Shiny Maushold" file="Shiny/shiny maushold.xml"/>	
+	<monster name="Shiny Fidough" file="Shiny/shiny fidough.xml"/>	
+	<monster name="Shiny Dachsbun" file="Shiny/shiny dachsbun.xml"/>	
+	<monster name="Shiny Smoliv" file="Shiny/shiny smoliv.xml"/>	
+	<monster name="Shiny Arboliva" file="Shiny/shiny arboliva.xml"/>	
+	<monster name="Shiny Nacli" file="Shiny/shiny nacli.xml"/>	
+	<monster name="Shiny Naclstack" file="Shiny/shiny naclstack.xml"/>	
+	<monster name="Shiny Garganacl" file="Shiny/shiny garganacl.xml"/>	
+	<monster name="Shiny Charcadet" file="Shiny/shiny charcadet.xml"/>	
+	<monster name="Shiny Armarouge" file="Shiny/shiny armarouge.xml"/>	
+	<monster name="Shiny Ceruledge" file="Shiny/shiny ceruledge.xml"/>	
+	<monster name="Shiny Tadbulb" file="Shiny/shiny tadbulb.xml"/>	
+	<monster name="Shiny Bellibolt" file="Shiny/shiny bellibolt.xml"/>	
+	<monster name="Shiny Wattrel" file="Shiny/shiny wattrel.xml"/>	
+	<monster name="Shiny Kilowattrel" file="Shiny/shiny kilowattrel.xml"/>	
+	<monster name="Shiny Bramblin" file="Shiny/shiny bramblin.xml"/>	
+	<monster name="Shiny Toedscool" file="Shiny/shiny toedscool.xml"/>	
+	<monster name="Shiny Capsakid" file="Shiny/shiny capsakid.xml"/>	
+	<monster name="Shiny Scovillain" file="Shiny/shiny scovillain.xml"/>	
+	<monster name="Shiny Rellor" file="Shiny/shiny rellor.xml"/>	
+	<monster name="Shiny Flittle" file="Shiny/shiny flittle.xml"/>	
+	<monster name="Shiny Tinkatink" file="Shiny/shiny tinkatink.xml"/>	
+	<monster name="Shiny Tinkatuff" file="Shiny/shiny tinkatuff.xml"/>	
+	<monster name="Shiny Tinkaton" file="Shiny/shiny tinkaton.xml"/>	
+	<monster name="Shiny Wiglett" file="Shiny/shiny wiglett.xml"/>	
+	<monster name="Shiny Wugtrio" file="Shiny/shiny wugtrio.xml"/>	
+	<monster name="Shiny Bombirdier" file="Shiny/shiny bombirdier.xml"/>	
+	<monster name="Shiny Finizen" file="Shiny/shiny finizen.xml"/>	
+	<monster name="Shiny Palafin" file="Shiny/shiny palafin.xml"/>	
+	<monster name="Shiny Varoom" file="Shiny/shiny varoom.xml"/>	
+	<monster name="Shiny Revavroom" file="Shiny/shiny revavroom.xml"/>	
+	<monster name="Shiny Cyclizar" file="Shiny/shiny cyclizar.xml"/>	
+	<monster name="Shiny Orthworm" file="Shiny/shiny orthworm.xml"/>	
+	<monster name="Shiny Glimmet" file="Shiny/shiny glimmet.xml"/>	
+	<monster name="Shiny Glimmora" file="Shiny/shiny glimmora.xml"/>	
+	<monster name="Shiny Greavard" file="Shiny/shiny greavard.xml"/>	
+	<monster name="Shiny Houndstone" file="Shiny/shiny houndstone.xml"/>	
+	<monster name="Shiny Cetoddle" file="Shiny/shiny cetoddle.xml"/>	
+	<monster name="Shiny Cetitan" file="Shiny/shiny cetitan.xml"/>	
+	<monster name="Shiny Veluza" file="Shiny/shiny veluza.xml"/>	
+	<monster name="Shiny Dondozo" file="Shiny/shiny dondozo.xml"/>	
+	<monster name="Shiny Tatsugiri" file="Shiny/shiny tatsugiri.xml"/>	
+	<monster name="Shiny Annihilape" file="Shiny/shiny annihilape.xml"/>	
+	<monster name="Shiny Clodsire" file="Shiny/shiny clodsire.xml"/>	
+	<monster name="Shiny Farigiraf" file="Shiny/shiny farigiraf.xml"/>	
+	<monster name="Shiny Dudunsparce" file="Shiny/shiny dudunsparce.xml"/>	
+	<monster name="Shiny Kingambit" file="Shiny/shiny kingambit.xml"/>	
+	<monster name="Shiny Great Tusk" file="Shiny/shiny great tusk.xml"/>	
+	<monster name="Shiny Scream Tail" file="Shiny/shiny scream tail.xml"/>	
+	<monster name="Shiny Flutter Mane" file="Shiny/shiny flutter mane.xml"/>	
+	<monster name="Shiny Slither Wing" file="Shiny/shiny slither wing.xml"/>	
+	<monster name="Shiny Sandy Shocks" file="Shiny/shiny sandy shocks.xml"/>	
+	<monster name="Shiny Iron Bundle" file="Shiny/shiny iron bundle.xml"/>	
+	<monster name="Shiny Iron Hands" file="Shiny/shiny iron hands.xml"/>	
+	<monster name="Shiny Iron Moth" file="Shiny/shiny iron moth.xml"/>	
+	<monster name="Shiny Iron Thorns" file="Shiny/shiny iron thorns.xml"/>	
+	<monster name="Shiny Frigibax" file="Shiny/shiny frigibax.xml"/>	
+	<monster name="Shiny Arctibax" file="Shiny/shiny arctibax.xml"/>	
+	<monster name="Shiny Baxcalibur" file="Shiny/shiny baxcalibur.xml"/>	
+	<monster name="Shiny Gholdengo" file="Shiny/shiny gholdengo.xml"/>	
+	<monster name="Shiny Roaring Moon" file="Shiny/shiny roaring moon.xml"/>	
+	<monster name="Shiny Iron Valiant" file="Shiny/shiny iron valiant.xml"/>	
+	<monster name="Shiny Walking Wake" file="Shiny/shiny walking wake.xml"/>	
+	<monster name="Shiny Iron Leaves" file="Shiny/shiny iron leaves.xml"/>	
+	<monster name="Shiny Dipplin" file="Shiny/shiny dipplin.xml"/>	
+	<monster name="Shiny Poltchageist" file="Shiny/shiny poltchageist.xml"/>	
+	<monster name="Shiny Sinistcha" file="Shiny/shiny sinistcha.xml"/>	
+	<monster name="Shiny Archaludon" file="Shiny/shiny archaludon.xml"/>	
+	<monster name="Shiny Hydrapple" file="Shiny/shiny hydrapple.xml"/>	
 	<monster name="Shiny Dusclops" file="Shiny/shiny dusclops.xml"/>	
 	<monster name="Shiny Spheal" file="Shiny/shiny spheal.xml"/>	
 	<monster name="Shiny Absol" file="Shiny/shiny absol.xml"/>	

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Celesteela" nickname="Celesteela" nameDescription="a Shiny Celesteela" race="blood" experience="15" speed="261" manacost="0" minLevel="70" maxLevel="80" sex="2">
+	<health now="97" max="97"/>
+	<look type="5011" corpse="33733"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="1639" skill="24" attack="101"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="103"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="CELESTEELA!"/>
+	</voices>
+	
+<loot><item id="12138" countmax="1" chance="20000"/><item id="12140" countmax="1" chance="33333"/><item id="13308" countmax="1" chance="19230"/><item id="14493" countmax="1" chance="14285"/><item id="28877" countmax="1" chance="6250"/><item id="28889" countmax="1" chance="50000"/><item id="28890" countmax="1" chance="5000"/><item id="12233" countmax="1" chance="25"/><item id="17814" countmax="1" chance="25"/><item id="34628" countmax="1" chance="100"/></loot></monster>

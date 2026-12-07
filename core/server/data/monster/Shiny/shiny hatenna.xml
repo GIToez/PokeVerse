@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Shiny Hatenna" nickname="Hatenna" nameDescription="a Shiny Hatenna" race="blood" experience="5" speed="239" manacost="0" minLevel="20" maxLevel="30" sex="0">
+	<health now="42" max="42"/>
+	<look type="5062" corpse="33835"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag shiny="1"/>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="2564" skill="24" attack="30"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="45"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="HATENNA!"/>
+	</voices>
+	
+<loot><item id="12135" countmax="1" chance="20000"/><item id="12136" countmax="1" chance="8000"/><item id="12233" countmax="1" chance="2"/><item id="14464" countmax="5" chance="7500"/><item id="34685" countmax="1" chance="100"/></loot></monster>

@@ -15,7 +15,8 @@ local FORBIDDEN_POKEMON = {"Unown", "Aerodactyl", "Articuno", "Zapdos", "Moltres
     "Shiny Articuno", "Shiny Zapdos", "Shiny Moltres", "Shiny Mewtwo", "Shiny Mew",
     "Shiny Raikou", "Shiny Entei", "Shiny Suicune", "Shiny Lugia", "Shiny Ho-Oh", "Shiny Celebi",
     "Regice", "Registeel", "Regirock", "Latias", "Latios", "Groudon", "Kyogre", "Rayquaza", "Jirachi", "Deoxys",
-    "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus"}
+    "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus",
+        "Victini", "Cobalion", "Terrakion", "Virizion", "Tornadus", "Thundurus", "Reshiram", "Zekrom", "Landorus", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Type Null", "Silvally", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Necrozma", "Magearna", "Marshadow", "Zeraora", "Meltan", "Melmetal", "Zacian", "Zamazenta", "Eternatus", "Kubfu", "Urshifu", "Regieleki", "Regidrago", "Glastrier", "Spectrier", "Calyrex", "Enamorus", "Chi-Yu", "Koraidon", "Munkidori", "Fezandipiti", "Ogerpon", "Terapagos", "Pecharunt"}
 
 -- TODO: Check run - yes they are free at the world
 

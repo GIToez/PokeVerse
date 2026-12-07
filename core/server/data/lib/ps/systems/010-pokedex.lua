@@ -791,7 +791,7 @@ function onCreatureUsePokedex(cid, item, fromPosition, itemEx, toPosition)
   local picked = itemEx and isCreature(itemEx.uid) and itemEx.uid ~= cid and itemEx.uid or nil
   local playerPosition = getCreaturePosition(cid)
   if (not picked and getSamePosition(playerPosition, toPosition)) then
-    doPlayerSendTextMessage(cid, MESSAGE_EVENT_ORANGE, string.format(__L(cid, "Pokedex status: [%s/%s]."), getPlayerTotalDexedPokemons(cid), POKEMON_NUMBER))
+    doPlayerSendTextMessage(cid, MESSAGE_EVENT_ORANGE, string.format(__L(cid, "Pokedex status: [%s/%s]."), getPlayerTotalDexedPokemons(cid), POKEMON_SPECIES))
     doPlayerSendTextMessage(cid, MESSAGE_EVENT_ORANGE, string.format(__L(cid, "You've already caught %s Pokemon species, totaling %s caughts."), getPlayerIndividualCaughts(cid), getPlayerCaughts(cid)))
     doPlayerSendPokedexOpen(cid)
 

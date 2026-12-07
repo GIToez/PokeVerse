@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Clobbopus" nameDescription="a Clobbopus" race="blood" experience="5" speed="232" manacost="0" minLevel="20" maxLevel="30">
+	<health now="50" max="50"/>
+	<look type="4598" corpse="32907"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="3125" skill="24" attack="68"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="60"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="CLOBBOPUS!"/>
+	</voices>
+	
+<loot><item id="12133" countmax="1" chance="4000"/><item id="12151" countmax="1" chance="4000"/><item id="12243" countmax="1" chance="2"/><item id="34681" countmax="1" chance="100"/></loot></monster>

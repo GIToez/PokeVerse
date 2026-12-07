@@ -1421,6 +1421,1332 @@ POKEMONS["Shiny Froslass"].fastcallPortrait = 29204
 POKEMONS["Shiny Rotom"].portrait = 30537
 POKEMONS["Shiny Rotom"].fastcallPortrait = 29205
 
+POKEMONS["Shiny Snivy"].portrait = 31767
+POKEMONS["Shiny Snivy"].fastcallPortrait = 30554
+
+POKEMONS["Shiny Servine"].portrait = 31768
+POKEMONS["Shiny Servine"].fastcallPortrait = 30555
+
+POKEMONS["Shiny Serperior"].portrait = 31769
+POKEMONS["Shiny Serperior"].fastcallPortrait = 30556
+
+POKEMONS["Shiny Tepig"].portrait = 31770
+POKEMONS["Shiny Tepig"].fastcallPortrait = 30557
+
+POKEMONS["Shiny Pignite"].portrait = 31771
+POKEMONS["Shiny Pignite"].fastcallPortrait = 30558
+
+POKEMONS["Shiny Emboar"].portrait = 31772
+POKEMONS["Shiny Emboar"].fastcallPortrait = 30559
+
+POKEMONS["Shiny Oshawott"].portrait = 31773
+POKEMONS["Shiny Oshawott"].fastcallPortrait = 30560
+
+POKEMONS["Shiny Dewott"].portrait = 31774
+POKEMONS["Shiny Dewott"].fastcallPortrait = 30561
+
+POKEMONS["Shiny Samurott"].portrait = 31775
+POKEMONS["Shiny Samurott"].fastcallPortrait = 30562
+
+POKEMONS["Shiny Patrat"].portrait = 31776
+POKEMONS["Shiny Patrat"].fastcallPortrait = 30563
+
+POKEMONS["Shiny Watchog"].portrait = 31777
+POKEMONS["Shiny Watchog"].fastcallPortrait = 30564
+
+POKEMONS["Shiny Lillipup"].portrait = 31778
+POKEMONS["Shiny Lillipup"].fastcallPortrait = 30565
+
+POKEMONS["Shiny Herdier"].portrait = 31779
+POKEMONS["Shiny Herdier"].fastcallPortrait = 30566
+
+POKEMONS["Shiny Stoutland"].portrait = 31780
+POKEMONS["Shiny Stoutland"].fastcallPortrait = 30567
+
+POKEMONS["Shiny Purrloin"].portrait = 31781
+POKEMONS["Shiny Purrloin"].fastcallPortrait = 30568
+
+POKEMONS["Shiny Liepard"].portrait = 31782
+POKEMONS["Shiny Liepard"].fastcallPortrait = 30569
+
+POKEMONS["Shiny Pansage"].portrait = 31783
+POKEMONS["Shiny Pansage"].fastcallPortrait = 30570
+
+POKEMONS["Shiny Simisage"].portrait = 31784
+POKEMONS["Shiny Simisage"].fastcallPortrait = 30571
+
+POKEMONS["Shiny Pansear"].portrait = 31785
+POKEMONS["Shiny Pansear"].fastcallPortrait = 30572
+
+POKEMONS["Shiny Simisear"].portrait = 31786
+POKEMONS["Shiny Simisear"].fastcallPortrait = 30573
+
+POKEMONS["Shiny Panpour"].portrait = 31787
+POKEMONS["Shiny Panpour"].fastcallPortrait = 30574
+
+POKEMONS["Shiny Simipour"].portrait = 31788
+POKEMONS["Shiny Simipour"].fastcallPortrait = 30575
+
+POKEMONS["Shiny Munna"].portrait = 31789
+POKEMONS["Shiny Munna"].fastcallPortrait = 30576
+
+POKEMONS["Shiny Musharna"].portrait = 31790
+POKEMONS["Shiny Musharna"].fastcallPortrait = 30577
+
+POKEMONS["Shiny Pidove"].portrait = 31791
+POKEMONS["Shiny Pidove"].fastcallPortrait = 30578
+
+POKEMONS["Shiny Unfezant"].portrait = 31792
+POKEMONS["Shiny Unfezant"].fastcallPortrait = 30579
+
+POKEMONS["Shiny Blitzle"].portrait = 31793
+POKEMONS["Shiny Blitzle"].fastcallPortrait = 30580
+
+POKEMONS["Shiny Zebstrika"].portrait = 31794
+POKEMONS["Shiny Zebstrika"].fastcallPortrait = 30581
+
+POKEMONS["Shiny Roggenrola"].portrait = 31795
+POKEMONS["Shiny Roggenrola"].fastcallPortrait = 30582
+
+POKEMONS["Shiny Boldore"].portrait = 31796
+POKEMONS["Shiny Boldore"].fastcallPortrait = 30583
+
+POKEMONS["Shiny Gigalith"].portrait = 31797
+POKEMONS["Shiny Gigalith"].fastcallPortrait = 30584
+
+POKEMONS["Shiny Woobat"].portrait = 31798
+POKEMONS["Shiny Woobat"].fastcallPortrait = 30585
+
+POKEMONS["Shiny Swoobat"].portrait = 31799
+POKEMONS["Shiny Swoobat"].fastcallPortrait = 30586
+
+POKEMONS["Shiny Drilbur"].portrait = 31800
+POKEMONS["Shiny Drilbur"].fastcallPortrait = 30587
+
+POKEMONS["Shiny Excadrill"].portrait = 31801
+POKEMONS["Shiny Excadrill"].fastcallPortrait = 30588
+
+POKEMONS["Shiny Audino"].portrait = 31802
+POKEMONS["Shiny Audino"].fastcallPortrait = 30589
+
+POKEMONS["Shiny Timburr"].portrait = 31803
+POKEMONS["Shiny Timburr"].fastcallPortrait = 30590
+
+POKEMONS["Shiny Gurdurr"].portrait = 31804
+POKEMONS["Shiny Gurdurr"].fastcallPortrait = 30591
+
+POKEMONS["Shiny Conkeldurr"].portrait = 31805
+POKEMONS["Shiny Conkeldurr"].fastcallPortrait = 30592
+
+POKEMONS["Shiny Tympole"].portrait = 31806
+POKEMONS["Shiny Tympole"].fastcallPortrait = 30593
+
+POKEMONS["Shiny Palpitoad"].portrait = 31807
+POKEMONS["Shiny Palpitoad"].fastcallPortrait = 30594
+
+POKEMONS["Shiny Seismitoad"].portrait = 31808
+POKEMONS["Shiny Seismitoad"].fastcallPortrait = 30595
+
+POKEMONS["Shiny Throh"].portrait = 31809
+POKEMONS["Shiny Throh"].fastcallPortrait = 30596
+
+POKEMONS["Shiny Sawk"].portrait = 31810
+POKEMONS["Shiny Sawk"].fastcallPortrait = 30597
+
+POKEMONS["Shiny Sewaddle"].portrait = 31811
+POKEMONS["Shiny Sewaddle"].fastcallPortrait = 30598
+
+POKEMONS["Shiny Swadloon"].portrait = 31812
+POKEMONS["Shiny Swadloon"].fastcallPortrait = 30599
+
+POKEMONS["Shiny Leavanny"].portrait = 31813
+POKEMONS["Shiny Leavanny"].fastcallPortrait = 30600
+
+POKEMONS["Shiny Venipede"].portrait = 31814
+POKEMONS["Shiny Venipede"].fastcallPortrait = 30601
+
+POKEMONS["Shiny Whirlipede"].portrait = 31815
+POKEMONS["Shiny Whirlipede"].fastcallPortrait = 30602
+
+POKEMONS["Shiny Scolipede"].portrait = 31816
+POKEMONS["Shiny Scolipede"].fastcallPortrait = 30603
+
+POKEMONS["Shiny Cottonee"].portrait = 31817
+POKEMONS["Shiny Cottonee"].fastcallPortrait = 30604
+
+POKEMONS["Shiny Whimsicott"].portrait = 31818
+POKEMONS["Shiny Whimsicott"].fastcallPortrait = 30605
+
+POKEMONS["Shiny Petilil"].portrait = 31819
+POKEMONS["Shiny Petilil"].fastcallPortrait = 30606
+
+POKEMONS["Shiny Lilligant"].portrait = 31820
+POKEMONS["Shiny Lilligant"].fastcallPortrait = 30607
+
+POKEMONS["Shiny Basculin"].portrait = 31821
+POKEMONS["Shiny Basculin"].fastcallPortrait = 30608
+
+POKEMONS["Shiny Sandile"].portrait = 31822
+POKEMONS["Shiny Sandile"].fastcallPortrait = 30609
+
+POKEMONS["Shiny Krokorok"].portrait = 31823
+POKEMONS["Shiny Krokorok"].fastcallPortrait = 30610
+
+POKEMONS["Shiny Krookodile"].portrait = 31824
+POKEMONS["Shiny Krookodile"].fastcallPortrait = 30611
+
+POKEMONS["Shiny Darumaka"].portrait = 31825
+POKEMONS["Shiny Darumaka"].fastcallPortrait = 30612
+
+POKEMONS["Shiny Darmanitan"].portrait = 31826
+POKEMONS["Shiny Darmanitan"].fastcallPortrait = 30613
+
+POKEMONS["Shiny Maractus"].portrait = 31827
+POKEMONS["Shiny Maractus"].fastcallPortrait = 30614
+
+POKEMONS["Shiny Dwebble"].portrait = 31828
+POKEMONS["Shiny Dwebble"].fastcallPortrait = 30615
+
+POKEMONS["Shiny Crustle"].portrait = 31829
+POKEMONS["Shiny Crustle"].fastcallPortrait = 30616
+
+POKEMONS["Shiny Scraggy"].portrait = 31830
+POKEMONS["Shiny Scraggy"].fastcallPortrait = 30617
+
+POKEMONS["Shiny Scrafty"].portrait = 31831
+POKEMONS["Shiny Scrafty"].fastcallPortrait = 30618
+
+POKEMONS["Shiny Sigilyph"].portrait = 31832
+POKEMONS["Shiny Sigilyph"].fastcallPortrait = 30619
+
+POKEMONS["Shiny Yamask"].portrait = 31833
+POKEMONS["Shiny Yamask"].fastcallPortrait = 30620
+
+POKEMONS["Shiny Cofagrigus"].portrait = 31834
+POKEMONS["Shiny Cofagrigus"].fastcallPortrait = 30621
+
+POKEMONS["Shiny Tirtouga"].portrait = 31835
+POKEMONS["Shiny Tirtouga"].fastcallPortrait = 30622
+
+POKEMONS["Shiny Carracosta"].portrait = 31836
+POKEMONS["Shiny Carracosta"].fastcallPortrait = 30623
+
+POKEMONS["Shiny Archen"].portrait = 31837
+POKEMONS["Shiny Archen"].fastcallPortrait = 30624
+
+POKEMONS["Shiny Archeops"].portrait = 31838
+POKEMONS["Shiny Archeops"].fastcallPortrait = 30625
+
+POKEMONS["Shiny Trubbish"].portrait = 31839
+POKEMONS["Shiny Trubbish"].fastcallPortrait = 30626
+
+POKEMONS["Shiny Garbodor"].portrait = 31840
+POKEMONS["Shiny Garbodor"].fastcallPortrait = 30627
+
+POKEMONS["Shiny Zorua"].portrait = 31841
+POKEMONS["Shiny Zorua"].fastcallPortrait = 30628
+
+POKEMONS["Shiny Zoroark"].portrait = 31842
+POKEMONS["Shiny Zoroark"].fastcallPortrait = 30629
+
+POKEMONS["Shiny Minccino"].portrait = 31843
+POKEMONS["Shiny Minccino"].fastcallPortrait = 30630
+
+POKEMONS["Shiny Cinccino"].portrait = 31844
+POKEMONS["Shiny Cinccino"].fastcallPortrait = 30631
+
+POKEMONS["Shiny Gothita"].portrait = 31845
+POKEMONS["Shiny Gothita"].fastcallPortrait = 30632
+
+POKEMONS["Shiny Gothorita"].portrait = 31846
+POKEMONS["Shiny Gothorita"].fastcallPortrait = 30633
+
+POKEMONS["Shiny Gothitelle"].portrait = 31847
+POKEMONS["Shiny Gothitelle"].fastcallPortrait = 30634
+
+POKEMONS["Shiny Solosis"].portrait = 31848
+POKEMONS["Shiny Solosis"].fastcallPortrait = 30635
+
+POKEMONS["Shiny Duosion"].portrait = 31849
+POKEMONS["Shiny Duosion"].fastcallPortrait = 30636
+
+POKEMONS["Shiny Reuniclus"].portrait = 31850
+POKEMONS["Shiny Reuniclus"].fastcallPortrait = 30637
+
+POKEMONS["Shiny Ducklett"].portrait = 31851
+POKEMONS["Shiny Ducklett"].fastcallPortrait = 30638
+
+POKEMONS["Shiny Swanna"].portrait = 31852
+POKEMONS["Shiny Swanna"].fastcallPortrait = 30639
+
+POKEMONS["Shiny Vanillite"].portrait = 31853
+POKEMONS["Shiny Vanillite"].fastcallPortrait = 30640
+
+POKEMONS["Shiny Vanillish"].portrait = 31854
+POKEMONS["Shiny Vanillish"].fastcallPortrait = 30641
+
+POKEMONS["Shiny Vanilluxe"].portrait = 31855
+POKEMONS["Shiny Vanilluxe"].fastcallPortrait = 30642
+
+POKEMONS["Shiny Deerling"].portrait = 31856
+POKEMONS["Shiny Deerling"].fastcallPortrait = 30643
+
+POKEMONS["Shiny Sawsbuck"].portrait = 31857
+POKEMONS["Shiny Sawsbuck"].fastcallPortrait = 30644
+
+POKEMONS["Shiny Emolga"].portrait = 31858
+POKEMONS["Shiny Emolga"].fastcallPortrait = 30645
+
+POKEMONS["Shiny Karrablast"].portrait = 31859
+POKEMONS["Shiny Karrablast"].fastcallPortrait = 30646
+
+POKEMONS["Shiny Escavalier"].portrait = 31860
+POKEMONS["Shiny Escavalier"].fastcallPortrait = 30647
+
+POKEMONS["Shiny Foongus"].portrait = 31861
+POKEMONS["Shiny Foongus"].fastcallPortrait = 30648
+
+POKEMONS["Shiny Amoonguss"].portrait = 31862
+POKEMONS["Shiny Amoonguss"].fastcallPortrait = 30649
+
+POKEMONS["Shiny Frillish"].portrait = 31863
+POKEMONS["Shiny Frillish"].fastcallPortrait = 30650
+
+POKEMONS["Shiny Jellicent"].portrait = 31864
+POKEMONS["Shiny Jellicent"].fastcallPortrait = 30651
+
+POKEMONS["Shiny Alomomola"].portrait = 31865
+POKEMONS["Shiny Alomomola"].fastcallPortrait = 30652
+
+POKEMONS["Shiny Joltik"].portrait = 31866
+POKEMONS["Shiny Joltik"].fastcallPortrait = 30653
+
+POKEMONS["Shiny Galvantula"].portrait = 31867
+POKEMONS["Shiny Galvantula"].fastcallPortrait = 30654
+
+POKEMONS["Shiny Ferroseed"].portrait = 31868
+POKEMONS["Shiny Ferroseed"].fastcallPortrait = 30655
+
+POKEMONS["Shiny Ferrothorn"].portrait = 31869
+POKEMONS["Shiny Ferrothorn"].fastcallPortrait = 30656
+
+POKEMONS["Shiny Klink"].portrait = 31870
+POKEMONS["Shiny Klink"].fastcallPortrait = 30657
+
+POKEMONS["Shiny Klang"].portrait = 31871
+POKEMONS["Shiny Klang"].fastcallPortrait = 30658
+
+POKEMONS["Shiny Klinklang"].portrait = 31872
+POKEMONS["Shiny Klinklang"].fastcallPortrait = 30659
+
+POKEMONS["Shiny Tynamo"].portrait = 31873
+POKEMONS["Shiny Tynamo"].fastcallPortrait = 30660
+
+POKEMONS["Shiny Eelektrik"].portrait = 31874
+POKEMONS["Shiny Eelektrik"].fastcallPortrait = 30661
+
+POKEMONS["Shiny Eelektross"].portrait = 31875
+POKEMONS["Shiny Eelektross"].fastcallPortrait = 30662
+
+POKEMONS["Shiny Elgyem"].portrait = 31876
+POKEMONS["Shiny Elgyem"].fastcallPortrait = 30663
+
+POKEMONS["Shiny Beheeyem"].portrait = 31877
+POKEMONS["Shiny Beheeyem"].fastcallPortrait = 30664
+
+POKEMONS["Shiny Litwick"].portrait = 31878
+POKEMONS["Shiny Litwick"].fastcallPortrait = 30665
+
+POKEMONS["Shiny Lampent"].portrait = 31879
+POKEMONS["Shiny Lampent"].fastcallPortrait = 30666
+
+POKEMONS["Shiny Chandelure"].portrait = 31880
+POKEMONS["Shiny Chandelure"].fastcallPortrait = 30667
+
+POKEMONS["Shiny Axew"].portrait = 31881
+POKEMONS["Shiny Axew"].fastcallPortrait = 30668
+
+POKEMONS["Shiny Fraxure"].portrait = 31882
+POKEMONS["Shiny Fraxure"].fastcallPortrait = 30669
+
+POKEMONS["Shiny Haxorus"].portrait = 31883
+POKEMONS["Shiny Haxorus"].fastcallPortrait = 30670
+
+POKEMONS["Shiny Cubchoo"].portrait = 31884
+POKEMONS["Shiny Cubchoo"].fastcallPortrait = 30671
+
+POKEMONS["Shiny Beartic"].portrait = 31885
+POKEMONS["Shiny Beartic"].fastcallPortrait = 30672
+
+POKEMONS["Shiny Cryogonal"].portrait = 31886
+POKEMONS["Shiny Cryogonal"].fastcallPortrait = 30673
+
+POKEMONS["Shiny Shelmet"].portrait = 31887
+POKEMONS["Shiny Shelmet"].fastcallPortrait = 30674
+
+POKEMONS["Shiny Accelgor"].portrait = 31888
+POKEMONS["Shiny Accelgor"].fastcallPortrait = 30675
+
+POKEMONS["Shiny Stunfisk"].portrait = 31889
+POKEMONS["Shiny Stunfisk"].fastcallPortrait = 30676
+
+POKEMONS["Shiny Mienfoo"].portrait = 31890
+POKEMONS["Shiny Mienfoo"].fastcallPortrait = 30677
+
+POKEMONS["Shiny Mienshao"].portrait = 31891
+POKEMONS["Shiny Mienshao"].fastcallPortrait = 30678
+
+POKEMONS["Shiny Druddigon"].portrait = 31892
+POKEMONS["Shiny Druddigon"].fastcallPortrait = 30679
+
+POKEMONS["Shiny Golett"].portrait = 31893
+POKEMONS["Shiny Golett"].fastcallPortrait = 30680
+
+POKEMONS["Shiny Golurk"].portrait = 31894
+POKEMONS["Shiny Golurk"].fastcallPortrait = 30681
+
+POKEMONS["Shiny Pawniard"].portrait = 31895
+POKEMONS["Shiny Pawniard"].fastcallPortrait = 30682
+
+POKEMONS["Shiny Bisharp"].portrait = 31896
+POKEMONS["Shiny Bisharp"].fastcallPortrait = 30683
+
+POKEMONS["Shiny Bouffalant"].portrait = 31897
+POKEMONS["Shiny Bouffalant"].fastcallPortrait = 30684
+
+POKEMONS["Shiny Rufflet"].portrait = 31898
+POKEMONS["Shiny Rufflet"].fastcallPortrait = 30685
+
+POKEMONS["Shiny Braviary"].portrait = 31899
+POKEMONS["Shiny Braviary"].fastcallPortrait = 30686
+
+POKEMONS["Shiny Vullaby"].portrait = 31900
+POKEMONS["Shiny Vullaby"].fastcallPortrait = 30687
+
+POKEMONS["Shiny Mandibuzz"].portrait = 31901
+POKEMONS["Shiny Mandibuzz"].fastcallPortrait = 30688
+
+POKEMONS["Shiny Heatmor"].portrait = 31902
+POKEMONS["Shiny Heatmor"].fastcallPortrait = 30689
+
+POKEMONS["Shiny Durant"].portrait = 31903
+POKEMONS["Shiny Durant"].fastcallPortrait = 30690
+
+POKEMONS["Shiny Deino"].portrait = 31904
+POKEMONS["Shiny Deino"].fastcallPortrait = 30691
+
+POKEMONS["Shiny Zweilous"].portrait = 31905
+POKEMONS["Shiny Zweilous"].fastcallPortrait = 30692
+
+POKEMONS["Shiny Hydreigon"].portrait = 31906
+POKEMONS["Shiny Hydreigon"].fastcallPortrait = 30693
+
+POKEMONS["Shiny Larvesta"].portrait = 31907
+POKEMONS["Shiny Larvesta"].fastcallPortrait = 30694
+
+POKEMONS["Shiny Volcarona"].portrait = 31908
+POKEMONS["Shiny Volcarona"].fastcallPortrait = 30695
+
+POKEMONS["Shiny Chespin"].portrait = 31909
+POKEMONS["Shiny Chespin"].fastcallPortrait = 30696
+
+POKEMONS["Shiny Quilladin"].portrait = 31910
+POKEMONS["Shiny Quilladin"].fastcallPortrait = 30697
+
+POKEMONS["Shiny Chesnaught"].portrait = 31911
+POKEMONS["Shiny Chesnaught"].fastcallPortrait = 30698
+
+POKEMONS["Shiny Fennekin"].portrait = 31912
+POKEMONS["Shiny Fennekin"].fastcallPortrait = 30699
+
+POKEMONS["Shiny Braixen"].portrait = 31913
+POKEMONS["Shiny Braixen"].fastcallPortrait = 30700
+
+POKEMONS["Shiny Delphox"].portrait = 31914
+POKEMONS["Shiny Delphox"].fastcallPortrait = 30701
+
+POKEMONS["Shiny Froakie"].portrait = 31915
+POKEMONS["Shiny Froakie"].fastcallPortrait = 30702
+
+POKEMONS["Shiny Frogadier"].portrait = 31916
+POKEMONS["Shiny Frogadier"].fastcallPortrait = 30703
+
+POKEMONS["Shiny Greninja"].portrait = 31917
+POKEMONS["Shiny Greninja"].fastcallPortrait = 30704
+
+POKEMONS["Shiny Bunnelby"].portrait = 31918
+POKEMONS["Shiny Bunnelby"].fastcallPortrait = 30705
+
+POKEMONS["Shiny Diggersby"].portrait = 31919
+POKEMONS["Shiny Diggersby"].fastcallPortrait = 30706
+
+POKEMONS["Shiny Fletchling"].portrait = 31920
+POKEMONS["Shiny Fletchling"].fastcallPortrait = 30707
+
+POKEMONS["Shiny Fletchinder"].portrait = 31921
+POKEMONS["Shiny Fletchinder"].fastcallPortrait = 30708
+
+POKEMONS["Shiny Talonflame"].portrait = 31922
+POKEMONS["Shiny Talonflame"].fastcallPortrait = 30709
+
+POKEMONS["Shiny Scatterbug"].portrait = 31923
+POKEMONS["Shiny Scatterbug"].fastcallPortrait = 30710
+
+POKEMONS["Shiny Spewpa"].portrait = 31924
+POKEMONS["Shiny Spewpa"].fastcallPortrait = 30711
+
+POKEMONS["Shiny Vivillon"].portrait = 31925
+POKEMONS["Shiny Vivillon"].fastcallPortrait = 30712
+
+POKEMONS["Shiny Litleo"].portrait = 31926
+POKEMONS["Shiny Litleo"].fastcallPortrait = 30713
+
+POKEMONS["Shiny Pyroar"].portrait = 31927
+POKEMONS["Shiny Pyroar"].fastcallPortrait = 30714
+
+POKEMONS["Shiny Flabebe"].portrait = 31928
+POKEMONS["Shiny Flabebe"].fastcallPortrait = 30715
+
+POKEMONS["Shiny Floette"].portrait = 31929
+POKEMONS["Shiny Floette"].fastcallPortrait = 30716
+
+POKEMONS["Shiny Florges"].portrait = 31930
+POKEMONS["Shiny Florges"].fastcallPortrait = 30717
+
+POKEMONS["Shiny Skiddo"].portrait = 31931
+POKEMONS["Shiny Skiddo"].fastcallPortrait = 30718
+
+POKEMONS["Shiny Gogoat"].portrait = 31932
+POKEMONS["Shiny Gogoat"].fastcallPortrait = 30719
+
+POKEMONS["Shiny Pancham"].portrait = 31933
+POKEMONS["Shiny Pancham"].fastcallPortrait = 30720
+
+POKEMONS["Shiny Pangoro"].portrait = 31934
+POKEMONS["Shiny Pangoro"].fastcallPortrait = 30721
+
+POKEMONS["Shiny Furfrou"].portrait = 31935
+POKEMONS["Shiny Furfrou"].fastcallPortrait = 30722
+
+POKEMONS["Shiny Espurr"].portrait = 31936
+POKEMONS["Shiny Espurr"].fastcallPortrait = 30723
+
+POKEMONS["Shiny Meowstic"].portrait = 31937
+POKEMONS["Shiny Meowstic"].fastcallPortrait = 30724
+
+POKEMONS["Shiny Honedge"].portrait = 31938
+POKEMONS["Shiny Honedge"].fastcallPortrait = 30725
+
+POKEMONS["Shiny Doublade"].portrait = 31939
+POKEMONS["Shiny Doublade"].fastcallPortrait = 30726
+
+POKEMONS["Shiny Aegislash"].portrait = 31940
+POKEMONS["Shiny Aegislash"].fastcallPortrait = 30727
+
+POKEMONS["Shiny Spritzee"].portrait = 31941
+POKEMONS["Shiny Spritzee"].fastcallPortrait = 30728
+
+POKEMONS["Shiny Swirlix"].portrait = 31942
+POKEMONS["Shiny Swirlix"].fastcallPortrait = 30729
+
+POKEMONS["Shiny Slurpuff"].portrait = 31943
+POKEMONS["Shiny Slurpuff"].fastcallPortrait = 30730
+
+POKEMONS["Shiny Inkay"].portrait = 31944
+POKEMONS["Shiny Inkay"].fastcallPortrait = 30731
+
+POKEMONS["Shiny Malamar"].portrait = 31945
+POKEMONS["Shiny Malamar"].fastcallPortrait = 30732
+
+POKEMONS["Shiny Binacle"].portrait = 31946
+POKEMONS["Shiny Binacle"].fastcallPortrait = 30733
+
+POKEMONS["Shiny Barbaracle"].portrait = 31947
+POKEMONS["Shiny Barbaracle"].fastcallPortrait = 30734
+
+POKEMONS["Shiny Skrelp"].portrait = 31948
+POKEMONS["Shiny Skrelp"].fastcallPortrait = 30735
+
+POKEMONS["Shiny Dragalge"].portrait = 31949
+POKEMONS["Shiny Dragalge"].fastcallPortrait = 30736
+
+POKEMONS["Shiny Clauncher"].portrait = 31950
+POKEMONS["Shiny Clauncher"].fastcallPortrait = 30737
+
+POKEMONS["Shiny Clawitzer"].portrait = 31951
+POKEMONS["Shiny Clawitzer"].fastcallPortrait = 30738
+
+POKEMONS["Shiny Helioptile"].portrait = 31952
+POKEMONS["Shiny Helioptile"].fastcallPortrait = 30739
+
+POKEMONS["Shiny Heliolisk"].portrait = 31953
+POKEMONS["Shiny Heliolisk"].fastcallPortrait = 30740
+
+POKEMONS["Shiny Tyrunt"].portrait = 31954
+POKEMONS["Shiny Tyrunt"].fastcallPortrait = 30741
+
+POKEMONS["Shiny Tyrantrum"].portrait = 31955
+POKEMONS["Shiny Tyrantrum"].fastcallPortrait = 30742
+
+POKEMONS["Shiny Amaura"].portrait = 31956
+POKEMONS["Shiny Amaura"].fastcallPortrait = 30743
+
+POKEMONS["Shiny Aurorus"].portrait = 31957
+POKEMONS["Shiny Aurorus"].fastcallPortrait = 30744
+
+POKEMONS["Shiny Sylveon"].portrait = 31958
+POKEMONS["Shiny Sylveon"].fastcallPortrait = 30745
+
+POKEMONS["Shiny Hawlucha"].portrait = 31959
+POKEMONS["Shiny Hawlucha"].fastcallPortrait = 30746
+
+POKEMONS["Shiny Dedenne"].portrait = 31960
+POKEMONS["Shiny Dedenne"].fastcallPortrait = 30747
+
+POKEMONS["Shiny Carbink"].portrait = 31961
+POKEMONS["Shiny Carbink"].fastcallPortrait = 30748
+
+POKEMONS["Shiny Goomy"].portrait = 31962
+POKEMONS["Shiny Goomy"].fastcallPortrait = 30749
+
+POKEMONS["Shiny Sliggoo"].portrait = 31963
+POKEMONS["Shiny Sliggoo"].fastcallPortrait = 30750
+
+POKEMONS["Shiny Goodra"].portrait = 31964
+POKEMONS["Shiny Goodra"].fastcallPortrait = 30751
+
+POKEMONS["Shiny Klefki"].portrait = 31965
+POKEMONS["Shiny Klefki"].fastcallPortrait = 30752
+
+POKEMONS["Shiny Phantump"].portrait = 31966
+POKEMONS["Shiny Phantump"].fastcallPortrait = 30753
+
+POKEMONS["Shiny Trevenant"].portrait = 31967
+POKEMONS["Shiny Trevenant"].fastcallPortrait = 30754
+
+POKEMONS["Shiny Pumpkaboo"].portrait = 31968
+POKEMONS["Shiny Pumpkaboo"].fastcallPortrait = 30755
+
+POKEMONS["Shiny Gourgeist"].portrait = 31969
+POKEMONS["Shiny Gourgeist"].fastcallPortrait = 30756
+
+POKEMONS["Shiny Bergmite"].portrait = 31970
+POKEMONS["Shiny Bergmite"].fastcallPortrait = 30757
+
+POKEMONS["Shiny Avalugg"].portrait = 31971
+POKEMONS["Shiny Avalugg"].fastcallPortrait = 30758
+
+POKEMONS["Shiny Noibat"].portrait = 31972
+POKEMONS["Shiny Noibat"].fastcallPortrait = 30759
+
+POKEMONS["Shiny Noivern"].portrait = 31973
+POKEMONS["Shiny Noivern"].fastcallPortrait = 30760
+
+POKEMONS["Shiny Rowlet"].portrait = 31974
+POKEMONS["Shiny Rowlet"].fastcallPortrait = 30761
+
+POKEMONS["Shiny Dartrix"].portrait = 31975
+POKEMONS["Shiny Dartrix"].fastcallPortrait = 30762
+
+POKEMONS["Shiny Decidueye"].portrait = 31976
+POKEMONS["Shiny Decidueye"].fastcallPortrait = 30763
+
+POKEMONS["Shiny Litten"].portrait = 31977
+POKEMONS["Shiny Litten"].fastcallPortrait = 30764
+
+POKEMONS["Shiny Torracat"].portrait = 31978
+POKEMONS["Shiny Torracat"].fastcallPortrait = 30765
+
+POKEMONS["Shiny Incineroar"].portrait = 31979
+POKEMONS["Shiny Incineroar"].fastcallPortrait = 30766
+
+POKEMONS["Shiny Popplio"].portrait = 31980
+POKEMONS["Shiny Popplio"].fastcallPortrait = 30767
+
+POKEMONS["Shiny Brionne"].portrait = 31981
+POKEMONS["Shiny Brionne"].fastcallPortrait = 30768
+
+POKEMONS["Shiny Primarina"].portrait = 31982
+POKEMONS["Shiny Primarina"].fastcallPortrait = 30769
+
+POKEMONS["Shiny Pikipek"].portrait = 31983
+POKEMONS["Shiny Pikipek"].fastcallPortrait = 30770
+
+POKEMONS["Shiny Yungoos"].portrait = 31984
+POKEMONS["Shiny Yungoos"].fastcallPortrait = 30771
+
+POKEMONS["Shiny Grubbin"].portrait = 31985
+POKEMONS["Shiny Grubbin"].fastcallPortrait = 30772
+
+POKEMONS["Shiny Charjabug"].portrait = 31986
+POKEMONS["Shiny Charjabug"].fastcallPortrait = 30773
+
+POKEMONS["Shiny Vikavolt"].portrait = 31987
+POKEMONS["Shiny Vikavolt"].fastcallPortrait = 30774
+
+POKEMONS["Shiny Crabrawler"].portrait = 31988
+POKEMONS["Shiny Crabrawler"].fastcallPortrait = 30775
+
+POKEMONS["Shiny Crabominable"].portrait = 31989
+POKEMONS["Shiny Crabominable"].fastcallPortrait = 30776
+
+POKEMONS["Shiny Oricorio"].portrait = 31990
+POKEMONS["Shiny Oricorio"].fastcallPortrait = 30777
+
+POKEMONS["Shiny Cutiefly"].portrait = 31991
+POKEMONS["Shiny Cutiefly"].fastcallPortrait = 30778
+
+POKEMONS["Shiny Ribombee"].portrait = 31992
+POKEMONS["Shiny Ribombee"].fastcallPortrait = 30779
+
+POKEMONS["Shiny Rockruff"].portrait = 31993
+POKEMONS["Shiny Rockruff"].fastcallPortrait = 30780
+
+POKEMONS["Shiny Lycanroc"].portrait = 31994
+POKEMONS["Shiny Lycanroc"].fastcallPortrait = 30781
+
+POKEMONS["Shiny Wishiwashi"].portrait = 31995
+POKEMONS["Shiny Wishiwashi"].fastcallPortrait = 30782
+
+POKEMONS["Shiny Mareanie"].portrait = 31996
+POKEMONS["Shiny Mareanie"].fastcallPortrait = 30783
+
+POKEMONS["Shiny Toxapex"].portrait = 31997
+POKEMONS["Shiny Toxapex"].fastcallPortrait = 30784
+
+POKEMONS["Shiny Mudbray"].portrait = 31998
+POKEMONS["Shiny Mudbray"].fastcallPortrait = 30785
+
+POKEMONS["Shiny Mudsdale"].portrait = 31999
+POKEMONS["Shiny Mudsdale"].fastcallPortrait = 30786
+
+POKEMONS["Shiny Dewpider"].portrait = 32000
+POKEMONS["Shiny Dewpider"].fastcallPortrait = 30787
+
+POKEMONS["Shiny Araquanid"].portrait = 32001
+POKEMONS["Shiny Araquanid"].fastcallPortrait = 30788
+
+POKEMONS["Shiny Fomantis"].portrait = 32002
+POKEMONS["Shiny Fomantis"].fastcallPortrait = 30789
+
+POKEMONS["Shiny Lurantis"].portrait = 32003
+POKEMONS["Shiny Lurantis"].fastcallPortrait = 30790
+
+POKEMONS["Shiny Morelull"].portrait = 32004
+POKEMONS["Shiny Morelull"].fastcallPortrait = 30791
+
+POKEMONS["Shiny Salandit"].portrait = 32005
+POKEMONS["Shiny Salandit"].fastcallPortrait = 30792
+
+POKEMONS["Shiny Salazzle"].portrait = 32006
+POKEMONS["Shiny Salazzle"].fastcallPortrait = 30793
+
+POKEMONS["Shiny Stufful"].portrait = 32007
+POKEMONS["Shiny Stufful"].fastcallPortrait = 30794
+
+POKEMONS["Shiny Bewear"].portrait = 32008
+POKEMONS["Shiny Bewear"].fastcallPortrait = 30795
+
+POKEMONS["Shiny Bounsweet"].portrait = 32009
+POKEMONS["Shiny Bounsweet"].fastcallPortrait = 30796
+
+POKEMONS["Shiny Steenee"].portrait = 32010
+POKEMONS["Shiny Steenee"].fastcallPortrait = 30797
+
+POKEMONS["Shiny Tsareena"].portrait = 32011
+POKEMONS["Shiny Tsareena"].fastcallPortrait = 30798
+
+POKEMONS["Shiny Comfey"].portrait = 32012
+POKEMONS["Shiny Comfey"].fastcallPortrait = 30799
+
+POKEMONS["Shiny Passimian"].portrait = 32013
+POKEMONS["Shiny Passimian"].fastcallPortrait = 30800
+
+POKEMONS["Shiny Wimpod"].portrait = 32014
+POKEMONS["Shiny Wimpod"].fastcallPortrait = 30801
+
+POKEMONS["Shiny Golisopod"].portrait = 32015
+POKEMONS["Shiny Golisopod"].fastcallPortrait = 30802
+
+POKEMONS["Shiny Sandygast"].portrait = 32016
+POKEMONS["Shiny Sandygast"].fastcallPortrait = 30803
+
+POKEMONS["Shiny Palossand"].portrait = 32017
+POKEMONS["Shiny Palossand"].fastcallPortrait = 30804
+
+POKEMONS["Shiny Pyukumuku"].portrait = 32018
+POKEMONS["Shiny Pyukumuku"].fastcallPortrait = 30805
+
+POKEMONS["Shiny Minior"].portrait = 32019
+POKEMONS["Shiny Minior"].fastcallPortrait = 30806
+
+POKEMONS["Shiny Komala"].portrait = 32020
+POKEMONS["Shiny Komala"].fastcallPortrait = 30807
+
+POKEMONS["Shiny Turtonator"].portrait = 32021
+POKEMONS["Shiny Turtonator"].fastcallPortrait = 30808
+
+POKEMONS["Shiny Togedemaru"].portrait = 32022
+POKEMONS["Shiny Togedemaru"].fastcallPortrait = 30809
+
+POKEMONS["Shiny Mimikyu"].portrait = 32023
+POKEMONS["Shiny Mimikyu"].fastcallPortrait = 30810
+
+POKEMONS["Shiny Bruxish"].portrait = 32024
+POKEMONS["Shiny Bruxish"].fastcallPortrait = 30811
+
+POKEMONS["Shiny Drampa"].portrait = 32025
+POKEMONS["Shiny Drampa"].fastcallPortrait = 30812
+
+POKEMONS["Shiny Dhelmise"].portrait = 32026
+POKEMONS["Shiny Dhelmise"].fastcallPortrait = 30813
+
+POKEMONS["Shiny Jangmo-o"].portrait = 32027
+POKEMONS["Shiny Jangmo-o"].fastcallPortrait = 30814
+
+POKEMONS["Shiny Hakamo-o"].portrait = 32028
+POKEMONS["Shiny Hakamo-o"].fastcallPortrait = 30815
+
+POKEMONS["Shiny Kommo-o"].portrait = 32029
+POKEMONS["Shiny Kommo-o"].fastcallPortrait = 30816
+
+POKEMONS["Shiny Nihilego"].portrait = 32030
+POKEMONS["Shiny Nihilego"].fastcallPortrait = 30817
+
+POKEMONS["Shiny Buzzwole"].portrait = 32031
+POKEMONS["Shiny Buzzwole"].fastcallPortrait = 30818
+
+POKEMONS["Shiny Pheromosa"].portrait = 32032
+POKEMONS["Shiny Pheromosa"].fastcallPortrait = 30819
+
+POKEMONS["Shiny Xurkitree"].portrait = 32033
+POKEMONS["Shiny Xurkitree"].fastcallPortrait = 30820
+
+POKEMONS["Shiny Celesteela"].portrait = 32034
+POKEMONS["Shiny Celesteela"].fastcallPortrait = 30821
+
+POKEMONS["Shiny Kartana"].portrait = 32035
+POKEMONS["Shiny Kartana"].fastcallPortrait = 30822
+
+POKEMONS["Shiny Guzzlord"].portrait = 32036
+POKEMONS["Shiny Guzzlord"].fastcallPortrait = 30823
+
+POKEMONS["Shiny Poipole"].portrait = 32037
+POKEMONS["Shiny Poipole"].fastcallPortrait = 30824
+
+POKEMONS["Shiny Naganadel"].portrait = 32038
+POKEMONS["Shiny Naganadel"].fastcallPortrait = 30825
+
+POKEMONS["Shiny Stakataka"].portrait = 32039
+POKEMONS["Shiny Stakataka"].fastcallPortrait = 30826
+
+POKEMONS["Shiny Blacephalon"].portrait = 32040
+POKEMONS["Shiny Blacephalon"].fastcallPortrait = 30827
+
+POKEMONS["Shiny Grookey"].portrait = 32041
+POKEMONS["Shiny Grookey"].fastcallPortrait = 30828
+
+POKEMONS["Shiny Thwackey"].portrait = 32042
+POKEMONS["Shiny Thwackey"].fastcallPortrait = 30829
+
+POKEMONS["Shiny Rillaboom"].portrait = 32043
+POKEMONS["Shiny Rillaboom"].fastcallPortrait = 30830
+
+POKEMONS["Shiny Scorbunny"].portrait = 32044
+POKEMONS["Shiny Scorbunny"].fastcallPortrait = 30831
+
+POKEMONS["Shiny Raboot"].portrait = 32045
+POKEMONS["Shiny Raboot"].fastcallPortrait = 30832
+
+POKEMONS["Shiny Cinderace"].portrait = 32046
+POKEMONS["Shiny Cinderace"].fastcallPortrait = 30833
+
+POKEMONS["Shiny Sobble"].portrait = 32047
+POKEMONS["Shiny Sobble"].fastcallPortrait = 30834
+
+POKEMONS["Shiny Drizzile"].portrait = 32048
+POKEMONS["Shiny Drizzile"].fastcallPortrait = 30835
+
+POKEMONS["Shiny Inteleon"].portrait = 32049
+POKEMONS["Shiny Inteleon"].fastcallPortrait = 30836
+
+POKEMONS["Shiny Skwovet"].portrait = 32050
+POKEMONS["Shiny Skwovet"].fastcallPortrait = 30837
+
+POKEMONS["Shiny Greedent"].portrait = 32051
+POKEMONS["Shiny Greedent"].fastcallPortrait = 30838
+
+POKEMONS["Shiny Rookidee"].portrait = 32052
+POKEMONS["Shiny Rookidee"].fastcallPortrait = 30839
+
+POKEMONS["Shiny Corvisquire"].portrait = 32053
+POKEMONS["Shiny Corvisquire"].fastcallPortrait = 30840
+
+POKEMONS["Shiny Corviknight"].portrait = 32054
+POKEMONS["Shiny Corviknight"].fastcallPortrait = 30841
+
+POKEMONS["Shiny Blipbug"].portrait = 32055
+POKEMONS["Shiny Blipbug"].fastcallPortrait = 30842
+
+POKEMONS["Shiny Dottler"].portrait = 32056
+POKEMONS["Shiny Dottler"].fastcallPortrait = 30843
+
+POKEMONS["Shiny Orbeetle"].portrait = 32057
+POKEMONS["Shiny Orbeetle"].fastcallPortrait = 30844
+
+POKEMONS["Shiny Nickit"].portrait = 32058
+POKEMONS["Shiny Nickit"].fastcallPortrait = 30845
+
+POKEMONS["Shiny Thievul"].portrait = 32059
+POKEMONS["Shiny Thievul"].fastcallPortrait = 30846
+
+POKEMONS["Shiny Gossifleur"].portrait = 32060
+POKEMONS["Shiny Gossifleur"].fastcallPortrait = 30847
+
+POKEMONS["Shiny Eldegoss"].portrait = 32061
+POKEMONS["Shiny Eldegoss"].fastcallPortrait = 30848
+
+POKEMONS["Shiny Wooloo"].portrait = 32062
+POKEMONS["Shiny Wooloo"].fastcallPortrait = 30849
+
+POKEMONS["Shiny Dubwool"].portrait = 32063
+POKEMONS["Shiny Dubwool"].fastcallPortrait = 30850
+
+POKEMONS["Shiny Chewtle"].portrait = 32064
+POKEMONS["Shiny Chewtle"].fastcallPortrait = 30851
+
+POKEMONS["Shiny Drednaw"].portrait = 32065
+POKEMONS["Shiny Drednaw"].fastcallPortrait = 30852
+
+POKEMONS["Shiny Yamper"].portrait = 32066
+POKEMONS["Shiny Yamper"].fastcallPortrait = 30853
+
+POKEMONS["Shiny Boltund"].portrait = 32067
+POKEMONS["Shiny Boltund"].fastcallPortrait = 30854
+
+POKEMONS["Shiny Rolycoly"].portrait = 32068
+POKEMONS["Shiny Rolycoly"].fastcallPortrait = 30855
+
+POKEMONS["Shiny Applin"].portrait = 32069
+POKEMONS["Shiny Applin"].fastcallPortrait = 30856
+
+POKEMONS["Shiny Flapple"].portrait = 32070
+POKEMONS["Shiny Flapple"].fastcallPortrait = 30857
+
+POKEMONS["Shiny Appletun"].portrait = 32071
+POKEMONS["Shiny Appletun"].fastcallPortrait = 30858
+
+POKEMONS["Shiny Silicobra"].portrait = 32072
+POKEMONS["Shiny Silicobra"].fastcallPortrait = 30859
+
+POKEMONS["Shiny Sandaconda"].portrait = 32073
+POKEMONS["Shiny Sandaconda"].fastcallPortrait = 30860
+
+POKEMONS["Shiny Cramorant"].portrait = 32074
+POKEMONS["Shiny Cramorant"].fastcallPortrait = 30861
+
+POKEMONS["Shiny Arrokuda"].portrait = 32075
+POKEMONS["Shiny Arrokuda"].fastcallPortrait = 30862
+
+POKEMONS["Shiny Barraskewda"].portrait = 32076
+POKEMONS["Shiny Barraskewda"].fastcallPortrait = 30863
+
+POKEMONS["Shiny Toxel"].portrait = 32077
+POKEMONS["Shiny Toxel"].fastcallPortrait = 30864
+
+POKEMONS["Shiny Toxtricity"].portrait = 32078
+POKEMONS["Shiny Toxtricity"].fastcallPortrait = 30865
+
+POKEMONS["Shiny Sizzlipede"].portrait = 32079
+POKEMONS["Shiny Sizzlipede"].fastcallPortrait = 30866
+
+POKEMONS["Shiny Centiskorch"].portrait = 32080
+POKEMONS["Shiny Centiskorch"].fastcallPortrait = 30867
+
+POKEMONS["Shiny Clobbopus"].portrait = 32081
+POKEMONS["Shiny Clobbopus"].fastcallPortrait = 30868
+
+POKEMONS["Shiny Grapploct"].portrait = 32082
+POKEMONS["Shiny Grapploct"].fastcallPortrait = 30869
+
+POKEMONS["Shiny Sinistea"].portrait = 32083
+POKEMONS["Shiny Sinistea"].fastcallPortrait = 30870
+
+POKEMONS["Shiny Polteageist"].portrait = 32084
+POKEMONS["Shiny Polteageist"].fastcallPortrait = 30871
+
+POKEMONS["Shiny Hatenna"].portrait = 32085
+POKEMONS["Shiny Hatenna"].fastcallPortrait = 30872
+
+POKEMONS["Shiny Hattrem"].portrait = 32086
+POKEMONS["Shiny Hattrem"].fastcallPortrait = 30873
+
+POKEMONS["Shiny Hatterene"].portrait = 32087
+POKEMONS["Shiny Hatterene"].fastcallPortrait = 30874
+
+POKEMONS["Shiny Impidimp"].portrait = 32088
+POKEMONS["Shiny Impidimp"].fastcallPortrait = 30875
+
+POKEMONS["Shiny Morgrem"].portrait = 32089
+POKEMONS["Shiny Morgrem"].fastcallPortrait = 30876
+
+POKEMONS["Shiny Grimmsnarl"].portrait = 32090
+POKEMONS["Shiny Grimmsnarl"].fastcallPortrait = 30877
+
+POKEMONS["Shiny Obstagoon"].portrait = 32091
+POKEMONS["Shiny Obstagoon"].fastcallPortrait = 30878
+
+POKEMONS["Shiny Perrserker"].portrait = 32092
+POKEMONS["Shiny Perrserker"].fastcallPortrait = 30879
+
+POKEMONS["Shiny Cursola"].portrait = 32093
+POKEMONS["Shiny Cursola"].fastcallPortrait = 30880
+
+POKEMONS["Shiny Sirfetchd"].portrait = 32094
+POKEMONS["Shiny Sirfetchd"].fastcallPortrait = 30881
+
+POKEMONS["Shiny Runerigus"].portrait = 32095
+POKEMONS["Shiny Runerigus"].fastcallPortrait = 30882
+
+POKEMONS["Shiny Milcery"].portrait = 32096
+POKEMONS["Shiny Milcery"].fastcallPortrait = 30883
+
+POKEMONS["Shiny Alcremie"].portrait = 32097
+POKEMONS["Shiny Alcremie"].fastcallPortrait = 30884
+
+POKEMONS["Shiny Pincurchin"].portrait = 32098
+POKEMONS["Shiny Pincurchin"].fastcallPortrait = 30885
+
+POKEMONS["Shiny Snom"].portrait = 32099
+POKEMONS["Shiny Snom"].fastcallPortrait = 30886
+
+POKEMONS["Shiny Frosmoth"].portrait = 32100
+POKEMONS["Shiny Frosmoth"].fastcallPortrait = 30887
+
+POKEMONS["Shiny Stonjourner"].portrait = 32101
+POKEMONS["Shiny Stonjourner"].fastcallPortrait = 30888
+
+POKEMONS["Shiny Eiscue"].portrait = 32102
+POKEMONS["Shiny Eiscue"].fastcallPortrait = 30889
+
+POKEMONS["Shiny Indeedee"].portrait = 32103
+POKEMONS["Shiny Indeedee"].fastcallPortrait = 30890
+
+POKEMONS["Shiny Morpeko"].portrait = 32104
+POKEMONS["Shiny Morpeko"].fastcallPortrait = 30891
+
+POKEMONS["Shiny Cufant"].portrait = 32105
+POKEMONS["Shiny Cufant"].fastcallPortrait = 30892
+
+POKEMONS["Shiny Copperajah"].portrait = 32106
+POKEMONS["Shiny Copperajah"].fastcallPortrait = 30893
+
+POKEMONS["Shiny Dracozolt"].portrait = 32107
+POKEMONS["Shiny Dracozolt"].fastcallPortrait = 30894
+
+POKEMONS["Shiny Arctozolt"].portrait = 32108
+POKEMONS["Shiny Arctozolt"].fastcallPortrait = 30895
+
+POKEMONS["Shiny Dracovish"].portrait = 32109
+POKEMONS["Shiny Dracovish"].fastcallPortrait = 30896
+
+POKEMONS["Shiny Arctovish"].portrait = 32110
+POKEMONS["Shiny Arctovish"].fastcallPortrait = 30897
+
+POKEMONS["Shiny Duraludon"].portrait = 32111
+POKEMONS["Shiny Duraludon"].fastcallPortrait = 30898
+
+POKEMONS["Shiny Dreepy"].portrait = 32112
+POKEMONS["Shiny Dreepy"].fastcallPortrait = 30899
+
+POKEMONS["Shiny Drakloak"].portrait = 32113
+POKEMONS["Shiny Drakloak"].fastcallPortrait = 30900
+
+POKEMONS["Shiny Dragapult"].portrait = 32114
+POKEMONS["Shiny Dragapult"].fastcallPortrait = 30901
+
+POKEMONS["Shiny Wyrdeer"].portrait = 32115
+POKEMONS["Shiny Wyrdeer"].fastcallPortrait = 30902
+
+POKEMONS["Shiny Kleavor"].portrait = 32116
+POKEMONS["Shiny Kleavor"].fastcallPortrait = 30903
+
+POKEMONS["Shiny Ursaluna"].portrait = 32117
+POKEMONS["Shiny Ursaluna"].fastcallPortrait = 30904
+
+POKEMONS["Shiny Basculegion"].portrait = 32118
+POKEMONS["Shiny Basculegion"].fastcallPortrait = 30905
+
+POKEMONS["Shiny Sneasler"].portrait = 32119
+POKEMONS["Shiny Sneasler"].fastcallPortrait = 30906
+
+POKEMONS["Shiny Overqwil"].portrait = 32120
+POKEMONS["Shiny Overqwil"].fastcallPortrait = 30907
+
+POKEMONS["Shiny Sprigatito"].portrait = 32121
+POKEMONS["Shiny Sprigatito"].fastcallPortrait = 30908
+
+POKEMONS["Shiny Floragato"].portrait = 32122
+POKEMONS["Shiny Floragato"].fastcallPortrait = 30909
+
+POKEMONS["Shiny Meowscarada"].portrait = 32123
+POKEMONS["Shiny Meowscarada"].fastcallPortrait = 30910
+
+POKEMONS["Shiny Fuecoco"].portrait = 32124
+POKEMONS["Shiny Fuecoco"].fastcallPortrait = 30911
+
+POKEMONS["Shiny Crocalor"].portrait = 32125
+POKEMONS["Shiny Crocalor"].fastcallPortrait = 30912
+
+POKEMONS["Shiny Skeledirge"].portrait = 32126
+POKEMONS["Shiny Skeledirge"].fastcallPortrait = 30913
+
+POKEMONS["Shiny Quaxly"].portrait = 32127
+POKEMONS["Shiny Quaxly"].fastcallPortrait = 30914
+
+POKEMONS["Shiny Quaxwell"].portrait = 32128
+POKEMONS["Shiny Quaxwell"].fastcallPortrait = 30915
+
+POKEMONS["Shiny Quaquaval"].portrait = 32129
+POKEMONS["Shiny Quaquaval"].fastcallPortrait = 30916
+
+POKEMONS["Shiny Lechonk"].portrait = 32130
+POKEMONS["Shiny Lechonk"].fastcallPortrait = 30917
+
+POKEMONS["Shiny Oinkologne"].portrait = 32131
+POKEMONS["Shiny Oinkologne"].fastcallPortrait = 30918
+
+POKEMONS["Shiny Tarountula"].portrait = 32132
+POKEMONS["Shiny Tarountula"].fastcallPortrait = 30919
+
+POKEMONS["Shiny Spidops"].portrait = 32133
+POKEMONS["Shiny Spidops"].fastcallPortrait = 30920
+
+POKEMONS["Shiny Nymble"].portrait = 32134
+POKEMONS["Shiny Nymble"].fastcallPortrait = 30921
+
+POKEMONS["Shiny Lokix"].portrait = 32135
+POKEMONS["Shiny Lokix"].fastcallPortrait = 30922
+
+POKEMONS["Shiny Pawmi"].portrait = 32136
+POKEMONS["Shiny Pawmi"].fastcallPortrait = 30923
+
+POKEMONS["Shiny Pawmo"].portrait = 32137
+POKEMONS["Shiny Pawmo"].fastcallPortrait = 30924
+
+POKEMONS["Shiny Pawmot"].portrait = 32138
+POKEMONS["Shiny Pawmot"].fastcallPortrait = 30925
+
+POKEMONS["Shiny Tandemaus"].portrait = 32139
+POKEMONS["Shiny Tandemaus"].fastcallPortrait = 30926
+
+POKEMONS["Shiny Maushold"].portrait = 32140
+POKEMONS["Shiny Maushold"].fastcallPortrait = 30927
+
+POKEMONS["Shiny Fidough"].portrait = 32141
+POKEMONS["Shiny Fidough"].fastcallPortrait = 30928
+
+POKEMONS["Shiny Dachsbun"].portrait = 32142
+POKEMONS["Shiny Dachsbun"].fastcallPortrait = 30929
+
+POKEMONS["Shiny Smoliv"].portrait = 32143
+POKEMONS["Shiny Smoliv"].fastcallPortrait = 30930
+
+POKEMONS["Shiny Arboliva"].portrait = 32144
+POKEMONS["Shiny Arboliva"].fastcallPortrait = 30931
+
+POKEMONS["Shiny Nacli"].portrait = 32145
+POKEMONS["Shiny Nacli"].fastcallPortrait = 30932
+
+POKEMONS["Shiny Naclstack"].portrait = 32146
+POKEMONS["Shiny Naclstack"].fastcallPortrait = 30933
+
+POKEMONS["Shiny Garganacl"].portrait = 32147
+POKEMONS["Shiny Garganacl"].fastcallPortrait = 30934
+
+POKEMONS["Shiny Charcadet"].portrait = 32148
+POKEMONS["Shiny Charcadet"].fastcallPortrait = 30935
+
+POKEMONS["Shiny Armarouge"].portrait = 32149
+POKEMONS["Shiny Armarouge"].fastcallPortrait = 30936
+
+POKEMONS["Shiny Ceruledge"].portrait = 32150
+POKEMONS["Shiny Ceruledge"].fastcallPortrait = 30937
+
+POKEMONS["Shiny Tadbulb"].portrait = 32151
+POKEMONS["Shiny Tadbulb"].fastcallPortrait = 30938
+
+POKEMONS["Shiny Bellibolt"].portrait = 32152
+POKEMONS["Shiny Bellibolt"].fastcallPortrait = 30939
+
+POKEMONS["Shiny Wattrel"].portrait = 32153
+POKEMONS["Shiny Wattrel"].fastcallPortrait = 30940
+
+POKEMONS["Shiny Kilowattrel"].portrait = 32154
+POKEMONS["Shiny Kilowattrel"].fastcallPortrait = 30941
+
+POKEMONS["Shiny Bramblin"].portrait = 32155
+POKEMONS["Shiny Bramblin"].fastcallPortrait = 30942
+
+POKEMONS["Shiny Toedscool"].portrait = 32156
+POKEMONS["Shiny Toedscool"].fastcallPortrait = 30943
+
+POKEMONS["Shiny Capsakid"].portrait = 32157
+POKEMONS["Shiny Capsakid"].fastcallPortrait = 30944
+
+POKEMONS["Shiny Scovillain"].portrait = 32158
+POKEMONS["Shiny Scovillain"].fastcallPortrait = 30945
+
+POKEMONS["Shiny Rellor"].portrait = 32159
+POKEMONS["Shiny Rellor"].fastcallPortrait = 30946
+
+POKEMONS["Shiny Flittle"].portrait = 32160
+POKEMONS["Shiny Flittle"].fastcallPortrait = 30947
+
+POKEMONS["Shiny Tinkatink"].portrait = 32161
+POKEMONS["Shiny Tinkatink"].fastcallPortrait = 30948
+
+POKEMONS["Shiny Tinkatuff"].portrait = 32162
+POKEMONS["Shiny Tinkatuff"].fastcallPortrait = 30949
+
+POKEMONS["Shiny Tinkaton"].portrait = 32163
+POKEMONS["Shiny Tinkaton"].fastcallPortrait = 30950
+
+POKEMONS["Shiny Wiglett"].portrait = 32164
+POKEMONS["Shiny Wiglett"].fastcallPortrait = 30951
+
+POKEMONS["Shiny Wugtrio"].portrait = 32165
+POKEMONS["Shiny Wugtrio"].fastcallPortrait = 30952
+
+POKEMONS["Shiny Bombirdier"].portrait = 32166
+POKEMONS["Shiny Bombirdier"].fastcallPortrait = 30953
+
+POKEMONS["Shiny Finizen"].portrait = 32167
+POKEMONS["Shiny Finizen"].fastcallPortrait = 30954
+
+POKEMONS["Shiny Palafin"].portrait = 32168
+POKEMONS["Shiny Palafin"].fastcallPortrait = 30955
+
+POKEMONS["Shiny Varoom"].portrait = 32169
+POKEMONS["Shiny Varoom"].fastcallPortrait = 30956
+
+POKEMONS["Shiny Revavroom"].portrait = 32170
+POKEMONS["Shiny Revavroom"].fastcallPortrait = 30957
+
+POKEMONS["Shiny Cyclizar"].portrait = 32171
+POKEMONS["Shiny Cyclizar"].fastcallPortrait = 30958
+
+POKEMONS["Shiny Orthworm"].portrait = 32172
+POKEMONS["Shiny Orthworm"].fastcallPortrait = 30959
+
+POKEMONS["Shiny Glimmet"].portrait = 32173
+POKEMONS["Shiny Glimmet"].fastcallPortrait = 30960
+
+POKEMONS["Shiny Glimmora"].portrait = 32174
+POKEMONS["Shiny Glimmora"].fastcallPortrait = 30961
+
+POKEMONS["Shiny Greavard"].portrait = 32175
+POKEMONS["Shiny Greavard"].fastcallPortrait = 30962
+
+POKEMONS["Shiny Houndstone"].portrait = 32176
+POKEMONS["Shiny Houndstone"].fastcallPortrait = 30963
+
+POKEMONS["Shiny Cetoddle"].portrait = 32177
+POKEMONS["Shiny Cetoddle"].fastcallPortrait = 30964
+
+POKEMONS["Shiny Cetitan"].portrait = 32178
+POKEMONS["Shiny Cetitan"].fastcallPortrait = 30965
+
+POKEMONS["Shiny Veluza"].portrait = 32179
+POKEMONS["Shiny Veluza"].fastcallPortrait = 30966
+
+POKEMONS["Shiny Dondozo"].portrait = 32180
+POKEMONS["Shiny Dondozo"].fastcallPortrait = 30967
+
+POKEMONS["Shiny Tatsugiri"].portrait = 32181
+POKEMONS["Shiny Tatsugiri"].fastcallPortrait = 30968
+
+POKEMONS["Shiny Annihilape"].portrait = 32182
+POKEMONS["Shiny Annihilape"].fastcallPortrait = 30969
+
+POKEMONS["Shiny Clodsire"].portrait = 32183
+POKEMONS["Shiny Clodsire"].fastcallPortrait = 30970
+
+POKEMONS["Shiny Farigiraf"].portrait = 32184
+POKEMONS["Shiny Farigiraf"].fastcallPortrait = 30971
+
+POKEMONS["Shiny Dudunsparce"].portrait = 32185
+POKEMONS["Shiny Dudunsparce"].fastcallPortrait = 30972
+
+POKEMONS["Shiny Kingambit"].portrait = 32186
+POKEMONS["Shiny Kingambit"].fastcallPortrait = 30973
+
+POKEMONS["Shiny Great Tusk"].portrait = 32187
+POKEMONS["Shiny Great Tusk"].fastcallPortrait = 30974
+
+POKEMONS["Shiny Scream Tail"].portrait = 32188
+POKEMONS["Shiny Scream Tail"].fastcallPortrait = 30975
+
+POKEMONS["Shiny Flutter Mane"].portrait = 32189
+POKEMONS["Shiny Flutter Mane"].fastcallPortrait = 30976
+
+POKEMONS["Shiny Slither Wing"].portrait = 32190
+POKEMONS["Shiny Slither Wing"].fastcallPortrait = 30977
+
+POKEMONS["Shiny Sandy Shocks"].portrait = 32191
+POKEMONS["Shiny Sandy Shocks"].fastcallPortrait = 30978
+
+POKEMONS["Shiny Iron Bundle"].portrait = 32192
+POKEMONS["Shiny Iron Bundle"].fastcallPortrait = 30979
+
+POKEMONS["Shiny Iron Hands"].portrait = 32193
+POKEMONS["Shiny Iron Hands"].fastcallPortrait = 30980
+
+POKEMONS["Shiny Iron Moth"].portrait = 32194
+POKEMONS["Shiny Iron Moth"].fastcallPortrait = 30981
+
+POKEMONS["Shiny Iron Thorns"].portrait = 32195
+POKEMONS["Shiny Iron Thorns"].fastcallPortrait = 30982
+
+POKEMONS["Shiny Frigibax"].portrait = 32196
+POKEMONS["Shiny Frigibax"].fastcallPortrait = 30983
+
+POKEMONS["Shiny Arctibax"].portrait = 32197
+POKEMONS["Shiny Arctibax"].fastcallPortrait = 30984
+
+POKEMONS["Shiny Baxcalibur"].portrait = 32198
+POKEMONS["Shiny Baxcalibur"].fastcallPortrait = 30985
+
+POKEMONS["Shiny Gholdengo"].portrait = 32199
+POKEMONS["Shiny Gholdengo"].fastcallPortrait = 30986
+
+POKEMONS["Shiny Roaring Moon"].portrait = 32200
+POKEMONS["Shiny Roaring Moon"].fastcallPortrait = 30987
+
+POKEMONS["Shiny Iron Valiant"].portrait = 32201
+POKEMONS["Shiny Iron Valiant"].fastcallPortrait = 30988
+
+POKEMONS["Shiny Walking Wake"].portrait = 32202
+POKEMONS["Shiny Walking Wake"].fastcallPortrait = 30989
+
+POKEMONS["Shiny Iron Leaves"].portrait = 32203
+POKEMONS["Shiny Iron Leaves"].fastcallPortrait = 30990
+
+POKEMONS["Shiny Dipplin"].portrait = 32204
+POKEMONS["Shiny Dipplin"].fastcallPortrait = 30991
+
+POKEMONS["Shiny Poltchageist"].portrait = 32205
+POKEMONS["Shiny Poltchageist"].fastcallPortrait = 30992
+
+POKEMONS["Shiny Sinistcha"].portrait = 32206
+POKEMONS["Shiny Sinistcha"].fastcallPortrait = 30993
+
+POKEMONS["Shiny Archaludon"].portrait = 32207
+POKEMONS["Shiny Archaludon"].fastcallPortrait = 30994
+
+POKEMONS["Shiny Hydrapple"].portrait = 32208
+POKEMONS["Shiny Hydrapple"].fastcallPortrait = 30995
+
 for name, pokemon in pairs(POKEMONS) do
     if (pokemon.portrait == 0 and pokemon.fastcallPortrait == 0 and string.find(string.lower(name), "shiny")) then -- This shiny doenst exists yet
         POKEMONS[name] = nil
@@ -1662,6 +2988,255 @@ local POKEMON_NAME_BY_EGG_ID = {
     [30973] = "Mantyke",
     [30974] = "Snover",
     [30975] = "Rotom",
+    [34083] = "Snivy",
+    [34084] = "Tepig",
+    [34085] = "Oshawott",
+    [34086] = "Patrat",
+    [34087] = "Lillipup",
+    [34088] = "Purrloin",
+    [34089] = "Pansage",
+    [34090] = "Pansear",
+    [34091] = "Panpour",
+    [34092] = "Munna",
+    [34093] = "Pidove",
+    [34094] = "Unfezant",
+    [34095] = "Blitzle",
+    [34096] = "Roggenrola",
+    [34097] = "Woobat",
+    [34098] = "Drilbur",
+    [34099] = "Audino",
+    [34100] = "Timburr",
+    [34101] = "Tympole",
+    [34102] = "Throh",
+    [34103] = "Sawk",
+    [34104] = "Sewaddle",
+    [34105] = "Venipede",
+    [34106] = "Cottonee",
+    [34107] = "Petilil",
+    [34108] = "Basculin",
+    [34109] = "Sandile",
+    [34110] = "Darumaka",
+    [34111] = "Maractus",
+    [34112] = "Dwebble",
+    [34113] = "Scraggy",
+    [34114] = "Sigilyph",
+    [34115] = "Yamask",
+    [34116] = "Tirtouga",
+    [34117] = "Archen",
+    [34118] = "Trubbish",
+    [34119] = "Zorua",
+    [34120] = "Minccino",
+    [34121] = "Gothita",
+    [34122] = "Solosis",
+    [34123] = "Ducklett",
+    [34124] = "Vanillite",
+    [34125] = "Deerling",
+    [34126] = "Emolga",
+    [34127] = "Karrablast",
+    [34128] = "Foongus",
+    [34129] = "Frillish",
+    [34130] = "Alomomola",
+    [34131] = "Joltik",
+    [34132] = "Ferroseed",
+    [34133] = "Klink",
+    [34134] = "Tynamo",
+    [34135] = "Elgyem",
+    [34136] = "Litwick",
+    [34137] = "Axew",
+    [34138] = "Cubchoo",
+    [34139] = "Cryogonal",
+    [34140] = "Shelmet",
+    [34141] = "Stunfisk",
+    [34142] = "Mienfoo",
+    [34143] = "Druddigon",
+    [34144] = "Golett",
+    [34145] = "Pawniard",
+    [34146] = "Bouffalant",
+    [34147] = "Rufflet",
+    [34148] = "Vullaby",
+    [34149] = "Heatmor",
+    [34150] = "Durant",
+    [34151] = "Deino",
+    [34152] = "Larvesta",
+    [34153] = "Chespin",
+    [34154] = "Fennekin",
+    [34155] = "Froakie",
+    [34156] = "Bunnelby",
+    [34157] = "Fletchling",
+    [34158] = "Scatterbug",
+    [34159] = "Litleo",
+    [34160] = "Flabebe",
+    [34161] = "Skiddo",
+    [34162] = "Pancham",
+    [34163] = "Furfrou",
+    [34164] = "Espurr",
+    [34165] = "Honedge",
+    [34166] = "Spritzee",
+    [34167] = "Swirlix",
+    [34168] = "Slurpuff",
+    [34169] = "Inkay",
+    [34170] = "Binacle",
+    [34171] = "Skrelp",
+    [34172] = "Clauncher",
+    [34173] = "Helioptile",
+    [34174] = "Tyrunt",
+    [34175] = "Amaura",
+    [34176] = "Hawlucha",
+    [34177] = "Dedenne",
+    [34178] = "Carbink",
+    [34179] = "Goomy",
+    [34180] = "Klefki",
+    [34181] = "Phantump",
+    [34182] = "Pumpkaboo",
+    [34183] = "Bergmite",
+    [34184] = "Noibat",
+    [34185] = "Rowlet",
+    [34186] = "Litten",
+    [34187] = "Popplio",
+    [34188] = "Pikipek",
+    [34189] = "Yungoos",
+    [34190] = "Grubbin",
+    [34191] = "Crabrawler",
+    [34192] = "Oricorio",
+    [34193] = "Cutiefly",
+    [34194] = "Rockruff",
+    [34195] = "Wishiwashi",
+    [34196] = "Mareanie",
+    [34197] = "Mudbray",
+    [34198] = "Dewpider",
+    [34199] = "Fomantis",
+    [34200] = "Morelull",
+    [34201] = "Salandit",
+    [34202] = "Stufful",
+    [34203] = "Bounsweet",
+    [34204] = "Comfey",
+    [34205] = "Passimian",
+    [34206] = "Wimpod",
+    [34207] = "Sandygast",
+    [34208] = "Pyukumuku",
+    [34209] = "Minior",
+    [34210] = "Komala",
+    [34211] = "Turtonator",
+    [34212] = "Togedemaru",
+    [34213] = "Mimikyu",
+    [34214] = "Bruxish",
+    [34215] = "Drampa",
+    [34216] = "Dhelmise",
+    [34217] = "Jangmo-o",
+    [34218] = "Nihilego",
+    [34219] = "Buzzwole",
+    [34220] = "Pheromosa",
+    [34221] = "Xurkitree",
+    [34222] = "Celesteela",
+    [34223] = "Kartana",
+    [34224] = "Guzzlord",
+    [34225] = "Poipole",
+    [34226] = "Stakataka",
+    [34227] = "Blacephalon",
+    [34228] = "Grookey",
+    [34229] = "Scorbunny",
+    [34230] = "Sobble",
+    [34231] = "Skwovet",
+    [34232] = "Rookidee",
+    [34233] = "Blipbug",
+    [34234] = "Nickit",
+    [34235] = "Gossifleur",
+    [34236] = "Wooloo",
+    [34237] = "Chewtle",
+    [34238] = "Yamper",
+    [34239] = "Rolycoly",
+    [34240] = "Applin",
+    [34241] = "Flapple",
+    [34242] = "Appletun",
+    [34243] = "Silicobra",
+    [34244] = "Cramorant",
+    [34245] = "Arrokuda",
+    [34246] = "Toxel",
+    [34247] = "Sizzlipede",
+    [34248] = "Clobbopus",
+    [34249] = "Sinistea",
+    [34250] = "Polteageist",
+    [34251] = "Hatenna",
+    [34252] = "Impidimp",
+    [34253] = "Obstagoon",
+    [34254] = "Perrserker",
+    [34255] = "Cursola",
+    [34256] = "Sirfetchd",
+    [34257] = "Runerigus",
+    [34258] = "Milcery",
+    [34259] = "Alcremie",
+    [34260] = "Pincurchin",
+    [34261] = "Snom",
+    [34262] = "Stonjourner",
+    [34263] = "Eiscue",
+    [34264] = "Indeedee",
+    [34265] = "Morpeko",
+    [34266] = "Cufant",
+    [34267] = "Dracozolt",
+    [34268] = "Arctozolt",
+    [34269] = "Dracovish",
+    [34270] = "Arctovish",
+    [34271] = "Duraludon",
+    [34272] = "Dreepy",
+    [34273] = "Kleavor",
+    [34274] = "Ursaluna",
+    [34275] = "Sneasler",
+    [34276] = "Overqwil",
+    [34277] = "Sprigatito",
+    [34278] = "Fuecoco",
+    [34279] = "Quaxly",
+    [34280] = "Lechonk",
+    [34281] = "Tarountula",
+    [34282] = "Nymble",
+    [34283] = "Pawmi",
+    [34284] = "Tandemaus",
+    [34285] = "Fidough",
+    [34286] = "Smoliv",
+    [34287] = "Arboliva",
+    [34288] = "Nacli",
+    [34289] = "Charcadet",
+    [34290] = "Armarouge",
+    [34291] = "Ceruledge",
+    [34292] = "Tadbulb",
+    [34293] = "Wattrel",
+    [34294] = "Bramblin",
+    [34295] = "Toedscool",
+    [34296] = "Capsakid",
+    [34297] = "Rellor",
+    [34298] = "Flittle",
+    [34299] = "Tinkatink",
+    [34300] = "Wiglett",
+    [34301] = "Bombirdier",
+    [34302] = "Finizen",
+    [34303] = "Varoom",
+    [34304] = "Cyclizar",
+    [34305] = "Orthworm",
+    [34306] = "Glimmet",
+    [34307] = "Greavard",
+    [34308] = "Cetoddle",
+    [34309] = "Veluza",
+    [34310] = "Dondozo",
+    [34311] = "Tatsugiri",
+    [34312] = "Clodsire",
+    [34313] = "Great Tusk",
+    [34314] = "Scream Tail",
+    [34315] = "Flutter Mane",
+    [34316] = "Slither Wing",
+    [34317] = "Sandy Shocks",
+    [34318] = "Iron Bundle",
+    [34319] = "Iron Hands",
+    [34320] = "Iron Moth",
+    [34321] = "Iron Thorns",
+    [34322] = "Frigibax",
+    [34323] = "Gholdengo",
+    [34324] = "Roaring Moon",
+    [34325] = "Iron Valiant",
+    [34326] = "Walking Wake",
+    [34327] = "Iron Leaves",
+    [34328] = "Dipplin",
+    [34329] = "Poltchageist",
+    [34330] = "Sinistcha",
+    [34331] = "Archaludon",
 }
 
 local EVOLVE_FROM = {}

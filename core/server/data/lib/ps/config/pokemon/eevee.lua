@@ -18,7 +18,8 @@ POKEMON["Eevee"] = {
         { name = "Espeon", requiredLevel = 30, requiredItems = { ITEMS.SOOTHE_BELL }, requiredTime = WORLD_LIGHT_STATE_DAY },
         { name = "Umbreon", requiredLevel = 30, requiredItems = { ITEMS.SOOTHE_BELL }, requiredTime = WORLD_LIGHT_STATE_NIGHT },
         { name = "Leafeon", requiredLevel = 30, requiredItems = { ITEMS.LEAF_STONE } },
-        { name = "Glaceon", requiredLevel = 30, requiredItems = { ITEMS.ICE_STONE } }
+        { name = "Glaceon", requiredLevel = 30, requiredItems = { ITEMS.ICE_STONE } },
+        { name = "Sylveon", requiredLevel = 30 }
     },
     description = "An extremely rare POKEMON that may evolve in a number of different ways depending on stimuli.",
     skills = { "Tackle", 1, "Covet", 1, "Growl", 1, "Sand-Attack", 5, "Quick Attack", 13, "Bite", 17, "Swift", 17, "Refresh", 20, "Take Down", 25, "Charm", 29, "Double-Edge", 37, "Last Resort", 41 },

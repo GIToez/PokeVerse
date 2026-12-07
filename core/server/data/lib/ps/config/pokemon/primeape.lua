@@ -11,7 +11,7 @@ POKEMON["Primeape"] = {
     dexPortrait = 13558,
     fastcallPortrait = 10691,
     catchStorage = 16057,
-    evolutions = {},
+    evolutions = { { name = "Annihilape", requiredLevel = 60 } },
     description = "It is always outrageously furious. If it gives chase, it will tenaciously track the target no matter how far.",
     skills = { "Tackle", 1, "Rage", 1, "Covet", 1, "Scratch", 1, "Low Kick", 1, "Focus Energy", 1, "Fury Swipes", 5, "Karate Chop", 8, "Pursuit", 12, "Seismic Toss", 15, "Cross Chop", 22, "Assurance", 26, "Punishment", 29, "Thrash", 33, "Close Combat", 36, "Screech", 40, "Outrage", 47 },
     abilities = { POKEMON_ABILITIES.DIG, POKEMON_ABILITIES.ROCK_CLIMB, POKEMON_ABILITIES.STRENGTH, "Rock Smash", "Headbutt" },

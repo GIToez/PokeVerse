@@ -11,7 +11,7 @@ POKEMON["Dunsparce"] = {
     dexPortrait = 15853,
     fastcallPortrait = 16053,
     catchStorage = 16206,
-    evolutions = {},
+    evolutions = { { name = "Dudunsparce", requiredLevel = 40 } },
     description = "If spotted, it escapes by burrowing with its tail. It can float just slightly using its wings.",
     skills = { "Tackle", 1, "Rage", 1, "Defense Curl", 1, "Rollout", 3, "Spite", 6, "Pursuit", 8, "Screech", 11, "Mud-Slap", 13, "Yawn", 16, "Ancient Power", 18, "Body Slam", 21, "Drill Run", 23, "Roost", 26, "Take Down", 28, "Coil", 31, "Dig", 33, "Glare", 36, "Double-Edge", 38, "Endeavor", 41, "Air Slash", 43, "Dragon Rush", 46, "Endure", 48, "Flail", 51 },
     abilities = { POKEMON_ABILITIES.DIG, POKEMON_ABILITIES.STRENGTH, "Rock Smash", "Headbutt" },

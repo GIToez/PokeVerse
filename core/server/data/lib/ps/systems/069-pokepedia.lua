@@ -643,7 +643,7 @@ for _, name in ipairs({ "Nidoqueen", "Nidoking", "Farfetchd", "Hitmonlee", "Hitm
     "Magby", "Miltank", "Blissey", "Larvitar", "Pupitar", "Tyranitar", "Ninjask", "Shedinja", "Nosepass",
     "Sableye", "Mawile", "Wailmer", "Wailord", "Feebas", "Milotic", "Chimecho", "Absol", "Wynaut", "Bagon",
     "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Lileep", "Cradily", "Anorith", "Armaldo",
-    "Relicanth", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Gible", "Gabite", "Garchomp", "Riolu", "Lucario", "Spiritomb", "Rotom", "Happiny", "Munchlax", "Mantyke", "Togekiss", "Leafeon", "Glaceon", "Porygon-Z", "Magnezone", "Electivire", "Magmortar", "Rhyperior" }) do
+    "Relicanth", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Gible", "Gabite", "Garchomp", "Riolu", "Lucario", "Spiritomb", "Rotom", "Happiny", "Munchlax", "Mantyke", "Togekiss", "Leafeon", "Glaceon", "Porygon-Z", "Magnezone", "Electivire", "Magmortar", "Rhyperior", "Deino", "Zweilous", "Hydreigon", "Goomy", "Sliggoo", "Goodra", "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult", "Frigibax", "Arctibax", "Baxcalibur", "Larvesta", "Volcarona", "Tirtouga", "Carracosta", "Archen", "Archeops", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Zorua", "Zoroark", "Axew", "Fraxure", "Haxorus", "Sylveon", "Type Null", "Silvally" }) do
     RARE[name] = true
 end
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sets every species' level-up moves (skills in core/server/data/lib/ps/config/pokemon/*.lua) to the
-official ones: the Ultra Sun / Ultra Moon level-up list from PokeAPI, at the official levels.
+official ones: the Ultra Sun / Ultra Moon level-up list from PokeAPI, at the official levels. Pokemon
+that aren't in Ultra Sun / Ultra Moon (#808 on) take Sword / Shield's list, or Scarlet / Violet's.
 
     git clone --depth 1 https://github.com/PokeAPI/pokeapi /tmp/pokeapi
     python3 scripts/make-pokemon-moves.py /tmp/pokeapi/data/v2/csv
@@ -17,7 +18,7 @@ official ones: the Ultra Sun / Ultra Moon level-up list from PokeAPI, at the off
   A move that the species and an earlier stage both learn is learned at the earlier of the two
   levels, so evolving never takes a move away (Poliwag learns Bubble Beam at 25, Poliwhirl at 27:
   Poliwhirl has it from 25).
-- Species 1-493 only, by their own name; Smeargle (Sketch slots) and Ditto (Transform) keep their
+- Every species the game has, by its own name (numbers with no config are not in the game yet); Smeargle (Sketch slots) and Ditto (Transform) keep their
   special lists, and custom Pokemon (Chartle, Mega and Boss forms...) are not touched. Shiny and
   event versions copy their species.
 - TM and egg moves are other lists (learnableTms, eggMoves) and are not changed.
@@ -30,12 +31,18 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, "core/server/data/lib/ps/config")
-VERSION_GROUP = "18"  # ultra-sun-ultra-moon, the generation the stats follow
+VERSION_GROUPS = ("18", "20", "25")  # ultra-sun-ultra-moon (the generation the stats follow), then sword-shield, scarlet-violet
+LAST = 1025
 GAME_NAMES = {29: "Nidorana", 32: "Nidorano", 83: "Farfetchd"}  # where the game's name differs
 SPELLINGS = {"feintattack": "faintattack", "highjumpkick": "hijumpkick", "visegrip": "vicegrip"}  # official -> game
 SKIP = {"Smeargle", "Ditto"}
 FIRST = "Tackle"
 SLOTS = 24  # the moves bar: two rows of 12
+
+
+def game_name(name):
+    """The game's spelling of a species after #493: no apostrophes, colons or accents (Sirfetchd)."""
+    return name.replace("é", "e").replace("’", "").replace("'", "").replace(":", "")
 
 
 def norm(name):
@@ -60,27 +67,33 @@ def main():
             game_moves[norm(m.group(1))] = m.group(1)
 
     move_names = {r["move_id"]: r["name"] for r in rows("move_names.csv") if r["local_language_id"] == "9"}
-    species = {int(r["pokemon_species_id"]): r["name"] for r in rows("pokemon_species_names.csv")
-               if r["local_language_id"] == "9" and int(r["pokemon_species_id"]) <= 493}
+    species = {int(r["pokemon_species_id"]): game_name(r["name"]) for r in rows("pokemon_species_names.csv")
+               if r["local_language_id"] == "9" and int(r["pokemon_species_id"]) <= LAST}
     species.update(GAME_NAMES)
 
-    learn = collections.defaultdict(dict)  # number -> official move -> (level, order)
+    by_group = collections.defaultdict(lambda: collections.defaultdict(dict))  # group -> number -> move -> (level, order)
     for r in rows("pokemon_moves.csv"):
         number = int(r["pokemon_id"])
-        if number > 493 or r["version_group_id"] != VERSION_GROUP or r["pokemon_move_method_id"] != "1":
+        if number > LAST or r["version_group_id"] not in VERSION_GROUPS or r["pokemon_move_method_id"] != "1":
             continue
         move = move_names[r["move_id"]]
         key = (max(int(r["level"]), 1), int(r["order"] or 0))
-        if move not in learn[number] or key < learn[number][move]:
-            learn[number][move] = key
+        moves = by_group[r["version_group_id"]][number]
+        if move not in moves or key < moves[move]:
+            moves[move] = key
+    learn = collections.defaultdict(dict)  # number -> official move -> (level, order), from the first game that has it
+    for number in range(1, LAST + 1):
+        group = next((g for g in VERSION_GROUPS if by_group[g].get(number)), None)
+        if group:
+            learn[number] = dict(by_group[group][number])
 
     # earlier stages' moves, at their level: the ones the species doesn't learn itself, and the ones it
     # learns later than they did
     parent = {int(r["id"]): int(r["evolves_from_species_id"]) for r in rows("pokemon_species.csv")
-              if r["evolves_from_species_id"] and int(r["id"]) <= 493}
+              if r["evolves_from_species_id"] and int(r["id"]) <= LAST}
     own = {number: dict(moves) for number, moves in learn.items()}
     kept = collections.defaultdict(set)
-    for number in range(1, 494):
+    for number in range(1, LAST + 1):
         stage = parent.get(number)
         while stage:
             for move, key in own.get(stage, {}).items():
@@ -103,12 +116,14 @@ def main():
     missing = collections.defaultdict(list)
     trimmed = []
     changed = 0
-    for number in range(1, 494):
+    for number in range(1, LAST + 1):
         name = species[number]
         if name in SKIP:
             continue
         if name not in files:
-            sys.exit("no config for %s (#%d)" % (name, number))
+            if number <= 493:
+                sys.exit("no config for %s (#%d)" % (name, number))
+            continue  # not in the game yet
         skills = [(FIRST, 1)]
         for move, (level, _) in sorted(learn[number].items(), key=lambda item: item[1]):
             key = norm(move)
@@ -138,7 +153,7 @@ def main():
                 f.write(new)
 
     out = ["# Official moves the game doesn't have yet", "",
-           "Level-up moves of the Ultra Sun / Ultra Moon lists that no file in `lib/ps/config/moves/` makes, so",
+           "Level-up moves of the official lists (Ultra Sun / Ultra Moon, or the Pokemon's own game after #807) that no file in `lib/ps/config/moves/` makes, so",
            "`scripts/make-pokemon-moves.py` can't give them. Add the move, then run the script again.", "",
            "| Move | Pokemon that learn it | |", "|---|---|---|"]
     for move, names in sorted(missing.items(), key=lambda item: (-len(item[1]), item[0])):

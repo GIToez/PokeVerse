@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Vivillon" nameDescription="a Vivillon" race="blood" experience="15" speed="289" manacost="0" minLevel="85" maxLevel="95">
+	<health now="80" max="80"/>
+	<look type="4420" corpse="32551"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="100" defense="0"/>
+	<flags>
+		<flag pacific="0"/>
+		<flag summonable="0"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="1"/>
+		<flag convinceable="1"/>
+		<flag pushable="1"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="0"/>
+		<flag targetdistance="0"/>
+		<flag staticattack="90"/>
+		<flag runonhealth="0"/>
+	</flags>
+	<attacks>
+		<attack name="melee" interval="1124" skill="24" attack="52"/>
+		<attack name="Moves" interval="500"/>
+		<attack name="Evolve" inverval="15000" chance="1"/>
+		<attack name="Berries" inverval="60000" chance="1" target="1"/>
+	</attacks>
+	<defenses armor="10" defense="50"/>
+	<elements>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="VIVILLON!"/>
+	</voices>
+	
+<loot><item id="12113" countmax="1" chance="62500"/><item id="14466" countmax="3" chance="87500"/><item id="14503" countmax="1" chance="21875"/><item id="17793" countmax="3" chance="87500"/><item id="12241" countmax="1" chance="25"/><item id="12243" countmax="1" chance="25"/><item id="34503" countmax="1" chance="100"/><item id="23513" countmax="1" chance="10"/><item id="23528" countmax="1" chance="10"/></loot></monster>
