@@ -374,7 +374,7 @@ local function testTrainerCard(cid, friend)
     check("card: badges by region, Kanto first, 28 in all and 12 in the game",
         table.concat(regions, ", ") == "Kanto 8, Orange Islands 4, Johto 8, Hoenn 8" and slots == 28 and real == 12,
         table.concat(regions, ", "))
-    check("card: the stats", card and card.stats and card.stats.dexTotal == POKEMON_NUMBER)
+    check("card: the stats", card and card.stats and card.stats.dexTotal == POKEMON_SPECIES)
     check("card: hometown, outfit, play time", card and card.town and card.town.name == getTownName(getPlayerTown(cid)) and
         card.outfit.type == getCreatureOutfit(cid).lookType and card.playTime ~= nil)
     check("card: fits in one message", sent[1] and #sent[1] < 8192, sent[1] and #sent[1])
