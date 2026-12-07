@@ -10,11 +10,11 @@ Mystery Dungeon sprites are a stand-in: they're about 1.3× smaller than our out
 | Gen | Missing | 6500 pack | Mystery Dungeon (needs updating) | No sprite at all |
 |---|---|---|---|---|
 | 5 (Unova) | 156 | 132 | 23 | 1 |
-| 6 (Kalos) | 72 | 7 | 63 | 2 |
+| 6 (Kalos) | 72 | 5 | 65 | 2 |
 | 7 (Alola) | 88 | 4 | 79 | 5 |
 | 8 (Galar) | 96 | 3 | 88 | 5 |
 | 9 (Paldea) | 120 | 0 | 95 | 25 |
-| **All** | 532 | 146 | 348 | 38 |
+| **All** | 532 | 144 | 350 | 38 |
 
 ## No sprite at all
 
@@ -32,9 +32,9 @@ These have neither a pack sprite nor a Mystery Dungeon one. They need art before
 
 #505 Watchog, #517 Munna, #518 Musharna, #519 Pidove, #521 Unfezant, #532 Timburr, #543 Venipede, #544 Whirlipede, #545 Scolipede, #546 Cottonee, #550 Basculin, #551 Sandile, #562 Yamask, #579 Reuniclus, #604 Eelektross, #608 Lampent, #635 Hydreigon, #641 Tornadus, #642 Thundurus, #643 Reshiram, #645 Landorus, #648 Meloetta, #649 Genesect
 
-### Gen 6 (63)
+### Gen 6 (65)
 
-#650 Chespin, #651 Quilladin, #652 Chesnaught, #653 Fennekin, #654 Braixen, #655 Delphox, #656 Froakie, #657 Frogadier, #659 Bunnelby, #660 Diggersby, #661 Fletchling, #662 Fletchinder, #663 Talonflame, #664 Scatterbug, #665 Spewpa, #666 Vivillon, #667 Litleo, #669 Flabébé, #670 Floette, #671 Florges, #672 Skiddo, #674 Pancham, #675 Pangoro, #676 Furfrou, #677 Espurr, #678 Meowstic, #679 Honedge, #680 Doublade, #681 Aegislash, #682 Spritzee, #684 Swirlix, #685 Slurpuff, #686 Inkay, #687 Malamar, #688 Binacle, #689 Barbaracle, #690 Skrelp, #691 Dragalge, #692 Clauncher, #693 Clawitzer, #694 Helioptile, #695 Heliolisk, #696 Tyrunt, #697 Tyrantrum, #698 Amaura, #699 Aurorus, #701 Hawlucha, #702 Dedenne, #703 Carbink, #704 Goomy, #705 Sliggoo, #706 Goodra, #707 Klefki, #708 Phantump, #709 Trevenant, #710 Pumpkaboo, #711 Gourgeist, #712 Bergmite, #714 Noibat, #715 Noivern, #717 Yveltal, #719 Diancie, #720 Hoopa
+#650 Chespin, #651 Quilladin, #652 Chesnaught, #653 Fennekin, #654 Braixen, #655 Delphox, #656 Froakie, #657 Frogadier, #659 Bunnelby, #660 Diggersby, #661 Fletchling, #662 Fletchinder, #663 Talonflame, #664 Scatterbug, #665 Spewpa, #666 Vivillon, #667 Litleo, #669 Flabébé, #670 Floette, #671 Florges, #672 Skiddo, #674 Pancham, #675 Pangoro, #676 Furfrou, #677 Espurr, #678 Meowstic, #679 Honedge, #680 Doublade, #681 Aegislash, #682 Spritzee, #684 Swirlix, #685 Slurpuff, #686 Inkay, #687 Malamar, #688 Binacle, #689 Barbaracle, #690 Skrelp, #691 Dragalge, #692 Clauncher, #693 Clawitzer, #694 Helioptile, #695 Heliolisk, #696 Tyrunt, #697 Tyrantrum, #698 Amaura, #699 Aurorus, #701 Hawlucha, #702 Dedenne, #703 Carbink, #704 Goomy, #705 Sliggoo, #706 Goodra, #707 Klefki, #708 Phantump, #709 Trevenant, #710 Pumpkaboo, #711 Gourgeist, #712 Bergmite, #713 Avalugg, #714 Noibat, #715 Noivern, #716 Xerneas, #717 Yveltal, #719 Diancie, #720 Hoopa
 
 ### Gen 7 (79)
 
@@ -47,7 +47,6 @@ These have neither a pack sprite nor a Mystery Dungeon one. They need art before
 ### Gen 9 (95)
 
 #906 Sprigatito, #907 Floragato, #908 Meowscarada, #909 Fuecoco, #910 Crocalor, #911 Skeledirge, #912 Quaxly, #913 Quaxwell, #914 Quaquaval, #915 Lechonk, #916 Oinkologne, #917 Tarountula, #918 Spidops, #919 Nymble, #920 Lokix, #921 Pawmi, #922 Pawmo, #923 Pawmot, #924 Tandemaus, #925 Maushold, #926 Fidough, #927 Dachsbun, #928 Smoliv, #930 Arboliva, #932 Nacli, #933 Naclstack, #934 Garganacl, #935 Charcadet, #936 Armarouge, #937 Ceruledge, #938 Tadbulb, #939 Bellibolt, #940 Wattrel, #941 Kilowattrel, #946 Bramblin, #948 Toedscool, #951 Capsakid, #952 Scovillain, #953 Rellor, #955 Flittle, #957 Tinkatink, #958 Tinkatuff, #959 Tinkaton, #960 Wiglett, #961 Wugtrio, #962 Bombirdier, #963 Finizen, #964 Palafin, #965 Varoom, #966 Revavroom, #967 Cyclizar, #968 Orthworm, #969 Glimmet, #970 Glimmora, #971 Greavard, #972 Houndstone, #974 Cetoddle, #975 Cetitan, #976 Veluza, #977 Dondozo, #978 Tatsugiri, #979 Annihilape, #980 Clodsire, #981 Farigiraf, #982 Dudunsparce, #983 Kingambit, #984 Great Tusk, #985 Scream Tail, #987 Flutter Mane, #988 Slither Wing, #989 Sandy Shocks, #991 Iron Bundle, #992 Iron Hands, #994 Iron Moth, #995 Iron Thorns, #996 Frigibax, #997 Arctibax, #998 Baxcalibur, #1000 Gholdengo, #1004 Chi-Yu, #1005 Roaring Moon, #1006 Iron Valiant, #1007 Koraidon, #1009 Walking Wake, #1010 Iron Leaves, #1011 Dipplin, #1012 Poltchageist, #1013 Sinistcha, #1015 Munkidori, #1016 Fezandipiti, #1017 Ogerpon, #1018 Archaludon, #1019 Hydrapple, #1024 Terapagos, #1025 Pecharunt
-
 ## Pack sheets rejected
 
 Kept here so nobody picks them again. Pack file numbers are from the sorted Drive folder.
@@ -74,11 +73,21 @@ Kept here so nobody picks them again. Pack file numbers are from the sorted Driv
 | #799 Guzzlord | 4177 | Not this Pokémon |
 | #800 Necrozma | 5307 | Ultra Necrozma, not its normal form |
 | #719 Diancie | 7617 | Not Diancie (pink and grey crystal, no rock base) |
+| #713 Avalugg | 26 | Not Avalugg (looks like Rhyhorn) |
+| #716 Xerneas | 7411 | Head is wrong |
+| #646 Kyurem | 4094 | Green recolour: used, recoloured by us to grey and ice blue |
+| #510 Liepard | 4831 | Red recolour; use #4832 |
+| #592 Frillish | 7856 | Female (pink); use the male #7857, the default |
+| #593 Jellicent | 7858 | Female (pink); use the male #7859, the default |
+| #585 Deerling | 4891 | Autumn form; use spring #4892 |
+| #586 Sawsbuck | 4895 | Winter form; use spring #4897 |
+| #721 Volcanion | 303 | Colours off; use #304 |
 | #523 Zebstrika | 4841 | Recoloured, purple stripes (not marked as a recolour in the pack); use #4842 |
 
 ## Pack sprites to finish
 
 - #904 Overqwil (pack #6210): red spikes and mouth recoloured to the official purple. The face is still dark where the official one is pale.
+- #646 Kyurem (pack #4094): green recoloured to the official grey and ice blue.
 - #612 Haxorus (pack #6453): the pack calls it a recolour, but the colours match the official ones.
 - Druddigon (#4915), Ferrothorn (#4903) and Archeops (#4880) have 96×64 frames, not square ones: cut them at that size when importing.
 - The Mega Diancie sheet (#1683) can be used if Mega Diancie is ever added.
