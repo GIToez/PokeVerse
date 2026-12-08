@@ -54,18 +54,45 @@ sheets (100% = same size). A Mega should be clearly bigger than its normal form.
 | 2689 | Banette | PokeZHero 1923 | 64 | | |
 | 2691 | Salamence | PokeZHero 1946 | 96 | | |
 | 2693 | Metagross | PokeZHero 1943 | 128 | | |
-| 2695 | Diancie | PokeZHero 1940 | 64 | | art only: Diancie isn't in the game yet, so there is no form |
+| 2695 | Medicham | PokeZHero 1940 | 64 | | was listed as Mega Diancie; it is Mega Medicham (the trainer, December 8) |
+| 5186 | Darkrai | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5187 | Diancie | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5188 | Dragalge | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5189 | Drampa | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5190 | Eelektross | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5191 | Excadrill | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5192 | Floette | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5193 | Gallade | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5194 | Hawlucha | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5195 | Houndoom | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5196 | Lopunny | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5197 | Manectric | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5198 | Scrafty | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5199 | Skarmory | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5200 | Tatsugiri | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5201 | Zeraora | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
+| 5202 | Zygarde | Mystery Dungeon (PMDCollab) | | | at its own size; from December 8, 2026 (`scripts/mega-import.py`) |
 
 Ampharos, Pidgeot and Gyarados have no size: their normal forms' pack sheets weren't found.
 
 Shiny Megas without their own sheet will be recolours of the normal one (see the plan).
 
+### Forms built on December 8, 2026
+
+`scripts/mega-import.py` built 22 more forms with their official types, stats and abilities
+(PokeAPI): the October art that had no form (Abomasnow, Audino, Dragonite, Lucario, and the
+PokeZHero sheet, which is Mega Medicham), and 17 Mega forms drawn by PMDCollab's Mystery Dungeon
+sprites (the rows above). Several of those are no bigger than the normal form here (Excadrill,
+Gallade, Hawlucha, Houndoom, Lopunny, Manectric, Scrafty, Zeraora): better art can replace them.
+
 ### Still to find
 
-None of the candidates fit for these: Aggron, Garchomp, Manectric, Houndoom, Gallade, Lopunny,
-Feraligatr and Meganium (pack 8191 is close but not right). Nothing was found for Mewtwo X,
-Heracross, Medicham, Pinsir or Rayquaza, nor for the other Legends: Z-A Megas. PokeZHero has no
-Mega Medicham either (its look 1915 is another Pokemon).
+None of the candidates fit for these: Aggron, Garchomp, Feraligatr and Meganium (pack 8191 is
+close but not right). Nothing was found for Mewtwo X, Heracross, Pinsir or Rayquaza. Mystery
+Dungeon has no walk sprite for the other Legends: Z-A Megas yet: Clefable, Victreebel, Starmie,
+Meganium, Feraligatr, Froslass, Raichu X and Y, Chimecho, Absol Z, Staraptor, Garchomp Z, Lucario Z,
+Heatran, Emboar, Chesnaught, Delphox, Greninja, Pyroar, Chandelure, Golurk, Meowstic, Malamar,
+Barbaracle, Scolipede, Crabominable, Golisopod, Magearna, Falinks, Scovillain, Baxcalibur and Glimmora.
 
 ### Repainting our own sprites (proposed)
 

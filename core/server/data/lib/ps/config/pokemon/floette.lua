@@ -22,3 +22,15 @@ POKEMON["Floette"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.SOLAR_BEAM, TM_IDS.PSYCHIC, TM_IDS.DOUBLE_TEAM, TM_IDS.METRONOME, TM_IDS.SWIFT, TM_IDS.REST, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.GIGA_DRAIN, TM_IDS.ENERGY_BALL, TM_IDS.CALM_MIND, TM_IDS.HIDDEN_POWER, TM_IDS.LIGHT_SCREEN, TM_IDS.SAFEGUARD, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Camouflage", "Captivate", "Copycat", "Endeavor" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Floette"] = table.deepcopy(POKEMON["Floette"])
+POKEMON["Mega Floette"].megaOf = "Floette"
+POKEMON["Mega Floette"].pTypes = { ELEMENT_FAIRY }
+POKEMON["Mega Floette"].atk = 85
+POKEMON["Mega Floette"].def = 87
+POKEMON["Mega Floette"].spAtk = 155
+POKEMON["Mega Floette"].spDef = 148
+POKEMON["Mega Floette"].portrait = 34838
+POKEMON["Mega Floette"].fastcallPortrait = 34120
+POKEMON["Mega Floette"].blockTransform = true

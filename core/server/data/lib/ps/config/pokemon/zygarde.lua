@@ -22,3 +22,15 @@ POKEMON["Zygarde"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.BODY_SLAM, TM_IDS.HYPER_BEAM, TM_IDS.EARTHQUAKE, TM_IDS.DOUBLE_TEAM, TM_IDS.SWIFT, TM_IDS.REST, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.SNORE, TM_IDS.PROTECT, TM_IDS.IRON_TAIL, TM_IDS.HIDDEN_POWER, TM_IDS.SAFEGUARD, TM_IDS.BRICK_BREAK, TM_IDS.SANDSTORM, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = {}
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Zygarde"] = table.deepcopy(POKEMON["Zygarde"])
+POKEMON["Mega Zygarde"].megaOf = "Zygarde"
+POKEMON["Mega Zygarde"].pTypes = { ELEMENT_DRAGON, ELEMENT_GROUND }
+POKEMON["Mega Zygarde"].atk = 70
+POKEMON["Mega Zygarde"].def = 91
+POKEMON["Mega Zygarde"].spAtk = 216
+POKEMON["Mega Zygarde"].spDef = 85
+POKEMON["Mega Zygarde"].portrait = 34848
+POKEMON["Mega Zygarde"].fastcallPortrait = 34130
+POKEMON["Mega Zygarde"].blockTransform = true

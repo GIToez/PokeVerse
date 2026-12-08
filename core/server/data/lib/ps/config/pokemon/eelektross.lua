@@ -22,3 +22,15 @@ POKEMON["Eelektross"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.BODY_SLAM, TM_IDS.TAKE_DOWN, TM_IDS.HYPER_BEAM, TM_IDS.THUNDERBOLT, TM_IDS.THUNDER, TM_IDS.DOUBLE_TEAM, TM_IDS.SWIFT, TM_IDS.REST, TM_IDS.THUNDER_WAVE, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.GIGA_DRAIN, TM_IDS.THUNDER_PUNCH, TM_IDS.FIRE_PUNCH, TM_IDS.ROCK_TOMB, TM_IDS.FLAMETHROWER, TM_IDS.DRAIN_PUNCH, TM_IDS.FOCUS_PUNCH, TM_IDS.DRAGON_CLAW, TM_IDS.ROAR, TM_IDS.BULK_UP, TM_IDS.HIDDEN_POWER, TM_IDS.LIGHT_SCREEN, TM_IDS.BRICK_BREAK, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = {}
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Eelektross"] = table.deepcopy(POKEMON["Eelektross"])
+POKEMON["Mega Eelektross"].megaOf = "Eelektross"
+POKEMON["Mega Eelektross"].pTypes = { ELEMENT_ELECTRIC }
+POKEMON["Mega Eelektross"].atk = 145
+POKEMON["Mega Eelektross"].def = 80
+POKEMON["Mega Eelektross"].spAtk = 135
+POKEMON["Mega Eelektross"].spDef = 90
+POKEMON["Mega Eelektross"].portrait = 34836
+POKEMON["Mega Eelektross"].fastcallPortrait = 34118
+POKEMON["Mega Eelektross"].blockTransform = true

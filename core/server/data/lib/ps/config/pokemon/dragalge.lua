@@ -22,3 +22,15 @@ POKEMON["Dragalge"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.TAKE_DOWN, TM_IDS.HYPER_BEAM, TM_IDS.THUNDERBOLT, TM_IDS.THUNDER, TM_IDS.DOUBLE_TEAM, TM_IDS.REST, TM_IDS.SUBSTITUTE, TM_IDS.SNORE, TM_IDS.ICY_WIND, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.IRON_TAIL, TM_IDS.SHADOW_BALL, TM_IDS.MUD_SLAP, TM_IDS.SLUDGE_BOMB, TM_IDS.WATER_PULSE, TM_IDS.HAIL, TM_IDS.HIDDEN_POWER, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Acid Armor", "Dragon Tail", "Haze", "Play Rough", "Toxic Spikes", "Twister", "Venom Drench" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Dragalge"] = table.deepcopy(POKEMON["Dragalge"])
+POKEMON["Mega Dragalge"].megaOf = "Dragalge"
+POKEMON["Mega Dragalge"].pTypes = { ELEMENT_POISON, ELEMENT_DRAGON }
+POKEMON["Mega Dragalge"].atk = 85
+POKEMON["Mega Dragalge"].def = 105
+POKEMON["Mega Dragalge"].spAtk = 132
+POKEMON["Mega Dragalge"].spDef = 163
+POKEMON["Mega Dragalge"].portrait = 34834
+POKEMON["Mega Dragalge"].fastcallPortrait = 34116
+POKEMON["Mega Dragalge"].blockTransform = true

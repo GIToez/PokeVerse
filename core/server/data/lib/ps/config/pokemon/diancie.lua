@@ -22,3 +22,16 @@ POKEMON["Diancie"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.BODY_SLAM, TM_IDS.TAKE_DOWN, TM_IDS.HYPER_BEAM, TM_IDS.PSYCHIC, TM_IDS.DOUBLE_TEAM, TM_IDS.REFLECT, TM_IDS.METRONOME, TM_IDS.SWIFT, TM_IDS.REST, TM_IDS.EXPLOSION, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.SNORE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.ROCK_TOMB, TM_IDS.CALM_MIND, TM_IDS.HAIL, TM_IDS.HIDDEN_POWER, TM_IDS.LIGHT_SCREEN, TM_IDS.SAFEGUARD, TM_IDS.SANDSTORM, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = {}
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Diancie"] = table.deepcopy(POKEMON["Diancie"])
+POKEMON["Mega Diancie"].megaOf = "Diancie"
+POKEMON["Mega Diancie"].pTypes = { ELEMENT_ROCK, ELEMENT_FAIRY }
+POKEMON["Mega Diancie"].atk = 160
+POKEMON["Mega Diancie"].def = 110
+POKEMON["Mega Diancie"].spAtk = 160
+POKEMON["Mega Diancie"].spDef = 110
+POKEMON["Mega Diancie"].specialAbilities = { POKEMON_SPECIAL_ABILITY_IDS.MAGIC_BOUNCE }
+POKEMON["Mega Diancie"].portrait = 34833
+POKEMON["Mega Diancie"].fastcallPortrait = 34115
+POKEMON["Mega Diancie"].blockTransform = true

@@ -51063,4 +51063,8 @@
 	<item id="34824" article="a" name="hydrapple doll" sellprice="150"/>
 	<item id="34825" article="a" name="terapagos doll" sellprice="200"/>
 	<item id="34826" article="a" name="pecharunt doll" sellprice="200"/>
+	<!-- Mega forms of December 8, 2026 (scripts/mega-import.py): portraits -->
+	<item fromid="34827" toid="34866" article="a" name="pokemon portrait">
+		<attribute key="slotType" value="legs" />
+	</item>
 </items>

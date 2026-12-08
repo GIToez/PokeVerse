@@ -37,3 +37,15 @@ POKEMON["Suramoon Dragonite"].spDef = 70 * 3
 
 POKEMON["Cloned Dragonite"] = table.deepcopy(POKEMON["Dragonite"])
 POKEMON["Cloned Dragonite"].blockTransform = true
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Dragonite"] = table.deepcopy(POKEMON["Dragonite"])
+POKEMON["Mega Dragonite"].megaOf = "Dragonite"
+POKEMON["Mega Dragonite"].pTypes = { ELEMENT_DRAGON, ELEMENT_FLYING }
+POKEMON["Mega Dragonite"].atk = 124
+POKEMON["Mega Dragonite"].def = 115
+POKEMON["Mega Dragonite"].spAtk = 145
+POKEMON["Mega Dragonite"].spDef = 125
+POKEMON["Mega Dragonite"].portrait = 34829
+POKEMON["Mega Dragonite"].fastcallPortrait = 34111
+POKEMON["Mega Dragonite"].blockTransform = true

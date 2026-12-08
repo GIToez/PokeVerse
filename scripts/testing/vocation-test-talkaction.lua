@@ -4300,7 +4300,7 @@ local function testMoreMegas(cid)
             inGame = inGame + 1
         end
     end
-    check("more megas: 35 stones and orbs work", inGame == 35, inGame)
+    check("more megas: 57 stones and orbs work", inGame == 57, inGame)
 
     local ids, moveCheck = POKEMON_SPECIAL_ABILITY_IDS, getPokemonSpecialAbilityMoveCheck
     check("more megas: Strong Jaw, Sand Force and Sheer Force pick their moves",
