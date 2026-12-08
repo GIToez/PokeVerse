@@ -25,3 +25,15 @@ POKEMON["Skarmory"] = {
 
 POKEMON["Cloned Skarmory"] = table.deepcopy(POKEMON["Skarmory"])
 POKEMON["Cloned Skarmory"].blockTransform = true
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Skarmory"] = table.deepcopy(POKEMON["Skarmory"])
+POKEMON["Mega Skarmory"].megaOf = "Skarmory"
+POKEMON["Mega Skarmory"].pTypes = { ELEMENT_STEEL, ELEMENT_FLYING }
+POKEMON["Mega Skarmory"].atk = 140
+POKEMON["Mega Skarmory"].def = 110
+POKEMON["Mega Skarmory"].spAtk = 40
+POKEMON["Mega Skarmory"].spDef = 100
+POKEMON["Mega Skarmory"].portrait = 34845
+POKEMON["Mega Skarmory"].fastcallPortrait = 34127
+POKEMON["Mega Skarmory"].blockTransform = true

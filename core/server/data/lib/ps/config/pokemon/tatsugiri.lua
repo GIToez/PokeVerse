@@ -22,3 +22,15 @@ POKEMON["Tatsugiri"] = {
     learnableTms = { TM_IDS.TAKE_DOWN, TM_IDS.HYPER_BEAM, TM_IDS.REST, TM_IDS.SUBSTITUTE, TM_IDS.ICY_WIND, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.WATER_PULSE, TM_IDS.FACADE },
     eggMoves = { "Counter", "Rapid Spin" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Tatsugiri"] = table.deepcopy(POKEMON["Tatsugiri"])
+POKEMON["Mega Tatsugiri"].megaOf = "Tatsugiri"
+POKEMON["Mega Tatsugiri"].pTypes = { ELEMENT_DRAGON, ELEMENT_WATER }
+POKEMON["Mega Tatsugiri"].atk = 65
+POKEMON["Mega Tatsugiri"].def = 90
+POKEMON["Mega Tatsugiri"].spAtk = 135
+POKEMON["Mega Tatsugiri"].spDef = 125
+POKEMON["Mega Tatsugiri"].portrait = 34846
+POKEMON["Mega Tatsugiri"].fastcallPortrait = 34128
+POKEMON["Mega Tatsugiri"].blockTransform = true

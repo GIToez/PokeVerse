@@ -22,3 +22,16 @@ POKEMON["Lucario"] = {
     learnableTms = { TM_IDS.SWORDS_DANCE, TM_IDS.TOXIC, TM_IDS.HYPER_BEAM, TM_IDS.EARTHQUAKE, TM_IDS.PSYCHIC, TM_IDS.DOUBLE_TEAM, TM_IDS.REST, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.IRON_TAIL, TM_IDS.SHADOW_BALL, TM_IDS.WATER_PULSE, TM_IDS.ROCK_TOMB, TM_IDS.DRAIN_PUNCH, TM_IDS.POISON_JAB, TM_IDS.FOCUS_PUNCH, TM_IDS.CALM_MIND, TM_IDS.ROAR, TM_IDS.BULK_UP, TM_IDS.HIDDEN_POWER, TM_IDS.BRICK_BREAK, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Agility", "Bite", "Blaze Kick", "Bullet Punch", "Circle Throw", "Cross Chop", "Crunch", "Detect", "Iron Defense", "Low Kick", "Meteor Mash", "Mind Reader", "Sky Uppercut", "Vacuum Wave" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Lucario"] = table.deepcopy(POKEMON["Lucario"])
+POKEMON["Mega Lucario"].megaOf = "Lucario"
+POKEMON["Mega Lucario"].pTypes = { ELEMENT_FIGHT, ELEMENT_STEEL }
+POKEMON["Mega Lucario"].atk = 145
+POKEMON["Mega Lucario"].def = 88
+POKEMON["Mega Lucario"].spAtk = 140
+POKEMON["Mega Lucario"].spDef = 70
+POKEMON["Mega Lucario"].specialAbilities = { POKEMON_SPECIAL_ABILITY_IDS.ADAPTABILITY }
+POKEMON["Mega Lucario"].portrait = 34830
+POKEMON["Mega Lucario"].fastcallPortrait = 34112
+POKEMON["Mega Lucario"].blockTransform = true

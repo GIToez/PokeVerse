@@ -22,3 +22,15 @@ POKEMON["Abomasnow"] = {
     learnableTms = { TM_IDS.SWORDS_DANCE, TM_IDS.TOXIC, TM_IDS.ICE_BEAM, TM_IDS.BLIZZARD, TM_IDS.HYPER_BEAM, TM_IDS.SOLAR_BEAM, TM_IDS.EARTHQUAKE, TM_IDS.DOUBLE_TEAM, TM_IDS.REST, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.GIGA_DRAIN, TM_IDS.IRON_TAIL, TM_IDS.SHADOW_BALL, TM_IDS.WATER_PULSE, TM_IDS.ROCK_TOMB, TM_IDS.ENERGY_BALL, TM_IDS.AVALANCHE, TM_IDS.FOCUS_PUNCH, TM_IDS.HAIL, TM_IDS.BULLET_SEED, TM_IDS.HIDDEN_POWER, TM_IDS.LIGHT_SCREEN, TM_IDS.SAFEGUARD, TM_IDS.BRICK_BREAK, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Avalanche", "Bullet Seed", "Double-Edge", "Leech Seed", "Magical Leaf", "Mist", "Seed Bomb", "Skull Bash", "Stomp", "Weather Ball" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Abomasnow"] = table.deepcopy(POKEMON["Abomasnow"])
+POKEMON["Mega Abomasnow"].megaOf = "Abomasnow"
+POKEMON["Mega Abomasnow"].pTypes = { ELEMENT_GRASS, ELEMENT_ICE }
+POKEMON["Mega Abomasnow"].atk = 132
+POKEMON["Mega Abomasnow"].def = 105
+POKEMON["Mega Abomasnow"].spAtk = 132
+POKEMON["Mega Abomasnow"].spDef = 105
+POKEMON["Mega Abomasnow"].portrait = 34827
+POKEMON["Mega Abomasnow"].fastcallPortrait = 34109
+POKEMON["Mega Abomasnow"].blockTransform = true

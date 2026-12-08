@@ -22,3 +22,15 @@ POKEMON["Darkrai"] = {
     learnableTms = { TM_IDS.SWORDS_DANCE, TM_IDS.TOXIC, TM_IDS.ICE_BEAM, TM_IDS.BLIZZARD, TM_IDS.HYPER_BEAM, TM_IDS.THUNDERBOLT, TM_IDS.THUNDER, TM_IDS.PSYCHIC, TM_IDS.DOUBLE_TEAM, TM_IDS.DREAM_EATER, TM_IDS.REST, TM_IDS.THUNDER_WAVE, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.SHADOW_BALL, TM_IDS.SLUDGE_BOMB, TM_IDS.ROCK_TOMB, TM_IDS.AERIAL_ACE, TM_IDS.DRAIN_PUNCH, TM_IDS.POISON_JAB, TM_IDS.FOCUS_PUNCH, TM_IDS.CALM_MIND, TM_IDS.HIDDEN_POWER, TM_IDS.BRICK_BREAK, TM_IDS.SHOCK_WAVE, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = {}
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Darkrai"] = table.deepcopy(POKEMON["Darkrai"])
+POKEMON["Mega Darkrai"].megaOf = "Darkrai"
+POKEMON["Mega Darkrai"].pTypes = { ELEMENT_DARK }
+POKEMON["Mega Darkrai"].atk = 120
+POKEMON["Mega Darkrai"].def = 130
+POKEMON["Mega Darkrai"].spAtk = 165
+POKEMON["Mega Darkrai"].spDef = 130
+POKEMON["Mega Darkrai"].portrait = 34832
+POKEMON["Mega Darkrai"].fastcallPortrait = 34114
+POKEMON["Mega Darkrai"].blockTransform = true

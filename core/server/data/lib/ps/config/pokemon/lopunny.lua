@@ -22,3 +22,16 @@ POKEMON["Lopunny"] = {
     learnableTms = { TM_IDS.TOXIC, TM_IDS.ICE_BEAM, TM_IDS.BLIZZARD, TM_IDS.HYPER_BEAM, TM_IDS.SOLAR_BEAM, TM_IDS.THUNDERBOLT, TM_IDS.THUNDER, TM_IDS.DOUBLE_TEAM, TM_IDS.REST, TM_IDS.THUNDER_WAVE, TM_IDS.SUBSTITUTE, TM_IDS.PROTECT, TM_IDS.RAIN_DANCE, TM_IDS.IRON_TAIL, TM_IDS.SHADOW_BALL, TM_IDS.WATER_PULSE, TM_IDS.DRAIN_PUNCH, TM_IDS.FOCUS_PUNCH, TM_IDS.HIDDEN_POWER, TM_IDS.SHOCK_WAVE, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Circle Throw", "Copycat", "Cosmic Power", "Double Hit", "Encore", "Fake Out", "Fake Tears", "Fire Punch", "Flail", "Focus Punch", "Ice Punch", "Low Kick", "Mud Sport", "Power-Up Punch", "Sky Uppercut", "Sweet Kiss", "Thunder Punch" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Lopunny"] = table.deepcopy(POKEMON["Lopunny"])
+POKEMON["Mega Lopunny"].megaOf = "Lopunny"
+POKEMON["Mega Lopunny"].pTypes = { ELEMENT_NORMAL, ELEMENT_FIGHT }
+POKEMON["Mega Lopunny"].atk = 136
+POKEMON["Mega Lopunny"].def = 94
+POKEMON["Mega Lopunny"].spAtk = 54
+POKEMON["Mega Lopunny"].spDef = 96
+POKEMON["Mega Lopunny"].specialAbilities = { POKEMON_SPECIAL_ABILITY_IDS.SCRAPPY }
+POKEMON["Mega Lopunny"].portrait = 34842
+POKEMON["Mega Lopunny"].fastcallPortrait = 34124
+POKEMON["Mega Lopunny"].blockTransform = true

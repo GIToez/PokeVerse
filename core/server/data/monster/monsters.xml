@@ -2465,4 +2465,44 @@
 	<monster name="Shiny Mega Salamence" file="Mega/shiny mega salamence.xml"/>
 	<monster name="Mega Metagross" file="Mega/mega metagross.xml"/>
 	<monster name="Shiny Mega Metagross" file="Mega/shiny mega metagross.xml"/>
+	<monster name="Mega Abomasnow" file="Mega/mega abomasnow.xml"/>
+	<monster name="Shiny Mega Abomasnow" file="Mega/shiny mega abomasnow.xml"/>
+	<monster name="Mega Audino" file="Mega/mega audino.xml"/>
+	<monster name="Shiny Mega Audino" file="Mega/shiny mega audino.xml"/>
+	<monster name="Mega Dragonite" file="Mega/mega dragonite.xml"/>
+	<monster name="Shiny Mega Dragonite" file="Mega/shiny mega dragonite.xml"/>
+	<monster name="Mega Lucario" file="Mega/mega lucario.xml"/>
+	<monster name="Shiny Mega Lucario" file="Mega/shiny mega lucario.xml"/>
+	<monster name="Mega Medicham" file="Mega/mega medicham.xml"/>
+	<monster name="Shiny Mega Medicham" file="Mega/shiny mega medicham.xml"/>
+	<monster name="Mega Darkrai" file="Mega/mega darkrai.xml"/>
+	<monster name="Mega Diancie" file="Mega/mega diancie.xml"/>
+	<monster name="Mega Dragalge" file="Mega/mega dragalge.xml"/>
+	<monster name="Shiny Mega Dragalge" file="Mega/shiny mega dragalge.xml"/>
+	<monster name="Mega Drampa" file="Mega/mega drampa.xml"/>
+	<monster name="Shiny Mega Drampa" file="Mega/shiny mega drampa.xml"/>
+	<monster name="Mega Eelektross" file="Mega/mega eelektross.xml"/>
+	<monster name="Shiny Mega Eelektross" file="Mega/shiny mega eelektross.xml"/>
+	<monster name="Mega Excadrill" file="Mega/mega excadrill.xml"/>
+	<monster name="Shiny Mega Excadrill" file="Mega/shiny mega excadrill.xml"/>
+	<monster name="Mega Floette" file="Mega/mega floette.xml"/>
+	<monster name="Shiny Mega Floette" file="Mega/shiny mega floette.xml"/>
+	<monster name="Mega Gallade" file="Mega/mega gallade.xml"/>
+	<monster name="Shiny Mega Gallade" file="Mega/shiny mega gallade.xml"/>
+	<monster name="Mega Hawlucha" file="Mega/mega hawlucha.xml"/>
+	<monster name="Shiny Mega Hawlucha" file="Mega/shiny mega hawlucha.xml"/>
+	<monster name="Mega Houndoom" file="Mega/mega houndoom.xml"/>
+	<monster name="Shiny Mega Houndoom" file="Mega/shiny mega houndoom.xml"/>
+	<monster name="Mega Lopunny" file="Mega/mega lopunny.xml"/>
+	<monster name="Shiny Mega Lopunny" file="Mega/shiny mega lopunny.xml"/>
+	<monster name="Mega Manectric" file="Mega/mega manectric.xml"/>
+	<monster name="Shiny Mega Manectric" file="Mega/shiny mega manectric.xml"/>
+	<monster name="Mega Scrafty" file="Mega/mega scrafty.xml"/>
+	<monster name="Shiny Mega Scrafty" file="Mega/shiny mega scrafty.xml"/>
+	<monster name="Mega Skarmory" file="Mega/mega skarmory.xml"/>
+	<monster name="Shiny Mega Skarmory" file="Mega/shiny mega skarmory.xml"/>
+	<monster name="Mega Tatsugiri" file="Mega/mega tatsugiri.xml"/>
+	<monster name="Shiny Mega Tatsugiri" file="Mega/shiny mega tatsugiri.xml"/>
+	<monster name="Mega Zeraora" file="Mega/mega zeraora.xml"/>
+	<monster name="Mega Zygarde" file="Mega/mega zygarde.xml"/>
 </monsters>

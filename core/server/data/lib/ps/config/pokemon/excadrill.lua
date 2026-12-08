@@ -22,3 +22,15 @@ POKEMON["Excadrill"] = {
     learnableTms = { TM_IDS.SWORDS_DANCE, TM_IDS.TOXIC, TM_IDS.BODY_SLAM, TM_IDS.TAKE_DOWN, TM_IDS.DOUBLE_EDGE, TM_IDS.HYPER_BEAM, TM_IDS.EARTHQUAKE, TM_IDS.DOUBLE_TEAM, TM_IDS.REST, TM_IDS.ROCK_SLIDE, TM_IDS.SUBSTITUTE, TM_IDS.CURSE, TM_IDS.SNORE, TM_IDS.PROTECT, TM_IDS.MUD_SLAP, TM_IDS.SLUDGE_BOMB, TM_IDS.ROCK_TOMB, TM_IDS.AERIAL_ACE, TM_IDS.POISON_JAB, TM_IDS.HIDDEN_POWER, TM_IDS.BRICK_BREAK, TM_IDS.SANDSTORM, TM_IDS.FACADE, TM_IDS.SECRET_POWER },
     eggMoves = { "Crush Claw", "Earth Power", "Iron Defense", "Metal Sound", "Rapid Spin", "Rock Climb", "Skull Bash", "Slash", "Submission" }
 }
+
+-- Mega form (097-megaEvolution.lua): only while Mega Evolved, never wild or caught
+POKEMON["Mega Excadrill"] = table.deepcopy(POKEMON["Excadrill"])
+POKEMON["Mega Excadrill"].megaOf = "Excadrill"
+POKEMON["Mega Excadrill"].pTypes = { ELEMENT_GROUND, ELEMENT_STEEL }
+POKEMON["Mega Excadrill"].atk = 165
+POKEMON["Mega Excadrill"].def = 100
+POKEMON["Mega Excadrill"].spAtk = 65
+POKEMON["Mega Excadrill"].spDef = 65
+POKEMON["Mega Excadrill"].portrait = 34837
+POKEMON["Mega Excadrill"].fastcallPortrait = 34119
+POKEMON["Mega Excadrill"].blockTransform = true
