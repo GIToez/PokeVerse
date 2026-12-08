@@ -432,7 +432,8 @@ def booster_tests(b, args):
     check("the replaced streak is now stale", error(week(DISCORD_D, since, 56)) == "stale_streak")
     check("soulcoins total after the new streak", coins() == start + 32, "%d -> %d" % (start, coins()))
     rows = sql("SELECT COUNT(*), SUM(total) FROM discord_booster_rewards WHERE discord_user_id = '%s'" % DISCORD_D)
-    check("the ledger holds one row per paid week", rows.split() == ["5", "32"], rows)
+    # the week from before the link, then weeks 2, 4, 8 and 52, and the new streak's week 1
+    check("the ledger holds one row per paid week", rows.split() == ["6", "33"], rows)
 
     r = b.request("link.unlink", {"discordUserId": DISCORD_D})
     check("booster account unlinks", r and r["ok"] and r["result"] == {"unlinked": True}, str(r))
