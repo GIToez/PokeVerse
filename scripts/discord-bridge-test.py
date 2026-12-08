@@ -386,10 +386,13 @@ def booster_tests(b, args):
     def coins():
         return int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id))
 
+    before = coins()
+    r = week(DISCORD_D, since, 1, 14)
+    check("a week completed before the link is paid too", r and r["ok"] and r["result"]["deposited"]
+          and r["result"]["total"] == 1, str(r))
+    check("soulcoins rose for the week before the link", coins() == before + 1, "%d -> %d" % (before, coins()))
     start = coins()
-    check("a week completed before the link is refused", error(week(DISCORD_D, since, 1)) == "before_link")
     check("a week that is not complete is refused", error(week(DISCORD_D, since, 61)) == "not_due")
-    check("not_due comes before before_link", error(week(DISCORD_D, now - 1000, 1)) == "not_due")
     r = week(DISCORD_D, since, 2, 14)
     check("a due week deposits 1 Verse Orb (no community bonus off loyalty weeks)", r and r["ok"] and r["result"] ==
           {"deposited": True, "week": 2, "weekly": 1, "loyalty": 0, "yearly": 0, "community": 0, "total": 1}, str(r))

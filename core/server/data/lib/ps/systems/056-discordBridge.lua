@@ -427,9 +427,21 @@ local function validPlayerName(name)
     return type(name) == "string" and #name >= 2 and #name <= 30 and name:match("^[%a][%a '%-]*$") ~= nil
 end
 
+-- db.storeQuery gives nothing both for no rows and for a database that is down. Before
+-- answering "nothing found" (a Discord user not linked, a trainer not found...), check the
+-- database answers at all, so an outage is an error the bot retries, never a "not linked".
+local function requireDatabase()
+    local resultId = db.storeQuery("SELECT 1 AS `ok`;")
+    if (not resultId) then
+        fail("database_unavailable", "the game database is not answering")
+    end
+    result.free(resultId)
+end
+
 local function queryNumber(query, field)
     local resultId = db.storeQuery(query)
     if (not resultId) then
+        requireDatabase()
         return nil
     end
     local value = result.getDataInt(resultId, field)
@@ -441,6 +453,7 @@ local function queryRows(query, fields)
     local rows = {}
     local resultId = db.storeQuery(query)
     if (not resultId) then
+        requireDatabase()
         return rows
     end
     repeat
