@@ -2,7 +2,9 @@
 -- the game account linked to the booster (061-discordAccounts.lua). Switched by
 -- discordBridgeBoosterRewards; needs discordBridgeAccountLinking too.
 --
--- The bot only says which boost week of which streak is complete. The game owns the amounts
+-- The bot only says which boost week of which streak is complete. Every week of the current
+-- streak is paid once the booster links, also the weeks completed before the link: the ledger
+-- is per Discord user, so linking another account never pays a week again. The game owns the amounts
 -- (config) and the ledger `discord_booster_rewards` (schemas/pokeverse-extensions.sql), so a
 -- retry, a lost bot state file or a replayed old streak never pays twice. The ledger row and
 -- the Verse Orbs are written together in C++ (doDiscordBoosterDeposit, src/discordbridge.cpp)
@@ -137,9 +139,6 @@ local function handleWeek(params)
         return reply(stored, false)
     end
 
-    if (completedAt < link.linked_at) then
-        fail("before_link", "that boost week was completed before the account was linked")
-    end
     if (isStaleStreak(discordUserId, boostSince)) then
         fail("stale_streak", "that boost streak was replaced by a newer one")
     end

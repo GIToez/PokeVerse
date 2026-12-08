@@ -203,7 +203,9 @@ server -> {"type":"response","requestId":"...","ok":true,"result":{...}}
 ```
 
 Error codes: `invalid_params`, `unknown_method`, `internal`, `unsupported` (`chat.staff`
-when `discordBridgeStaffChat` is off), plus the linking, booster and boost perk codes below.
+when `discordBridgeStaffChat` is off), `database_unavailable` (a lookup found nothing and the
+database doesn't answer either, so "not linked" or "not found" can't be told; retry later),
+plus the linking, booster and boost perk codes below.
 Requests that are not valid JSON objects are logged and ignored.
 
 All handlers are read-only except `chat.send` and `chat.staff`, which only display a message, the
@@ -370,8 +372,10 @@ the bonus) counts as 0.
 | `not_linked` | the Discord user has no `discord_account_links` row |
 | `not_due` | `boostSince + week * 604800` is more than 300 seconds (clock skew) in the future |
 | (already paid) | a ledger row for this user, `boostSince` and `week` exists: the stored amounts come back with `deposited:false`, nothing is paid |
-| `before_link` | the week was completed before the link's `linked_at` |
 | `stale_streak` | the user was already paid for a streak with a newer `boostSince`, or this is a different streak that started before the user's last payout (an old streak sent again) |
+
+Weeks completed before the link are paid like any other: linking late pays the whole current
+streak. The ledger is per Discord user, so linking another game account never pays a week twice.
 
 Otherwise the week is paid in one database transaction: the ledger row is inserted first
 (`INSERT IGNORE`; a duplicate key means another request paid it, and the stored row is
@@ -444,7 +448,7 @@ real failed throw, shiny/legendary spawn events, reconnects, player session even
 logout reasons (`logout`, `kick`, `connection_lost`), and the whole linking flow: in-game
 codes, redeeming, wrong, reused and expired codes, the lockout, main character selection and
 fallback after a deletion, and unlinking from both sides. With `--booster-test` it checks
-booster rewards: the rules, parameter checks, `not_linked`, `not_due`, `before_link`,
+booster rewards: the rules, parameter checks, `not_linked`, `not_due`, a week from before the link paid,
 deposits (1, then 2 in week 4 and 17 in week 52) with the `soulcoins` balance and the
 in-game message, repeats that pay nothing, `stale_streak` for old and replayed streaks, and
 a new streak after the last payout, and the community bonus (week 4 with 14 server boosts

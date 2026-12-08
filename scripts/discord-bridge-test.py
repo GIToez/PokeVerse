@@ -386,10 +386,13 @@ def booster_tests(b, args):
     def coins():
         return int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id))
 
+    before = coins()
+    r = week(DISCORD_D, since, 1, 14)
+    check("a week completed before the link is paid too", r and r["ok"] and r["result"]["deposited"]
+          and r["result"]["total"] == 1, str(r))
+    check("soulcoins rose for the week before the link", coins() == before + 1, "%d -> %d" % (before, coins()))
     start = coins()
-    check("a week completed before the link is refused", error(week(DISCORD_D, since, 1)) == "before_link")
     check("a week that is not complete is refused", error(week(DISCORD_D, since, 61)) == "not_due")
-    check("not_due comes before before_link", error(week(DISCORD_D, now - 1000, 1)) == "not_due")
     r = week(DISCORD_D, since, 2, 14)
     check("a due week deposits 1 Verse Orb (no community bonus off loyalty weeks)", r and r["ok"] and r["result"] ==
           {"deposited": True, "week": 2, "weekly": 1, "loyalty": 0, "yearly": 0, "community": 0, "total": 1}, str(r))
@@ -429,7 +432,8 @@ def booster_tests(b, args):
     check("the replaced streak is now stale", error(week(DISCORD_D, since, 56)) == "stale_streak")
     check("soulcoins total after the new streak", coins() == start + 32, "%d -> %d" % (start, coins()))
     rows = sql("SELECT COUNT(*), SUM(total) FROM discord_booster_rewards WHERE discord_user_id = '%s'" % DISCORD_D)
-    check("the ledger holds one row per paid week", rows.split() == ["5", "32"], rows)
+    # the week from before the link, then weeks 2, 4, 8 and 52, and the new streak's week 1
+    check("the ledger holds one row per paid week", rows.split() == ["6", "33"], rows)
 
     r = b.request("link.unlink", {"discordUserId": DISCORD_D})
     check("booster account unlinks", r and r["ok"] and r["result"] == {"unlinked": True}, str(r))

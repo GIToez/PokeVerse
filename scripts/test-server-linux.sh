@@ -174,7 +174,7 @@ case " $kit " in *" 10:12282 "*) ;; *) echo "FAIL: Bag Trainer's bag was not mov
 links=$($db -upokeverse -ppokeverse -N pokeverse -e "SELECT COUNT(*) FROM discord_account_links")
 [ "$links" = 0 ] || { echo "FAIL: the bridge test should leave no Discord links, found $links"; exit 1; }
 boosted=$($db -upokeverse -ppokeverse -N pokeverse -e "SELECT CONCAT(a.soulcoins, ',', COUNT(r.id), ',', SUM(r.total)) FROM accounts a JOIN discord_booster_rewards r ON r.account_id = a.id WHERE a.name = 'bridgebooster' GROUP BY a.id")
-[ "$boosted" = "32,5,32" ] || { echo "FAIL: the booster account should hold 32 Verse Orbs from 5 ledger rows (soulcoins,rows,total: $boosted)"; exit 1; }
+[ "$boosted" = "33,6,33" ] || { echo "FAIL: the booster account should hold 33 Verse Orbs from 6 ledger rows (soulcoins,rows,total: $boosted)"; exit 1; }
 boost_level=$($db -upokeverse -ppokeverse -N pokeverse -e "SELECT value FROM global_storage WHERE \`key\` = 7156")
 [ "$boost_level" = 2 ] || { echo "FAIL: the server boost level should be stored as 2, got '$boost_level'"; exit 1; }
 grep -q "> Discord boost perks: server boost level 2 -> 3 (14 boosts)." "$work/server.log" \
