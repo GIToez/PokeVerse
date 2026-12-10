@@ -1,0 +1,502 @@
+{
+ "box": [
+  100,
+  2250,
+  2300,
+  3742
+ ],
+ "classes": [
+  "sea",
+  "land",
+  "snow",
+  "forest",
+  "desert",
+  "marsh",
+  "mountain",
+  "snowy mountain",
+  "lake"
+ ],
+ "towns": {
+  "Snowpoint City": [
+   1134,
+   2574,
+   57
+  ],
+  "Eterna City": [
+   1028,
+   2877,
+   68
+  ],
+  "Celestic Town": [
+   1247,
+   2881,
+   42
+  ],
+  "Floaroma Town": [
+   858,
+   3036,
+   49
+  ],
+  "Jubilife City": [
+   826,
+   3164,
+   91
+  ],
+  "Canalave City": [
+   680,
+   3126,
+   68
+  ],
+  "Oreburgh City": [
+   1047,
+   3136,
+   60
+  ],
+  "Sandgem Town": [
+   831,
+   3306,
+   45
+  ],
+  "Twinleaf Town": [
+   740,
+   3381,
+   42
+  ],
+  "Hearthome City": [
+   1270,
+   3079,
+   87
+  ],
+  "Solaceon Town": [
+   1379,
+   2990,
+   45
+  ],
+  "Veilstone City": [
+   1582,
+   2985,
+   76
+  ],
+  "Pastoria City": [
+   1345,
+   3259,
+   68
+  ],
+  "Valor Lakefront": [
+   1563,
+   3236,
+   38
+  ],
+  "Sunyshore City": [
+   1814,
+   3202,
+   76
+  ],
+  "Pokemon League": [
+   1757,
+   2922,
+   57
+  ],
+  "Fight Area": [
+   1449,
+   2814,
+   49
+  ],
+  "Survival Area": [
+   1591,
+   2710,
+   38
+  ],
+  "Resort Area": [
+   1638,
+   2833,
+   38
+  ]
+ },
+ "anime_towns": {
+  "Alamos Town": [
+   945,
+   3115,
+   42
+  ]
+ },
+ "landmarks": {
+  "Spear Pillar": [
+   1118,
+   2922
+  ],
+  "Iron Island": [
+   816,
+   2858
+  ],
+  "Old Chateau": [
+   971,
+   2937
+  ],
+  "Valley Windworks": [
+   914,
+   3017
+  ],
+  "Fuego Ironworks": [
+   801,
+   2968
+  ],
+  "Lost Tower": [
+   1360,
+   3062
+  ],
+  "Amity Square": [
+   1298,
+   3107
+  ],
+  "Wayward Cave": [
+   1024,
+   3032
+  ],
+  "Trophy Garden": [
+   1440,
+   3183
+  ],
+  "Snowpoint Temple": [
+   1175,
+   2503
+  ],
+  "Solaceon Ruins": [
+   1411,
+   2956
+  ],
+  "Victory Road": [
+   1733,
+   2871
+  ],
+  "Fullmoon Island": [
+   669,
+   3005
+  ],
+  "Newmoon Island": [
+   589,
+   3037
+  ],
+  "Sendoff Spring": [
+   1478,
+   3092
+  ],
+  "Turnback Cave": [
+   1455,
+   3058
+  ],
+  "Oreburgh Mine": [
+   1071,
+   3191
+  ],
+  "Oreburgh Gate": [
+   911,
+   3202
+  ],
+  "Ravaged Path": [
+   827,
+   3085
+  ],
+  "Pokemon Mansion": [
+   1311,
+   3198
+  ],
+  "Ruin Maniac Cave": [
+   1538,
+   3036
+  ],
+  "Vista Lighthouse": [
+   1840,
+   3179
+  ],
+  "Pal Park": [
+   816,
+   3514
+  ]
+ },
+ "anime_places": {
+  "Lily of the Valley Stadium": [
+   1803,
+   3028
+  ]
+ },
+ "routes": [
+  [
+   "Twinleaf Town",
+   "Sandgem Town"
+  ],
+  [
+   "Sandgem Town",
+   [
+    844,
+    3240
+   ],
+   "Jubilife City"
+  ],
+  [
+   "Jubilife City",
+   "Canalave City"
+  ],
+  [
+   "Jubilife City",
+   [
+    939,
+    3145
+   ],
+   "Oreburgh City"
+  ],
+  [
+   "Jubilife City",
+   [
+    844,
+    3098
+   ],
+   "Floaroma Town"
+  ],
+  [
+   "Floaroma Town",
+   [
+    939,
+    2975
+   ],
+   "Eterna City"
+  ],
+  [
+   "Eterna City",
+   [
+    1024,
+    2994
+   ],
+   [
+    1033,
+    3070
+   ],
+   "Oreburgh City"
+  ],
+  [
+   "Oreburgh City",
+   [
+    1137,
+    3126
+   ],
+   "Hearthome City"
+  ],
+  [
+   "Eterna City",
+   [
+    1137,
+    2862
+   ],
+   "Celestic Town"
+  ],
+  [
+   "Celestic Town",
+   [
+    1326,
+    2918
+   ],
+   "Solaceon Town"
+  ],
+  [
+   "Hearthome City",
+   [
+    1345,
+    3032
+   ],
+   "Solaceon Town"
+  ],
+  [
+   "Solaceon Town",
+   [
+    1487,
+    2966
+   ],
+   "Veilstone City"
+  ],
+  [
+   "Veilstone City",
+   [
+    1553,
+    3107
+   ],
+   "Valor Lakefront"
+  ],
+  [
+   "Hearthome City",
+   [
+    1308,
+    3174
+   ],
+   "Pastoria City"
+  ],
+  [
+   "Pastoria City",
+   [
+    1430,
+    3249
+   ],
+   "Valor Lakefront"
+  ],
+  [
+   "Valor Lakefront",
+   [
+    1667,
+    3221
+   ],
+   "Sunyshore City"
+  ],
+  [
+   "Eterna City",
+   [
+    1081,
+    2833
+   ],
+   [
+    1066,
+    2710
+   ],
+   [
+    1081,
+    2658
+   ],
+   [
+    1118,
+    2625
+   ],
+   "Snowpoint City"
+  ],
+  [
+   "Fight Area",
+   [
+    1534,
+    2767
+   ],
+   "Survival Area"
+  ],
+  [
+   "Survival Area",
+   [
+    1563,
+    2635
+   ],
+   [
+    1525,
+    2578
+   ]
+  ],
+  [
+   [
+    674,
+    3268
+   ],
+   "Twinleaf Town"
+  ]
+ ],
+ "boats": [
+  [
+   "Canalave City",
+   [
+    740,
+    2994
+   ],
+   "Iron Island"
+  ],
+  [
+   "Canalave City",
+   [
+    669,
+    3051
+   ],
+   "Fullmoon Island"
+  ],
+  [
+   "Sandgem Town",
+   [
+    835,
+    3410
+   ],
+   "Pal Park"
+  ],
+  [
+   "Snowpoint City",
+   [
+    1213,
+    2537
+   ],
+   [
+    1360,
+    2635
+   ],
+   [
+    1402,
+    2767
+   ],
+   "Fight Area"
+  ],
+  [
+   "Fight Area",
+   [
+    1544,
+    2881
+   ],
+   "Resort Area"
+  ],
+  [
+   "Sunyshore City",
+   [
+    1803,
+    3070
+   ],
+   "Pokemon League"
+  ]
+ ],
+ "bridges": [],
+ "lakes": {
+  "Lake Acuity": [
+   1081,
+   2559,
+   28
+  ],
+  "Lake Verity": [
+   674,
+   3268,
+   38
+  ],
+  "Lake Valor": [
+   1572,
+   3164,
+   30
+  ],
+  "lake 3": [
+   1330,
+   2964,
+   13
+  ]
+ },
+ "names": {
+  "Lily of the Valley Island": [
+   1689,
+   3077
+  ],
+  "Mt. Coronet": [
+   1058,
+   3259
+  ],
+  "Great Marsh": [
+   1270,
+   3381
+  ],
+  "Eterna Forest": [
+   903,
+   2892
+  ],
+  "Stark Mountain": [
+   1487,
+   2559
+  ],
+  "Battle Zone": [
+   1487,
+   2663
+  ]
+ }
+}

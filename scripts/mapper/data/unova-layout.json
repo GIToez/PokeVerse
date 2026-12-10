@@ -1,0 +1,531 @@
+{
+ "box": [
+  0,
+  0,
+  1750,
+  1000
+ ],
+ "classes": [
+  "sea",
+  "land",
+  "snow",
+  "forest",
+  "desert",
+  "marsh",
+  "mountain",
+  "snowy mountain",
+  "lake"
+ ],
+ "towns": {
+  "Castelia City": [
+   755,
+   772,
+   122
+  ],
+  "Nimbasa City": [
+   755,
+   541,
+   76
+  ],
+  "Driftveil City": [
+   485,
+   574,
+   67
+  ],
+  "Mistralton City": [
+   241,
+   422,
+   49
+  ],
+  "Icirrus City": [
+   485,
+   255,
+   49
+  ],
+  "Opelucid City": [
+   717,
+   297,
+   58
+  ],
+  "Pokemon League": [
+   846,
+   167,
+   49
+  ],
+  "Lacunosa Town": [
+   1112,
+   297,
+   36
+  ],
+  "Undella Town": [
+   1181,
+   445,
+   40
+  ],
+  "Black City": [
+   1021,
+   525,
+   55
+  ],
+  "Nacrene City": [
+   1074,
+   642,
+   52
+  ],
+  "Striaton City": [
+   1223,
+   601,
+   49
+  ],
+  "Accumula Town": [
+   1219,
+   683,
+   36
+  ],
+  "Nuvema Town": [
+   1257,
+   863,
+   33
+  ],
+  "Aspertia City": [
+   238,
+   726,
+   55
+  ],
+  "Floccesy Town": [
+   292,
+   627,
+   33
+  ],
+  "Virbank City": [
+   406,
+   772,
+   49
+  ],
+  "Humilau City": [
+   1302,
+   313,
+   43
+  ],
+  "Lentimas Town": [
+   1135,
+   498,
+   30
+  ]
+ },
+ "anime_towns": {
+  "Village of Dragons": [
+   682,
+   206,
+   24
+  ]
+ },
+ "landmarks": {
+  "Skyarrow Bridge": [
+   945,
+   714
+  ],
+  "Driftveil Drawbridge": [
+   573,
+   531
+  ],
+  "Relic Castle": [
+   710,
+   620
+  ],
+  "Chargestone Cave": [
+   337,
+   468
+  ],
+  "Celestial Tower": [
+   238,
+   354
+  ],
+  "Dragonspiral Tower": [
+   469,
+   176
+  ],
+  "Anville Town": [
+   261,
+   237
+  ],
+  "Moor of Icirrus": [
+   530,
+   313
+  ],
+  "Lostlorn Forest": [
+   846,
+   516
+  ],
+  "Abundant Shrine": [
+   1067,
+   465
+  ],
+  "Wellspring Cave": [
+   1128,
+   620
+  ],
+  "P2 Laboratory": [
+   1310,
+   525
+  ],
+  "World Tournament": [
+   459,
+   650
+  ],
+  "Giant Chasm": [
+   1214,
+   267
+  ],
+  "Village Bridge": [
+   865,
+   278
+  ],
+  "Tubeline Bridge": [
+   606,
+   278
+  ],
+  "Marvelous Bridge": [
+   915,
+   556
+  ],
+  "Entralink": [
+   697,
+   392
+  ],
+  "Liberty Garden": [
+   550,
+   851
+  ],
+  "Dreamyard": [
+   1196,
+   574
+  ],
+  "Join Avenue": [
+   755,
+   589
+  ],
+  "Pokestar Studios": [
+   459,
+   810
+  ],
+  "Seaside Cave": [
+   1260,
+   386
+  ]
+ },
+ "anime_places": {
+  "White Ruins": [
+   383,
+   200
+  ],
+  "Milos Island": [
+   512,
+   702
+  ]
+ },
+ "routes": [
+  [
+   "Nuvema Town",
+   [
+    1249,
+    772
+   ],
+   "Accumula Town"
+  ],
+  [
+   "Accumula Town",
+   "Striaton City"
+  ],
+  [
+   "Striaton City",
+   [
+    1150,
+    620
+   ],
+   "Nacrene City"
+  ],
+  [
+   "Nacrene City",
+   [
+    1006,
+    703
+   ],
+   [
+    922,
+    726
+   ],
+   "Castelia City"
+  ],
+  [
+   "Castelia City",
+   "Nimbasa City"
+  ],
+  [
+   "Nimbasa City",
+   [
+    588,
+    544
+   ],
+   "Driftveil City"
+  ],
+  [
+   "Driftveil City",
+   [
+    360,
+    483
+   ],
+   "Mistralton City"
+  ],
+  [
+   "Mistralton City",
+   [
+    314,
+    331
+   ],
+   "Icirrus City"
+  ],
+  [
+   "Icirrus City",
+   [
+    603,
+    293
+   ],
+   "Opelucid City"
+  ],
+  [
+   "Opelucid City",
+   [
+    786,
+    224
+   ],
+   "Pokemon League"
+  ],
+  [
+   "Opelucid City",
+   [
+    862,
+    293
+   ],
+   [
+    983,
+    285
+   ],
+   "Lacunosa Town"
+  ],
+  [
+   "Lacunosa Town",
+   [
+    1196,
+    376
+   ],
+   "Undella Town"
+  ],
+  [
+   "Undella Town",
+   [
+    1105,
+    498
+   ],
+   "Black City"
+  ],
+  [
+   "Black City",
+   [
+    938,
+    544
+   ],
+   "Nimbasa City"
+  ],
+  [
+   "Humilau City",
+   [
+    1257,
+    285
+   ],
+   "Giant Chasm"
+  ],
+  [
+   "Aspertia City",
+   "Floccesy Town"
+  ],
+  [
+   "Floccesy Town",
+   [
+    360,
+    711
+   ],
+   "Virbank City"
+  ],
+  [
+   "Virbank City",
+   [
+    573,
+    787
+   ],
+   "Castelia City"
+  ],
+  [
+   "Undella Town",
+   [
+    1153,
+    477
+   ],
+   "Lentimas Town"
+  ],
+  [
+   "Icirrus City",
+   "Moor of Icirrus"
+  ],
+  [
+   "Opelucid City",
+   [
+    697,
+    247
+   ],
+   "Village of Dragons"
+  ]
+ ],
+ "boats": [
+  [
+   "Virbank City",
+   [
+    588,
+    832
+   ],
+   "Castelia City"
+  ],
+  [
+   "Castelia City",
+   [
+    618,
+    832
+   ],
+   "Liberty Garden"
+  ],
+  [
+   "Undella Town",
+   [
+    1264,
+    392
+   ],
+   "Humilau City"
+  ],
+  [
+   "Undella Town",
+   [
+    1264,
+    498
+   ],
+   "P2 Laboratory"
+  ],
+  [
+   "Driftveil City",
+   [
+    504,
+    650
+   ],
+   "Milos Island"
+  ]
+ ],
+ "bridges": [
+  [
+   [
+    798,
+    197
+   ],
+   [
+    834,
+    185
+   ]
+  ],
+  [
+   [
+    915,
+    726
+   ],
+   [
+    983,
+    688
+   ]
+  ],
+  [
+   [
+    542,
+    547
+   ],
+   [
+    618,
+    547
+   ]
+  ],
+  [
+   [
+    839,
+    293
+   ],
+   [
+    892,
+    293
+   ]
+  ],
+  [
+   [
+    588,
+    293
+   ],
+   [
+    626,
+    293
+   ]
+  ],
+  [
+   [
+    892,
+    536
+   ],
+   [
+    960,
+    536
+   ]
+  ]
+ ],
+ "lakes": {
+  "lake 0": [
+   755,
+   445,
+   58
+  ]
+ },
+ "names": {
+  "Secret island": [
+   789,
+   477
+  ],
+  "Desert Resort": [
+   679,
+   677
+  ],
+  "Twist Mountain": [
+   299,
+   319
+  ],
+  "Mistralton ridge": [
+   223,
+   528
+  ],
+  "Reversal Mountain": [
+   1044,
+   384
+  ],
+  "Pinwheel Forest": [
+   983,
+   744
+  ]
+ },
+ "secret_island": [
+  755,
+  445,
+  29
+ ]
+}

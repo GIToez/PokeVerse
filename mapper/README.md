@@ -32,6 +32,7 @@ live map straight, or the next publish undoes it.
 | `verify.py` | Checks a map the way the server loads it (node tree, duplicate tiles, unknown items, houses, spawns). |
 | `publish.py` | Verifies the dev map and copies it over the live map files. |
 | `fetch_encounters.py` | Re-downloads the HeartGold/SoulSilver encounter tables into `johto_encounters.json` (only needed if the tables change). |
+| `region_concept.py` | Draws the approved Sinnoh and Unova concepts and exports them to `scripts/mapper/data/` for the builder (`docs/sinnoh-unova.md`). Writes nothing to the map. |
 | `build_hoenn_deco.py` | Dresses Hoenn's bare outdoor grass on the dev map like its games' routes (tufts, round-tree groves, tall-grass patches, denser where the map is already wooded), keeping towns, houses, spawns and every walkable area's connections as they are. |
 
 Johto is published and on the dev map. `build_johto.py` starts from the pre-Johto backup, so a
