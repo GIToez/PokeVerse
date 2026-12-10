@@ -74,13 +74,15 @@ Each region is built in this order, one at a time, starting with Sinnoh:
 
 ## Progress
 
-- **Sinnoh, phase 1:** `scripts/mapper/build_sinnoh.py` lays the land: ground and borders, terraced
-  hills with ramps from the roads, mountains in tiers (Mt. Coronet up to floor 0 with snowy peaks,
-  north peaks snowy and the rest bare rock, Stark Mountain bare rock), the snowfield, lakes, the Great
-  Marsh, beaches, Kanto-style roads (`kanto_style.py`: 6 to 8 wide, nearly straight, ragged edges,
-  dirt patches, stones along the cliffs) and a clearing for each town. On the dev map since
-  2026-12-10, hidden in `hidden-regions.txt`. Still to come: the towns' buildings, the caves, the
-  boats, area names and the region's fence.
+- **Phase 1, land (both regions):** `scripts/mapper/build_region.py sinnoh` and `unova` lay the land:
+  ground and borders, terraced hills with ramps from the roads, mountains in tiers with uneven feet
+  and a strip of land between them and the sea (Mt. Coronet up to floor 0, its north peaks snowy
+  and the rest bare rock; Stark Mountain bare rock; Unova's snowy ranges), ragged snowfields with
+  snowy hills, lakes, the Great Marsh, the Desert Resort, Unova's five bridges, the Poké Ball secret
+  island, beaches, Kanto-style roads (`kanto_style.py`) and a clearing for each town. On the dev map
+  since 2026-12-10, hidden in `hidden-regions.txt`. Unova's south coast runs past y 809, so the north
+  side of Hoenn's fly barrier moved down to y 960 (Hoenn's land starts at y 998). Still to come:
+  the towns' buildings, the caves, the boats, area names and the regions' fences.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

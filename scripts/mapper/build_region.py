@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Generates Sinnoh's land from the approved concept (docs/sinnoh-unova.md), phase 1, first pass.
+"""Generates a new region's land from its approved concept (docs/sinnoh-unova.md), phase 1.
 
-    scripts/mapper/build_sinnoh.py --out <folder>/<map>.otbm [--base mapper/map/dev.otbm]
+    scripts/mapper/build_region.py sinnoh --out <folder>/<map>.otbm [--base mapper/map/dev.otbm]
+    scripts/mapper/build_region.py unova --out ...
 
-Reads the base map, lays Sinnoh into the empty sea south of Hoenn and writes the result to --out
-with the base's spawn and house files beside it. The map grows to MAP_HEIGHT rows, since Sinnoh's
-southern tip runs past the old bottom row; nothing already on the map moves or changes.
+Reads the base map, lays the region into its empty sea and writes the result to --out with the
+base's spawn and house files beside it. Anything already in the region's `clear` box (an earlier
+build of it) is replaced; nothing else on the map moves or changes. The map grows to MAP_HEIGHT
+rows when a region runs past its old bottom row (Sinnoh's southern tip).
 
-The concept (scripts/mapper/data/sinnoh-concept.png and sinnoh-layout.json, from
-region_concept.py) gives the land, snow, forests, marsh, mountains and lakes, one pixel per tile,
-and the towns and routes in tiles. This pass builds the ground the way Johto's builder does
-(build_johto.py, whose helpers it uses): RME's ground brushes and auto-borders, Kanto's
-decoration, terraced hills reached by ramps from the roads, mountains in tiers with snowy peaks,
-beaches, the Great Marsh, lakes, dirt roads along the routes, and a clearing for each town.
-Still to come in phase 1: the towns' buildings (after their Kanto mirrors), the caves (Mt.
-Coronet and the rest), the boats, the area names and the region's fence.
+The concept (scripts/mapper/data/<region>-concept.png and -layout.json, from region_concept.py)
+gives the land, snow, forests, desert, marsh, mountains and lakes, one pixel per tile, and the
+towns, routes and bridges in tiles. The ground is built the way Johto's builder does
+(build_johto.py, whose helpers it uses), with Kanto's roads (kanto_style.py): RME's ground brushes
+and auto-borders, Kanto's decoration, terraced hills reached by ramps from the roads, mountains in
+tiers with uneven feet and snowy peaks where the region says, ragged snowfields with snowy hills,
+beaches, marsh, desert, lakes, bridges, the secret island, wide dirt roads and a clearing for each
+town. Still to come in phase 1: the towns' buildings, the caves, the boats, area names and fences.
 """
 import argparse
 import json
@@ -38,18 +40,42 @@ ROOT = J.ROOT
 DATA = os.path.join(HERE, 'data')
 Z = 7
 MAP_HEIGHT = 3742
-LAYOUT = json.load(open(os.path.join(DATA, 'sinnoh-layout.json')))
-CONCEPT = np.asarray(Image.open(os.path.join(DATA, 'sinnoh-concept.png')))
 SEA, LAND, SNOWFIELD, FOREST, DESERT, MARSH, MOUNT, SNOWY_MOUNT, LAKE = range(9)
-BX0, BY0, BX1, BY1 = LAYOUT['box']
-BOX = (BX0, BY0, BX1 - 1, BY1 - 1)
+REGIONS = {
+    # snow_peaks: boxes (x1, y1, x2, y2) where mountain peaks are snowy (besides the snowy-mountain
+    # class); rock: discs (x, y, r) of bare rock tops (volcanoes); clear: the box an earlier build
+    # of the region filled, replaced on a rebuild.
+    'sinnoh': dict(seed=31, snow_peaks=[(900, 2399, 1345, 3000)],   # Mt. Coronet round Spear Pillar
+                   rock=[(1525, 2550, 220)],                         # Stark Mountain
+                   clear=(100, 2330, 2299, 3741)),
+    # Unova's south coast runs past y 809, where Hoenn's fly barrier had its north side, so the
+    # barrier's north side moves down to y 960 (Hoenn's land starts at y 998).
+    'unova': dict(seed=37, snow_peaks=[], rock=[], clear=(62, 30, 1420, 958),
+                  fence_move=dict(x1=78, x2=1711, old_y=809, new_y=960)),
+}
+FLY_BARRIER = J.FLY_BARRIER
+LAYOUT = CONCEPT = BOX = REGION = None
+
+
+def configure(name):
+    global LAYOUT, CONCEPT, BOX, REGION
+    LAYOUT = json.load(open(os.path.join(DATA, name + '-layout.json')))
+    CONCEPT = np.asarray(Image.open(os.path.join(DATA, name + '-concept.png')))
+    bx0, by0, bx1, by1 = LAYOUT['box']
+    BOX = (bx0, by0, bx1 - 1, by1 - 1)
+    REGION = dict(REGIONS[name], name=name)
 
 GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
 BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp'}
 BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
 TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
-CORONET_SNOWLINE = 3000  # Mt. Coronet's peaks are snowy north of this row (round Spear Pillar), bare rock south
 PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
+MOUNT_EDGE = (26, 6)          # mountains' feet wander in and out by big and small waves (tiles): spurs and bays
+SNOW_EDGE = (55, 10)          # the snowfields' edge, likewise ragged
+DESERT_EDGE = (30, 6)         # the desert's edge
+MOUNT_RIM = (4, 10)           # a strip of land, this many tiles plus a wave, between a mountain and the sea
+BRIDGE_HALF = 2.6      # a bridge's half-width (5 planks wide)
+BRIDGE = 7
 
 
 def plan_hills(f, allowed, walk0, target0, road_d, rng):
@@ -171,11 +197,30 @@ def build(base, out_path):
     brushes = autoborder.Brushes()
     otb = pvmap.Otb(os.path.join(ROOT, 'core/server/data/items/items.otb'))
     data = open(base, 'rb').read()
-    f = J.Field(31, BOX)
-    rng = np.random.default_rng(31)
+    seed = REGION['seed']
+    f = J.Field(seed, BOX)
+    rng = np.random.default_rng(seed)
     X, Y = f.X, f.Y
-    print('reading the base map round Sinnoh')
+    print('reading the base map round %s' % REGION['name'].title())
     existing = pvmap.read_region_raw(None, BOX[0], BOX[1], BOX[2], BOX[3], range(0, 16), data)
+    cx1, cy1, cx2, cy2 = REGION['clear']
+    remove = {p for p in existing if cx1 <= p[0] <= cx2 and cy1 <= p[1] <= cy2}
+    fence = {}
+    if 'fence_move' in REGION:
+        fm = REGION['fence_move']
+        for (x, y, z), t in existing.items():
+            if z < Z and FLY_BARRIER in ([t.ground] + pvmap.child_item_ids(t.children)) and (
+                    (y == fm['old_y'] and fm['x1'] <= x <= fm['x2'])
+                    or (x == fm['x1'] and fm['old_y'] <= y < fm['new_y'])):
+                remove.add((x, y, z))
+        for x in range(fm['x1'], fm['x2'] + 1):
+            for z in range(Z):
+                if (x, fm['new_y'], z) not in existing:   # the west side's column already has one
+                    fence[(x, fm['new_y'], z)] = pvmap.RawTile(0, 0, FLY_BARRIER, b'')
+    existing = {p: t for p, t in existing.items() if p not in remove}
+    assert not set(fence) & set(existing), 'the moved fly barrier lands on existing tiles'
+    if remove:
+        print('replacing %d tiles of an earlier build' % len(remove))
     present = np.zeros((f.h, f.w), bool)
     for (x, y, z) in existing:
         if z == Z:
@@ -186,18 +231,38 @@ def build(base, out_path):
     cls = CONCEPT
     n1, n2, n3 = f.noise(10), f.noise(8), f.noise(24)
 
-    def wobbly(mask, n, amp=0.35):
-        return ndimage.gaussian_filter(mask.astype(np.float32), 2) + n * amp > 0.5
+    def wobbly(mask, n, amp=0.35, blur=2):
+        return ndimage.gaussian_filter(mask.astype(np.float32), blur) + n * amp > 0.5
+
+    def ragged(mask, edge, salt):
+        """The mask's edge moved in and out by up to `big` + `small` tiles; its inside stays whole."""
+        big, small = edge
+        nf = J.Field(seed + salt, BOX)
+        depth = J.distance(mask) - J.distance(~mask)
+        return depth + nf.noise(60) * 2.5 * big + nf.noise(9) * 2.5 * small > 0
 
     land = wobbly(cls > SEA, n1) & ~present & ~J.dilate(present, 41)
     water = wobbly(cls == LAKE, n2) & land
-    mount = wobbly(np.isin(cls, [MOUNT, SNOWY_MOUNT]), n2, 0.45) & land & ~water
-    peaks = wobbly(cls == SNOWY_MOUNT, n2) | (wobbly(cls == SNOWFIELD, n2) & mount)
-    snow = wobbly(cls == SNOWFIELD, n2) & land & ~water
-    # the big ranges' cores rise on as snowy peaks
-    peaks |= J.erode(mount, 2 * PEAK_CORE + 1)
+    coast_in = J.distance(land)
+    mount = (ragged(np.isin(cls, [MOUNT, SNOWY_MOUNT]), MOUNT_EDGE, 1) & land & ~water
+             & (coast_in > MOUNT_RIM[0] + (n3 + 0.5) * MOUNT_RIM[1]))
+    snowy_range = J.dilate(cls == SNOWY_MOUNT, 21)
+    snow = ragged(cls == SNOWFIELD, SNOW_EDGE, 2) & land & ~water
+    # the big ranges' cores rise on as peaks
+    peaks = J.erode(mount, 2 * PEAK_CORE + 1) | (snowy_range & J.erode(mount, 21))
     forest = wobbly(cls == FOREST, n3, 0.5) & land & ~mount
     marsh = wobbly(cls == MARSH, n3, 0.5) & land & ~mount
+    desert = ragged(cls == DESERT, DESERT_EDGE, 3) & land & ~mount & ~water
+
+    # The secret island (Unova): a round island like a Poké Ball in its lake.
+    ball = np.zeros((f.h, f.w), bool)
+    if 'secret_island' in LAYOUT:
+        bx, by, br = LAYOUT['secret_island']
+        ball = f.disc(bx, by, br)
+        water &= ~J.dilate(ball, 3)
+        water |= f.disc(bx, by, br + 6) & ~ball & land
+        mount &= ~f.disc(bx, by, br + 12)
+        forest &= ~f.disc(bx, by, br + 6)
 
     # Towns: a clearing each, kept off the mountains, woods and water.
     town_clear = np.zeros((f.h, f.w), bool)
@@ -218,17 +283,23 @@ def build(base, out_path):
         pts = K.road_path([place(p) for p in rt], 300 + k)
         road_pts.append(pts)
         route_d = np.minimum(route_d, f.seg_dist(pts))
-    road = K.road_mask(f, route_d) & land & ~mount & ~water
+    road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
+
+    # Bridges where the routes cross the rivers: planks over the water, the road on at each end.
+    bridge = np.zeros((f.h, f.w), bool)
+    for (x0, y0), (x1, y1) in LAYOUT.get('bridges', []):
+        bridge |= (f.seg_dist([(x0, y0), (x1, y1)]) < BRIDGE_HALF) & ~land & ~present
 
     # Beaches and the shore.
     sea = ~land
     coast_d = J.distance(land)
-    beach = land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
+    beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
+             & ~J.dilate(bridge, 7))
 
     # Hills: open country away from the roads, towns, coasts and mountains.
     allowed = (land & ~mount & ~water & ~beach & ~marsh & ~J.grow(town_clear, 8) & ~J.grow(road, 5)
-               & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~snow)
+               & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~desert & ~J.grow(ball, 10))
     walk0 = land & ~mount & ~water & ~town_clear
     height, ramps, hill_keep = plan_hills(f, allowed, walk0, road, road_d, rng)
     country = height > 0
@@ -240,6 +311,7 @@ def build(base, out_path):
     terrain = np.full((f.h, f.w), WATER, np.uint8)
     terrain[land] = GRASS
     terrain[snow] = SNOW
+    terrain[desert] = SAND
     terrain[beach] = SAND
     terrain[marsh & (f.noise(6) > -0.1)] = SWAMP
     terrain[road] = DIRT
@@ -247,14 +319,28 @@ def build(base, out_path):
     terrain[patch] = DIRT
     terrain[town_clear & ~road & ~snow] = LAWN
     terrain[water] = WATER
+    if ball.any():
+        dx, dy = X - bx, Y - by
+        rr = np.hypot(dx, dy)
+        top = ball & (dy < 0)
+        terrain[top] = GRASS
+        terrain[ball & (dy >= 0)] = SNOW
+        terrain[ball & ((np.abs(dy) <= max(2, br * 0.09)) | (rr <= br * 0.32))] = CAVE_FLOOR
+        terrain[ball & (rr <= br * 0.2)] = SNOW
+    terrain[bridge] = BRIDGE
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
-    # snow on the snowfield and Mt. Coronet's peaks; Stark Mountain, a volcano, is bare rock
-    snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & (Y < CORONET_SNOWLINE))
-    stark = f.disc(1525, 2550, 220)  # Stark Mountain, in Battle Zone's north
+    # snow on the snowfields, the snowy ranges and the region's snowy peaks; volcanoes bare rock
+    peak_snow = snowy_range.copy()
+    for x1, y1, x2, y2 in REGION['snow_peaks']:
+        peak_snow |= (X >= x1) & (X <= x2) & (Y >= y1) & (Y <= y2)
+    snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & peak_snow)
+    rock = np.zeros((f.h, f.w), bool)
+    for x, y, r in REGION['rock']:
+        rock |= f.disc(x, y, r)
     mf = J.Field(103, BOX)
     meadow = mf.noise(22) + mf.noise(6) * 0.3 > -0.05
-    surface = np.where(snowy & ~stark, SNOW, np.where(meadow & ~stark, GRASS, CAVE_FLOOR))
+    surface = np.where(snowy & ~rock, SNOW, np.where(meadow & ~rock, GRASS, CAVE_FLOOR))
     hill_ground[mlevel > 0] = surface[mlevel > 0]
     level = height + mlevel
 
@@ -280,6 +366,11 @@ def build(base, out_path):
     for iy, ix in np.argwhere(~present):
         x, y = ix + f.x0, iy + f.y0
         c = int(terrain[iy, ix])
+        if c == BRIDGE:
+            row = 0 if not bridge[iy - 1, ix] else 2 if not bridge[iy + 1, ix] else 1
+            plank, rails = J.BRIDGE_ROWS[row]
+            tiles[(x, y)] = [plank, list(rails[x % 2])]
+            continue
         brush = brushes[BRUSH_OF[c]]
         ground = J.pick(rng, [(i, w) for i, w in brush.items if w > 0])
         deco = []
@@ -297,6 +388,10 @@ def build(base, out_path):
             deco = [int(rng.choice(J.GRAVEL))]
         elif c == SWAMP and r < 0.04:
             deco = [J.pick(rng, J.TUFTS)]
+        elif c == SAND and desert[iy, ix] and r < 0.025:
+            deco = [J.pick(rng, J.STONES)]
+        elif c == GRASS and ball[iy, ix] and r < 0.5:
+            deco = [J.pick(rng, J.FLOWERS)]
         tiles[(x, y)] = [ground, deco]
     for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
         if z == Z and (x, y) in tiles:
@@ -344,7 +439,7 @@ def build(base, out_path):
         z = Z - j
         for iy, ix in np.argwhere(level >= j):
             x, y = ix + f.x0, iy + f.y0
-            assert (x, y, z) not in taken, 'Sinnoh over existing tiles at %d,%d,%d' % (x, y, z)
+            assert (x, y, z) not in taken, 'over existing tiles at %d,%d,%d' % (x, y, z)
             center = up_brush(x, y, j)
             nb = [up_brush(x + dx, y + dy, j) for dx, dy in autoborder.NEIGHBOURS]
             deco = []
@@ -382,7 +477,9 @@ def build(base, out_path):
             if zz == z:
                 new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
 
-    pvmap.write_map(data, out_path, new_tiles)
+    assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
+    new_tiles.update(fence)
+    pvmap.write_map(data, out_path, new_tiles, remove - set(new_tiles))
     old = set_map_height(out_path, MAP_HEIGHT)
     base_dir, out_dir = os.path.dirname(os.path.abspath(base)), os.path.dirname(os.path.abspath(out_path))
     if base_dir != out_dir:
@@ -397,11 +494,13 @@ def build(base, out_path):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('region', choices=sorted(REGIONS))
     ap.add_argument('--base', default=os.path.join(ROOT, 'mapper', 'map', 'dev.otbm'))
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
     if os.path.abspath(args.base) == os.path.abspath(args.out):
         raise SystemExit('--out must not be the base map; write elsewhere and copy it over once checked')
+    configure(args.region)
     build(args.base, args.out)
 
 

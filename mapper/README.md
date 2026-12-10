@@ -32,9 +32,9 @@ live map straight, or the next publish undoes it.
 | `verify.py` | Checks a map the way the server loads it (node tree, duplicate tiles, unknown items, houses, spawns). |
 | `publish.py` | Verifies the dev map and copies it over the live map files. |
 | `fetch_encounters.py` | Re-downloads the HeartGold/SoulSilver encounter tables into `johto_encounters.json` (only needed if the tables change). |
-| `build_sinnoh.py` | Generates Sinnoh's land from the approved concept (phase 1, in progress: ground, hills, mountains, snow, lakes, the Great Marsh, Kanto-style roads and town clearings so far). Writes to `--out`, never over its base; the map grows to 3742 rows. On the dev map since 2026-12-10, hidden (`hidden-regions.txt`). |
+| `build_region.py` | Generates a new region's land from its approved concept: `build_region.py sinnoh` / `unova` (phase 1, in progress: ground, hills, mountains with uneven feet, ragged snowfields with snowy hills, lakes, marsh, desert, bridges, the secret island, Kanto-style roads and town clearings). Writes to `--out`, never over its base; a rebuild replaces the region's earlier build. Sinnoh grows the map to 3742 rows; Unova moves the north side of Hoenn's fly barrier from y 809 to 960. On the dev map since 2026-12-10, hidden (`hidden-regions.txt`). |
 | `edit_johto_roads.py` | Gave Johto Kanto's roads on the dev map (2026-12-10): widened with ragged edges, dirt patches round them and through the wilderness, stones along the cliffs' feet. Open grass only, outside the towns. Run once. |
-| `kanto_style.py` | Kanto's road width, ragged edges, dirt patches and cliff stones, shared by the two above. |
+| `kanto_style.py` | Kanto's road width, ragged edges, dirt patches and cliff stones, shared by `build_region.py` and `edit_johto_roads.py`. |
 | `region_concept.py` | Draws the approved Sinnoh and Unova concepts and exports them to `scripts/mapper/data/` for the builder (`docs/sinnoh-unova.md`). Writes nothing to the map. |
 | `build_hoenn_deco.py` | Dresses Hoenn's bare outdoor grass on the dev map like its games' routes (tufts, round-tree groves, tall-grass patches, denser where the map is already wooded), keeping towns, houses, spawns and every walkable area's connections as they are. |
 
