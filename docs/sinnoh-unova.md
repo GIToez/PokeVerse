@@ -72,6 +72,14 @@ Each region is built in this order, one at a time, starting with Sinnoh:
    `build_region_spawns.py`.
 3. **The extras:** the anime places, the secret island and their events.
 
+## Progress
+
+- **Sinnoh, phase 1:** `scripts/mapper/build_sinnoh.py` lays the land: ground and borders, terraced
+  hills with ramps from the roads, mountains in tiers (Mt. Coronet up to floor 0 with snowy peaks,
+  Stark Mountain bare rock), the snowfield, lakes, the Great Marsh, beaches, dirt roads along the
+  routes and a clearing for each town. Still to come: the towns' buildings, the caves, the boats,
+  area names and the region's fence. Not on the dev map yet.
+
 ## The concept files
 
 `scripts/mapper/region_concept.py` draws the concept pictures and exports the builder's input to

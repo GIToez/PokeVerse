@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Generates Sinnoh's land from the approved concept (docs/sinnoh-unova.md), phase 1, first pass.
+
+    scripts/mapper/build_sinnoh.py --out <folder>/<map>.otbm [--base mapper/map/dev.otbm]
+
+Reads the base map, lays Sinnoh into the empty sea south of Hoenn and writes the result to --out
+with the base's spawn and house files beside it. The map grows to MAP_HEIGHT rows, since Sinnoh's
+southern tip runs past the old bottom row; nothing already on the map moves or changes.
+
+The concept (scripts/mapper/data/sinnoh-concept.png and sinnoh-layout.json, from
+region_concept.py) gives the land, snow, forests, marsh, mountains and lakes, one pixel per tile,
+and the towns and routes in tiles. This pass builds the ground the way Johto's builder does
+(build_johto.py, whose helpers it uses): RME's ground brushes and auto-borders, Kanto's
+decoration, terraced hills reached by ramps from the roads, mountains in tiers with snowy peaks,
+beaches, the Great Marsh, lakes, dirt roads along the routes, and a clearing for each town.
+Still to come in phase 1: the towns' buildings (after their Kanto mirrors), the caves (Mt.
+Coronet and the rest), the boats, the area names and the region's fence.
+"""
+import argparse
+import json
+import os
+import shutil
+import struct
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import autoborder  # noqa: E402
+import build_johto as J  # noqa: E402
+import pvmap  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = J.ROOT
+DATA = os.path.join(HERE, 'data')
+Z = 7
+MAP_HEIGHT = 3742
+LAYOUT = json.load(open(os.path.join(DATA, 'sinnoh-layout.json')))
+CONCEPT = np.asarray(Image.open(os.path.join(DATA, 'sinnoh-concept.png')))
+SEA, LAND, SNOWFIELD, FOREST, DESERT, MARSH, MOUNT, SNOWY_MOUNT, LAKE = range(9)
+BX0, BY0, BX1, BY1 = LAYOUT['box']
+BOX = (BX0, BY0, BX1 - 1, BY1 - 1)
+
+GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
+BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp'}
+BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
+ROAD_HALF = (1.6, 3.0)  # road half-width range (tiles), like Johto's
+TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
+PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
+
+
+def plan_hills(f, allowed, walk0, target0, road_d, rng):
+    """build_johto.plan_hills over this region's box (its own Field)."""
+    hf = J.Field(83, BOX)
+    hn = hf.noise(J.HILL_SCALE) + hf.noise(J.HILL_SCALE / 4) * 0.3
+    hn = hn - J.local_mean(hn, allowed, J.HILL_REACH)
+    hill = allowed & (hn > np.quantile(hn[allowed], 1 - J.HILL_SHARE))
+    hill = J.keep_parts(J.soften(hill, 2.5) & allowed, J.HILL_SMALLEST)
+    bare = allowed & (J.distance(~hill) > J.HILL_GAP)
+    if bare.any():
+        kn = hf.noise(J.HILL_SCALE / 2)
+        knoll = J.dilate(bare, 2 * J.HILL_GAP + 1) & allowed & (J.distance(~hill) > 4) & (kn > np.quantile(kn[bare], 0.5))
+        hill |= J.keep_parts(J.soften(knoll, 2) & allowed, J.HILL_SMALLEST)
+    height = hill.astype(np.uint8)
+    for j in range(2, J.HILL_LEVELS + 1):
+        inner = (J.distance(height >= j - 1) > 5 + hf.noise(10) * 4) & (height == j - 1)
+        if not inner.any():
+            break
+        top = inner & (hn > np.quantile(hn[inner], 0.35))
+        height += J.keep_parts(J.soften(top, 2) & inner, J.HILL_SMALLEST // 2)
+    ramps = []
+    keep = {j: np.zeros_like(allowed) for j in range(J.HILL_LEVELS + 1)}
+    landings = np.zeros_like(allowed)
+    h, w = allowed.shape
+    for j in range(1, J.HILL_LEVELS + 1):
+        below = (height == j - 1) & (walk0 if j == 1 else J.distance(height >= j - 1) > 1.5)
+        target = target0 if j == 1 else landings.copy()
+        for cells in J.components(height >= j):
+            plateau = [(iy, ix) for iy, ix in cells if height[iy, ix] == j]
+            cands = []
+            for iy, ix in plateau:
+                for dx, dy in J.RAMPS:
+                    px, py = dy, dx
+                    if not (2 <= iy < h - 3 and 2 <= ix < w - 3 and 4 <= iy + dy * 4 < h - 4 and 4 <= ix + dx * 4 < w - 4):
+                        continue
+                    ly, lx = iy - dy, ix - dx
+                    if not all(below[ly - dy * k, lx - dx * k] for k in range(3)):
+                        continue
+                    if not all(height[ly + py * s, lx + px * s] == j - 1 for s in (-1, 1)):
+                        continue
+                    if not all(height[iy + dy * k + py * s, ix + dx * k + px * s] == j
+                               for k in range(3) for s in (-1, 0, 1)):
+                        continue
+                    if j == 1 and road_d[ly, lx] > J.HILL_RAMP_REACH:
+                        continue
+                    cands.append((road_d[ly, lx] if j == 1 else rng.random() * 40, (ix, iy), (dx, dy)))
+            cands.sort(key=lambda c: c[0])
+            want = 1 + len(cells) // J.HILL_RAMP_EVERY
+            chosen = []
+            for _score, (ix, iy), (dx, dy) in cands:
+                if len(chosen) >= want:
+                    break
+                if any(abs(ix - cx) + abs(iy - cy) < J.HILL_RAMP_GAP for cx, cy in chosen):
+                    continue
+                lx, ly = ix - dx, iy - dy
+                start = (lx - 2 * dx, ly - 2 * dy)
+                path = [] if target[start[1], start[0]] else J.footpath(
+                    start, target, below, reach=J.HILL_RAMP_REACH + 10 if j == 1 else 200)
+                if path is None:
+                    continue
+                chosen.append((ix, iy))
+                ramps.append((lx + f.x0, ly + f.y0, j, (dx, dy)))
+                for k in range(3):
+                    keep[j - 1][ly - dy * k, lx - dx * k] = True
+                for cy, cx in path:
+                    keep[j - 1][cy, cx] = True
+                for k in range(4):
+                    for s in (-1, 0, 1):
+                        keep[j][iy + dy * k + dx * s, ix + dx * k + dy * s] = True
+                landings[iy + dy, ix + dx] = True
+            if not chosen:
+                ys, xs = zip(*cells)
+                height[ys, xs] = j - 1
+    return height, ramps, keep
+
+
+def plan_mountains(mask, peaks):
+    """build_johto.plan_mountains over this region's box."""
+    mf = J.Field(101, BOX)
+    wobble = mf.noise(18) * J.MOUNT_WOBBLE
+    crest = np.clip(1 - np.abs(mf.noise(40)) * 12, 0, 1)
+    d = J.distance(mask) + wobble + crest * J.MOUNT_RIDGE * (J.distance(mask) > J.MOUNT_BASE)
+    dp = J.distance(peaks & mask) + wobble
+    level = np.zeros(mask.shape, np.uint8)
+    prev = mask
+    for j in range(1, J.PEAK_LEVELS + 1):
+        rise = d >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
+            dp >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
+        tier = J.keep_parts(J.soften(rise, 1.5) & prev & (J.distance(prev) > 2), 12)
+        level += tier
+        prev = tier
+    return level
+
+
+def place(p):
+    if isinstance(p, str):
+        for key in ('towns', 'anime_towns', 'landmarks', 'anime_places'):
+            if p in LAYOUT[key]:
+                return tuple(LAYOUT[key][p][:2])
+        raise KeyError(p)
+    return tuple(p)
+
+
+def set_map_height(path, height):
+    """OTBM root header: version u32, width u16, height u16 (at byte 6 after the node start)."""
+    with open(path, 'r+b') as fh:
+        head = fh.read(16)
+        assert head[4:6] == b'\xfe\x00', 'not an OTBM root node'
+        version, width, old = struct.unpack_from('<IHH', head, 6)
+        if height > old:
+            fh.seek(12)
+            fh.write(struct.pack('<H', height))
+    return old
+
+
+def build(base, out_path):
+    brushes = autoborder.Brushes()
+    otb = pvmap.Otb(os.path.join(ROOT, 'core/server/data/items/items.otb'))
+    data = open(base, 'rb').read()
+    f = J.Field(31, BOX)
+    rng = np.random.default_rng(31)
+    X, Y = f.X, f.Y
+    print('reading the base map round Sinnoh')
+    existing = pvmap.read_region_raw(None, BOX[0], BOX[1], BOX[2], BOX[3], range(0, 16), data)
+    present = np.zeros((f.h, f.w), bool)
+    for (x, y, z) in existing:
+        if z == Z:
+            present[y - f.y0, x - f.x0] = True
+    taken = {(x, y, z) for (x, y, z) in existing}
+
+    # Terrain from the concept, with a finer wobble on its edges.
+    cls = CONCEPT
+    n1, n2, n3 = f.noise(10), f.noise(8), f.noise(24)
+
+    def wobbly(mask, n, amp=0.35):
+        return ndimage.gaussian_filter(mask.astype(np.float32), 2) + n * amp > 0.5
+
+    land = wobbly(cls > SEA, n1) & ~present & ~J.dilate(present, 41)
+    water = wobbly(cls == LAKE, n2) & land
+    mount = wobbly(np.isin(cls, [MOUNT, SNOWY_MOUNT]), n2, 0.45) & land & ~water
+    peaks = wobbly(cls == SNOWY_MOUNT, n2) | (wobbly(cls == SNOWFIELD, n2) & mount)
+    snow = wobbly(cls == SNOWFIELD, n2) & land & ~water
+    # the big ranges' cores rise on as snowy peaks
+    peaks |= J.erode(mount, 2 * PEAK_CORE + 1)
+    forest = wobbly(cls == FOREST, n3, 0.5) & land & ~mount
+    marsh = wobbly(cls == MARSH, n3, 0.5) & land & ~mount
+
+    # Towns: a clearing each, kept off the mountains, woods and water.
+    town_clear = np.zeros((f.h, f.w), bool)
+    towns = dict(LAYOUT['towns'], **LAYOUT['anime_towns'])
+    for name, (x, y, size) in towns.items():
+        town_clear |= f.disc(x, y, max(size * TOWN_CLEAR, 14), n1, 0.25)
+    town_clear &= land
+    mount &= ~J.grow(town_clear, 6)
+    forest &= ~town_clear
+    water &= ~town_clear
+    marsh &= ~town_clear
+
+    # Roads along the routes, dirt, over open ground (through mountains they wait for the caves).
+    road_pts = []
+    road = np.zeros((f.h, f.w), bool)
+    half = ROAD_HALF[0] + (n2 + 0.5) * (ROAD_HALF[1] - ROAD_HALF[0])
+    for k, rt in enumerate(LAYOUT['routes']):
+        pts = J.smooth_path([place(p) for p in rt], np.random.default_rng(300 + k), 7, 12)
+        road_pts.append(pts)
+        road |= f.seg_dist(pts) < half
+    road &= land & ~mount & ~water
+    road_d = J.distance(~road)
+
+    # Beaches and the shore.
+    sea = ~land
+    coast_d = J.distance(land)
+    beach = land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
+
+    # Hills: open country away from the roads, towns, coasts and mountains.
+    allowed = (land & ~mount & ~water & ~beach & ~marsh & ~J.grow(town_clear, 8) & ~J.grow(road, 5)
+               & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~snow)
+    walk0 = land & ~mount & ~water & ~town_clear
+    height, ramps, hill_keep = plan_hills(f, allowed, walk0, road, road_d, rng)
+    country = height > 0
+    mlevel = plan_mountains(mount, peaks)
+    print('hills: %s, %d ramps; mountain tiers: %s'
+          % (', '.join('%d on floor %d' % ((height >= j).sum(), Z - j) for j in range(1, J.HILL_LEVELS + 1)),
+             len(ramps), ', '.join('%d on floor %d' % ((mlevel >= j).sum(), Z - j) for j in range(1, J.PEAK_LEVELS + 1))))
+
+    terrain = np.full((f.h, f.w), WATER, np.uint8)
+    terrain[land] = GRASS
+    terrain[snow] = SNOW
+    terrain[beach] = SAND
+    terrain[marsh & (f.noise(6) > -0.1)] = SWAMP
+    terrain[road] = DIRT
+    terrain[town_clear & ~road & ~snow] = LAWN
+    terrain[water] = WATER
+    hill_ground = terrain.copy()
+    terrain[mount | country] = MOUNTAIN
+    # snow on the snowfield and Mt. Coronet's peaks; Stark Mountain, a volcano, is bare rock
+    snowy = J.grow(snow, 20) | (mlevel > J.MOUNT_LEVELS)
+    stark = f.disc(1525, 2550, 220)  # Stark Mountain, in Battle Zone's north
+    mf = J.Field(103, BOX)
+    meadow = mf.noise(22) + mf.noise(6) * 0.3 > -0.05
+    surface = np.where(snowy & ~stark, SNOW, np.where(meadow & ~stark, GRASS, CAVE_FLOOR))
+    hill_ground[mlevel > 0] = surface[mlevel > 0]
+    level = height + mlevel
+
+    ramp_feet = {(x, y, Z + 1 - j): J.RAMPS[d] for x, y, j, d in ramps}
+    ramp_tails = {}
+    for x, y, j, (dx, dy) in ramps:
+        z, tx, ty = Z + 1 - j, x - dx, y - dy
+        if level[ty - f.y0, tx - f.x0] == level[y - f.y0, x - f.x0] and (tx, ty, z) not in ramp_feet:
+            ramp_tails[(tx, ty, z)] = ramp_feet[(x, y, z)] + 1
+    stair_landing = set()
+    for x, y, j, (dx, dy) in ramps:
+        if j == 1:
+            stair_landing |= {(x, y), (x - dx, y - dy)}
+
+    # Floor 7: ground and decoration.
+    wf = J.Field(97, BOX)
+    canopy, stand, glade = wf.noise(16), wf.noise(40), wf.noise(9)
+    groves, tufty, flowery = f.noise(20), f.noise(8), f.noise(10)
+    far = J.distance(~(forest | mount | water))
+    open_groves = groves + 0.15 * np.clip((far - 12) / 12.0, 0, 1)
+    tiles = {}
+    for iy, ix in np.argwhere(~present):
+        x, y = ix + f.x0, iy + f.y0
+        c = int(terrain[iy, ix])
+        brush = brushes[BRUSH_OF[c]]
+        ground = J.pick(rng, [(i, w) for i, w in brush.items if w > 0])
+        deco = []
+        r = rng.random()
+        if c == GRASS and not road_d[iy, ix] < 1 and not hill_keep[0][iy, ix]:
+            deco = J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix], stand[iy, ix],
+                               glade[iy, ix], open_groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+        elif c == LAWN and r < 0.3:
+            deco = [J.pick(rng, J.TUFTS)]
+        elif c == SNOW and road_d[iy, ix] > 3:
+            deco = J.silver_deco(rng, r, J.SNOW, False, False, groves[iy, ix])
+        elif c == DIRT and r < 0.06:
+            deco = [int(rng.choice(J.GRAVEL))]
+        elif c == SWAMP and r < 0.04:
+            deco = [J.pick(rng, J.TUFTS)]
+        tiles[(x, y)] = [ground, deco]
+    for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
+        if z == Z and (x, y) in tiles:
+            tiles[(x, y)] = [tiles[(x, y)][0], [ramp]]
+
+    def existing_brush(x, y):
+        t = existing.get((x, y, Z))
+        if t is None:
+            return None
+        ids = ([t.ground] if t.ground is not None else []) + pvmap.child_item_ids(t.children)
+        return brushes.by_item.get(ids[0]) if ids else None
+
+    def brush_at(x, y):
+        if (x, y) in tiles:
+            return brushes.by_item.get(tiles[(x, y)][0])
+        return existing_brush(x, y)
+
+    mountain = brushes['mountain']
+    new_tiles = {}
+    for (x, y), (ground, deco) in tiles.items():
+        center = brushes.by_item.get(ground)
+        border = []
+        if center is not None:
+            nb = [brush_at(x + dx, y + dy) for dx, dy in autoborder.NEIGHBOURS]
+            optional = center is not mountain and mountain in nb and (x, y) not in stair_landing
+            border = brushes.borders_for(center, nb, optional=optional)
+        children = b''.join(pvmap.item_node(i) for i in [ground] + border + deco)
+        new_tiles[(x, y, Z)] = pvmap.RawTile(0, 0, None, children)
+
+    # The hills' plateaus and the mountain tiers, floor by floor.
+    hill_rng = np.random.default_rng(89)
+    gravel = set(mountain.optional.items.values())
+    tops = {(x, y, Z - j) for x, y, j, _ in ramps}
+    mountain_items = [(i, w) for i, w in mountain.items if w > 0]
+
+    def up_brush(x, y, j):
+        ix, iy = x - f.x0, y - f.y0
+        if not (0 <= ix < f.w and 0 <= iy < f.h) or level[iy, ix] < j:
+            return None
+        if level[iy, ix] > j:
+            return mountain
+        return brushes[BRUSH_OF[hill_ground[iy, ix]]]
+
+    for j in range(1, int(level.max()) + 1):
+        z = Z - j
+        for iy, ix in np.argwhere(level >= j):
+            x, y = ix + f.x0, iy + f.y0
+            assert (x, y, z) not in taken, 'Sinnoh over existing tiles at %d,%d,%d' % (x, y, z)
+            center = up_brush(x, y, j)
+            nb = [up_brush(x + dx, y + dy, j) for dx, dy in autoborder.NEIGHBOURS]
+            deco = []
+            if center is mountain:
+                ground = J.pick(hill_rng, mountain_items)
+                border = brushes.borders_for(mountain, nb)
+            else:
+                ground = J.pick(hill_rng, [(i, w) for i, w in center.items if w > 0])
+                rim = [b or (center if (x + dx, y + dy, z) in tops else mountain)
+                       for b, (dx, dy) in zip(nb, autoborder.NEIGHBOURS)]
+                border = brushes.borders_for(center, rim)
+                if mountain in nb and not (j in hill_keep and hill_keep[j][iy, ix]):
+                    border += [i for i in brushes.borders_for(center, nb, optional=True) if i in gravel]
+                edge = None in nb or mountain in nb
+                c, r = hill_ground[iy, ix], hill_rng.random()
+                if (x, y, z) in ramp_feet:
+                    deco = [ramp_feet[(x, y, z)]]
+                elif (x, y, z) in ramp_tails:
+                    deco = [ramp_tails[(x, y, z)]]
+                elif country[iy, ix] and hill_keep.get(j, np.zeros_like(country))[iy, ix]:
+                    pass
+                elif mlevel[iy, ix] and not country[iy, ix]:
+                    deco = J.silver_deco(hill_rng, r, c, edge, False, groves[iy, ix])
+                elif edge:
+                    if r < 0.3:
+                        deco = [J.pick(hill_rng, J.TUFTS)]
+                    elif r < 0.33:
+                        deco = [J.pick(hill_rng, J.STONES)]
+                else:
+                    deco = J.wild_deco(hill_rng, r, forest[iy, ix], 99.0, canopy[iy, ix], stand[iy, ix],
+                                       glade[iy, ix], groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+            children = b''.join(pvmap.item_node(i) for i in [ground] + border + deco)
+            new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, children)
+        for (x, y, zz) in tops:
+            if zz == z:
+                new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
+
+    pvmap.write_map(data, out_path, new_tiles)
+    old = set_map_height(out_path, MAP_HEIGHT)
+    base_dir, out_dir = os.path.dirname(os.path.abspath(base)), os.path.dirname(os.path.abspath(out_path))
+    if base_dir != out_dir:
+        for name in ('map-spawn.xml', 'map-house.xml'):
+            src = os.path.join(base_dir, name)
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(out_dir, name))
+    print('wrote %s: %d new tiles (%d land on floor 7), map height %d -> %d'
+          % (out_path, len(new_tiles), int((land & ~present).sum()), old, MAP_HEIGHT))
+    return {'terrain': terrain, 'level': level, 'road_pts': road_pts}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--base', default=os.path.join(ROOT, 'mapper', 'map', 'dev.otbm'))
+    ap.add_argument('--out', required=True)
+    args = ap.parse_args()
+    if os.path.abspath(args.base) == os.path.abspath(args.out):
+        raise SystemExit('--out must not be the base map; write elsewhere and copy it over once checked')
+    build(args.base, args.out)
+
+
+if __name__ == '__main__':
+    main()
