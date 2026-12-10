@@ -30,6 +30,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autoborder  # noqa: E402
 import build_johto as J  # noqa: E402
+import kanto_style as K  # noqa: E402
 import pvmap  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,8 +47,8 @@ BOX = (BX0, BY0, BX1 - 1, BY1 - 1)
 GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
 BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp'}
 BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
-ROAD_HALF = (1.6, 3.0)  # road half-width range (tiles), like Johto's
 TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
+CORONET_SNOWLINE = 3000  # Mt. Coronet's peaks are snowy north of this row (round Spear Pillar), bare rock south
 PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
 
 
@@ -65,7 +66,8 @@ def plan_hills(f, allowed, walk0, target0, road_d, rng):
         hill |= J.keep_parts(J.soften(knoll, 2) & allowed, J.HILL_SMALLEST)
     height = hill.astype(np.uint8)
     for j in range(2, J.HILL_LEVELS + 1):
-        inner = (J.distance(height >= j - 1) > 5 + hf.noise(10) * 4) & (height == j - 1)
+        # tiers set in by uneven amounts, so they don't sit inside each other in even rings
+        inner = (J.distance(height >= j - 1) > 4 + hf.noise(14) * 10 + hf.noise(5) * 3) & (height == j - 1)
         if not inner.any():
             break
         top = inner & (hn > np.quantile(hn[inner], 0.35))
@@ -208,15 +210,15 @@ def build(base, out_path):
     water &= ~town_clear
     marsh &= ~town_clear
 
-    # Roads along the routes, dirt, over open ground (through mountains they wait for the caves).
+    # Roads along the routes, Kanto's: wide dirt, nearly straight legs, ragged edges, over open
+    # ground (through mountains they wait for the caves).
     road_pts = []
-    road = np.zeros((f.h, f.w), bool)
-    half = ROAD_HALF[0] + (n2 + 0.5) * (ROAD_HALF[1] - ROAD_HALF[0])
+    route_d = np.full((f.h, f.w), 1e9)
     for k, rt in enumerate(LAYOUT['routes']):
-        pts = J.smooth_path([place(p) for p in rt], np.random.default_rng(300 + k), 7, 12)
+        pts = K.road_path([place(p) for p in rt], 300 + k)
         road_pts.append(pts)
-        road |= f.seg_dist(pts) < half
-    road &= land & ~mount & ~water
+        route_d = np.minimum(route_d, f.seg_dist(pts))
+    road = K.road_mask(f, route_d) & land & ~mount & ~water
     road_d = J.distance(~road)
 
     # Beaches and the shore.
@@ -241,12 +243,14 @@ def build(base, out_path):
     terrain[beach] = SAND
     terrain[marsh & (f.noise(6) > -0.1)] = SWAMP
     terrain[road] = DIRT
+    patch = K.patches(f, road_d) & land & ~mount & ~water & ~snow & ~beach & ~town_clear & ~marsh & ~country
+    terrain[patch] = DIRT
     terrain[town_clear & ~road & ~snow] = LAWN
     terrain[water] = WATER
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
     # snow on the snowfield and Mt. Coronet's peaks; Stark Mountain, a volcano, is bare rock
-    snowy = J.grow(snow, 20) | (mlevel > J.MOUNT_LEVELS)
+    snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & (Y < CORONET_SNOWLINE))
     stark = f.disc(1525, 2550, 220)  # Stark Mountain, in Battle Zone's north
     mf = J.Field(103, BOX)
     meadow = mf.noise(22) + mf.noise(6) * 0.3 > -0.05
@@ -270,6 +274,7 @@ def build(base, out_path):
     canopy, stand, glade = wf.noise(16), wf.noise(40), wf.noise(9)
     groves, tufty, flowery = f.noise(20), f.noise(8), f.noise(10)
     far = J.distance(~(forest | mount | water))
+    cliff_foot = J.dilate(mount | country, 5) & ~(mount | country)
     open_groves = groves + 0.15 * np.clip((far - 12) / 12.0, 0, 1)
     tiles = {}
     for iy, ix in np.argwhere(~present):
@@ -282,6 +287,8 @@ def build(base, out_path):
         if c == GRASS and not road_d[iy, ix] < 1 and not hill_keep[0][iy, ix]:
             deco = J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix], stand[iy, ix],
                                glade[iy, ix], open_groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+            if not deco and cliff_foot[iy, ix] and rng.random() < K.CLIFF_STONES:
+                deco = [J.pick(rng, J.STONES)]
         elif c == LAWN and r < 0.3:
             deco = [J.pick(rng, J.TUFTS)]
         elif c == SNOW and road_d[iy, ix] > 3:

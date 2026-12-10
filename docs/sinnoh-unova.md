@@ -76,9 +76,13 @@ Each region is built in this order, one at a time, starting with Sinnoh:
 
 - **Sinnoh, phase 1:** `scripts/mapper/build_sinnoh.py` lays the land: ground and borders, terraced
   hills with ramps from the roads, mountains in tiers (Mt. Coronet up to floor 0 with snowy peaks,
-  Stark Mountain bare rock), the snowfield, lakes, the Great Marsh, beaches, dirt roads along the
-  routes and a clearing for each town. Still to come: the towns' buildings, the caves, the boats,
-  area names and the region's fence. Not on the dev map yet.
+  north peaks snowy and the rest bare rock, Stark Mountain bare rock), the snowfield, lakes, the Great
+  Marsh, beaches, Kanto-style roads (`kanto_style.py`: 6 to 8 wide, nearly straight, ragged edges,
+  dirt patches, stones along the cliffs) and a clearing for each town. On the dev map since
+  2026-12-10, hidden in `hidden-regions.txt`. Still to come: the towns' buildings, the caves, the
+  boats, area names and the region's fence.
+- **Johto's roads** were brought into line with Kanto's on the dev map the same day
+  (`edit_johto_roads.py`).
 
 ## The concept files
 
