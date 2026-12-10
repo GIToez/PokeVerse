@@ -4,7 +4,7 @@ Kanto (hand made, the standard the other regions follow) has wide dirt roads, 6 
 straight between their turns, with ragged edges where the grass bites in; dirt patches scattered
 round them and through the wilderness; and stones and rubble along the foot of its cliffs. Johto's
 first build drew narrow, smooth, even paths instead (see docs/sinnoh-unova.md). These masks are
-shared by build_sinnoh.py and edit_johto_roads.py, which brings Johto's roads into line.
+shared by build_region.py and edit_johto_roads.py, which brings Johto's roads into line.
 """
 import numpy as np
 
