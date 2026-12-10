@@ -1,0 +1,87 @@
+# Sinnoh and Unova
+
+The plan for the next two regions, approved on 2026-12-09. Nothing is on the map yet: the build
+happens in phases on the dev map, like Johto, and each phase is published on its own.
+
+![Where they go](concepts/regions/world-concept.png)
+
+## Decisions
+
+- **Shapes follow the official region art.** Sinnoh follows Platinum's art and Unova follows Black
+  and White's. The coastlines are traced from the art. Where the art is cut off at its edges, the land
+  carries on to a coast of its own. Clouds in the art are not land.
+- **Each region is its own island**, with sea all round:
+  - Sinnoh has Battle Zone and Lily of the Valley Island (the League island) off its north-east.
+  - Unova is three islands split by its two rivers and joined by five bridges: Tubeline, Village,
+    Driftveil Drawbridge, Marvelous and Skyarrow.
+- **Kanto is the template.** Towns, routes and the look are built the way Kanto's are, the same as
+  Johto. Sizes are set by what each region holds compared with Kanto (10 towns and 25 routes, about
+  635,000 land tiles):
+
+  | Region | Holds | Land tiles | Size | Where |
+  | --- | --- | --- | --- | --- |
+  | Kanto | 10 towns, 25 routes | ~635,000 | ~1,240 × 820 | |
+  | Sinnoh | 14 towns, 3 Battle Zone areas, 30 routes | ~850,000 (1.3×) | ~1,580 × 1,170 | South of Hoenn, x 397–1977, y 2399–3565 |
+  | Unova | 19 towns (Black/White and Black 2/White 2), 23 routes | ~760,000 (1.2×) | ~1,330 × 850 | North-west, beside Johto, x 69–1396, y 59–907 |
+
+- **The games' layout, checked against Bulbapedia:**
+  - **Routes:** they join the towns as in Platinum and Black 2/White 2.
+  - **Boats** where the games use water or ferries:
+    - Sinnoh: Canalave to Iron Island and to Fullmoon Island, Sandgem to Pal Park (Routes 219–221),
+      Snowpoint to Fight Area, Fight Area to Resort Area (Route 230), and Sunyshore to the League
+      (Route 223).
+    - Unova: Virbank to Castelia, Castelia to Liberty Garden, and Undella to Humilau and to the
+      P2 Laboratory.
+  - **Placements:**
+    - Turnback Cave is at Sendoff Spring.
+    - Humilau is in the north-east, with Route 22 to Giant Chasm.
+    - Lentimas is reached from Undella through Reversal Mountain.
+    - Dragonspiral Tower is north of Icirrus.
+    - Anville Town is in the north-west.
+- **Few anime places, as in Kanto.** Kanto has none, so only a handful of anime places stay, each
+  with a job:
+  - **Sinnoh:**
+    - Lily of the Valley Island is the name of the League island, with its stadium on the south end.
+    - Alamos Town is a home for a Darkrai event.
+  - **Unova:**
+    - The Village of Dragons, near Opelucid, is a home for Dragon types.
+    - Milos Island, off Driftveil, is for the Forces of Nature.
+    - The White Ruins, by Dragonspiral, are tied to the dragon legendaries.
+  - Empty land stays open country for routes and wild Pokémon.
+- **Secret island.** A round island shaped like a Poké Ball sits in the lake at the middle of
+  Unova's Entralink forest: red on top, white below, with a dark band and a button across the middle.
+- **Map size.** Sinnoh's southern tip runs past the bottom of today's map (row 3541), so the build
+  adds 200 rows at the bottom. Nothing that is already on the map moves.
+- **Region boxes.** `Weather.REGIONS` (`079-weather.lua`) and `make-legendary-anchors.py` find a
+  region by box, in order. Unova's south (y 773–907) is inside Hoenn's box, so Unova's box goes
+  before Hoenn's and Hoenn's is tightened when Unova is built.
+- **Getting there.** Castelia is Unova's port toward Hoenn. Sinnoh's port is Canalave or Sunyshore.
+  Each region is hidden until it opens.
+
+![Sinnoh](concepts/regions/sinnoh-concept.png)
+![Unova](concepts/regions/unova-concept.png)
+
+## Phases
+
+Each region is built in this order, one at a time, starting with Sinnoh:
+
+1. **Land, routes and the game towns** on the dev map, by a generator like `build_johto.py`:
+   ground and borders, mountains, caves, forests, snow, lakes, towns after their Kanto mirrors, and
+   the boats. The region is hidden until it opens.
+2. **Wild Pokémon** from the official encounter tables (Platinum, Black 2/White 2), with
+   `build_region_spawns.py`.
+3. **The extras:** the anime places, the secret island and their events.
+
+## The concept files
+
+`scripts/mapper/region_concept.py` draws the concept pictures and exports the builder's input to
+`scripts/mapper/data/`:
+
+- `sinnoh-concept.png` and `unova-concept.png`: one pixel per tile over the region's box (in the
+  layout's `box`). The pixel value is the class: 0 sea, 1 land, 2 snow, 3 forest, 4 desert,
+  5 marsh, 6 mountain, 7 snowy mountain, 8 lake.
+- `sinnoh-layout.json` and `unova-layout.json`: towns (x, y, size), anime towns, landmarks, anime
+  places, routes, boats, bridges, lakes and names, in map tiles.
+
+The region art it traces is Nintendo's and is not in the repo. The exported files are, so the build
+doesn't need the art.
