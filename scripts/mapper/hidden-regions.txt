@@ -14,3 +14,6 @@
 
 # east of 4650 and south of 3530 are the instances, Beginner Island and the tutorial island
 bounds: 0,0 - 4650,3530
+
+# being built (docs/sinnoh-unova.md)
+Sinnoh: 300,2330 - 2100,3742
