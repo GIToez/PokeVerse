@@ -74,8 +74,12 @@ MOUNT_EDGE = (26, 6)          # mountains' feet wander in and out by big and sma
 SNOW_EDGE = (55, 10)          # the snowfields' edge, likewise ragged
 DESERT_EDGE = (30, 6)         # the desert's edge
 MOUNT_RIM = (4, 10)           # a strip of land, this many tiles plus a wave, between a mountain and the sea
-BRIDGE_HALF = 2.6      # a bridge's half-width (5 planks wide)
+BRIDGE_HALF = 3.1      # a bridge's half-width (7 planks wide, about a road's width)
+BRIDGE_REACH = 45      # a route crossing water this close to a concept bridge gets the bridge
 BRIDGE = 7
+TIER_WOBBLE = 7        # how far each mountain tier's cliff wanders on its own (tiles)
+LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
+BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
 
 
 def plan_hills(f, allowed, walk0, target0, road_d, rng):
@@ -164,12 +168,68 @@ def plan_mountains(mask, peaks):
     level = np.zeros(mask.shape, np.uint8)
     prev = mask
     for j in range(1, J.PEAK_LEVELS + 1):
-        rise = d >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
-            dp >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
+        # each tier wanders on its own, so the cliffs don't run in even rings round the range
+        own = J.Field(131 + j, BOX).noise(16) * TIER_WOBBLE * 2
+        rise = d + own >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
+            dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
         tier = J.keep_parts(J.soften(rise, 1.5) & prev & (J.distance(prev) > 2), 12)
         level += tier
         prev = tier
     return level
+
+
+def bridge_legs():
+    """The concept's bridges as straight, level legs: (west/north end, east/south end)."""
+    legs = []
+    for (x0, y0), (x1, y1) in LAYOUT.get('bridges', []):
+        if abs(x1 - x0) >= abs(y1 - y0):
+            y = round((y0 + y1) / 2)
+            a, b = min(x0, x1) - BRIDGE_EXTEND, max(x0, x1) + BRIDGE_EXTEND
+            legs.append(((a, y), (b, y)))
+        else:
+            x = round((x0 + x1) / 2)
+            a, b = min(y0, y1) - BRIDGE_EXTEND, max(y0, y1) + BRIDGE_EXTEND
+            legs.append(((x, a), (x, b)))
+    return legs
+
+
+def route_path(pts, seed):
+    """A route's centre line (kanto_style.road_path), crossing each river it meets on a bridge's
+    straight, level leg, so the bridge is square and the road meets both of its ends."""
+    pts = [tuple(p) for p in pts]
+    for a, b in bridge_legs():
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        if min(_seg_point(p, q, mid) for p, q in zip(pts, pts[1:])) >= BRIDGE_REACH:
+            continue
+        # the route's own bends by the river make way for the straight leg
+        pts = [pts[0]] + [p for p in pts[1:-1] if _seg_point(a, b, p) >= BRIDGE_REACH] + [pts[-1]]
+        best = None
+        for i, (p, q) in enumerate(zip(pts, pts[1:])):
+            d = _seg_point(p, q, mid)
+            if d < BRIDGE_REACH and (best is None or d < best[0]):
+                best = (d, i)
+        if best is not None:
+            i = best[1]
+            first, second = (a, b) if np.hypot(a[0] - pts[i][0], a[1] - pts[i][1]) <= \
+                np.hypot(b[0] - pts[i][0], b[1] - pts[i][1]) else (b, a)
+            pts = pts[:i + 1] + [first, second] + pts[i + 1:]
+    out, piece = [], [pts[0]]
+    legs = {frozenset(l) for l in bridge_legs()}
+    for p, q in zip(pts, pts[1:]):
+        if frozenset((p, q)) in legs:
+            out += K.road_path(piece, seed + len(out)) if len(piece) > 1 else piece
+            piece = [q]
+        else:
+            piece.append(q)
+    out += K.road_path(piece, seed + len(out)) if len(piece) > 1 else piece
+    return out
+
+
+def _seg_point(p, q, m):
+    (px, py), (qx, qy), (mx, my) = p, q, m
+    dx, dy = qx - px, qy - py
+    t = 0 if dx == dy == 0 else max(0, min(1, ((mx - px) * dx + (my - py) * dy) / (dx * dx + dy * dy)))
+    return np.hypot(px + t * dx - mx, py + t * dy - my)
 
 
 def place(p):
@@ -239,10 +299,10 @@ def build(base, out_path):
         big, small = edge
         nf = J.Field(seed + salt, BOX)
         depth = J.distance(mask) - J.distance(~mask)
-        return depth + nf.noise(60) * 2.5 * big + nf.noise(9) * 2.5 * small > 0
+        return depth + nf.noise(32) * 2.5 * big + nf.noise(9) * 2.5 * small > 0
 
     land = wobbly(cls > SEA, n1) & ~present & ~J.dilate(present, 41)
-    water = wobbly(cls == LAKE, n2) & land
+    water = ragged(cls == LAKE, LAKE_EDGE, 4) & land
     coast_in = J.distance(land)
     mount = (ragged(np.isin(cls, [MOUNT, SNOWY_MOUNT]), MOUNT_EDGE, 1) & land & ~water
              & (coast_in > MOUNT_RIM[0] + (n3 + 0.5) * MOUNT_RIM[1]))
@@ -280,16 +340,18 @@ def build(base, out_path):
     road_pts = []
     route_d = np.full((f.h, f.w), 1e9)
     for k, rt in enumerate(LAYOUT['routes']):
-        pts = K.road_path([place(p) for p in rt], 300 + k)
+        pts = route_path([place(p) for p in rt], 300 + k)
         road_pts.append(pts)
         route_d = np.minimum(route_d, f.seg_dist(pts))
     road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
 
     # Bridges where the routes cross the rivers: planks over the water, the road on at each end.
-    bridge = np.zeros((f.h, f.w), bool)
+    # Each bridge lies on its road's centre line where the road crosses the water, so they meet.
+    near_bridge = np.zeros((f.h, f.w), bool)
     for (x0, y0), (x1, y1) in LAYOUT.get('bridges', []):
-        bridge |= (f.seg_dist([(x0, y0), (x1, y1)]) < BRIDGE_HALF) & ~land & ~present
+        near_bridge |= f.seg_dist([(x0, y0), (x1, y1)]) < BRIDGE_REACH
+    bridge = J.keep_parts((route_d < BRIDGE_HALF) & ~land & ~present & near_bridge, 10)
 
     # Beaches and the shore.
     sea = ~land
@@ -331,9 +393,10 @@ def build(base, out_path):
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
     # snow on the snowfields, the snowy ranges and the region's snowy peaks; volcanoes bare rock
-    peak_snow = snowy_range.copy()
+    boxes = np.zeros((f.h, f.w), bool)
     for x1, y1, x2, y2 in REGION['snow_peaks']:
-        peak_snow |= (X >= x1) & (X <= x2) & (Y >= y1) & (Y <= y2)
+        boxes |= (X >= x1) & (X <= x2) & (Y >= y1) & (Y <= y2)
+    peak_snow = snowy_range | ragged(boxes, SNOW_EDGE, 5)
     snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & peak_snow)
     rock = np.zeros((f.h, f.w), bool)
     for x, y, r in REGION['rock']:

@@ -83,6 +83,10 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   since 2026-12-10, hidden in `hidden-regions.txt`. Unova's south coast runs past y 809, so the north
   side of Hoenn's fly barrier moved down to y 960 (Hoenn's land starts at y 998). Still to come:
   the towns' buildings, the caves, the boats, area names and the regions' fences.
+- **Land audit (2026-12-10):** bridges now lie square on their road's line, so the road meets both
+  ends; routes run in straight legs with a turn now and then; lakes have ragged shores; each
+  mountain tier's cliff wanders on its own (no even rings); the feet of the mountains and the
+  snowfields' edges wave every few dozen tiles instead of running straight.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 
