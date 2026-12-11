@@ -34,7 +34,7 @@ KANTO = (3150, 0, 4800, 1150)
 
 # (where, box x0, y0, x1, y1 round the bridge, its floor, how)
 BRIDGES = [
-    ('Johto, the moat bridge', (2494, 531, 2504, 541), 7, 'flat'),
+    ('Johto, the moat bridge', (2494, 531, 2504, 541), 7, 'flat-ns'),
     ('Johto, river bridge east of the hills', (2901, 704, 2916, 713), 6, 'raised'),
     ('Johto, river bridge by the woods', (2792, 784, 2809, 794), 7, 'raise'),
     ('Johto, town bridge', (2521, 811, 2533, 819), 7, 'flat'),
@@ -110,74 +110,93 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
     zr = zb - 1 if how == 'raise' else zb
     old = {(x, y) for (x, y, z), t in tiles.items() if z == zb and inside(x, y) and is_bridge(t)}
     assert old, '%s: no bridge at %d,%d floor %d' % (name, x0, y0, zb)
-    deck = {(x, y) for (x, y) in old if tiles[(x, y, zb)].has(DECK_OLD)}
+    old_deck = {(x, y) for (x, y) in old if tiles[(x, y, zb)].has(DECK_OLD)}
+
+    # Work along the bridge (u, the way across) and across it (v): u = x for a west-east bridge.
+    xs, ys = [x for x, y in old_deck], [y for x, y in old_deck]
+    ns = how.endswith('-ns')
+    how = how.replace('-ns', '')
+    P = (lambda u, v: (v, u)) if ns else (lambda u, v: (u, v))
+    us = [y for x, y in old_deck] if ns else [x for x, y in old_deck]
+    vs = [x for x, y in old_deck] if ns else [y for x, y in old_deck]
+    ua, ub = min(us), max(us)
+    if how == 'flat':
+        # A town street's bridge is as wide as the street, square across the river.
+        def ground(u, v):
+            t = at(*P(u, v), zb)
+            return None if t is None or (P(u, v) in old and t.ground in DECK_OLD | EDGE_OLD) else t.ground
+        seen = [ground(u, v) for v in set(vs) for u in (ua - 1, ua - 2, ua - 3, ub + 1, ub + 2, ub + 3)]
+        seen = [g for g in seen if g is not None and g not in WATER]
+        street = {max(set(seen), key=seen.count)}             # the street's paving
+        v_ok = lambda v: ground(ua - 1, v) in street and ground(ub + 1, v) in street
+        va, vb = min(vs), max(vs)
+        while v_ok(va - 1) and va > min(vs) - 6:
+            va -= 1
+        while v_ok(vb + 1) and vb < max(vs) + 6:
+            vb += 1
+    else:
+        va, vb = min(vs), max(vs)
+    deck = {P(u, v) for u in range(ua, ub + 1) for v in range(va, vb + 1)}
+
+    # Strip the old bridge; whatever lay under it (water, or the bank) shows again.
+    for (x, y) in sorted(old | deck):
+        t = at(x, y, zb)
+        assert t is not None, '%s: nothing at %d,%d,%d' % (name, x, y, zb)
+        lift = [i for i in t.all() if i in DECK_OLD | EDGE_OLD]
+        if how == 'raise' and (x, y) in deck:
+            assert (x, y, zr) not in tiles, '%s: floor %d is taken at %d,%d' % (name, zr, x, y)
+            tiles[(x, y, zr)] = T()
+        if t.ground in DECK_OLD | EDGE_OLD or (t.ground is None and how != 'raised' and lift):
+            near = []          # the nearest tiles across the bridge's line that aren't bridge
+            for d in (1, 2, 3, 4, 5, 6):
+                for side in (-1, 1):
+                    q_at = (x + (side * d if ns else 0), y + (0 if ns else side * d))
+                    q = at(*q_at, zb)
+                    if q is not None and q.ground and q.ground not in DECK_OLD | EDGE_OLD and q_at not in old:
+                        near.append(q)
+            if not near or any(q.ground in WATER for q in near[:2]):
+                t.ground = int(rng.choice(sorted(WATER & set(range(4820, 4826)))))
+            else:
+                # the bank: its ground and shore edges, as on the nearest bank tile along the river
+                t.ground = near[0].ground
+                t.keep(lambda i: i not in borders)
+                t.add(*[i for i in near[0].ids if i in borders])
+        t.keep(lambda i: i not in DECK_OLD | EDGE_OLD)
+        if how == 'raise' and (x, y) in deck:
+            t.keep(lambda i: i in borders)        # nothing left standing under the deck
 
     if how == 'raise':
-        # Square its ends (Kanto's are square): every deck row runs the full length.
-        rows = sorted({y for x, y in deck})
-        xa, xb = min(x for x, y in deck), max(x for x, y in deck)
-        for y in rows:
-            for x in range(xa, xb + 1):
-                if (x, y) not in deck:
-                    t = at(x, y, zb)
-                    assert t is not None and t.ground not in WATER, '%s: %d,%d' % (name, x, y)
-                    t.add(6210)       # a placeholder plank, lifted and restyled below
-                    deck.add((x, y))
-                    old.add((x, y))
-        # Lift it: the bridge's own items go up a floor, the water or bank under it stays.
-        for (x, y) in sorted(old):
-            t = tiles[(x, y, zb)]
-            assert (x, y, zr) not in tiles, '%s: floor %d is taken at %d,%d' % (name, zr, x, y)
-            up = T()
-            up.add(*[i for i in t.all() if i in DECK_OLD | EDGE_OLD])
-            tiles[(x, y, zr)] = up
-            if t.ground in DECK_OLD | EDGE_OLD:
-                # what lay under it: the water or ground of the tiles beside it across the bridge
-                near = [at(x, y + d, zb) for d in (-1, 1, -2, 2, -3, 3, -4, 4)]
-                near = [n.ground for n in near if n is not None and n.ground and n.ground not in DECK_OLD | EDGE_OLD]
-                wet = [g for g in near[:2] if g in WATER]
-                t.ground = int(rng.choice(sorted(WATER & set(range(4820, 4826))))) if wet else near[0]
-            t.keep(lambda i: i not in DECK_OLD | EDGE_OLD)
-            if (x, y) in deck:
-                t.keep(lambda i: i in borders)        # nothing left standing under the deck
-        rows = sorted({y for x, y in deck})
-        for y in rows:
-            xs = [x for x, yy in deck if yy == y]
-            w, e = min(xs) - 1, max(xs) + 1
-            for x, item in ((w, RAMP_EAST), (e, STAIRS_WEST)):
+        for v in range(va, vb + 1):
+            for u, item, tail in ((ua - 1, RAMP_EAST, RAMP_EAST + 1), (ub + 1, STAIRS_WEST, None)):
+                x, y = P(u, v)
                 g = at(x, y, zb)
                 assert g is not None and g.ground and g.ground not in WATER, \
-                    '%s: the %s end at %d,%d is not on land' % (name, 'west' if x == w else 'east', x, y)
+                    '%s: the end at %d,%d is not on land' % (name, x, y)
                 assert (x, y, zr) not in tiles, '%s: floor %d is taken at %d,%d' % (name, zr, x, y)
                 g.keep(lambda i: i in borders)
                 g.add(item)
+                if tail:
+                    q = at(x - 1, y, zb)
+                    assert q is not None and q.ground and q.ground not in WATER, '%s: %d,%d' % (name, x - 1, y)
+                    q.keep(lambda i: i in borders)
+                    q.add(tail)
                 top = T()
                 top.add(STAIR_TOP)
                 tiles[(x, y, zr)] = top
-        report.append('%s: lifted to floor %d, ramps up at the west end, stairs at the east end' % (name, zr))
+        report.append('%s: lifted to floor %d, a wooden ramp up at the west end, stairs at the east end'
+                      % (name, zr))
     else:
         report.append('%s: restyled on floor %d' % (name, zr))
 
-    # Restyle: strip the old bridge, then Kanto's deck, rails, lips and pillars.
-    for (x, y) in old:
-        t = tiles[(x, y, zr)]
-        t.keep(lambda i: i not in DECK_OLD | EDGE_OLD)
-        if t.ground in DECK_OLD | EDGE_OLD:
-            t.ground = None
+    # Kanto's deck, railed along both sides, with its lips and pillars.
     for (x, y) in deck:
-        t = tiles[(x, y, zr)]
-        t.ground = DECK
-        t.keep(lambda i: i not in borders)
-
-    def walkable(x, y):
-        if (x, y) in deck:
-            return True
         t = at(x, y, zr)
         if t is None:
-            return False
-        if t.has(GOES_UP):
-            return True
-        return t.ground is not None and t.ground not in WATER
+            t = tiles[(x, y, zr)] = T()
+        ups = [i for i in t.ids if i == STAIR_TOP]
+        t.ground = DECK
+        t.keep(lambda i: False)
+        t.add(*ups)
 
     def side_tile(x, y):
         t = at(x, y, zr)
@@ -186,36 +205,28 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
         return t
 
     under = {}
-    for (x, y) in sorted(deck):
-        for s, (dx, dy) in SIDES.items():
-            nx, ny = x + dx, y + dy
-            if walkable(nx, ny):
-                continue
-            if s == 'n':
-                side_tile(nx, ny).add(LIP_N, RAIL_H)
-                under[(nx, ny)] = 'h'
-            elif s == 's':
-                tiles[(x, y, zr)].add(RAIL_H)
-                side_tile(nx, ny).add(LIP_S)
-                under[(x, y)] = 'h'
-            elif s == 'w':
-                side_tile(nx, ny).add(RAIL_V)
-                under[(nx, ny)] = 'v'
-            else:
-                tiles[(x, y, zr)].add(RAIL_V)
-                under[(x, y)] = 'v'
+    for u in range(ua, ub + 1):
+        if ns:
+            side_tile(va - 1, u).add(RAIL_V)
+            at(vb, u, zr).add(RAIL_V)
+            under[(va - 1, u)] = under[(vb, u)] = 'v'
+        else:
+            side_tile(u, va - 1).add(LIP_N, RAIL_H)
+            at(u, vb, zr).add(RAIL_H)
+            side_tile(u, vb + 1).add(LIP_S)
+            under[(u, va - 1)] = under[(u, vb)] = 'h'
     if zr < 7:
         pillars = 0
         for (x, y), d in under.items():
-            if d == 'h' and (x - x0) % PILLAR_EVERY not in (2, 3):
+            if d == 'h' and (x - ua) % PILLAR_EVERY not in (2, 3):
                 continue
             b = at(x, y, zr + 1)
             if b is None or b.ground not in WATER or b.ids:
                 continue
-            b.add(PILLARS_H[(x - x0) % PILLAR_EVERY - 2] if d == 'h' else PILLARS_V[y % 2])
+            b.add(PILLARS_H[(x - ua) % PILLAR_EVERY - 2] if d == 'h' else PILLARS_V[y % 2])
             pillars += 1
         report[-1] += ', %d pillars' % pillars
-    report[-1] += ' (%d deck tiles)' % len(deck)
+    report[-1] += ' (%d by %d)' % (ub - ua + 1, vb - va + 1)
 
 
 def main():
