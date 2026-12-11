@@ -127,8 +127,11 @@ jobs:
 
       - uses: actions/checkout@v4
         if: env.NEEDS_PACKAGES == 'true'
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        if: env.NEEDS_PACKAGES == 'true'
+        shell: bash
+        run: git lfs pull --include="core/server/**"
 
       - name: Install build dependencies
         if: env.NEEDS_PACKAGES == 'true'
