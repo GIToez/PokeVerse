@@ -212,8 +212,10 @@ jobs:
       OTCLIENT_ANDROID_ABIS: arm64-v8a
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        shell: bash
+        run: git lfs pull --include="core/client-legacy/**"
 
       - uses: actions/setup-java@v4
         with:
@@ -326,8 +328,10 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        shell: bash
+        run: git lfs pull --include="core/**"   # the map pictures need the map and the sprites
 
       - uses: actions/download-artifact@v4
         if: needs.linux.result == 'success'

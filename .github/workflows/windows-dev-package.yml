@@ -8,6 +8,7 @@ on:
       - scripts/**
       - "!scripts/live/**"
       - "!scripts/art/**"
+      - "!scripts/mapper/**"
       - .github/workflows/windows-dev-package.yml
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - scripts/**
       - "!scripts/live/**"
       - "!scripts/art/**"
+      - "!scripts/mapper/**"
       - .github/workflows/windows-dev-package.yml
   workflow_dispatch:
 
@@ -34,8 +36,10 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        shell: bash
+        run: git lfs pull --include="core/server/**"
 
       - uses: msys2/setup-msys2@v2
         with:
@@ -161,8 +165,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        shell: bash
+        run: git lfs pull --include="core/client-legacy/**"
 
       - uses: actions/download-artifact@v4
         with:
@@ -229,8 +235,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
+      - name: Large files
+        shell: bash
+        run: git lfs pull --include="core/server/**"
       - name: Install dependencies
         run: |
           sudo apt-get update
