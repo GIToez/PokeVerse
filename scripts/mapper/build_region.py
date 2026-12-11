@@ -252,7 +252,7 @@ def kanto_bridges(f, land, water, road, keep_off):
     deck, pillars, level, ramps = {}, {}, {}, []
     hill = np.zeros((f.h, f.w), bool)
     Y, X = np.mgrid[f.y0:f.y0 + f.h, f.x0:f.x0 + f.w]
-    bank_noise = J.Field(171, BOX).noise(14)
+    bank_noise, bank_fine = J.Field(171, BOX).noise(18), J.Field(172, BOX).noise(5)
     for (a, yc), (b, yb) in bridge_legs():
         assert yc == yb, 'only west-east bridges are built so far'
         rows = range(yc - 3, yc + 5)
@@ -266,9 +266,12 @@ def kanto_bridges(f, land, water, road, keep_off):
         for side, edge in ((-1, d0), (1, d1)):
             foot = edge + side * BANK_RAMP
             cx = edge + side * BANK_RAMP * 0.6
-            bank = (np.hypot(X - cx, Y - yc) < BANK_REACH * (1 + 0.3 * bank_noise)) & ((X - edge) * side > 0)
-            # along the road its edge is square across, where the ramps are
-            bank &= ~((np.abs(Y - yc - 0.5) <= 7) & ((X - foot) * side >= 0))
+            # an uneven blob round the end: its edge wanders at two scales, like the hills'
+            reach = BANK_REACH * (1 + 0.45 * bank_noise) + bank_fine * 3
+            bank = (np.hypot(X - cx, (Y - yc) * 1.15) < reach) & ((X - edge) * side > 0)
+            # the road climbs onto it at the foot of its ramps: past them the road runs on below,
+            # in a cut between the bank's cliffs where the bank reaches on beside it
+            bank &= ~(J.grow(road, 1) & ((X - foot) * side >= 0))
             bank &= land & ~water & ~keep_off
             bank = J.keep_parts(bank, 40)
             banks.append(bank)
@@ -294,7 +297,9 @@ def kanto_bridges(f, land, water, road, keep_off):
                     ramps.append((foot, y, 1, (-side, 0)))
     for x, y in deck:
         hill[y - f.y0, x - f.x0] = False            # the deck runs on over the bank's edge
-    return deck, pillars, level, hill, ramps
+    # knolls a floor higher on the banks, away from the road and the edges, so they aren't flat tables
+    knoll = J.keep_parts(hill & (J.distance(hill) > 6) & ~J.grow(road, 5) & (J.Field(173, BOX).noise(9) > 0.25), 12)
+    return deck, pillars, level, hill, knoll, ramps
 
 
 def route_path(pts, seed):
@@ -459,7 +464,7 @@ def build(base, out_path):
     road_d = J.distance(~road)
 
     # Bridges where the routes cross the rivers, Kanto's (kanto_bridges), on each road's centre line.
-    deck, pillars, level_deck, bridge_hill, bridge_ramps = kanto_bridges(f, land & ~present, water, road,
+    deck, pillars, level_deck, bridge_hill, bridge_knoll, bridge_ramps = kanto_bridges(f, land & ~present, water, road,
                                                              J.grow(mount | town_clear, 4))
     bridge = np.zeros((f.h, f.w), bool)
     for x, y in list(deck) + list(level_deck):
@@ -477,6 +482,7 @@ def build(base, out_path):
     walk0 = land & ~mount & ~water & ~town_clear
     height, ramps, hill_keep = plan_hills(f, allowed & ~J.grow(bridge_hill, 4), walk0, road, road_d, rng)
     height[bridge_hill] = 1
+    height[bridge_knoll] = 2
     ramps += bridge_ramps
     hill_keep[1] |= bridge_hill & J.grow(road, 1)    # the road runs on over the high banks
     for x, y, _j, (dx, _dy) in bridge_ramps:
