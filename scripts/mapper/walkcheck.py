@@ -6,7 +6,7 @@
 A tile can be stood on when it has items and none of them blocks (items.otb). Water needs --surf.
 Floor changes follow Tile::queryDestination (core/server/src/tile.cpp): stepping onto a floorchange
 north/south/east/west item takes you up a floor and a tile that way, onto a floorchange down item a
-floor down (and a tile back off the stairs below). Reports whether each --to spot is reached, and for
+floor down (and a tile back off the stairs below); extended ("Ex") stairs move two tiles. Reports whether each --to spot is reached, and for
 one that isn't, the reached tile closest to it.
 """
 import argparse
@@ -35,7 +35,7 @@ def floor_changes():
         if v:
             a, b = int(m.group(1) or m.group(2)), int(m.group(1) or m.group(3))
             for i in range(a, b + 1):
-                fc[i] = v.group(1)
+                fc[i] = v.group(1).lower()
     return fc
 
 
@@ -53,13 +53,20 @@ class Walker:
         x, y, z = p
         c = self.changes(p)
         if 'down' in c:
+            # extended stairs below, a tile off the hole: you land beyond them (Tile::queryDestination)
+            for k, (dx, dy) in STEPS.items():
+                q = (x - dx, y - dy, z + 1)
+                if q in self.t and k + 'ex' in self.changes(q):
+                    return (x - 2 * dx, y - 2 * dy, z + 1)
             below = self.changes((x, y, z + 1))
-            dx = (-1 if 'east' in below else 0) + (1 if 'west' in below else 0)
-            dy = (1 if 'north' in below else 0) + (-1 if 'south' in below else 0)
+            dx = (-1 if below & {'east', 'eastex'} else 0) + (1 if below & {'west', 'westex'} else 0)
+            dy = (1 if below & {'north', 'northex'} else 0) + (-1 if below & {'south', 'southex'} else 0)
             return (x + dx, y + dy, z + 1)
         for k, (dx, dy) in STEPS.items():
             if k in c:
                 return (x + dx, y + dy, z - 1)
+            if k + 'ex' in c:
+                return (x + 2 * dx, y + 2 * dy, z - 1)
         return p
 
     def standable(self, p):
