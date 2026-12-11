@@ -11,16 +11,31 @@ import numpy as np
 import build_johto as J
 
 ROAD_HALF = (3.0, 4.2)      # a road's half-width range, tiles (Kanto's roads are 6 to 8 wide)
-ROAD_RAGGED = 1.1           # how far the edge wanders in and out, tiles
-ROAD_WOBBLE, ROAD_STEP = 3, 26  # straighter legs than Johto's paths (wobble 7 to 10, step 12)
+ROAD_RAGGED = 1.6           # how far the edge wanders in and out, tiles
+ROAD_TURN_EVERY = 110       # a route turns about this often (tiles): straight legs between turns
+ROAD_TURN = (6, 22)         # how far off the straight line a turn takes it (tiles)
 PATCH_NEAR = (2.5, 16)      # dirt patches: from this far to this far off a road
 PATCH_SHARE = (0.22, 0.33)  # noise cut-offs for patches near a road and out in the wilderness
 CLIFF_STONES = 0.22         # chance of a stone on open grass at the foot of a cliff
 
 
 def road_path(pts, seed):
-    """A route's centre line through its points: long, nearly straight legs."""
-    return J.smooth_path(pts, np.random.default_rng(seed), ROAD_WOBBLE, ROAD_STEP)
+    """A route's centre line through its points, Kanto's way: straight legs with a turn now and
+    then, not the smooth S-curves of Johto's paths."""
+    rng = np.random.default_rng(seed)
+    out = [tuple(pts[0])]
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        length = np.hypot(bx - ax, by - ay)
+        n = int(length // ROAD_TURN_EVERY)
+        nx, ny = -(by - ay) / max(length, 1), (bx - ax) / max(length, 1)
+        side = rng.choice([-1, 1])
+        for i in range(1, n + 1):
+            t = (i - 0.5 + rng.uniform(-0.2, 0.2)) / n
+            off = side * rng.uniform(*ROAD_TURN)
+            side = -side
+            out.append((ax + (bx - ax) * t + nx * off, ay + (by - ay) * t + ny * off))
+        out.append((bx, by))
+    return out
 
 
 def road_mask(f, dist, salt=0):
