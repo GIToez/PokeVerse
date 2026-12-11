@@ -331,7 +331,7 @@ jobs:
       # only the large files the build uses (Git LFS bandwidth is metered: never references/ or mapper/)
       - name: Large files
         shell: bash
-        run: git lfs pull --include="core/client-legacy/**"
+        run: git lfs pull --include="core/**"   # the map pictures need the map and the sprites
 
       - uses: actions/download-artifact@v4
         if: needs.linux.result == 'success'
