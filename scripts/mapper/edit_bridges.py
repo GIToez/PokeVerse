@@ -5,14 +5,13 @@
 
 Kanto's bridges: a wooden deck (9067) railed along both sides (5315 / 5316), the north side's rail
 on a lip (434) and a lip under the south side (435), one floor up on pillars in the water, reached
-by wooden stairs or ramps at the ends. Each bridge in BRIDGES is one of:
+running from high bank to high bank. Each bridge in BRIDGES is one of:
 
-- 'raised': already one floor up; restyled where it stands (shape, stairs and ends kept).
-- 'flat':   a short bridge in a town street; restyled where it stands, on the street's floor (a
-            hill and ramps in the street would be in the way).
-- 'raise':  a flat route bridge, lifted one floor: wooden ramps up at its west end (3679, there
-            are no wooden stairs up eastwards) and wooden stairs at its east end (5260, like
-            Nugget Bridge's), then restyled.
+- 'raised': already one floor up between high banks; restyled where it stands, its ends kept.
+- 'level':  a route bridge between low banks: restyled where it stands, level with the road.
+            (Kanto has none: its bridges stand between high banks, and stairs or ramps bolted
+            onto a bridge's ends look like a gap.)
+- 'flat':   a short bridge in a town street: restyled level with the street, as wide as it.
 
 Kanto is never touched (its box is refused), nor are the bamboo catwalks between cliffs, which
 are Kanto's too, nor the piers out to the boats. Everything that isn't part of a bridge stays as
@@ -36,13 +35,13 @@ KANTO = (3150, 0, 4800, 1150)
 BRIDGES = [
     ('Johto, the moat bridge', (2494, 531, 2504, 541), 7, 'flat-ns'),
     ('Johto, river bridge east of the hills', (2901, 704, 2916, 713), 6, 'raised'),
-    ('Johto, river bridge by the woods', (2792, 784, 2809, 794), 7, 'raise'),
+    ('Johto, river bridge by the woods', (2792, 784, 2809, 794), 7, 'level'),
     ('Johto, town bridge', (2521, 811, 2533, 819), 7, 'flat'),
     ('Johto, town bridge', (2518, 831, 2531, 841), 7, 'flat'),
     ('Johto, town bridge', (2406, 1034, 2419, 1046), 7, 'flat'),
-    ('Hoenn, river bridge (north)', (910, 1230, 937, 1240), 5, 'raise'),
-    ('Hoenn, river bridge (middle)', (949, 1313, 974, 1323), 6, 'raise'),
-    ('Hoenn, river bridge (south)', (933, 1404, 948, 1414), 7, 'raise'),
+    ('Hoenn, river bridge (north)', (910, 1230, 937, 1240), 5, 'level'),
+    ('Hoenn, river bridge (middle)', (949, 1313, 974, 1323), 6, 'level'),
+    ('Hoenn, river bridge (south)', (933, 1404, 948, 1414), 7, 'level'),
     ('Hoenn, crater lake bridge', (1078, 1213, 1113, 1222), 6, 'raised'),
 ]
 
@@ -55,7 +54,7 @@ RAIL_H, RAIL_V = 5315, 5316
 PILLARS_H, PILLARS_V = (5322, 5325), (5330, 5328)
 PILLAR_EVERY = 6
 STAIR_TOP = J.RAMP_TOP            # 459
-RAMP_EAST, STAIRS_WEST = 3679, 5260
+BRUSHES = None
 GOES_UP = {459, 3679, 3681, 3683, 3685, 5258, 5259, 5260, 1388, 1390, 1392, 1394}
 WATER = J.WATER_IDS
 SIDES = {'n': (0, -1), 's': (0, 1), 'w': (-1, 0), 'e': (1, 0)}
@@ -107,7 +106,7 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
     assert x1 < KANTO[0] or x0 > KANTO[2] or y0 > KANTO[3], '%s: Kanto is not to be changed' % name
     inside = lambda x, y: x0 <= x <= x1 and y0 <= y <= y1
     at = lambda x, y, z: tiles.get((x, y, z))
-    zr = zb - 1 if how == 'raise' else zb
+    zr = zb
     old = {(x, y) for (x, y, z), t in tiles.items() if z == zb and inside(x, y) and is_bridge(t)}
     assert old, '%s: no bridge at %d,%d floor %d' % (name, x0, y0, zb)
     old_deck = {(x, y) for (x, y) in old if tiles[(x, y, zb)].has(DECK_OLD)}
@@ -142,11 +141,8 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
     for (x, y) in sorted(old | deck):
         t = at(x, y, zb)
         assert t is not None, '%s: nothing at %d,%d,%d' % (name, x, y, zb)
-        lift = [i for i in t.all() if i in DECK_OLD | EDGE_OLD]
-        if how == 'raise' and (x, y) in deck:
-            assert (x, y, zr) not in tiles, '%s: floor %d is taken at %d,%d' % (name, zr, x, y)
-            tiles[(x, y, zr)] = T()
-        if t.ground in DECK_OLD | EDGE_OLD or (t.ground is None and how != 'raised' and lift):
+        bridge_items = [i for i in t.all() if i in DECK_OLD | EDGE_OLD]
+        if t.ground in DECK_OLD | EDGE_OLD or (t.ground is None and how != 'raised' and bridge_items):
             near = []          # the nearest tiles across the bridge's line that aren't bridge
             for d in (1, 2, 3, 4, 5, 6):
                 for side in (-1, 1):
@@ -162,31 +158,7 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
                 t.keep(lambda i: i not in borders)
                 t.add(*[i for i in near[0].ids if i in borders])
         t.keep(lambda i: i not in DECK_OLD | EDGE_OLD)
-        if how == 'raise' and (x, y) in deck:
-            t.keep(lambda i: i in borders)        # nothing left standing under the deck
-
-    if how == 'raise':
-        for v in range(va, vb + 1):
-            for u, item, tail in ((ua - 1, RAMP_EAST, RAMP_EAST + 1), (ub + 1, STAIRS_WEST, None)):
-                x, y = P(u, v)
-                g = at(x, y, zb)
-                assert g is not None and g.ground and g.ground not in WATER, \
-                    '%s: the end at %d,%d is not on land' % (name, x, y)
-                assert (x, y, zr) not in tiles, '%s: floor %d is taken at %d,%d' % (name, zr, x, y)
-                g.keep(lambda i: i in borders)
-                g.add(item)
-                if tail:
-                    q = at(x - 1, y, zb)
-                    assert q is not None and q.ground and q.ground not in WATER, '%s: %d,%d' % (name, x - 1, y)
-                    q.keep(lambda i: i in borders)
-                    q.add(tail)
-                top = T()
-                top.add(STAIR_TOP)
-                tiles[(x, y, zr)] = top
-        report.append('%s: lifted to floor %d, a wooden ramp up at the west end, stairs at the east end'
-                      % (name, zr))
-    else:
-        report.append('%s: restyled on floor %d' % (name, zr))
+    report.append('%s: restyled on floor %d' % (name, zr))
 
     # Kanto's deck, railed along both sides, with its lips and pillars.
     for (x, y) in deck:
@@ -215,7 +187,7 @@ def convert(name, box, zb, how, tiles, borders, rng, report):
             at(u, vb, zr).add(RAIL_H)
             side_tile(u, vb + 1).add(LIP_S)
             under[(u, va - 1)] = under[(u, vb)] = 'h'
-    if zr < 7:
+    if how == 'raised':                 # pillars hold up a raised deck
         pillars = 0
         for (x, y), d in under.items():
             if d == 'h' and (x - ua) % PILLAR_EVERY not in (2, 3):
@@ -237,10 +209,12 @@ def main():
     if os.path.abspath(args.base) == os.path.abspath(args.out):
         raise SystemExit('--out must not be the base map')
     data = open(args.base, 'rb').read()
-    borders = autoborder.Brushes().border_item_ids
+    global BRUSHES
+    BRUSHES = autoborder.Brushes()
+    borders = BRUSHES.border_item_ids
     rng = np.random.default_rng(57)
     want = {(x, y, z) for _n, (x0, y0, x1, y1), zb, _h in BRIDGES
-            for x in range(x0 - 1, x1 + 2) for y in range(y0 - 1, y1 + 2) for z in range(zb - 1, zb + 2)}
+            for x in range(x0 - 12, x1 + 13) for y in range(y0 - 6, y1 + 7) for z in range(zb - 1, zb + 2)}
     tiles = {p: T(r) for p, r in pvmap.read_tiles_raw(None, want, data=data).items()}
     before, report = set(tiles), []
     for name, box, zb, how in BRIDGES:

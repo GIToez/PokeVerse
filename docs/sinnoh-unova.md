@@ -83,9 +83,11 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   since 2026-12-10, hidden in `hidden-regions.txt`. Unova's south coast runs past y 809, so the north
   side of Hoenn's fly barrier moved down to y 960 (Hoenn's land starts at y 998). Still to come:
   the towns' buildings, the caves, the boats, area names and the regions' fences.
-- **Land audit (2026-12-10):** bridges are Kanto's (like Nugget Bridge): a wooden deck one floor
-  up on pillars, railed both sides, square on the road, over a few tiles of each bank; a wooden ramp
-  up at the west end and wooden stairs down at the east end (stairs only go up north or west); routes run in straight legs with a turn now and then; lakes have ragged shores; each
+- **Land audit (2026-12-10):** bridges are Kanto's: a wooden deck one floor up on pillars, railed
+  both sides, square on the road, from high bank to high bank (like Nugget Bridge's north end and
+  Silence Bridge): round each end the bank is raised a floor with cliffs down to the water, and the
+  road climbs onto it by ordinary ramps well back from the river. A bridge with an end in a town
+  (Victory Road's, by the Pokémon League) lies level with the road instead. routes run in straight legs with a turn now and then; lakes have ragged shores; each
   mountain tier's cliff wanders on its own (no even rings); the feet of the mountains and the
   snowfields' edges wave every few dozen tiles instead of running straight.
 - **Mountains like Kanto's (2026-12-11):** mountain tops are mostly grass on the lower tiers, with

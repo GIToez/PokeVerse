@@ -82,16 +82,16 @@ RELIEF = 16           # tiles of depth by which the ranges' relief raises or low
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
 BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
 # Kanto's bridges (Nugget Bridge, Silence Bridge): a wooden deck one floor up on pillars, railed on
-# both sides, running a few tiles over each bank. The road goes up a wooden ramp at the west end
-# (wooden stairs only go up northwards or westwards) and down wooden stairs at the east end, like
-# Nugget Bridge's.
+# both sides, Kanto's way: from high bank to high bank. Round each end the bank is raised a floor,
+# level with the deck, with cliffs down to the water, and the road climbs onto it by ordinary ramps
+# BANK_RAMP tiles back from the river (Nugget Bridge's north end, Silence Bridge's arms).
 DECK, DECK_EDGE_N, DECK_EDGE_S = 9067, 434, 435
 RAIL_H, RAIL_CORNER, FITTING = 5315, (5318, 5317), 5773
 PILLARS = (5322, 5325)        # a pair under each rail every PILLAR_EVERY tiles
 PILLAR_EVERY = 6
-BRIDGE_STAIRS = 5260          # wooden stairs up, walking west (the east end)
-BRIDGE_RAMP = 3679            # a wooden ramp up, walking east (the west end)
-BRIDGE_OVER_LAND = 3          # the deck runs this far over each bank
+BANK_REACH = 26               # each end's high bank: about this far round (tiles), its edge wandering
+BANK_RAMP = 14                # the road climbs onto it this far back from the deck
+BRIDGE_OVER_LAND = 1          # the deck runs this far over each bank
 
 
 def plan_hills(f, allowed, walk0, target0, road_d, rng):
@@ -207,7 +207,7 @@ LEGS = None   # the bridges' legs measured on the built land (bank_legs), once i
 
 def bank_legs(f, land, water):
     """Each concept bridge's leg, on the row through its middle, running from BRIDGE_EXTEND tiles
-    before the west end's ramp to BRIDGE_EXTEND past the east end's stairs, wherever the built banks
+    before the west bank's ramps to BRIDGE_EXTEND past the east bank's, wherever the built banks
     fall (a river can come out wider than the concept drew it)."""
     wet = lambda x, y: water[y - f.y0, x - f.x0] or not land[y - f.y0, x - f.x0]
     legs = []
@@ -219,7 +219,8 @@ def bank_legs(f, land, water):
         rows = range(yc - 3, yc + 5)
         w = min(next(x for x in range(mid, mid - 200, -1) if not wet(x, y)) for y in rows)
         e = max(next(x for x in range(mid, mid + 200) if not wet(x, y)) for y in rows)
-        legs.append(((w - BRIDGE_OVER_LAND - BRIDGE_EXTEND, yc), (e + BRIDGE_OVER_LAND + BRIDGE_EXTEND, yc)))
+        legs.append(((w - BRIDGE_OVER_LAND - BANK_RAMP - BRIDGE_EXTEND, yc),
+                     (e + BRIDGE_OVER_LAND + BANK_RAMP + BRIDGE_EXTEND, yc)))
     return legs
 
 
@@ -240,12 +241,18 @@ def bridge_legs():
     return legs
 
 
-def kanto_bridges(f, land, water):
+def kanto_bridges(f, land, water, road, keep_off):
     """Plans each concept bridge, Kanto's way, on its leg's row yc (all legs here run west-east):
     deck rows yc-3 (north rail, no floor) .. yc+4 (south edge, no floor), floor on yc-2..yc+3.
-    Returns the deck tiles {(x, y): items} for floor 6, the pillars {(x, y): item} and the ends'
-    ramp and stairs {(x, y): item} on floor 7."""
-    deck, pillars, stairs = {}, {}, {}
+    Where both ends can have a high bank (not in a town), the deck goes one floor up, from bank to
+    bank; otherwise it lies level with the road. Returns the raised decks' tiles {(x, y): items}
+    for floor 6 and their pillars {(x, y): item}, the level decks' items {(x, y): items} for floor
+    7 (None for no floor: a lip over the water), the high banks (a mask) and the road's ramps onto
+    them (as plan_hills gives them)."""
+    deck, pillars, level, ramps = {}, {}, {}, []
+    hill = np.zeros((f.h, f.w), bool)
+    Y, X = np.mgrid[f.y0:f.y0 + f.h, f.x0:f.x0 + f.w]
+    bank_noise = J.Field(171, BOX).noise(14)
     for (a, yc), (b, yb) in bridge_legs():
         assert yc == yb, 'only west-east bridges are built so far'
         rows = range(yc - 3, yc + 5)
@@ -255,31 +262,39 @@ def kanto_bridges(f, land, water):
         # the water span under the deck: out from the middle along each row to the banks
         d0 = min(next(x for x in range(mid, a - 150, -1) if not wet(x, y)) + 1 for y in rows) - BRIDGE_OVER_LAND
         d1 = max(next(x for x in range(mid, b + 150) if not wet(x, y)) - 1 for y in rows) + BRIDGE_OVER_LAND
-        st = d1 + 1
-        for y in rows:
-            assert not wet(st, y) and not wet(st + 1, y), 'stairs of the bridge at row %d land in water' % yc
-            assert not wet(d0, y) and not wet(d0 - 1, y) and not wet(d0 - 2, y), 'bridge at row %d: no bank' % yc
+        banks, feet = [], []
+        for side, edge in ((-1, d0), (1, d1)):
+            foot = edge + side * BANK_RAMP
+            cx = edge + side * BANK_RAMP * 0.6
+            bank = (np.hypot(X - cx, Y - yc) < BANK_REACH * (1 + 0.3 * bank_noise)) & ((X - edge) * side > 0)
+            # along the road its edge is square across, where the ramps are
+            bank &= ~((np.abs(Y - yc - 0.5) <= 7) & ((X - foot) * side >= 0))
+            bank &= land & ~water & ~keep_off
+            bank = J.keep_parts(bank, 40)
+            banks.append(bank)
+            feet.append((side, foot))
+        raised = all(bank[y - f.y0, edge + side - f.x0] for bank, (side, edge) in zip(banks, ((-1, d0), (1, d1)))
+                     for y in rows)
         for x in range(d0, d1 + 1):
-            end = x == d1
             for y in rows:
                 k = y - yc
-                if k == -3:
-                    items = [None, DECK_EDGE_N, RAIL_CORNER[0] if end else RAIL_H]
-                elif k == 4:
-                    items = [None, DECK_EDGE_S]
-                elif k == 3:
-                    items = [DECK, RAIL_CORNER[1] if end else RAIL_H]
-                else:
-                    items = [DECK] + ([FITTING] if end and -2 < k < 3 else [])
-                deck[(x, y)] = items
-            if (x - d0) % PILLAR_EVERY in (2, 3):
+                items = ([None, DECK_EDGE_N, RAIL_H] if k == -3 else [None, DECK_EDGE_S] if k == 4
+                         else [DECK, RAIL_H] if k == 3 else [DECK])
+                (deck if raised else level)[(x, y)] = items
+            if raised and (x - d0) % PILLAR_EVERY in (2, 3):
                 for y in (yc - 3, yc + 3):
                     pillars[(x, y)] = PILLARS[(x - d0) % PILLAR_EVERY - 2]
-        for y in range(yc - 1, yc + 3):
-            stairs[(st, y)] = BRIDGE_STAIRS
-        for y in range(yc - 2, yc + 4):
-            stairs[(d0 - 1, y)] = BRIDGE_RAMP
-    return deck, pillars, stairs
+        if not raised:
+            print('bridge at row %d: level (an end is in a town)' % yc)
+            continue
+        for bank, (side, foot) in zip(banks, feet):
+            hill |= bank
+            for y in range(yc - 6, yc + 8):
+                if road[y - f.y0, foot - f.x0] and bank[y - f.y0, foot - side - f.x0]:
+                    ramps.append((foot, y, 1, (-side, 0)))
+    for x, y in deck:
+        hill[y - f.y0, x - f.x0] = False            # the deck runs on over the bank's edge
+    return deck, pillars, level, hill, ramps
 
 
 def route_path(pts, seed):
@@ -444,22 +459,28 @@ def build(base, out_path):
     road_d = J.distance(~road)
 
     # Bridges where the routes cross the rivers, Kanto's (kanto_bridges), on each road's centre line.
-    deck, pillars, stairs = kanto_bridges(f, land & ~present, water)
+    deck, pillars, level_deck, bridge_hill, bridge_ramps = kanto_bridges(f, land & ~present, water, road,
+                                                             J.grow(mount | town_clear, 4))
     bridge = np.zeros((f.h, f.w), bool)
-    for x, y in deck:
+    for x, y in list(deck) + list(level_deck):
         bridge[y - f.y0, x - f.x0] = True
 
     # Beaches and the shore.
     sea = ~land
     coast_d = J.distance(land)
     beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
-             & ~J.dilate(bridge, 7))
+             & ~J.dilate(bridge, 7) & ~J.dilate(bridge_hill, 3))
 
     # Hills: open country away from the roads, towns, coasts and mountains.
     allowed = (land & ~mount & ~water & ~beach & ~marsh & ~J.grow(town_clear, 8) & ~J.grow(road, 5)
                & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~desert & ~J.grow(ball, 10))
     walk0 = land & ~mount & ~water & ~town_clear
-    height, ramps, hill_keep = plan_hills(f, allowed, walk0, road, road_d, rng)
+    height, ramps, hill_keep = plan_hills(f, allowed & ~J.grow(bridge_hill, 4), walk0, road, road_d, rng)
+    height[bridge_hill] = 1
+    ramps += bridge_ramps
+    hill_keep[1] |= bridge_hill & J.grow(road, 1)    # the road runs on over the high banks
+    for x, y, _j, (dx, _dy) in bridge_ramps:
+        hill_keep[0][y - f.y0, x - 2 - f.x0:x + 3 - f.x0] = True
     country = height > 0
     mlevel = plan_mountains(mount, peaks)
     print('hills: %s, %d ramps; mountain tiers: %s'
@@ -548,8 +569,11 @@ def build(base, out_path):
             deco = [J.pick(rng, J.FLOWERS)]
         if bridge[iy, ix]:     # in the deck's shade: its pillars, nothing growing
             deco = [pillars[(x, y)]] if (x, y) in pillars else []
-        elif (x, y) in stairs:
-            deco = [stairs[(x, y)]]
+        if (x, y) in level_deck:                   # a level deck: its planks, or its lip over the water
+            first, *more = level_deck[(x, y)]
+            if first is not None:
+                ground, deco = first, []
+            deco = deco + more
         tiles[(x, y)] = [ground, deco]
     for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
         if z == Z and (x, y) in tiles:
@@ -606,7 +630,8 @@ def build(base, out_path):
                 border = brushes.borders_for(mountain, nb)
             else:
                 ground = J.pick(hill_rng, [(i, w) for i, w in center.items if w > 0])
-                rim = [b or (center if (x + dx, y + dy, z) in tops else mountain)
+                rim = [b or (center if (x + dx, y + dy, z) in tops or (j == 1 and (x + dx, y + dy) in deck)
+                             else mountain)
                        for b, (dx, dy) in zip(nb, autoborder.NEIGHBOURS)]
                 border = brushes.borders_for(center, rim)
                 if mountain in nb and not (j in hill_keep and hill_keep[j][iy, ix]):
@@ -635,13 +660,11 @@ def build(base, out_path):
             if zz == z:
                 new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
 
-    # The bridges' decks, one floor up, and the tops of their stairs.
+    # The bridges' decks, one floor up.
     for (x, y), (ground, *items) in deck.items():
         assert (x, y, Z - 1) not in taken and (x, y, Z - 1) not in new_tiles, 'deck over tiles at %d,%d' % (x, y)
         new_tiles[(x, y, Z - 1)] = pvmap.RawTile(0, 0, None, b''.join(pvmap.item_node(i) for i in
                                                                    ([ground] if ground else []) + items))
-    for x, y in stairs:
-        new_tiles[(x, y, Z - 1)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
 
     assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
     new_tiles.update(fence)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Runs a dirt path up to each end of the bridges edit_bridges.py lifted in Hoenn, whose paths
+"""Runs a dirt path up to each end of Hoenn's three river bridges (edit_bridges.py), whose paths
 stopped short of them, on the dev map.
 
     scripts/mapper/edit_bridge_paths.py --out <folder>/map.otbm [--base mapper/map/dev.otbm]
 
-From each end's ramp or stairs the path heads straight out for a few tiles, then to the nearest
+From each end of the deck the path heads straight out for a few tiles, then to the nearest
 dirt within PATH_REACH (an end with none is left as it is), as wide as the deck. It lays only on
 grass (clearing what grows there) and redraws the borders round it. Run once.
 """
@@ -21,7 +21,7 @@ import build_johto as J  # noqa: E402
 import johto_edit as E  # noqa: E402
 import pvmap  # noqa: E402
 
-# (where, box round the bridge, the floor its ends stand on): edit_bridges.py's lifted Hoenn bridges
+# (where, box round the bridge, its floor): edit_bridges.py's Hoenn river bridges
 BRIDGES = [
     ('Hoenn, river bridge (north)', (900, 1220, 950, 1250), 5),
     ('Hoenn, river bridge (middle)', (935, 1300, 990, 1335), 6),
@@ -50,7 +50,7 @@ def main():
         tiles = read[name]
         ids = lambda x, y, zz=z: E.ids_of(tiles.get((x, y, zz)))
         brush = lambda x, y: brushes.by_item.get(ids(x, y)[0]) if ids(x, y) else None
-        deck = [(x, y) for (x, y, zz), t in tiles.items() if zz == z - 1 and E.ids_of(t)[:1] == [DECK]
+        deck = [(x, y) for (x, y, zz), t in tiles.items() if zz == z and E.ids_of(t)[:1] == [DECK]
                 and box[0] <= x <= box[2] and box[1] <= y <= box[3]]
         assert deck, '%s: no deck' % name
         rows = sorted({y for x, y in deck})
@@ -71,7 +71,7 @@ def main():
             if b is not None and b.name in ('grass', 'jungle grass') and not t.house_id and (x, y, z - 1) not in tiles:
                 grass[y - by0, x - bx0] = True
         joined = []
-        for end, out in ((ua - 3, -1), (ub + 2, 1)):     # past the west ramp's tail, past the east stairs
+        for end, out in ((ua - 1, -1), (ub + 1, 1)):
             far = end + out * STRAIGHT
             seg = [((end, vc), (far, vc))]
             side = (xx - far) * out > 0
