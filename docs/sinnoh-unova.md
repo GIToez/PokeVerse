@@ -88,6 +88,10 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   up at the west end and wooden stairs down at the east end (stairs only go up north or west); routes run in straight legs with a turn now and then; lakes have ragged shores; each
   mountain tier's cliff wanders on its own (no even rings); the feet of the mountains and the
   snowfields' edges wave every few dozen tiles instead of running straight.
+- **Mountains like Kanto's (2026-12-11):** mountain tops are mostly grass on the lower tiers, with
+  more bare rock higher up; each range's summits rise to different heights (Mt. Coronet is no
+  longer one even band, broad ranges have several tops with saddles between); a town is all snow
+  or none (no snow patches in a town's clearing). Stark Mountain stays bare rock (a volcano).
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

@@ -75,7 +75,10 @@ SNOW_EDGE = (55, 10)          # the snowfields' edge, likewise ragged
 DESERT_EDGE = (30, 6)         # the desert's edge
 MOUNT_RIM = (4, 10)           # a strip of land, this many tiles plus a wave, between a mountain and the sea
 BRIDGE_REACH = 45      # a route crossing water this close to a concept bridge gets the bridge
-TIER_WOBBLE = 7        # how far each mountain tier's cliff wanders on its own (tiles)
+TIER_WOBBLE = 7       # how far each mountain tier's cliff wanders on its own (tiles)
+MEADOW_LOW, MEADOW_RISE = 0.55, 0.12   # mountain tops: grass where noise > rise * tier - low
+SUMMIT_LOW = 2.5      # the lowest a range's summits stop (tiers); the highest reach the top
+RELIEF = 16           # tiles of depth by which the ranges' relief raises or lowers their upper tiers
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
 BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
 # Kanto's bridges (Nugget Bridge, Silence Bridge): a wooden deck one floor up on pillars, railed on
@@ -172,8 +175,20 @@ def plan_mountains(mask, peaks):
     mf = J.Field(101, BOX)
     wobble = mf.noise(18) * J.MOUNT_WOBBLE
     crest = np.clip(1 - np.abs(mf.noise(40)) * 12, 0, 1)
-    d = J.distance(mask) + wobble + crest * J.MOUNT_RIDGE * (J.distance(mask) > J.MOUNT_BASE)
-    dp = J.distance(peaks & mask) + wobble
+    inner = J.distance(mask)
+    # relief: big, slow rises and dips inside the ranges, so a long range isn't one even band and
+    # a broad one isn't a flat table: its upper tiers break into separate summits with saddles
+    relief = (mf.noise(70) * 0.65 + J.Field(151, BOX).noise(28) * 0.35) * RELIEF
+    relief *= np.clip((inner - J.MOUNT_BASE - J.MOUNT_STEP) / J.MOUNT_STEP, 0, 1)
+    d = inner + wobble + crest * J.MOUNT_RIDGE * (inner > J.MOUNT_BASE) + relief
+    dp = J.distance(peaks & mask) + wobble + relief
+    # summits: how high each part of a range may rise, so a broad range has several tops and
+    # saddles between them instead of one flat table (ranked, so every range gets the full spread)
+    s = mf.noise(55) + J.Field(152, BOX).noise(22) * 0.5
+    u = np.zeros(mask.shape)
+    if mask.any():
+        u[mask] = np.argsort(np.argsort(s[mask])) / max(mask.sum() - 1, 1)
+    cap = SUMMIT_LOW + u * (J.PEAK_LEVELS + 0.99 - SUMMIT_LOW)
     level = np.zeros(mask.shape, np.uint8)
     prev = mask
     for j in range(1, J.PEAK_LEVELS + 1):
@@ -181,7 +196,7 @@ def plan_mountains(mask, peaks):
         own = J.Field(131 + j, BOX).noise(16) * TIER_WOBBLE * 2
         rise = d + own >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
             dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
-        tier = J.keep_parts(J.soften(rise, 1.5) & prev & (J.distance(prev) > 2), 12)
+        tier = J.keep_parts(J.soften(rise & (cap >= j), 1.5) & prev & (J.distance(prev) > 2), 12)
         level += tier
         prev = tier
     return level
@@ -402,8 +417,13 @@ def build(base, out_path):
     town_clear = np.zeros((f.h, f.w), bool)
     towns = dict(LAYOUT['towns'], **LAYOUT['anime_towns'])
     for name, (x, y, size) in towns.items():
-        town_clear |= f.disc(x, y, max(size * TOWN_CLEAR, 14), n1, 0.25)
-    town_clear &= land
+        disc = f.disc(x, y, max(size * TOWN_CLEAR, 14), n1, 0.25) & land
+        town_clear |= disc
+        # a town is all snow or none: snowy if it stands mostly in the snowfield
+        if (snow & disc).sum() * 2 > disc.sum():
+            snow |= J.grow(disc, 3) & land & ~water
+        else:
+            snow &= ~J.grow(disc, 3)
     mount &= ~J.grow(town_clear, 6)
     forest &= ~town_clear
     water &= ~town_clear
@@ -477,7 +497,8 @@ def build(base, out_path):
     for x, y, r in REGION['rock']:
         rock |= f.disc(x, y, r)
     mf = J.Field(103, BOX)
-    meadow = mf.noise(22) + mf.noise(6) * 0.3 > -0.05
+    # Kanto's mountains are mostly green on top: grass on the lower tiers, more bare rock higher up
+    meadow = mf.noise(22) + mf.noise(6) * 0.3 > MEADOW_RISE * mlevel - MEADOW_LOW
     surface = np.where(snowy & ~rock, SNOW, np.where(meadow & ~rock, GRASS, CAVE_FLOOR))
     hill_ground[mlevel > 0] = surface[mlevel > 0]
     level = height + mlevel
