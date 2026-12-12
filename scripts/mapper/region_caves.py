@@ -29,6 +29,12 @@ HALL_HALF = 2             # a ravine's half width (5 wide)
 ROOM_EVERY = 38           # a room along a pass about this often (tiles)
 LANDMARK_REACH = 90       # a landmark cave's mouth is in the rock face this close to it, or a mound is raised
 CAVE_REACH = 45           # a landmark cave runs this far in under the rock
+# The games' great caves are big, with a floor below; the caves a route only passes through stay
+# simple: a way with a side passage or two.
+BIG = {'Mt. Coronet', 'Victory Road', 'Iron Island', 'Turnback Cave', 'Wayward Cave', 'Oreburgh Mine',
+       'Twist Mountain', 'Chargestone Cave', 'Giant Chasm', 'Relic Castle'}
+SIMPLE_EVERY, NORMAL_EVERY, BIG_EVERY = 40, 14, 8   # a side passage off the way about this often (tiles)
+BIG_REACH = 75            # a big landmark cave runs this far in
 
 
 def _samples(pts):
@@ -46,7 +52,7 @@ def _samples(pts):
     return dedup
 
 
-def _mouth(f, edge, inward):
+def _mouth(f, edge, inward, flip=False):
     """A mouth reached from `edge` (the last open tile) going `inward` (dx, dy) into the rock: the
     stairs, which way they face, and the ravine's tiles (stairs included)."""
     ex, ey = edge
@@ -65,9 +71,15 @@ def _mouth(f, edge, inward):
         for k in range(-2, MOUTH_IN + HALL_HALF + 1):
             for w in range(-HALL_HALF, HALL_HALF + 1):
                 cells.add((ex + s * k, ey + w))
-        facing = 'south'
-        stairs = (cx, ey - HALL_HALF - MOUTH_IN + 2)
-        for y in range(stairs[1] + 1, ey + 1):
+        if not flip:                   # up the ravine to stairs north of the way, facing south
+            facing = 'south'
+            stairs = (cx, ey - HALL_HALF - MOUTH_IN + 2)
+            ys = range(stairs[1] + 1, ey + 1)
+        else:                          # or down it to stairs south of the way, facing north
+            facing = 'north'
+            stairs = (cx, ey + HALL_HALF + MOUTH_IN - 2)
+            ys = range(ey, stairs[1])
+        for y in ys:
             for w in range(-HALL_HALF, HALL_HALF + 1):
                 cells.add((cx + w, y))
     cells |= {(stairs[0] + dx, stairs[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}  # the hole's dirt ring
@@ -85,6 +97,13 @@ def _rooms(path, rng):
     return rooms
 
 
+def size_of(name):
+    if name in BIG:
+        return 'big'
+    return 'simple' if name.startswith('Pass between') or name in ('Seaside Cave', 'Oreburgh Gate',
+                                                                   'Ravaged Path', 'Ruin Maniac Cave') else 'normal'
+
+
 def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, landmarks, cave_names, rng):
     """Plans the caves. Returns (caves for build_johto.build_cave, the ravines' tiles to cut out of
     the rock, the holes {(x, y): facing}). Edits nothing."""
@@ -93,20 +112,23 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
     caves, cut, holes = [], set(), {}
     taken = set()
 
-    def add(name, mouths, path, cells):
+    def add(name, mouths, path, cells, quiet=False):
         xs = [p[0] for p in path]
         ys = [p[1] for p in path]
-        box = (min(xs) - 34, min(ys) - 34, max(xs) + 34, max(ys) + 34)
+        size = size_of(name)
+        m = 50 if size == 'big' else 34
+        box = (max(min(xs) - m, f.x0 + 2), max(min(ys) - m, f.y0 + 2), min(max(xs) + m, f.x1 - 2), min(max(ys) + m, f.y1 - 2))
         # where its way runs (its side passages keep clear of a cave built before it)
         area = {((x + dx) // 8, (y + dy) // 8) for x, y in _samples(path)
                 for dx in range(-8, 9, 4) for dy in range(-8, 9, 4)}
         if area & taken:
-            print('  cave %s skipped: it would run into another' % name)
+            if not quiet:
+                print('  cave %s skipped: it would run into another' % name)
             return
         taken.update(area)
         rooms = _rooms(path, rng) + [(path[-1][0], path[-1][1], 8)]
         caves.append({'name': name, 'box': box, 'mouths': [(x, y, fc) for (x, y), fc in mouths],
-                      'path': path, 'rooms': rooms})
+                      'path': path, 'rooms': rooms, 'size': size, 'region_box': (f.x0, f.y0, f.x1, f.y1)})
         cut.update(cells)
         for (x, y), fc in mouths:
             holes[(x, y)] = fc
@@ -130,10 +152,18 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
             if not all(inside(*p) and land[p[1] - f.y0, p[0] - f.x0] and not water[p[1] - f.y0, p[0] - f.x0]
                        for p in (a_edge, b_edge)):
                 continue
-            sa, fa, ca = _mouth(f, a_edge, a_in)
-            sb, fb, cb = _mouth(f, b_edge, b_in)
-            if not all(rock(*s) for s in (sa, sb)):
-                continue
+            # stairs set in the rock (a ravine coming in from the side turns whichever way has rock)
+            ends = []
+            for edge, inward in ((a_edge, a_in), (b_edge, b_in)):
+                for flip in (False, True):
+                    m = _mouth(f, edge, inward, flip)
+                    if rock(*m[0]) and all(rock(m[0][0] + dx, m[0][1] + dy) for dx in (-1, 1) for dy in (-1, 1)):
+                        break
+                ends.append(m)
+            (sa, fa, ca), (sb, fb, cb) = ends
+            if not all(inside(*s) and land[s[1] - f.y0, s[0] - f.x0] and not water[s[1] - f.y0, s[0] - f.x0]
+                       for s in (sa, sb)):
+                continue          # (a mouth where the rock is thin stands in the open, Kanto's way)
             name = pass_names.get(frozenset(route_names[k])) or ('Pass between %s' % ' and '.join(route_names[k]) \
                                                                   if len(route_names[k]) == 2 else 'Mountain pass')
             # into the cave from each mouth the way its stairs open (a mouth facing south opens
@@ -161,6 +191,21 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
     wide[:, 3:] &= above[:, :-3]
     wide[:, :-3] &= above[:, 3:]
     faces = wide & land & ~water & ~mount & ~keep_off
+    # and open country in front, not a gap between two spurs of rock, joined to the routes (not a
+    # basin the mountains close in)
+    open_ = land & ~water & ~mount
+    lab, _ = ndimage.label(open_)
+    on_route = set()
+    for pts in route_pts:
+        for x, y in _samples(pts):
+            if inside(x, y) and lab[y - f.y0, x - f.x0]:
+                on_route.add(lab[y - f.y0, x - f.x0])
+    faces &= J.dilate(J.erode(open_ & np.isin(lab, list(on_route)), 7), 7)
+    # beside a route, as the games' caves are (the hills raised later keep off the roads)
+    route_d = np.full((f.h, f.w), np.inf)
+    for pts in route_pts:
+        route_d = np.minimum(route_d, f.seg_dist(pts))
+    faces &= route_d < 14
     for name in cave_names:
         if name in have or name not in landmarks:
             continue
@@ -171,28 +216,41 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
             iy, ix = np.unravel_index(np.argmin(d), d.shape)
             if d[iy, ix] < LANDMARK_REACH:
                 best = (ix + f.x0, iy + f.y0)
-        mound = None
-        if best is None:
-            # no rock face near: a rocky mound raised over the cave, its mouth on the south side
-            mound = (lx, ly - 8, 11)
-            best = (lx, ly + 3)
-        sa, fa, ca = _mouth(f, best, (0, -1))
-        # in under the rock: toward its deepest part near the mouth
-        y0, y1 = max(sa[1] - CAVE_REACH, f.y0), sa[1]
-        x0, x1 = max(sa[0] - CAVE_REACH // 2, f.x0), min(sa[0] + CAVE_REACH // 2, f.x1)
-        win = dist_in[y0 - f.y0:y1 - f.y0 + 1, x0 - f.x0:x1 - f.x0 + 1]
-        if mound is None and win.size and win.max() > 6:
-            iy, ix = np.unravel_index(np.argmax(win), win.shape)
-            deep = (x0 + ix, y0 + iy)
-        else:
-            deep = (sa[0] + int(rng.integers(-8, 9)), sa[1] - 22)
-        mid = ((sa[0] + deep[0]) // 2 + int(rng.integers(-6, 7)), (sa[1] + deep[1]) // 2)
-        path = [sa, (sa[0], sa[1] - 6), mid, deep]
+        # its mouth in that rock face, or (none near, or that cave would run into another) under a
+        # rocky mound raised over it, its mouth on the south side
         before = len(caves)
-        add(name, [(sa, fa)], path, ca)
-        if len(caves) > before:
-            caves[-1]['mound'] = mound
-            print('  %s: mouth at %s%s' % (name, sa, ', under a mound raised for it' if mound else ''))
+        for mound in ([None] if best else []) + [(lx, ly - 8, 11)]:
+            at = best if mound is None else (lx, ly + 3)
+            sa, fa, ca = _mouth(f, at, (0, -1))
+            # in under the rock: toward its deepest part near the mouth; a big cave further, and on
+            # round a wide bend, unless that runs into another cave, when it keeps to the usual size
+            for big in ([True, False] if size_of(name) == 'big' else [False]):
+                reach_ = BIG_REACH if big else CAVE_REACH
+                y0, y1 = max(sa[1] - reach_, f.y0), sa[1]
+                x0, x1 = max(sa[0] - reach_ // 2, f.x0), min(sa[0] + reach_ // 2, f.x1)
+                win = dist_in[y0 - f.y0:y1 - f.y0 + 1, x0 - f.x0:x1 - f.x0 + 1]
+                if mound is None and win.size and win.max() > 6:
+                    iy, ix = np.unravel_index(np.argmax(win), win.shape)
+                    deep = (x0 + ix, y0 + iy)
+                else:
+                    deep = (sa[0] + int(rng.integers(-8, 9)), sa[1] - (40 if big else 22))
+                mid = ((sa[0] + deep[0]) // 2 + int(rng.integers(-6, 7)), (sa[1] + deep[1]) // 2)
+                path = [sa, (sa[0], sa[1] - 6), mid, deep]
+                if big:
+                    side = rng.choice([-1, 1])
+                    path += [(deep[0] + side * 30, deep[1] + int(rng.integers(-10, 11))),
+                             (deep[0] + side * 45, deep[1] + 22)]
+                    path = [path[0]] + [(int(min(max(x, f.x0 + 50), f.x1 - 50)),
+                                         int(min(max(y, f.y0 + 50), f.y1 - 50))) for x, y in path[1:]]
+                add(name, [(sa, fa)], path, ca, quiet=True)
+                if len(caves) > before:
+                    break
+            if len(caves) > before:
+                caves[-1]['mound'] = mound
+                print('  %s: mouth at %s%s' % (name, sa, ', under a mound raised for it' if mound else ''))
+                break
+        else:
+            print('  cave %s skipped: no room for it' % name)
     return caves, cut, holes
 
 
@@ -224,7 +282,6 @@ PEBBLES = [3611, 3621, 3649, 1293, 1295]                   # small stones you ca
 BOULDERS = [3607, 3615, 3666]                              # a stone that blocks
 WAY_HALF = 3.2            # the way through: at least this far each side of its line (3 tiles walkable)
 BRANCH_HALF = 2.7         # side passages
-BRANCH_EVERY = 14         # a side passage off the way about this often (tiles)
 SPACING = 9               # rock at least this thick between two passages (tiles, from a passage's line)
 WALL = 7                  # earth this thick (a 7 wide filter: 3 tiles) round the floor
 
@@ -269,9 +326,12 @@ def _gravel_item(patch, iy, ix):
     return GRAVEL
 
 
-def build_cave(cave, brushes, present, rng, box):
-    """One of the region's caves, Kanto's way, on floor 8. Returns its tiles."""
-    z = 8
+def build_cave(cave, brushes, present, rng, box, z=8, below=None):
+    """One of the region's caves, Kanto's way, on floor z (8). Returns its tiles. A big cave gets a
+    floor below (z + 1, `below`: what's there already), a hole down in a far chamber, Kanto's way."""
+    size = cave.get('size', 'normal')
+    every = {'simple': SIMPLE_EVERY, 'normal': NORMAL_EVERY, 'big': BIG_EVERY}[size]
+    deepest = {'simple': 0, 'normal': 2, 'big': 3}[size]
     f = J.Field(41, cave['box'])
     X, Y = f.X, f.Y
     n1, n2, n3 = f.noise(8), f.noise(16), f.noise(5)
@@ -289,7 +349,7 @@ def build_cave(cave, brushes, present, rng, box):
     seg = np.hypot(*np.diff(pts, axis=0).T)
     along = np.concatenate([[0], np.cumsum(seg)])
     starts = []
-    for k in range(int(along[-1] // BRANCH_EVERY)):
+    for k in range(max(1, int(along[-1] // every))):
         t = rng.uniform(10, max(11, along[-1] - 10))
         i = min(max(int(np.searchsorted(along, t)) - 1, 0), len(pts) - 2)
         dx, dy = pts[i + 1] - pts[i]
@@ -297,7 +357,7 @@ def build_cave(cave, brushes, present, rng, box):
     while starts:
         start, heading, depth = starts.pop(0)
         away = J.distance(~floor)
-        b = _branch(f, start, heading, rng.uniform(14, 40) / (1 + depth), rng, away)
+        b = _branch(f, start, heading, rng.uniform(14, 40 if size != 'big' else 55) / (1 + depth * 0.7), rng, away)
         if len(b) < 3:
             continue
         width = BRANCH_HALF + rng.uniform(0, 0.8)
@@ -309,7 +369,7 @@ def build_cave(cave, brushes, present, rng, box):
             floor |= f.seg_dist(J.smooth_path([end, tuple(near)], rng, 3, 5)) < BRANCH_HALF
         else:
             floor |= f.disc(end[0], end[1], rng.uniform(3.5, 6.5), n1, 0.7)
-        if depth < 2 and len(b) > 4 and rng.random() < 0.55:
+        if depth < deepest and len(b) > 4 and rng.random() < 0.55:
             m = b[len(b) // 2]
             a = np.arctan2(end[1] - b[0][1], end[0] - b[0][0]) + rng.choice([-1, 1]) * rng.uniform(0.9, 1.5)
             starts.append((m, a, depth + 1))
@@ -355,6 +415,19 @@ def build_cave(cave, brushes, present, rng, box):
     got = reach(walkable(floor, blocking))
     stranded = floor & ~J.dilate(got, 3) & ~lane & ~near_stairs
     floor &= ~stranded
+    # a big cave's way down: a hole in the cave dirt in a far chamber, off the way
+    hole = None
+    if size == 'big' and below is not None and z == 8:
+        ok = J.erode(walkable(floor, blocking) & got, 7) & ~J.dilate(lane, 7) & ~near_stairs
+        if not ok.any():
+            ok = J.erode(walkable(floor, blocking) & got, 5) & ~near_stairs
+        if ok.any():
+            far = np.full((f.h, f.w), np.inf)
+            for ex, ey, _f in cave['mouths']:
+                far = np.minimum(far, np.hypot(X - ex, Y - ey))
+            iy, ix = np.unravel_index(np.argmax(np.where(ok, far, -1)), far.shape)
+            hole = (ix + f.x0, iy + f.y0)
+            near_stairs |= (abs(X - hole[0]) <= 2) & (abs(Y - hole[1]) <= 2)
     # decoration, kept off the way and the stairs
     inner = walkable(floor, blocking)
     clear = ~J.dilate(lane, 5) & ~near_stairs
@@ -413,6 +486,13 @@ def build_cave(cave, brushes, present, rng, box):
             return None
         return cave_b if floor[iy, ix] else earth if wall[iy, ix] else None
 
+    lower = {}
+    if hole:
+        try:
+            lower = _lower_floor(cave, hole, brushes, below, rng, box)
+        except AssertionError as e:      # no room for it down there: no way down
+            print('  %s: no floor below (%s)' % (cave['name'], e))
+            hole = None
     tiles = {}
     for iy, ix in np.argwhere(floor | wall):
         x, y = ix + f.x0, iy + f.y0
@@ -422,8 +502,38 @@ def build_cave(cave, brushes, present, rng, box):
         if center is cave_b:
             border = brushes.borders_for(center, [brush_at(x + dx, y + dy) for dx, dy in autoborder.NEIGHBOURS])
         items = [ground] + border + ([up[(x, y)]] if (x, y) in up else deco.get((x, y), []))
+        if hole and (x, y) == hole:
+            items = [HOLE]
+        elif hole and (x - hole[0], y - hole[1]) in HOLE_RING:
+            items = [ground] + border + [HOLE_RING[(x - hole[0], y - hole[1])]]
         tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, b''.join(pvmap.item_node(i) for i in items))
+    tiles.update(lower)
     return tiles
+
+
+def _lower_floor(cave, hole, brushes, below, rng, box):
+    """The floor under a big cave: from the stairs up under its hole, a way wandering off through
+    the rock with its own side passages and chambers."""
+    hx, hy = hole
+    rx0, ry0, rx1, ry1 = cave['region_box']
+    pts = [(hx, hy), (hx, hy - 6)]
+    x, y, a = hx, hy - 6, -np.pi / 2
+    for _ in range(6):
+        for _try in range(8):
+            b = a + rng.normal(0, 0.7)
+            nx, ny = x + np.cos(b) * 14, y + np.sin(b) * 14
+            if rx0 + 60 <= nx <= rx1 - 60 and ry0 + 60 <= ny <= ry1 - 60 and ny < hy - 4:
+                break
+        else:
+            break
+        a, x, y = b, nx, ny
+        pts.append((int(round(x)), int(round(y))))
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    sub = {'name': cave['name'] + ' (lower floor)', 'mouths': [(hx, hy, 'south')], 'path': pts,
+           'rooms': _rooms(pts, rng) + [(pts[-1][0], pts[-1][1], 8)], 'size': 'normal',
+           'box': (max(min(xs) - 34, rx0 + 2), max(min(ys) - 34, ry0 + 2),
+                   min(max(xs) + 34, rx1 - 2), min(max(ys) + 34, ry1 - 2))}
+    return build_cave(sub, brushes, below, rng, box, z=9)
 
 
 _OTB = None

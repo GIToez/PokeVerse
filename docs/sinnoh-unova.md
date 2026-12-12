@@ -116,6 +116,17 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   end underground, and the cliffs' rock leaves room between rises, so every town of both regions
   is reached on foot from every other (walkcheck), Sinnoh's League and Battle Zone aside (by sea).
   Wild Pokémon in the caves come with the spawns (phase 2).
+- **Cave sizes (2026-12-12):** the games' great caves are big (`region_caves.BIG`: Mt. Coronet,
+  Victory Road, Iron Island, Turnback Cave, Wayward Cave, Oreburgh Mine, Twist Mountain,
+  Chargestone Cave, Giant Chasm, Relic Castle): a side passage every 8 tiles, passages off
+  passages three deep, a landmark cave running on round a wide bend, and a floor below (floor 9)
+  down Kanto's hole in a far chamber, its own maze of passages. The caves a route only passes
+  through stay simple (a way and a side passage or two: Oreburgh Gate, Ravaged Path, Ruin Maniac
+  Cave, Seaside Cave, the unnamed passes); the rest are in between. Chargestone Cave is the pass
+  under Route 6 again (a mouth where the rock is thin stands in the open). A lone cave's ravine
+  gets a winding way of the same dirt on to the nearest road, through any rise in between, so
+  every cave is reached on foot (walkcheck), Iron Island and Victory Road aside (by sea, as in
+  the games).
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

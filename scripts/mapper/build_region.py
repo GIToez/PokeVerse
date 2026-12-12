@@ -529,7 +529,7 @@ def build(base, out_path):
 
     # Hills: open country away from the roads, towns, coasts and mountains.
     allowed = (land & ~mount & ~water & ~beach & ~marsh & ~J.grow(town_clear, 8) & ~J.grow(road, 5)
-               & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~desert & ~J.grow(ball, 10))
+               & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~desert & ~J.grow(ball, 10) & ~J.grow(hall, 8))
     walk0 = land & ~mount & ~water & ~town_clear
     height, ramps, hill_keep = plan_hills(f, allowed & ~J.grow(bridge_hill, 4), walk0, road, road_d, rng)
     height[bridge_hill] = 1
@@ -616,6 +616,45 @@ def build(base, out_path):
         under = terrain if j == 0 else hill_ground
         under[apron] = np.where(under[apron] == SNOW, SNOW_ROCK, MOUNTAIN)
 
+    # every cave's ravine opens onto the road network: a lone cave's ravine (a route runs through
+    # the passes) gets a way on to the nearest road, a ravine of the same dirt through any rise or
+    # rock in between and a clear lane (no trees) over open ground
+    clear_way = np.zeros((f.h, f.w), bool)
+    _d, (ny, nx) = ndimage.distance_transform_edt(~road, return_indices=True)
+    lone = {(c['mouths'][0][0], c['mouths'][0][1]) for c in caves if len(c['mouths']) == 1}
+    open_level = (level == 0) & ~np.isin(terrain, [MOUNTAIN, WATER, SNOW_ROCK, LAVA])
+    for (x, y), fc in holes.items():
+        if (x, y) not in lone:
+            continue
+        # from the ravine's open end (lone caves' ravines run straight out the way the stairs face),
+        # first on out that way, then winding to the nearest road
+        dy_ = 1 if fc == 'south' else -1
+        ex_, ey_ = x, y + dy_ * (C.MOUTH_IN + 1)
+        lx_, ly_ = ex_, ey_ + dy_ * 6
+        sy, sx = ly_ - f.y0, lx_ - f.x0
+        if not (0 <= sy < f.h and 0 <= sx < f.w):
+            continue
+        ty, tx = ny[sy, sx], nx[sy, sx]
+        n = int(max(abs(ty - sy), abs(tx - sx))) + 6
+        bend = [(ex_, ey_)] + J.smooth_path([(lx_, ly_), (tx + f.x0, ty + f.y0)], np.random.default_rng(x * 7 + y),
+                                            min(8, n / 5), 10)
+        way = (f.seg_dist(bend) < 2.6 + np.abs(f.noise(6)) * 3) & (J.distance(~road) <= n + 3)
+        way &= ~present
+        if n > 120 or (way & water).any():
+            print('  the ravine at %d,%d: no way on to a road (%d tiles)' % (x, y, n))
+            continue
+        cut_ = way & ~open_level & ~road
+        level[cut_] = 0
+        height[cut_] = 0
+        mlevel[cut_] = 0
+        country[cut_] = False
+        mount[cut_] = False
+        terrain[cut_] = CAVE_DIRT
+        hall |= cut_
+        clear_way |= way
+        ramps = [r for r in ramps if not way[r[1] - f.y0, r[0] - f.x0]]
+        cave_cut.update((int(ix + f.x0), int(iy + f.y0)) for iy, ix in np.argwhere(cut_))
+        print('  the ravine at %d,%d: a way of %d tiles on to the road (%d cut)' % (x, y, n, cut_.sum()))
     ramp_feet = {(x, y, Z + 1 - j): J.RAMPS[d] for x, y, j, d in ramps}
     ramp_tails = {}
     for x, y, j, (dx, dy) in ramps:
@@ -686,6 +725,8 @@ def build(base, out_path):
             deco = deco + more
         if c == CAVE_DIRT:
             deco = [J.pick(rng, [(i, 1) for i in C.PEBBLES])] if r < 0.03 else []
+        if clear_way[iy, ix] and c != CAVE_DIRT:
+            deco = [i for i in deco if i not in woody]
         if (x, y) in holes:
             ground, deco = C.HOLE, []
         tiles[(x, y)] = [ground, deco]
@@ -790,15 +831,20 @@ def build(base, out_path):
     # The caves, one floor down.
     J.BOX = BOX
     under = np.zeros((f.h, f.w), bool)
+    below = np.zeros((f.h, f.w), bool)              # the big caves' lower floors
     for (x, y, z) in existing:
         if z == Z + 1:
             under[y - f.y0, x - f.x0] = True
+        elif z == Z + 2:
+            below[y - f.y0, x - f.x0] = True
     for k, cave in enumerate(caves):
-        cave_tiles = C.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX)  # spawns: phase 2
+        cave_tiles = C.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX,
+                                  below=below)       # spawns: phase 2
         assert not set(cave_tiles) & set(new_tiles), '%s overlaps other new tiles' % cave['name']
         new_tiles.update(cave_tiles)
-        for (x, y, _z) in cave_tiles:
-            under[y - f.y0, x - f.x0] = True
+        for (x, y, z) in cave_tiles:
+            (under if z == Z + 1 else below)[y - f.y0, x - f.x0] = True
+    print('caves: %d tiles on floor 9 (the big caves\' lower floors)' % sum(1 for p in new_tiles if p[2] == Z + 2))
     print('caves: %s' % ', '.join(c['name'] for c in caves))
 
     assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
