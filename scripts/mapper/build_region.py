@@ -66,7 +66,8 @@ def configure(name):
     REGION = dict(REGIONS[name], name=name)
 
 GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
-BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp'}
+LAVA, SNOW_ROCK = 14, 15
+BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp', LAVA: 'lava', SNOW_ROCK: 'snowy mountain'}
 BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
 TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
 PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
@@ -79,11 +80,13 @@ TIER_WOBBLE = 11      # how far each mountain tier's cliff wanders on its own (t
 MEADOW_LOW, MEADOW_RISE = 0.55, 0.12   # mountain tops: grass where noise > rise * tier - low
 SUMMIT_HIGH = 5        # the highest summits' tier (Kanto's mountains show few cliff lines)
 SUMMIT_LOW = 2.0      # the lowest a range's summits stop (tiers); the highest reach the top
-APRON, APRON_WANDER = 2.4, 3.0  # the rock at a cliff's foot: tiles wide, and how much that wanders
+APRON, APRON_WANDER = 1.8, 4.0  # the rock at a cliff's foot: tiles wide, and how much that wanders
 HILL_SCALE, HILL_SHARE = 80, 0.28    # the countryside's hills: about this big, over this much of it
 MEADOW_OPEN, CLIFF_TREES = 0.05, 0.28   # open meadows (where the noise is above this); trees in lines along cliffs
 BEACH_PATCHY = 0.2        # beaches only where this noise is higher: some shores sand, some not
 MOUNT_STEP, PEAK_STEP = 16, 18   # a mountain tier every this many tiles in (broad terraces, not stacked rings)
+VALLEY_REACH, VALLEY_HALF = 70, 10   # a mountain town's valley: how far out along its roads, half its width
+CRATER = 0.28         # a volcano's crater: its share of the cone's depth
 RELIEF = 16           # tiles of depth by which the ranges' relief raises or lowers their upper tiers
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
 BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
@@ -464,6 +467,11 @@ def build(base, out_path):
         pts = route_path([place(p) for p in rt], 300 + k)
         road_pts.append(pts)
         route_d = np.minimum(route_d, f.seg_dist(pts))
+    # a town among mountains opens on a valley along its roads, not a ring of cliffs all round
+    vf = J.Field(201, BOX).noise(9)
+    for name, (x, y, size) in towns.items():
+        near = f.disc(x, y, max(size * TOWN_CLEAR, 14) + VALLEY_REACH)
+        mount &= ~(near & (route_d < VALLEY_HALF + vf * 4))
     road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
 
@@ -525,26 +533,42 @@ def build(base, out_path):
     peak_snow = snowy_range | ragged(boxes, SNOW_EDGE, 5)
     snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & peak_snow)
     rock = np.zeros((f.h, f.w), bool)
+    lava = np.zeros((f.h, f.w), bool)
     for x, y, r in REGION['rock']:
-        rock |= f.disc(x, y, r)
+        disc = f.disc(x, y, r)
+        rock |= disc
+        # a volcano: one cone rising from the range's edge to a rim round a crater, lava in it
+        cone = mount & disc
+        if cone.any():
+            inside = J.distance(cone)
+            top = inside.max()
+            cy, cx = np.unravel_index(np.argmax(inside), inside.shape)
+            vfn = J.Field(211, BOX).noise(8)
+            rise = np.clip(inside / top + vfn * 0.06, 0, 1) ** 0.75
+            lvl = np.where(cone, 1 + np.floor(rise * (J.PEAK_LEVELS - 1)), 0).astype(np.uint8)
+            dc = np.hypot(np.arange(f.w)[None, :] - cx, np.arange(f.h)[:, None] - cy) + vfn * 3
+            crater = cone & (dc < top * CRATER)
+            lvl[crater] = J.PEAK_LEVELS - 3
+            lava |= cone & (dc < top * CRATER * 0.55)
+            mlevel = np.where(cone, lvl, mlevel)
     mf = J.Field(103, BOX)
     # Kanto's mountains are mostly green on top: grass on the lower tiers, more bare rock higher up
     meadow = mf.noise(22) + mf.noise(6) * 0.3 > MEADOW_RISE * mlevel - MEADOW_LOW
     surface = np.where(snowy & ~rock, SNOW, np.where(meadow & ~rock, GRASS, CAVE_FLOOR))
     hill_ground[mlevel > 0] = surface[mlevel > 0]
+    hill_ground[lava & (mlevel > 0)] = LAVA
     level = height + mlevel
     # Kanto's cliffs are thick: a band of rock a few tiles wide at the foot of every rise, on each
     # floor (the lower floor's rock shows past the upper floor's edge), not a one-tile outline
     # its width wanders a lot along the cliff: here a sheer drop, there a broad rocky slope
-    apron_w = (APRON + J.Field(181, BOX).noise(12) * APRON_WANDER + J.Field(183, BOX).noise(5) * 1.2
+    # (below zero: no band at all), and on snow the rock is snowy
+    apron_w = (APRON + J.Field(181, BOX).noise(16) * APRON_WANDER + J.Field(183, BOX).noise(5) * 1.3
                + J.Field(182, BOX).noise(2.5) * 0.9)
     no_apron = (road_d < 1.5) | water | town_clear | hill_keep[0]
     for j in range(int(level.max())):
-        apron = (level == j) & (J.distance(~(level > j)) <= apron_w * (1 if j == 0 else 0.6)) & ~no_apron
-        if j == 0:
-            terrain[apron] = MOUNTAIN
-        else:
-            hill_ground[apron] = MOUNTAIN
+        apron = (level == j) & (J.distance(~(level > j)) <= apron_w * (1 if j == 0 else 0.85)) & ~no_apron
+        under = terrain if j == 0 else hill_ground
+        under[apron] = np.where(under[apron] == SNOW, SNOW_ROCK, MOUNTAIN)
 
     ramp_feet = {(x, y, Z + 1 - j): J.RAMPS[d] for x, y, j, d in ramps}
     ramp_tails = {}
@@ -682,6 +706,8 @@ def build(base, out_path):
                 elif (x, y, z) in ramp_tails:
                     deco = [ramp_tails[(x, y, z)]]
                 elif country[iy, ix] and hill_keep.get(j, np.zeros_like(country))[iy, ix]:
+                    pass
+                elif hill_ground[iy, ix] == LAVA:
                     pass
                 elif mlevel[iy, ix] and not country[iy, ix]:
                     deco = J.silver_deco(hill_rng, r, c, edge, False, groves[iy, ix])

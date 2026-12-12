@@ -98,7 +98,9 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   width at the foot of every rise, with boulders), hills fewer and bigger with rough outlines,
   mountains in broad terraces (a tier every 16 tiles, summits from tier 2 to 5) instead of stacked
   rings, open meadows between groves and tree lines along the cliffs, patchy beaches, roads that
-  turn more often with rougher edges.
+  turn more often with rougher edges. The rock bands' width wanders from none (a sheer drop) to a
+  broad slope, snowy rock on the snowfields; a town among mountains opens on a valley along its
+  roads instead of a ring of cliffs; Stark Mountain is one volcanic cone with a lava crater.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 
