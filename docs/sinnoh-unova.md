@@ -101,6 +101,15 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   turn more often with rougher edges. The rock bands' width wanders from none (a sheer drop) to a
   broad slope, snowy rock on the snowfields; a town among mountains opens on a valley along its
   roads instead of a ring of cliffs; Stark Mountain is one volcanic cone with a lava crater.
+- **Caves (2026-12-11, `region_caves.py`):** one floor down, built like Johto's (`build_cave`).
+  Where a route runs into a range and out the far side, a cave takes it underneath, a mouth in a
+  ravine at each end (Sinnoh: Mt. Coronet x4, Ruin Maniac Cave; Unova: Chargestone Cave, Twist
+  Mountain, and a pass on Route 14); the cave landmarks get one mouth in the nearest rock face, or
+  under a rock mound raised for them (Sinnoh: Oreburgh Gate, Oreburgh Mine, Ravaged Path, Wayward
+  Cave, Iron Island, Turnback Cave, Victory Road, Solaceon Ruins; Unova: Wellspring Cave, Seaside
+  Cave, Giant Chasm, Relic Castle). The cliffs' rock leaves room between rises, so every town of
+  both regions is reached on foot from every other (walkcheck), Sinnoh's League and Battle Zone
+  aside (by sea). Wild Pokémon in the caves come with the spawns (phase 2).
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

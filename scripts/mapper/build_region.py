@@ -34,6 +34,7 @@ import autoborder  # noqa: E402
 import build_johto as J  # noqa: E402
 import kanto_style as K  # noqa: E402
 import pvmap  # noqa: E402
+import region_caves as C  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = J.ROOT
@@ -47,11 +48,30 @@ REGIONS = {
     # of the region filled, replaced on a rebuild.
     'sinnoh': dict(seed=31, snow_peaks=[(900, 2399, 1345, 3000)],   # Mt. Coronet round Spear Pillar
                    rock=[(1525, 2550, 220)],                         # Stark Mountain
-                   clear=(100, 2330, 2299, 3741)),
+                   clear=(100, 2330, 2299, 3741),
+                   # caves: the layout's landmarks that are caves; passes: the cave under the
+                   # mountains on the route between two places
+                   caves=['Oreburgh Mine', 'Wayward Cave', 'Iron Island', 'Turnback Cave', 'Victory Road',
+                          'Ruin Maniac Cave', 'Solaceon Ruins', 'Ravaged Path', 'Oreburgh Gate'],
+                   passes={('Jubilife City', 'Oreburgh City'): 'Oreburgh Gate',
+                           ('Jubilife City', 'Floaroma Town'): 'Ravaged Path',
+                           ('Eterna City', 'Oreburgh City'): 'Wayward Cave',
+                           ('Oreburgh City', 'Hearthome City'): 'Mt. Coronet',
+                           ('Eterna City', 'Celestic Town'): 'Mt. Coronet',
+                           ('Celestic Town', 'Solaceon Town'): 'Mt. Coronet',
+                           ('Eterna City', 'Snowpoint City'): 'Mt. Coronet'}),
     # Unova's south coast runs past y 809, where Hoenn's fly barrier had its north side, so the
     # barrier's north side moves down to y 960 (Hoenn's land starts at y 998).
     'unova': dict(seed=37, snow_peaks=[], rock=[], clear=(62, 30, 1420, 958),
-                  fence_move=dict(x1=78, x2=1711, old_y=809, new_y=960)),
+                  fence_move=dict(x1=78, x2=1711, old_y=809, new_y=960),
+                  caves=['Chargestone Cave', 'Wellspring Cave', 'Seaside Cave', 'Giant Chasm', 'Relic Castle'],
+                  passes={('Driftveil City', 'Mistralton City'): 'Chargestone Cave',
+                          ('Mistralton City', 'Icirrus City'): 'Twist Mountain',
+                          ('Opelucid City', 'Pokemon League'): 'Victory Road',
+                          ('Undella Town', 'Lentimas Town'): 'Reversal Mountain',
+                          ('Striaton City', 'Nacrene City'): 'Wellspring Cave',
+                          ('Humilau City', 'Giant Chasm'): 'Giant Chasm',
+                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass'}),
 }
 FLY_BARRIER = J.FLY_BARRIER
 LAYOUT = CONCEPT = BOX = REGION = None
@@ -80,12 +100,13 @@ TIER_WOBBLE = 11      # how far each mountain tier's cliff wanders on its own (t
 MEADOW_LOW, MEADOW_RISE = 0.55, 0.12   # mountain tops: grass where noise > rise * tier - low
 SUMMIT_HIGH = 5        # the highest summits' tier (Kanto's mountains show few cliff lines)
 SUMMIT_LOW = 2.0      # the lowest a range's summits stop (tiers); the highest reach the top
+APRON_KEEP = 3.5         # tiles of open ground the rock always leaves between two rises
 APRON, APRON_WANDER = 1.8, 4.0  # the rock at a cliff's foot: tiles wide, and how much that wanders
 HILL_SCALE, HILL_SHARE = 80, 0.28    # the countryside's hills: about this big, over this much of it
 MEADOW_OPEN, CLIFF_TREES = 0.05, 0.28   # open meadows (where the noise is above this); trees in lines along cliffs
 BEACH_PATCHY = 0.2        # beaches only where this noise is higher: some shores sand, some not
 MOUNT_STEP, PEAK_STEP = 16, 18   # a mountain tier every this many tiles in (broad terraces, not stacked rings)
-VALLEY_REACH, VALLEY_HALF = 70, 10   # a mountain town's valley: how far out along its roads, half its width
+VALLEY_REACH, VALLEY_HALF = 30, 10   # a mountain town's valley: how far out along its roads, half its width
 CRATER = 0.28         # a volcano's crater: its share of the cone's depth
 RELIEF = 16           # tiles of depth by which the ranges' relief raises or lowers their upper tiers
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
@@ -472,6 +493,22 @@ def build(base, out_path):
     for name, (x, y, size) in towns.items():
         near = f.disc(x, y, max(size * TOWN_CLEAR, 14) + VALLEY_REACH)
         mount &= ~(near & (route_d < VALLEY_HALF + vf * 4))
+    # Caves (region_caves): under the ranges the routes cross, and the cave landmarks; their mouths'
+    # ravines are cut out of the rock, a mound raised over a cave with no rock face near.
+    route_names = [[p for p in rt if isinstance(p, str)] for rt in LAYOUT['routes']]
+    named = dict(LAYOUT.get('names', {}), **LAYOUT.get('landmarks', {}))
+    caves, cave_cut, holes = C.plan(f, mount, land, water, J.grow(town_clear, 4) | ball, road_pts, route_names,
+                                    {frozenset(k): v for k, v in REGION.get('passes', {}).items()},
+                                    named, REGION.get('caves', []), np.random.default_rng(seed + 5))
+    for cave in caves:
+        if cave.get('mound'):
+            mx, my, mr = cave['mound']
+            mount |= f.disc(mx, my, mr, f.noise(4), 0.3) & land & ~water & ~town_clear
+    hall = np.zeros((f.h, f.w), bool)
+    for x, y in cave_cut:
+        if 0 <= x - f.x0 < f.w and 0 <= y - f.y0 < f.h:
+            hall[y - f.y0, x - f.x0] = True
+    mount &= ~hall
     road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
 
@@ -526,6 +563,7 @@ def build(base, out_path):
         terrain[ball & (rr <= br * 0.2)] = SNOW
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
+    terrain[hall] = CAVE_FLOOR                      # the caves' ravines, open to the sky
     # snow on the snowfields, the snowy ranges and the region's snowy peaks; volcanoes bare rock
     boxes = np.zeros((f.h, f.w), bool)
     for x1, y1, x2, y2 in REGION['snow_peaks']:
@@ -565,9 +603,14 @@ def build(base, out_path):
     # (below zero: no band at all), and on snow the rock is snowy
     apron_w = (APRON + J.Field(181, BOX).noise(16) * APRON_WANDER + J.Field(183, BOX).noise(5) * 1.3
                + J.Field(182, BOX).noise(2.5) * 0.9)
-    no_apron = (road_d < 1.5) | water | town_clear | hill_keep[0]
+    # (the rock is solid, like Kanto's: it never narrows a way between two rises below a few
+    # tiles, and keeps off the routes, the ramps and the caves' ravines)
+    no_apron = (road_d < 1.5) | (route_d < 3.5) | water | town_clear | hill_keep[0] | J.grow(hall, 2)
     for j in range(int(level.max())):
-        apron = (level == j) & (J.distance(~(level > j)) <= apron_w * (1 if j == 0 else 0.85)) & ~no_apron
+        rise_d = J.distance(~(level > j))
+        wide_w = apron_w * (1 if j == 0 else 0.85)
+        room = ndimage.maximum_filter(np.where(level == j, rise_d, 0), size=13)
+        apron = (level == j) & (rise_d <= wide_w) & (room - np.maximum(wide_w, 0) >= APRON_KEEP) & ~no_apron
         under = terrain if j == 0 else hill_ground
         under[apron] = np.where(under[apron] == SNOW, SNOW_ROCK, MOUNTAIN)
 
@@ -581,6 +624,7 @@ def build(base, out_path):
     for x, y, j, (dx, dy) in ramps:
         if j == 1:
             stair_landing |= {(x, y), (x - dx, y - dy)}
+    stair_landing |= {(x, y) for x, y in cave_cut}  # the ravines stay their full width
 
     # Floor 7: ground and decoration.
     wf = J.Field(97, BOX)
@@ -638,6 +682,8 @@ def build(base, out_path):
             if first is not None:
                 ground, deco = first, []
             deco = deco + more
+        if (x, y) in holes:
+            deco = [J.STAIRS_DOWN]
         tiles[(x, y)] = [ground, deco]
     for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
         if z == Z and (x, y) in tiles:
@@ -732,6 +778,19 @@ def build(base, out_path):
         assert (x, y, Z - 1) not in taken and (x, y, Z - 1) not in new_tiles, 'deck over tiles at %d,%d' % (x, y)
         new_tiles[(x, y, Z - 1)] = pvmap.RawTile(0, 0, None, b''.join(pvmap.item_node(i) for i in
                                                                    ([ground] if ground else []) + items))
+
+    # The caves, one floor down.
+    J.BOX = BOX                                     # build_cave reads `present` on this box
+    under = np.zeros((f.h, f.w), bool)
+    for (x, y, z) in existing:
+        if z == Z + 1:
+            under[y - f.y0, x - f.x0] = True
+    for k, cave in enumerate(caves):
+        J.SPAWNS.setdefault(cave['name'], {'land': {}, 'water': {}})     # wild Pokémon come in phase 2
+        cave_tiles, _spawns = J.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k))
+        assert not set(cave_tiles) & set(new_tiles), '%s overlaps other new tiles' % cave['name']
+        new_tiles.update(cave_tiles)
+    print('caves: %s' % ', '.join(c['name'] for c in caves))
 
     assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
     new_tiles.update(fence)
