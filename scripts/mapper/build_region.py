@@ -59,7 +59,8 @@ REGIONS = {
                            ('Oreburgh City', 'Hearthome City'): 'Mt. Coronet',
                            ('Eterna City', 'Celestic Town'): 'Mt. Coronet',
                            ('Celestic Town', 'Solaceon Town'): 'Mt. Coronet',
-                           ('Eterna City', 'Snowpoint City'): 'Mt. Coronet'}),
+                           ('Eterna City', 'Snowpoint City'): 'Mt. Coronet',
+                           ('Veilstone City', 'Valor Lakefront'): 'Ruin Maniac Cave'}),
     # Unova's south coast runs past y 809, where Hoenn's fly barrier had its north side, so the
     # barrier's north side moves down to y 960 (Hoenn's land starts at y 998).
     'unova': dict(seed=37, snow_peaks=[], rock=[], clear=(62, 30, 1420, 958),
@@ -71,7 +72,8 @@ REGIONS = {
                           ('Undella Town', 'Lentimas Town'): 'Reversal Mountain',
                           ('Striaton City', 'Nacrene City'): 'Wellspring Cave',
                           ('Humilau City', 'Giant Chasm'): 'Giant Chasm',
-                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass'}),
+                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass',
+                          ('Lacunosa Town', 'Undella Town'): 'Seaside Cave'}),
 }
 FLY_BARRIER = J.FLY_BARRIER
 LAYOUT = CONCEPT = BOX = REGION = None
@@ -86,8 +88,8 @@ def configure(name):
     REGION = dict(REGIONS[name], name=name)
 
 GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
-LAVA, SNOW_ROCK = 14, 15
-BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp', LAVA: 'lava', SNOW_ROCK: 'snowy mountain'}
+LAVA, SNOW_ROCK, CAVE_DIRT = 14, 15, 16
+BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp', LAVA: 'lava', SNOW_ROCK: 'snowy mountain', CAVE_DIRT: 'cave'}
 BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
 TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
 PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
@@ -563,7 +565,7 @@ def build(base, out_path):
         terrain[ball & (rr <= br * 0.2)] = SNOW
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
-    terrain[hall] = CAVE_FLOOR                      # the caves' ravines, open to the sky
+    terrain[hall] = CAVE_DIRT                       # the caves' ravines, open to the sky: the caves' own dirt
     # snow on the snowfields, the snowy ranges and the region's snowy peaks; volcanoes bare rock
     boxes = np.zeros((f.h, f.w), bool)
     for x1, y1, x2, y2 in REGION['snow_peaks']:
@@ -682,9 +684,15 @@ def build(base, out_path):
             if first is not None:
                 ground, deco = first, []
             deco = deco + more
+        if c == CAVE_DIRT:
+            deco = [J.pick(rng, [(i, 1) for i in C.PEBBLES])] if r < 0.03 else []
         if (x, y) in holes:
-            deco = [J.STAIRS_DOWN]
+            ground, deco = C.HOLE, []
         tiles[(x, y)] = [ground, deco]
+    for (hx, hy) in holes:                          # the hole's dirt ring, as at Kanto's
+        for (dx, dy), item in C.HOLE_RING.items():
+            if (hx + dx, hy + dy) in tiles:
+                tiles[(hx + dx, hy + dy)][1] = [item]
     for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
         if z == Z and (x, y) in tiles:
             tiles[(x, y)] = [tiles[(x, y)][0], [ramp]]
@@ -780,16 +788,17 @@ def build(base, out_path):
                                                                    ([ground] if ground else []) + items))
 
     # The caves, one floor down.
-    J.BOX = BOX                                     # build_cave reads `present` on this box
+    J.BOX = BOX
     under = np.zeros((f.h, f.w), bool)
     for (x, y, z) in existing:
         if z == Z + 1:
             under[y - f.y0, x - f.x0] = True
     for k, cave in enumerate(caves):
-        J.SPAWNS.setdefault(cave['name'], {'land': {}, 'water': {}})     # wild Pokémon come in phase 2
-        cave_tiles, _spawns = J.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k))
+        cave_tiles = C.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX)  # spawns: phase 2
         assert not set(cave_tiles) & set(new_tiles), '%s overlaps other new tiles' % cave['name']
         new_tiles.update(cave_tiles)
+        for (x, y, _z) in cave_tiles:
+            under[y - f.y0, x - f.x0] = True
     print('caves: %s' % ', '.join(c['name'] for c in caves))
 
     assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
