@@ -34,6 +34,7 @@ import autoborder  # noqa: E402
 import build_johto as J  # noqa: E402
 import kanto_style as K  # noqa: E402
 import pvmap  # noqa: E402
+import region_caves as C  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = J.ROOT
@@ -47,11 +48,30 @@ REGIONS = {
     # of the region filled, replaced on a rebuild.
     'sinnoh': dict(seed=31, snow_peaks=[(900, 2399, 1345, 3000)],   # Mt. Coronet round Spear Pillar
                    rock=[(1525, 2550, 220)],                         # Stark Mountain
-                   clear=(100, 2330, 2299, 3741)),
+                   clear=(100, 2330, 2299, 3741),
+                   # caves: the layout's landmarks that are caves; passes: the cave under the
+                   # mountains on the route between two places
+                   caves=['Oreburgh Mine', 'Wayward Cave', 'Iron Island', 'Turnback Cave', 'Victory Road',
+                          'Ruin Maniac Cave', 'Solaceon Ruins', 'Ravaged Path', 'Oreburgh Gate'],
+                   passes={('Jubilife City', 'Oreburgh City'): 'Oreburgh Gate',
+                           ('Jubilife City', 'Floaroma Town'): 'Ravaged Path',
+                           ('Eterna City', 'Oreburgh City'): 'Wayward Cave',
+                           ('Oreburgh City', 'Hearthome City'): 'Mt. Coronet',
+                           ('Eterna City', 'Celestic Town'): 'Mt. Coronet',
+                           ('Celestic Town', 'Solaceon Town'): 'Mt. Coronet',
+                           ('Eterna City', 'Snowpoint City'): 'Mt. Coronet'}),
     # Unova's south coast runs past y 809, where Hoenn's fly barrier had its north side, so the
     # barrier's north side moves down to y 960 (Hoenn's land starts at y 998).
     'unova': dict(seed=37, snow_peaks=[], rock=[], clear=(62, 30, 1420, 958),
-                  fence_move=dict(x1=78, x2=1711, old_y=809, new_y=960)),
+                  fence_move=dict(x1=78, x2=1711, old_y=809, new_y=960),
+                  caves=['Chargestone Cave', 'Wellspring Cave', 'Seaside Cave', 'Giant Chasm', 'Relic Castle'],
+                  passes={('Driftveil City', 'Mistralton City'): 'Chargestone Cave',
+                          ('Mistralton City', 'Icirrus City'): 'Twist Mountain',
+                          ('Opelucid City', 'Pokemon League'): 'Victory Road',
+                          ('Undella Town', 'Lentimas Town'): 'Reversal Mountain',
+                          ('Striaton City', 'Nacrene City'): 'Wellspring Cave',
+                          ('Humilau City', 'Giant Chasm'): 'Giant Chasm',
+                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass'}),
 }
 FLY_BARRIER = J.FLY_BARRIER
 LAYOUT = CONCEPT = BOX = REGION = None
@@ -66,7 +86,8 @@ def configure(name):
     REGION = dict(REGIONS[name], name=name)
 
 GRASS, MOUNTAIN, WATER, SAND, DIRT, LAWN, SNOW, CAVE_FLOOR, SWAMP = 1, 2, 3, 4, 5, 6, 11, 10, 13
-BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp'}
+LAVA, SNOW_ROCK = 14, 15
+BRUSH_OF = {**J.BRUSH_OF, SWAMP: 'walkable swamp', LAVA: 'lava', SNOW_ROCK: 'snowy mountain'}
 BEACH_WIDTH = 3        # sand along the sea coast where the beach noise says so
 TOWN_CLEAR = 0.55      # a town's clearing radius, in its concept size
 PEAK_CORE = 24         # big ranges rise past the tiers this far in from their foot (Mt. Coronet, Stark Mountain)
@@ -75,38 +96,48 @@ SNOW_EDGE = (55, 10)          # the snowfields' edge, likewise ragged
 DESERT_EDGE = (30, 6)         # the desert's edge
 MOUNT_RIM = (4, 10)           # a strip of land, this many tiles plus a wave, between a mountain and the sea
 BRIDGE_REACH = 45      # a route crossing water this close to a concept bridge gets the bridge
-TIER_WOBBLE = 7        # how far each mountain tier's cliff wanders on its own (tiles)
+TIER_WOBBLE = 11      # how far each mountain tier's cliff wanders on its own (tiles)
+MEADOW_LOW, MEADOW_RISE = 0.55, 0.12   # mountain tops: grass where noise > rise * tier - low
+SUMMIT_HIGH = 5        # the highest summits' tier (Kanto's mountains show few cliff lines)
+SUMMIT_LOW = 2.0      # the lowest a range's summits stop (tiers); the highest reach the top
+APRON_KEEP = 3.5         # tiles of open ground the rock always leaves between two rises
+APRON, APRON_WANDER = 1.8, 4.0  # the rock at a cliff's foot: tiles wide, and how much that wanders
+HILL_SCALE, HILL_SHARE = 80, 0.28    # the countryside's hills: about this big, over this much of it
+MEADOW_OPEN, CLIFF_TREES = 0.05, 0.28   # open meadows (where the noise is above this); trees in lines along cliffs
+BEACH_PATCHY = 0.2        # beaches only where this noise is higher: some shores sand, some not
+MOUNT_STEP, PEAK_STEP = 16, 18   # a mountain tier every this many tiles in (broad terraces, not stacked rings)
+VALLEY_REACH, VALLEY_HALF = 30, 10   # a mountain town's valley: how far out along its roads, half its width
+CRATER = 0.28         # a volcano's crater: its share of the cone's depth
+RELIEF = 16           # tiles of depth by which the ranges' relief raises or lowers their upper tiers
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
 BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
 # Kanto's bridges (Nugget Bridge, Silence Bridge): a wooden deck one floor up on pillars, railed on
-# both sides, running a few tiles over each bank. The road goes up a wooden ramp at the west end
-# (wooden stairs only go up northwards or westwards) and down wooden stairs at the east end, like
-# Nugget Bridge's.
+# both sides, Kanto's way: from high bank to high bank. Round each end the bank is raised a floor,
+# level with the deck, with cliffs down to the water, and the road climbs onto it by ordinary ramps
+# BANK_RAMP tiles back from the river (Nugget Bridge's north end, Silence Bridge's arms).
 DECK, DECK_EDGE_N, DECK_EDGE_S = 9067, 434, 435
 RAIL_H, RAIL_CORNER, FITTING = 5315, (5318, 5317), 5773
 PILLARS = (5322, 5325)        # a pair under each rail every PILLAR_EVERY tiles
 PILLAR_EVERY = 6
-BRIDGE_STAIRS = 5260          # wooden stairs up, walking west (the east end)
-BRIDGE_RAMP = 3679            # a wooden ramp up, walking east (the west end)
-BRIDGE_OVER_LAND = 3          # the deck runs this far over each bank
+BANK_REACH = 26               # each end's high bank: about this far round (tiles), its edge wandering
+BANK_RAMP = 14                # the road climbs onto it this far back from the deck
+BRIDGE_OVER_LAND = 1          # the deck runs this far over each bank
 
 
 def plan_hills(f, allowed, walk0, target0, road_d, rng):
     """build_johto.plan_hills over this region's box (its own Field)."""
     hf = J.Field(83, BOX)
-    hn = hf.noise(J.HILL_SCALE) + hf.noise(J.HILL_SCALE / 4) * 0.3
+    # fewer, bigger hills (Kanto's), then a rough edge so the outline isn't a staircase
+    hn = hf.noise(HILL_SCALE) + hf.noise(HILL_SCALE / 3) * 0.35 + hf.noise(HILL_SCALE / 8) * 0.1
     hn = hn - J.local_mean(hn, allowed, J.HILL_REACH)
-    hill = allowed & (hn > np.quantile(hn[allowed], 1 - J.HILL_SHARE))
-    hill = J.keep_parts(J.soften(hill, 2.5) & allowed, J.HILL_SMALLEST)
-    bare = allowed & (J.distance(~hill) > J.HILL_GAP)
-    if bare.any():
-        kn = hf.noise(J.HILL_SCALE / 2)
-        knoll = J.dilate(bare, 2 * J.HILL_GAP + 1) & allowed & (J.distance(~hill) > 4) & (kn > np.quantile(kn[bare], 0.5))
-        hill |= J.keep_parts(J.soften(knoll, 2) & allowed, J.HILL_SMALLEST)
+    hill = allowed & (hn > np.quantile(hn[allowed], 1 - HILL_SHARE))
+    hill = J.soften(hill, 3)
+    depth = J.distance(hill) - J.distance(~hill) + hf.noise(4) * 1.6 + hf.noise(11) * 1.2
+    hill = J.keep_parts((depth > 0) & allowed, J.HILL_SMALLEST * 3)
     height = hill.astype(np.uint8)
     for j in range(2, J.HILL_LEVELS + 1):
         # tiers set in by uneven amounts, so they don't sit inside each other in even rings
-        inner = (J.distance(height >= j - 1) > 4 + hf.noise(14) * 10 + hf.noise(5) * 3) & (height == j - 1)
+        inner = (J.distance(height >= j - 1) > 9 + hf.noise(14) * 10 + hf.noise(5) * 3) & (height == j - 1)
         if not inner.any():
             break
         top = inner & (hn > np.quantile(hn[inner], 0.35))
@@ -172,16 +203,28 @@ def plan_mountains(mask, peaks):
     mf = J.Field(101, BOX)
     wobble = mf.noise(18) * J.MOUNT_WOBBLE
     crest = np.clip(1 - np.abs(mf.noise(40)) * 12, 0, 1)
-    d = J.distance(mask) + wobble + crest * J.MOUNT_RIDGE * (J.distance(mask) > J.MOUNT_BASE)
-    dp = J.distance(peaks & mask) + wobble
+    inner = J.distance(mask)
+    # relief: big, slow rises and dips inside the ranges, so a long range isn't one even band and
+    # a broad one isn't a flat table: its upper tiers break into separate summits with saddles
+    relief = (mf.noise(70) * 0.65 + J.Field(151, BOX).noise(28) * 0.35) * RELIEF
+    relief *= np.clip((inner - J.MOUNT_BASE - J.MOUNT_STEP) / J.MOUNT_STEP, 0, 1)
+    d = inner + wobble + crest * J.MOUNT_RIDGE * (inner > J.MOUNT_BASE) + relief
+    dp = J.distance(peaks & mask) + wobble + relief
+    # summits: how high each part of a range may rise, so a broad range has several tops and
+    # saddles between them instead of one flat table (ranked, so every range gets the full spread)
+    s = mf.noise(55) + J.Field(152, BOX).noise(22) * 0.5
+    u = np.zeros(mask.shape)
+    if mask.any():
+        u[mask] = np.argsort(np.argsort(s[mask])) / max(mask.sum() - 1, 1)
+    cap = SUMMIT_LOW + u * (SUMMIT_HIGH + 0.99 - SUMMIT_LOW)
     level = np.zeros(mask.shape, np.uint8)
     prev = mask
     for j in range(1, J.PEAK_LEVELS + 1):
         # each tier wanders on its own, so the cliffs don't run in even rings round the range
         own = J.Field(131 + j, BOX).noise(16) * TIER_WOBBLE * 2
-        rise = d + own >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
-            dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
-        tier = J.keep_parts(J.soften(rise, 1.5) & prev & (J.distance(prev) > 2), 12)
+        rise = d + own >= J.MOUNT_BASE + (j - 1) * MOUNT_STEP if j <= J.MOUNT_LEVELS else \
+            dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * PEAK_STEP
+        tier = J.keep_parts(J.soften(rise & (cap >= j), 1.5) & prev & (J.distance(prev) > 2), 12)
         level += tier
         prev = tier
     return level
@@ -192,7 +235,7 @@ LEGS = None   # the bridges' legs measured on the built land (bank_legs), once i
 
 def bank_legs(f, land, water):
     """Each concept bridge's leg, on the row through its middle, running from BRIDGE_EXTEND tiles
-    before the west end's ramp to BRIDGE_EXTEND past the east end's stairs, wherever the built banks
+    before the west bank's ramps to BRIDGE_EXTEND past the east bank's, wherever the built banks
     fall (a river can come out wider than the concept drew it)."""
     wet = lambda x, y: water[y - f.y0, x - f.x0] or not land[y - f.y0, x - f.x0]
     legs = []
@@ -204,7 +247,8 @@ def bank_legs(f, land, water):
         rows = range(yc - 3, yc + 5)
         w = min(next(x for x in range(mid, mid - 200, -1) if not wet(x, y)) for y in rows)
         e = max(next(x for x in range(mid, mid + 200) if not wet(x, y)) for y in rows)
-        legs.append(((w - BRIDGE_OVER_LAND - BRIDGE_EXTEND, yc), (e + BRIDGE_OVER_LAND + BRIDGE_EXTEND, yc)))
+        legs.append(((w - BRIDGE_OVER_LAND - BANK_RAMP - BRIDGE_EXTEND, yc),
+                     (e + BRIDGE_OVER_LAND + BANK_RAMP + BRIDGE_EXTEND, yc)))
     return legs
 
 
@@ -225,12 +269,18 @@ def bridge_legs():
     return legs
 
 
-def kanto_bridges(f, land, water):
+def kanto_bridges(f, land, water, road, keep_off):
     """Plans each concept bridge, Kanto's way, on its leg's row yc (all legs here run west-east):
     deck rows yc-3 (north rail, no floor) .. yc+4 (south edge, no floor), floor on yc-2..yc+3.
-    Returns the deck tiles {(x, y): items} for floor 6, the pillars {(x, y): item} and the ends'
-    ramp and stairs {(x, y): item} on floor 7."""
-    deck, pillars, stairs = {}, {}, {}
+    Where both ends can have a high bank (not in a town), the deck goes one floor up, from bank to
+    bank; otherwise it lies level with the road. Returns the raised decks' tiles {(x, y): items}
+    for floor 6 and their pillars {(x, y): item}, the level decks' items {(x, y): items} for floor
+    7 (None for no floor: a lip over the water), the high banks (a mask) and the road's ramps onto
+    them (as plan_hills gives them)."""
+    deck, pillars, level, ramps = {}, {}, {}, []
+    hill = np.zeros((f.h, f.w), bool)
+    Y, X = np.mgrid[f.y0:f.y0 + f.h, f.x0:f.x0 + f.w]
+    bank_noise, bank_fine = J.Field(171, BOX).noise(18), J.Field(172, BOX).noise(5)
     for (a, yc), (b, yb) in bridge_legs():
         assert yc == yb, 'only west-east bridges are built so far'
         rows = range(yc - 3, yc + 5)
@@ -240,31 +290,44 @@ def kanto_bridges(f, land, water):
         # the water span under the deck: out from the middle along each row to the banks
         d0 = min(next(x for x in range(mid, a - 150, -1) if not wet(x, y)) + 1 for y in rows) - BRIDGE_OVER_LAND
         d1 = max(next(x for x in range(mid, b + 150) if not wet(x, y)) - 1 for y in rows) + BRIDGE_OVER_LAND
-        st = d1 + 1
-        for y in rows:
-            assert not wet(st, y) and not wet(st + 1, y), 'stairs of the bridge at row %d land in water' % yc
-            assert not wet(d0, y) and not wet(d0 - 1, y) and not wet(d0 - 2, y), 'bridge at row %d: no bank' % yc
+        banks, feet = [], []
+        for side, edge in ((-1, d0), (1, d1)):
+            foot = edge + side * BANK_RAMP
+            cx = edge + side * BANK_RAMP * 0.6
+            # an uneven blob round the end: its edge wanders at two scales, like the hills'
+            reach = BANK_REACH * (1 + 0.45 * bank_noise) + bank_fine * 3
+            bank = (np.hypot(X - cx, (Y - yc) * 1.15) < reach) & ((X - edge) * side > 0)
+            # the road climbs onto it at the foot of its ramps: past them the road runs on below,
+            # in a cut between the bank's cliffs where the bank reaches on beside it
+            bank &= ~(J.grow(road, 1) & ((X - foot) * side >= 0))
+            bank &= land & ~water & ~keep_off
+            bank = J.keep_parts(bank, 40)
+            banks.append(bank)
+            feet.append((side, foot))
+        raised = all(bank[y - f.y0, edge + side - f.x0] for bank, (side, edge) in zip(banks, ((-1, d0), (1, d1)))
+                     for y in rows)
         for x in range(d0, d1 + 1):
-            end = x == d1
             for y in rows:
                 k = y - yc
-                if k == -3:
-                    items = [None, DECK_EDGE_N, RAIL_CORNER[0] if end else RAIL_H]
-                elif k == 4:
-                    items = [None, DECK_EDGE_S]
-                elif k == 3:
-                    items = [DECK, RAIL_CORNER[1] if end else RAIL_H]
-                else:
-                    items = [DECK] + ([FITTING] if end and -2 < k < 3 else [])
-                deck[(x, y)] = items
-            if (x - d0) % PILLAR_EVERY in (2, 3):
+                items = ([None, DECK_EDGE_N, RAIL_H] if k == -3 else [None, DECK_EDGE_S] if k == 4
+                         else [DECK, RAIL_H] if k == 3 else [DECK])
+                (deck if raised else level)[(x, y)] = items
+            if raised and (x - d0) % PILLAR_EVERY in (2, 3):
                 for y in (yc - 3, yc + 3):
                     pillars[(x, y)] = PILLARS[(x - d0) % PILLAR_EVERY - 2]
-        for y in range(yc - 1, yc + 3):
-            stairs[(st, y)] = BRIDGE_STAIRS
-        for y in range(yc - 2, yc + 4):
-            stairs[(d0 - 1, y)] = BRIDGE_RAMP
-    return deck, pillars, stairs
+        if not raised:
+            print('bridge at row %d: level (an end is in a town)' % yc)
+            continue
+        for bank, (side, foot) in zip(banks, feet):
+            hill |= bank
+            for y in range(yc - 6, yc + 8):
+                if road[y - f.y0, foot - f.x0] and bank[y - f.y0, foot - side - f.x0]:
+                    ramps.append((foot, y, 1, (-side, 0)))
+    for x, y in deck:
+        hill[y - f.y0, x - f.x0] = False            # the deck runs on over the bank's edge
+    # knolls a floor higher on the banks, away from the road and the edges, so they aren't flat tables
+    knoll = J.keep_parts(hill & (J.distance(hill) > 6) & ~J.grow(road, 5) & (J.Field(173, BOX).noise(9) > 0.25), 12)
+    return deck, pillars, level, hill, knoll, ramps
 
 
 def route_path(pts, seed):
@@ -402,8 +465,13 @@ def build(base, out_path):
     town_clear = np.zeros((f.h, f.w), bool)
     towns = dict(LAYOUT['towns'], **LAYOUT['anime_towns'])
     for name, (x, y, size) in towns.items():
-        town_clear |= f.disc(x, y, max(size * TOWN_CLEAR, 14), n1, 0.25)
-    town_clear &= land
+        disc = f.disc(x, y, max(size * TOWN_CLEAR, 14), n1, 0.25) & land
+        town_clear |= disc
+        # a town is all snow or none: snowy if it stands mostly in the snowfield
+        if (snow & disc).sum() * 2 > disc.sum():
+            snow |= J.grow(disc, 3) & land & ~water
+        else:
+            snow &= ~J.grow(disc, 3)
     mount &= ~J.grow(town_clear, 6)
     forest &= ~town_clear
     water &= ~town_clear
@@ -420,26 +488,54 @@ def build(base, out_path):
         pts = route_path([place(p) for p in rt], 300 + k)
         road_pts.append(pts)
         route_d = np.minimum(route_d, f.seg_dist(pts))
+    # a town among mountains opens on a valley along its roads, not a ring of cliffs all round
+    vf = J.Field(201, BOX).noise(9)
+    for name, (x, y, size) in towns.items():
+        near = f.disc(x, y, max(size * TOWN_CLEAR, 14) + VALLEY_REACH)
+        mount &= ~(near & (route_d < VALLEY_HALF + vf * 4))
+    # Caves (region_caves): under the ranges the routes cross, and the cave landmarks; their mouths'
+    # ravines are cut out of the rock, a mound raised over a cave with no rock face near.
+    route_names = [[p for p in rt if isinstance(p, str)] for rt in LAYOUT['routes']]
+    named = dict(LAYOUT.get('names', {}), **LAYOUT.get('landmarks', {}))
+    caves, cave_cut, holes = C.plan(f, mount, land, water, J.grow(town_clear, 4) | ball, road_pts, route_names,
+                                    {frozenset(k): v for k, v in REGION.get('passes', {}).items()},
+                                    named, REGION.get('caves', []), np.random.default_rng(seed + 5))
+    for cave in caves:
+        if cave.get('mound'):
+            mx, my, mr = cave['mound']
+            mount |= f.disc(mx, my, mr, f.noise(4), 0.3) & land & ~water & ~town_clear
+    hall = np.zeros((f.h, f.w), bool)
+    for x, y in cave_cut:
+        if 0 <= x - f.x0 < f.w and 0 <= y - f.y0 < f.h:
+            hall[y - f.y0, x - f.x0] = True
+    mount &= ~hall
     road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
 
     # Bridges where the routes cross the rivers, Kanto's (kanto_bridges), on each road's centre line.
-    deck, pillars, stairs = kanto_bridges(f, land & ~present, water)
+    deck, pillars, level_deck, bridge_hill, bridge_knoll, bridge_ramps = kanto_bridges(f, land & ~present, water, road,
+                                                             J.grow(mount | town_clear, 4))
     bridge = np.zeros((f.h, f.w), bool)
-    for x, y in deck:
+    for x, y in list(deck) + list(level_deck):
         bridge[y - f.y0, x - f.x0] = True
 
     # Beaches and the shore.
     sea = ~land
     coast_d = J.distance(land)
-    beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
-             & ~J.dilate(bridge, 7))
+    beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > BEACH_PATCHY) & ~mount & ~town_clear & ~snow
+             & ~J.dilate(bridge, 7) & ~J.dilate(bridge_hill, 3))
 
     # Hills: open country away from the roads, towns, coasts and mountains.
     allowed = (land & ~mount & ~water & ~beach & ~marsh & ~J.grow(town_clear, 8) & ~J.grow(road, 5)
                & (coast_d > 10) & ~J.grow(mount, 4) & ~J.grow(water, 4) & ~desert & ~J.grow(ball, 10))
     walk0 = land & ~mount & ~water & ~town_clear
-    height, ramps, hill_keep = plan_hills(f, allowed, walk0, road, road_d, rng)
+    height, ramps, hill_keep = plan_hills(f, allowed & ~J.grow(bridge_hill, 4), walk0, road, road_d, rng)
+    height[bridge_hill] = 1
+    height[bridge_knoll] = 2
+    ramps += bridge_ramps
+    hill_keep[1] |= bridge_hill & J.grow(road, 1)    # the road runs on over the high banks
+    for x, y, _j, (dx, _dy) in bridge_ramps:
+        hill_keep[0][y - f.y0, x - 2 - f.x0:x + 3 - f.x0] = True
     country = height > 0
     mlevel = plan_mountains(mount, peaks)
     print('hills: %s, %d ramps; mountain tiers: %s'
@@ -467,20 +563,56 @@ def build(base, out_path):
         terrain[ball & (rr <= br * 0.2)] = SNOW
     hill_ground = terrain.copy()
     terrain[mount | country] = MOUNTAIN
+    terrain[hall] = CAVE_FLOOR                      # the caves' ravines, open to the sky
     # snow on the snowfields, the snowy ranges and the region's snowy peaks; volcanoes bare rock
     boxes = np.zeros((f.h, f.w), bool)
     for x1, y1, x2, y2 in REGION['snow_peaks']:
         boxes |= (X >= x1) & (X <= x2) & (Y >= y1) & (Y <= y2)
     peak_snow = snowy_range | ragged(boxes, SNOW_EDGE, 5)
-    snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & peak_snow)
+    # snowy ranges are white from their second tier up; other snowy peaks from the fourth
+    snowy = J.grow(snow, 20) | ((mlevel >= 2) & snowy_range) | ((mlevel >= J.MOUNT_LEVELS) & peak_snow)
     rock = np.zeros((f.h, f.w), bool)
+    lava = np.zeros((f.h, f.w), bool)
     for x, y, r in REGION['rock']:
-        rock |= f.disc(x, y, r)
+        disc = f.disc(x, y, r)
+        rock |= disc
+        # a volcano: one cone rising from the range's edge to a rim round a crater, lava in it
+        cone = mount & disc
+        if cone.any():
+            inside = J.distance(cone)
+            top = inside.max()
+            cy, cx = np.unravel_index(np.argmax(inside), inside.shape)
+            vfn = J.Field(211, BOX).noise(8)
+            rise = np.clip(inside / top + vfn * 0.06, 0, 1) ** 0.75
+            lvl = np.where(cone, 1 + np.floor(rise * (J.PEAK_LEVELS - 1)), 0).astype(np.uint8)
+            dc = np.hypot(np.arange(f.w)[None, :] - cx, np.arange(f.h)[:, None] - cy) + vfn * 3
+            crater = cone & (dc < top * CRATER)
+            lvl[crater] = J.PEAK_LEVELS - 3
+            lava |= cone & (dc < top * CRATER * 0.55)
+            mlevel = np.where(cone, lvl, mlevel)
     mf = J.Field(103, BOX)
-    meadow = mf.noise(22) + mf.noise(6) * 0.3 > -0.05
+    # Kanto's mountains are mostly green on top: grass on the lower tiers, more bare rock higher up
+    meadow = mf.noise(22) + mf.noise(6) * 0.3 > MEADOW_RISE * mlevel - MEADOW_LOW
     surface = np.where(snowy & ~rock, SNOW, np.where(meadow & ~rock, GRASS, CAVE_FLOOR))
     hill_ground[mlevel > 0] = surface[mlevel > 0]
+    hill_ground[lava & (mlevel > 0)] = LAVA
     level = height + mlevel
+    # Kanto's cliffs are thick: a band of rock a few tiles wide at the foot of every rise, on each
+    # floor (the lower floor's rock shows past the upper floor's edge), not a one-tile outline
+    # its width wanders a lot along the cliff: here a sheer drop, there a broad rocky slope
+    # (below zero: no band at all), and on snow the rock is snowy
+    apron_w = (APRON + J.Field(181, BOX).noise(16) * APRON_WANDER + J.Field(183, BOX).noise(5) * 1.3
+               + J.Field(182, BOX).noise(2.5) * 0.9)
+    # (the rock is solid, like Kanto's: it never narrows a way between two rises below a few
+    # tiles, and keeps off the routes, the ramps and the caves' ravines)
+    no_apron = (road_d < 1.5) | (route_d < 3.5) | water | town_clear | hill_keep[0] | J.grow(hall, 2)
+    for j in range(int(level.max())):
+        rise_d = J.distance(~(level > j))
+        wide_w = apron_w * (1 if j == 0 else 0.85)
+        room = ndimage.maximum_filter(np.where(level == j, rise_d, 0), size=13)
+        apron = (level == j) & (rise_d <= wide_w) & (room - np.maximum(wide_w, 0) >= APRON_KEEP) & ~no_apron
+        under = terrain if j == 0 else hill_ground
+        under[apron] = np.where(under[apron] == SNOW, SNOW_ROCK, MOUNTAIN)
 
     ramp_feet = {(x, y, Z + 1 - j): J.RAMPS[d] for x, y, j, d in ramps}
     ramp_tails = {}
@@ -492,6 +624,7 @@ def build(base, out_path):
     for x, y, j, (dx, dy) in ramps:
         if j == 1:
             stair_landing |= {(x, y), (x - dx, y - dy)}
+    stair_landing |= {(x, y) for x, y in cave_cut}  # the ravines stay their full width
 
     # Floor 7: ground and decoration.
     wf = J.Field(97, BOX)
@@ -500,6 +633,20 @@ def build(base, out_path):
     far = J.distance(~(forest | mount | water))
     cliff_foot = J.dilate(mount | country, 5) & ~(mount | country)
     open_groves = groves + 0.15 * np.clip((far - 12) / 12.0, 0, 1)
+    # the open country in patches, Kanto's way: open meadows with hardly a tree, groves and tree
+    # lines along the cliffs between them, instead of the same scatter everywhere
+    meadows = J.Field(191, BOX).noise(26) + J.Field(192, BOX).noise(9) * 0.3
+    woody = {i for i, _w in J.CONIFERS + J.BROADLEAF + J.BUSHES + J.UNDERGROWTH}
+
+    def cluster(rng_, iy, ix, deco, by_cliff):
+        if forest[iy, ix]:
+            return deco
+        if by_cliff and not deco and rng_.random() < CLIFF_TREES:
+            return [J.pick(rng_, J.BROADLEAF if rng_.random() < 0.6 else J.CONIFERS)]
+        if deco and deco[0] in woody and meadows[iy, ix] > MEADOW_OPEN and rng_.random() < 0.9:
+            return [J.pick(rng_, J.TUFTS)] if rng_.random() < 0.5 else []
+        return deco
+
     tiles = {}
     for iy, ix in np.argwhere(~present):
         x, y = ix + f.x0, iy + f.y0
@@ -509,14 +656,17 @@ def build(base, out_path):
         deco = []
         r = rng.random()
         if c == GRASS and not road_d[iy, ix] < 1 and not hill_keep[0][iy, ix]:
-            deco = J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix], stand[iy, ix],
-                               glade[iy, ix], open_groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+            deco = cluster(rng, iy, ix, J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix],
+                                                     stand[iy, ix], glade[iy, ix], open_groves[iy, ix],
+                                                     tufty[iy, ix], flowery[iy, ix]), cliff_foot[iy, ix])
             if not deco and cliff_foot[iy, ix] and rng.random() < K.CLIFF_STONES:
                 deco = [J.pick(rng, J.STONES)]
         elif c == LAWN and r < 0.3:
             deco = [J.pick(rng, J.TUFTS)]
         elif c == SNOW and road_d[iy, ix] > 3:
             deco = J.silver_deco(rng, r, J.SNOW, False, False, groves[iy, ix])
+        elif c == MOUNTAIN and r < 0.05:
+            deco = [J.pick(rng, J.STONES)]
         elif c == DIRT and r < 0.06:
             deco = [int(rng.choice(J.GRAVEL))]
         elif c == SWAMP and r < 0.04:
@@ -527,8 +677,13 @@ def build(base, out_path):
             deco = [J.pick(rng, J.FLOWERS)]
         if bridge[iy, ix]:     # in the deck's shade: its pillars, nothing growing
             deco = [pillars[(x, y)]] if (x, y) in pillars else []
-        elif (x, y) in stairs:
-            deco = [stairs[(x, y)]]
+        if (x, y) in level_deck:                   # a level deck: its planks, or its lip over the water
+            first, *more = level_deck[(x, y)]
+            if first is not None:
+                ground, deco = first, []
+            deco = deco + more
+        if (x, y) in holes:
+            deco = [J.STAIRS_DOWN]
         tiles[(x, y)] = [ground, deco]
     for (x, y, z), ramp in list(ramp_feet.items()) + list(ramp_tails.items()):
         if z == Z and (x, y) in tiles:
@@ -585,7 +740,8 @@ def build(base, out_path):
                 border = brushes.borders_for(mountain, nb)
             else:
                 ground = J.pick(hill_rng, [(i, w) for i, w in center.items if w > 0])
-                rim = [b or (center if (x + dx, y + dy, z) in tops else mountain)
+                rim = [b or (center if (x + dx, y + dy, z) in tops or (j == 1 and (x + dx, y + dy) in deck)
+                             else mountain)
                        for b, (dx, dy) in zip(nb, autoborder.NEIGHBOURS)]
                 border = brushes.borders_for(center, rim)
                 if mountain in nb and not (j in hill_keep and hill_keep[j][iy, ix]):
@@ -598,6 +754,8 @@ def build(base, out_path):
                     deco = [ramp_tails[(x, y, z)]]
                 elif country[iy, ix] and hill_keep.get(j, np.zeros_like(country))[iy, ix]:
                     pass
+                elif hill_ground[iy, ix] == LAVA:
+                    pass
                 elif mlevel[iy, ix] and not country[iy, ix]:
                     deco = J.silver_deco(hill_rng, r, c, edge, False, groves[iy, ix])
                 elif edge:
@@ -606,21 +764,33 @@ def build(base, out_path):
                     elif r < 0.33:
                         deco = [J.pick(hill_rng, J.STONES)]
                 else:
-                    deco = J.wild_deco(hill_rng, r, forest[iy, ix], 99.0, canopy[iy, ix], stand[iy, ix],
-                                       glade[iy, ix], groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+                    deco = cluster(hill_rng, iy, ix, J.wild_deco(hill_rng, r, forest[iy, ix], 99.0, canopy[iy, ix],
+                                                                 stand[iy, ix], glade[iy, ix], groves[iy, ix],
+                                                                 tufty[iy, ix], flowery[iy, ix]), False)
             children = b''.join(pvmap.item_node(i) for i in [ground] + border + deco)
             new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, children)
         for (x, y, zz) in tops:
             if zz == z:
                 new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
 
-    # The bridges' decks, one floor up, and the tops of their stairs.
+    # The bridges' decks, one floor up.
     for (x, y), (ground, *items) in deck.items():
         assert (x, y, Z - 1) not in taken and (x, y, Z - 1) not in new_tiles, 'deck over tiles at %d,%d' % (x, y)
         new_tiles[(x, y, Z - 1)] = pvmap.RawTile(0, 0, None, b''.join(pvmap.item_node(i) for i in
                                                                    ([ground] if ground else []) + items))
-    for x, y in stairs:
-        new_tiles[(x, y, Z - 1)] = pvmap.RawTile(0, 0, None, pvmap.item_node(J.RAMP_TOP))
+
+    # The caves, one floor down.
+    J.BOX = BOX                                     # build_cave reads `present` on this box
+    under = np.zeros((f.h, f.w), bool)
+    for (x, y, z) in existing:
+        if z == Z + 1:
+            under[y - f.y0, x - f.x0] = True
+    for k, cave in enumerate(caves):
+        J.SPAWNS.setdefault(cave['name'], {'land': {}, 'water': {}})     # wild Pokémon come in phase 2
+        cave_tiles, _spawns = J.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k))
+        assert not set(cave_tiles) & set(new_tiles), '%s overlaps other new tiles' % cave['name']
+        new_tiles.update(cave_tiles)
+    print('caves: %s' % ', '.join(c['name'] for c in caves))
 
     assert not set(fence) & set(new_tiles), 'the region runs into the moved fly barrier'
     new_tiles.update(fence)

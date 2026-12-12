@@ -83,11 +83,33 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   since 2026-12-10, hidden in `hidden-regions.txt`. Unova's south coast runs past y 809, so the north
   side of Hoenn's fly barrier moved down to y 960 (Hoenn's land starts at y 998). Still to come:
   the towns' buildings, the caves, the boats, area names and the regions' fences.
-- **Land audit (2026-12-10):** bridges are Kanto's (like Nugget Bridge): a wooden deck one floor
-  up on pillars, railed both sides, square on the road, over a few tiles of each bank; a wooden ramp
-  up at the west end and wooden stairs down at the east end (stairs only go up north or west); routes run in straight legs with a turn now and then; lakes have ragged shores; each
+- **Land audit (2026-12-10):** bridges are Kanto's: a wooden deck one floor up on pillars, railed
+  both sides, square on the road, from high bank to high bank (like Nugget Bridge's north end and
+  Silence Bridge): round each end the bank is raised a floor with cliffs down to the water, and the
+  road climbs onto it by ordinary ramps well back from the river. A bridge with an end in a town
+  (Victory Road's, by the Pokémon League) lies level with the road instead. routes run in straight legs with a turn now and then; lakes have ragged shores; each
   mountain tier's cliff wanders on its own (no even rings); the feet of the mountains and the
   snowfields' edges wave every few dozen tiles instead of running straight.
+- **Mountains like Kanto's (2026-12-11):** mountain tops are mostly grass on the lower tiers, with
+  more bare rock higher up; each range's summits rise to different heights (Mt. Coronet is no
+  longer one even band, broad ranges have several tops with saddles between); a town is all snow
+  or none (no snow patches in a town's clearing). Stark Mountain stays bare rock (a volcano).
+- **Organic landscape (2026-12-11):** cliffs are thick like Kanto's (a band of rock of wandering
+  width at the foot of every rise, with boulders), hills fewer and bigger with rough outlines,
+  mountains in broad terraces (a tier every 16 tiles, summits from tier 2 to 5) instead of stacked
+  rings, open meadows between groves and tree lines along the cliffs, patchy beaches, roads that
+  turn more often with rougher edges. The rock bands' width wanders from none (a sheer drop) to a
+  broad slope, snowy rock on the snowfields; a town among mountains opens on a valley along its
+  roads instead of a ring of cliffs; Stark Mountain is one volcanic cone with a lava crater.
+- **Caves (2026-12-11, `region_caves.py`):** one floor down, built like Johto's (`build_cave`).
+  Where a route runs into a range and out the far side, a cave takes it underneath, a mouth in a
+  ravine at each end (Sinnoh: Mt. Coronet x4, Ruin Maniac Cave; Unova: Chargestone Cave, Twist
+  Mountain, and a pass on Route 14); the cave landmarks get one mouth in the nearest rock face, or
+  under a rock mound raised for them (Sinnoh: Oreburgh Gate, Oreburgh Mine, Ravaged Path, Wayward
+  Cave, Iron Island, Turnback Cave, Victory Road, Solaceon Ruins; Unova: Wellspring Cave, Seaside
+  Cave, Giant Chasm, Relic Castle). The cliffs' rock leaves room between rises, so every town of
+  both regions is reached on foot from every other (walkcheck), Sinnoh's League and Battle Zone
+  aside (by sea). Wild Pokémon in the caves come with the spawns (phase 2).
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 
