@@ -94,6 +94,11 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   more bare rock higher up; each range's summits rise to different heights (Mt. Coronet is no
   longer one even band, broad ranges have several tops with saddles between); a town is all snow
   or none (no snow patches in a town's clearing). Stark Mountain stays bare rock (a volcano).
+- **Organic landscape (2026-12-11):** cliffs are thick like Kanto's (a band of rock of wandering
+  width at the foot of every rise, with boulders), hills fewer and bigger with rough outlines,
+  mountains in broad terraces (a tier every 16 tiles, summits from tier 2 to 5) instead of stacked
+  rings, open meadows between groves and tree lines along the cliffs, patchy beaches, roads that
+  turn more often with rougher edges.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

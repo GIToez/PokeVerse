@@ -75,9 +75,15 @@ SNOW_EDGE = (55, 10)          # the snowfields' edge, likewise ragged
 DESERT_EDGE = (30, 6)         # the desert's edge
 MOUNT_RIM = (4, 10)           # a strip of land, this many tiles plus a wave, between a mountain and the sea
 BRIDGE_REACH = 45      # a route crossing water this close to a concept bridge gets the bridge
-TIER_WOBBLE = 7       # how far each mountain tier's cliff wanders on its own (tiles)
+TIER_WOBBLE = 11      # how far each mountain tier's cliff wanders on its own (tiles)
 MEADOW_LOW, MEADOW_RISE = 0.55, 0.12   # mountain tops: grass where noise > rise * tier - low
-SUMMIT_LOW = 2.5      # the lowest a range's summits stop (tiers); the highest reach the top
+SUMMIT_HIGH = 5        # the highest summits' tier (Kanto's mountains show few cliff lines)
+SUMMIT_LOW = 2.0      # the lowest a range's summits stop (tiers); the highest reach the top
+APRON, APRON_WANDER = 2.4, 3.0  # the rock at a cliff's foot: tiles wide, and how much that wanders
+HILL_SCALE, HILL_SHARE = 80, 0.28    # the countryside's hills: about this big, over this much of it
+MEADOW_OPEN, CLIFF_TREES = 0.05, 0.28   # open meadows (where the noise is above this); trees in lines along cliffs
+BEACH_PATCHY = 0.2        # beaches only where this noise is higher: some shores sand, some not
+MOUNT_STEP, PEAK_STEP = 16, 18   # a mountain tier every this many tiles in (broad terraces, not stacked rings)
 RELIEF = 16           # tiles of depth by which the ranges' relief raises or lowers their upper tiers
 LAKE_EDGE = (8, 3)     # lakes' shores wander in and out (tiles), so they aren't perfect ovals
 BRIDGE_EXTEND = 18     # a bridge's straight leg runs this far past the concept's ends, onto both banks
@@ -97,19 +103,17 @@ BRIDGE_OVER_LAND = 1          # the deck runs this far over each bank
 def plan_hills(f, allowed, walk0, target0, road_d, rng):
     """build_johto.plan_hills over this region's box (its own Field)."""
     hf = J.Field(83, BOX)
-    hn = hf.noise(J.HILL_SCALE) + hf.noise(J.HILL_SCALE / 4) * 0.3
+    # fewer, bigger hills (Kanto's), then a rough edge so the outline isn't a staircase
+    hn = hf.noise(HILL_SCALE) + hf.noise(HILL_SCALE / 3) * 0.35 + hf.noise(HILL_SCALE / 8) * 0.1
     hn = hn - J.local_mean(hn, allowed, J.HILL_REACH)
-    hill = allowed & (hn > np.quantile(hn[allowed], 1 - J.HILL_SHARE))
-    hill = J.keep_parts(J.soften(hill, 2.5) & allowed, J.HILL_SMALLEST)
-    bare = allowed & (J.distance(~hill) > J.HILL_GAP)
-    if bare.any():
-        kn = hf.noise(J.HILL_SCALE / 2)
-        knoll = J.dilate(bare, 2 * J.HILL_GAP + 1) & allowed & (J.distance(~hill) > 4) & (kn > np.quantile(kn[bare], 0.5))
-        hill |= J.keep_parts(J.soften(knoll, 2) & allowed, J.HILL_SMALLEST)
+    hill = allowed & (hn > np.quantile(hn[allowed], 1 - HILL_SHARE))
+    hill = J.soften(hill, 3)
+    depth = J.distance(hill) - J.distance(~hill) + hf.noise(4) * 1.6 + hf.noise(11) * 1.2
+    hill = J.keep_parts((depth > 0) & allowed, J.HILL_SMALLEST * 3)
     height = hill.astype(np.uint8)
     for j in range(2, J.HILL_LEVELS + 1):
         # tiers set in by uneven amounts, so they don't sit inside each other in even rings
-        inner = (J.distance(height >= j - 1) > 4 + hf.noise(14) * 10 + hf.noise(5) * 3) & (height == j - 1)
+        inner = (J.distance(height >= j - 1) > 9 + hf.noise(14) * 10 + hf.noise(5) * 3) & (height == j - 1)
         if not inner.any():
             break
         top = inner & (hn > np.quantile(hn[inner], 0.35))
@@ -188,14 +192,14 @@ def plan_mountains(mask, peaks):
     u = np.zeros(mask.shape)
     if mask.any():
         u[mask] = np.argsort(np.argsort(s[mask])) / max(mask.sum() - 1, 1)
-    cap = SUMMIT_LOW + u * (J.PEAK_LEVELS + 0.99 - SUMMIT_LOW)
+    cap = SUMMIT_LOW + u * (SUMMIT_HIGH + 0.99 - SUMMIT_LOW)
     level = np.zeros(mask.shape, np.uint8)
     prev = mask
     for j in range(1, J.PEAK_LEVELS + 1):
         # each tier wanders on its own, so the cliffs don't run in even rings round the range
         own = J.Field(131 + j, BOX).noise(16) * TIER_WOBBLE * 2
-        rise = d + own >= J.MOUNT_BASE + (j - 1) * J.MOUNT_STEP if j <= J.MOUNT_LEVELS else \
-            dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * J.PEAK_STEP
+        rise = d + own >= J.MOUNT_BASE + (j - 1) * MOUNT_STEP if j <= J.MOUNT_LEVELS else \
+            dp + own >= J.MOUNT_BASE + (j - J.MOUNT_LEVELS - 1) * PEAK_STEP
         tier = J.keep_parts(J.soften(rise & (cap >= j), 1.5) & prev & (J.distance(prev) > 2), 12)
         level += tier
         prev = tier
@@ -473,7 +477,7 @@ def build(base, out_path):
     # Beaches and the shore.
     sea = ~land
     coast_d = J.distance(land)
-    beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > -0.05) & ~mount & ~town_clear & ~snow
+    beach = (land & (coast_d <= BEACH_WIDTH + n3 * 4) & (f.noise(40) > BEACH_PATCHY) & ~mount & ~town_clear & ~snow
              & ~J.dilate(bridge, 7) & ~J.dilate(bridge_hill, 3))
 
     # Hills: open country away from the roads, towns, coasts and mountains.
@@ -529,6 +533,18 @@ def build(base, out_path):
     surface = np.where(snowy & ~rock, SNOW, np.where(meadow & ~rock, GRASS, CAVE_FLOOR))
     hill_ground[mlevel > 0] = surface[mlevel > 0]
     level = height + mlevel
+    # Kanto's cliffs are thick: a band of rock a few tiles wide at the foot of every rise, on each
+    # floor (the lower floor's rock shows past the upper floor's edge), not a one-tile outline
+    # its width wanders a lot along the cliff: here a sheer drop, there a broad rocky slope
+    apron_w = (APRON + J.Field(181, BOX).noise(12) * APRON_WANDER + J.Field(183, BOX).noise(5) * 1.2
+               + J.Field(182, BOX).noise(2.5) * 0.9)
+    no_apron = (road_d < 1.5) | water | town_clear | hill_keep[0]
+    for j in range(int(level.max())):
+        apron = (level == j) & (J.distance(~(level > j)) <= apron_w * (1 if j == 0 else 0.6)) & ~no_apron
+        if j == 0:
+            terrain[apron] = MOUNTAIN
+        else:
+            hill_ground[apron] = MOUNTAIN
 
     ramp_feet = {(x, y, Z + 1 - j): J.RAMPS[d] for x, y, j, d in ramps}
     ramp_tails = {}
@@ -548,6 +564,20 @@ def build(base, out_path):
     far = J.distance(~(forest | mount | water))
     cliff_foot = J.dilate(mount | country, 5) & ~(mount | country)
     open_groves = groves + 0.15 * np.clip((far - 12) / 12.0, 0, 1)
+    # the open country in patches, Kanto's way: open meadows with hardly a tree, groves and tree
+    # lines along the cliffs between them, instead of the same scatter everywhere
+    meadows = J.Field(191, BOX).noise(26) + J.Field(192, BOX).noise(9) * 0.3
+    woody = {i for i, _w in J.CONIFERS + J.BROADLEAF + J.BUSHES + J.UNDERGROWTH}
+
+    def cluster(rng_, iy, ix, deco, by_cliff):
+        if forest[iy, ix]:
+            return deco
+        if by_cliff and not deco and rng_.random() < CLIFF_TREES:
+            return [J.pick(rng_, J.BROADLEAF if rng_.random() < 0.6 else J.CONIFERS)]
+        if deco and deco[0] in woody and meadows[iy, ix] > MEADOW_OPEN and rng_.random() < 0.9:
+            return [J.pick(rng_, J.TUFTS)] if rng_.random() < 0.5 else []
+        return deco
+
     tiles = {}
     for iy, ix in np.argwhere(~present):
         x, y = ix + f.x0, iy + f.y0
@@ -557,14 +587,17 @@ def build(base, out_path):
         deco = []
         r = rng.random()
         if c == GRASS and not road_d[iy, ix] < 1 and not hill_keep[0][iy, ix]:
-            deco = J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix], stand[iy, ix],
-                               glade[iy, ix], open_groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+            deco = cluster(rng, iy, ix, J.wild_deco(rng, r, forest[iy, ix], road_d[iy, ix], canopy[iy, ix],
+                                                     stand[iy, ix], glade[iy, ix], open_groves[iy, ix],
+                                                     tufty[iy, ix], flowery[iy, ix]), cliff_foot[iy, ix])
             if not deco and cliff_foot[iy, ix] and rng.random() < K.CLIFF_STONES:
                 deco = [J.pick(rng, J.STONES)]
         elif c == LAWN and r < 0.3:
             deco = [J.pick(rng, J.TUFTS)]
         elif c == SNOW and road_d[iy, ix] > 3:
             deco = J.silver_deco(rng, r, J.SNOW, False, False, groves[iy, ix])
+        elif c == MOUNTAIN and r < 0.05:
+            deco = [J.pick(rng, J.STONES)]
         elif c == DIRT and r < 0.06:
             deco = [int(rng.choice(J.GRAVEL))]
         elif c == SWAMP and r < 0.04:
@@ -658,8 +691,9 @@ def build(base, out_path):
                     elif r < 0.33:
                         deco = [J.pick(hill_rng, J.STONES)]
                 else:
-                    deco = J.wild_deco(hill_rng, r, forest[iy, ix], 99.0, canopy[iy, ix], stand[iy, ix],
-                                       glade[iy, ix], groves[iy, ix], tufty[iy, ix], flowery[iy, ix])
+                    deco = cluster(hill_rng, iy, ix, J.wild_deco(hill_rng, r, forest[iy, ix], 99.0, canopy[iy, ix],
+                                                                 stand[iy, ix], glade[iy, ix], groves[iy, ix],
+                                                                 tufty[iy, ix], flowery[iy, ix]), False)
             children = b''.join(pvmap.item_node(i) for i in [ground] + border + deco)
             new_tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, children)
         for (x, y, zz) in tops:
