@@ -531,7 +531,8 @@ def build(base, out_path):
     for x1, y1, x2, y2 in REGION['snow_peaks']:
         boxes |= (X >= x1) & (X <= x2) & (Y >= y1) & (Y <= y2)
     peak_snow = snowy_range | ragged(boxes, SNOW_EDGE, 5)
-    snowy = J.grow(snow, 20) | ((mlevel > J.MOUNT_LEVELS) & peak_snow)
+    # snowy ranges are white from their second tier up; other snowy peaks from the fourth
+    snowy = J.grow(snow, 20) | ((mlevel >= 2) & snowy_range) | ((mlevel >= J.MOUNT_LEVELS) & peak_snow)
     rock = np.zeros((f.h, f.w), bool)
     lava = np.zeros((f.h, f.w), bool)
     for x, y, r in REGION['rock']:
