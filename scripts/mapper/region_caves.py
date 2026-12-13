@@ -219,8 +219,9 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
         # its mouth in that rock face, or (none near, or that cave would run into another) under a
         # rocky mound raised over it, its mouth on the south side
         before = len(caves)
-        for mound in ([None] if best else []) + [(lx, ly - 8, 11)]:
-            at = best if mound is None else (lx, ly + 3)
+        mounds = [(lx, ly - 8, 11)]
+        for mound in ([None] if best else []) + mounds:
+            at = best if mound is None else (mound[0], mound[1] + 11)
             sa, fa, ca = _mouth(f, at, (0, -1))
             # in under the rock: toward its deepest part near the mouth; a big cave further, and on
             # round a wide bend, unless that runs into another cave, when it keeps to the usual size

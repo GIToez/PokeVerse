@@ -124,9 +124,10 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   through stay simple (a way and a side passage or two: Oreburgh Gate, Ravaged Path, Ruin Maniac
   Cave, Seaside Cave, the unnamed passes); the rest are in between. Chargestone Cave is the pass
   under Route 6 again (a mouth where the rock is thin stands in the open). A lone cave's ravine
-  gets a winding way of the same dirt on to the nearest road, through any rise in between, so
-  every cave is reached on foot (walkcheck), Iron Island and Victory Road aside (by sea, as in
-  the games).
+  gets a way on to a road, the cheapest one (over open ground where it can, through a rise only
+  where it must, as a winding gully of the cave's dirt), so every cave is reached on foot
+  (walkcheck), Iron Island and Victory Road aside (by sea, as in the games). Turnback Cave's runs
+  down from Sendoff Spring along the cliffs to Route 214.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

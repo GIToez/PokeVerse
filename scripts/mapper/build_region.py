@@ -28,6 +28,7 @@ import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from skimage.graph import MCP_Geometric
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autoborder  # noqa: E402
@@ -123,6 +124,8 @@ PILLARS = (5322, 5325)        # a pair under each rail every PILLAR_EVERY tiles
 PILLAR_EVERY = 6
 BANK_REACH = 26               # each end's high bank: about this far round (tiles), its edge wandering
 BANK_RAMP = 14                # the road climbs onto it this far back from the deck
+WAY_LONGEST = 175          # tiles: a longer way out is left alone (an island cave, Victory Road by the League)
+WAY_REACH, WAY_CUT_COST = 130, 14   # a lone cave's way to a road: how far to look; a tile of rise or rock to cut costs this many of open ground
 BRIDGE_OVER_LAND = 1          # the deck runs this far over each bank
 
 
@@ -627,22 +630,37 @@ def build(base, out_path):
         if (x, y) not in lone:
             continue
         # from the ravine's open end (lone caves' ravines run straight out the way the stairs face),
-        # first on out that way, then winding to the nearest road
+        # on out that way a few tiles, then to a road the cheapest way: over open ground where it
+        # can, through a rise or rock only where it must (a ravine of the cave's dirt there)
         dy_ = 1 if fc == 'south' else -1
         ex_, ey_ = x, y + dy_ * (C.MOUTH_IN + 1)
-        lx_, ly_ = ex_, ey_ + dy_ * 6
-        sy, sx = ly_ - f.y0, lx_ - f.x0
-        if not (0 <= sy < f.h and 0 <= sx < f.w):
+        lx_, ly_ = ex_, ey_ + dy_ * 4
+        wx0, wy0 = max(lx_ - WAY_REACH - f.x0, 0), max(ly_ - WAY_REACH - f.y0, 0)
+        wx1, wy1 = min(lx_ + WAY_REACH - f.x0, f.w - 1), min(ly_ + WAY_REACH - f.y0, f.h - 1)
+        win = (slice(wy0, wy1 + 1), slice(wx0, wx1 + 1))
+        # (cutting costs more or less from place to place, so a way through rock wanders like a gully)
+        gully = np.abs(J.Field(301 + x, BOX).noise(9))[win]
+        cost = np.where(open_level[win], 1.0, WAY_CUT_COST * (0.4 + gully * 6))
+        cost[water[win] | present[win]] = np.inf
+        if not road[win].any() or not (0 <= ly_ - f.y0 - wy0 < cost.shape[0]):
+            print('  the ravine at %d,%d: no road near' % (x, y))
             continue
-        ty, tx = ny[sy, sx], nx[sy, sx]
-        n = int(max(abs(ty - sy), abs(tx - sx))) + 6
-        bend = [(ex_, ey_)] + J.smooth_path([(lx_, ly_), (tx + f.x0, ty + f.y0)], np.random.default_rng(x * 7 + y),
-                                            min(8, n / 5), 10)
-        way = (f.seg_dist(bend) < 2.6 + np.abs(f.noise(6)) * 3) & (J.distance(~road) <= n + 3)
-        way &= ~present
-        if n > 120 or (way & water).any():
-            print('  the ravine at %d,%d: no way on to a road (%d tiles)' % (x, y, n))
+        mcp = MCP_Geometric(np.where(np.isfinite(cost), cost, -1))
+        acc, _tb = mcp.find_costs([(ly_ - f.y0 - wy0, lx_ - f.x0 - wx0)])
+        acc = np.where(road[win], acc, np.inf)
+        if not np.isfinite(acc).any():
+            print('  the ravine at %d,%d: no way on to a road' % (x, y))
             continue
+        end = np.unravel_index(np.argmin(acc), acc.shape)
+        route = mcp.traceback(end)
+        n = len(route)
+        if n > WAY_LONGEST:            # (an island's cave, or one far off: reached some other way)
+            print('  the ravine at %d,%d: no way on to a road (%d tiles, cost %d)' % (x, y, n, acc.min()))
+            continue
+        bend = [(ex_, ey_)] + [(c + wx0 + f.x0, r + wy0 + f.y0) for r, c in route[::3]] + \
+               [(route[-1][1] + wx0 + f.x0, route[-1][0] + wy0 + f.y0)]
+        way = f.seg_dist(bend) < 2.6 + np.abs(f.noise(6)) * 2
+        way &= ~present & ~water
         cut_ = way & ~open_level & ~road
         level[cut_] = 0
         height[cut_] = 0
