@@ -134,6 +134,14 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   walls. A route crossing less than 24 tiles of rock gets a notch cut through it for the road
   instead of a cave a few tiles long (Route 13 by Undella, Route 14), and Seaside Cave is a cave of
   its own by the coast at its landmark. Caves' mouths keep beside the roads, never on them.
+- **One open world (2026-12-12, `edit_world_fence.py`, run after `build_region.py`):** the lines
+  between Hoenn and Unova, Hoenn and Sinnoh, round the box of sea south of Johto, the Orange
+  Islands' west side and the stub south of Johto's coast fence come out, and the gaps where the
+  map had nothing (between Sinnoh and the Orange Islands, west of Hoenn) are filled with sea. One
+  fence runs round the outside where the map ends (buoys on the sea, the invisible wall above), so
+  players fly and surf between every region; the boats are the easy way. Kanto's, Johto's coast
+  and the no-fly zones are untouched. A stray bracket of wall on floor 2 north of the Orange
+  Islands goes too.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 
