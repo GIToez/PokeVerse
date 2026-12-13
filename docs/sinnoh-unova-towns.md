@@ -102,4 +102,14 @@ towns keep the small one.
 3. Johto's cities have the big Pokémon Center (done: `edit_johto_centers.py`).
 4. Every town gets a Center and a Mart, the tiny ones too (the "–" in the Mart columns above become
    Marts).
-5. Landmarks get their own sprites (art in progress: see the landmark art list).
+5. Landmarks are built from the map's own pieces (`scripts/mapper/landmarks.py`), not new sprites.
+
+## Work in progress
+
+- **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
+  from Kanto's big Center: the Center's shell as the base, a 5-wide white tower of the Centers' wall
+  faces with bevelled corners up its height, a 7-wide ring of windows (the observation deck, one
+  tile right and down from the tower, telescopes), a Center-style roof with a red rounded cap,
+  stairs inside. Not on the dev map yet (only previewed). Still to do: the cliff and the path up
+  to the door; the red stripes and white roof edges need new recoloured pieces (a client release);
+  the small grey square in the cap's middle; a walk test from the door to the deck.
