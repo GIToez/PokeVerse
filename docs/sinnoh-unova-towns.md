@@ -1,0 +1,105 @@
+# Sinnoh and Unova towns: Kanto audit and design proposal
+
+Approved with changes (2026-12-12): see Decisions. Nothing is built yet.
+
+## 1. How Kanto's cities are laid out (the standard)
+
+Audited on the dev map: every Kanto city, its Pokémon Center, Poké Mart, Gym and houses.
+
+| City | Houses | Pokémon Center | Mart | Gym | Paving | Shape |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pallet | 10 | small | yes | – | dirt | hamlet, lab, farms round it |
+| Viridian | 22 | big | yes | yes, at the edge | gray stone | plaza round the Center, streets out |
+| Pewter | 29 | big | yes | yes, north side | dirt | Center in the middle, museum |
+| Cerulean | 17 | big | yes | yes, by the water | cobblestone | ring street round the Center, river |
+| Celadon | 22 | big | dept. store | yes, north | gray stone | grid of big buildings |
+| Saffron | 21 | big | yes | yes, east | gray stone | grid, Silph Co. |
+| Lavender | 12 | big | yes | – | dark dirt | small loop, tower |
+| Vermilion | 28 | big | yes | yes, south | cobblestone | grid, harbour and port |
+| Fuchsia | 25 | big | yes | yes, north | dirt | Safari entrance, wooden houses |
+| Cinnabar | 14 | big | yes (in Center) | yes, north | dirt | island, lab, port |
+
+What every Kanto city does:
+- **Pokémon Center in the middle**, on the main plaza or crossroads, every street leading to it.
+  Two sizes: **big** (14 by 13, two floors, every city) and **small** (9 by 8, Pallet only).
+- **Poké Mart anywhere in town**, on its own: in Kanto it's sometimes beside the Center, sometimes
+  across town (Pallet, Lavender, Vermilion); Celadon has the department store instead.
+- **Gym at the edge of town**, on its own street or square, often by the town's landmark.
+- **Houses in rows along the streets**, 10 to 29 of them; the town's own paving (dirt, cobblestone,
+  gray stone).
+- **The landmark** (museum, tower, Silph Co., harbour, Safari gate) at the far side from the
+  route the player arrives by.
+
+Johto's cities (Violet, Goldenrod, Ecruteak, Olivine, Blackthorn, Cianwood) already have the big
+Center and a Mart of their own on the dev map (`scripts/mapper/edit_johto_centers.py`); its small
+towns keep the small one.
+
+## 2. Rules for Sinnoh and Unova
+
+- **Big Pokémon Center** in every city and every gym town; **small Center** in the small towns.
+- **A Poké Mart** in every town, a separate building (our premade Kanto Mart, in Unova too),
+  placed anywhere in town on its own: it does not need to be near the Center.
+- **Gym** in the eight gym towns of each region, at the edge, as in the games.
+- **Each town copies a Kanto city's style** (houses, paving), chosen by what the town is like.
+- **Landmarks from the games**, using existing Kanto buildings where one fits (towers, museums,
+  harbours, stores), others as new builds later.
+- **Ports** where the boats will dock: Canalave and Snowpoint (Sinnoh), Castelia and Undella
+  (Unova), plus the local ferries.
+
+## 3. Sinnoh
+
+| Town | Size | Center | Mart | Gym | Style from | Landmarks from the games |
+| --- | --- | --- | --- | --- | --- | --- |
+| Twinleaf | small | small | – | – | Pallet | player's and rival's houses, by Lake Verity |
+| Sandgem | small | small | yes | – | Pallet | Professor Rowan's lab, beach |
+| Jubilife | big | big | yes | – | Saffron | Jubilife TV, Pokétch Co., Trainers' School, GTS |
+| Canalave | city | big | yes | Byron | Vermilion | harbour (port), Canalave Library, canal and drawbridge |
+| Oreburgh | city | big | yes | Roark | Pewter | coal mine, Mining Museum |
+| Floaroma | small | small | yes | – | Pallet | flower meadows, flower shop |
+| Eterna | city | big | yes | Gardenia | Celadon | Galactic Building, cycle shop, Dialga/Palkia statue |
+| Hearthome | big | big | yes | Fantina | Celadon | Contest Hall, Amity Square, Poffin House |
+| Solaceon | small | small | yes | – | Lavender | Day Care, Solaceon Ruins, Pokémon News Press |
+| Veilstone | big | big | dept. store | Maylene | Saffron | Department Store, Game Corner, Galactic HQ |
+| Pastoria | city | big | yes | Crasher Wake | Fuchsia | Great Marsh gate |
+| Celestic | small | small | yes | – | Lavender | Celestic Ruins shrine, Elder's house |
+| Snowpoint | city | big | yes | Candice | Vermilion (snowy) | harbour (port), Snowpoint Temple |
+| Sunyshore | city | big | yes | Volkner | Vermilion | Vista Lighthouse, solar walkways, market |
+| Valor Lakefront | small | small | yes | – | Cerulean | Hotel Grand Lake, restaurant |
+| Pokémon League | – | big (in the League) | yes | Elite Four | – | the League building |
+| Fight Area | small | big | yes | – | Vermilion | Battle Park, harbour (S.S. Spiral) |
+| Survival Area | small | small | yes | – | Lavender | Battleground |
+| Resort Area | small | small | – | – | Pallet | Ribbon Syndicate villa |
+
+## 4. Unova
+
+| Town | Size | Center | Mart | Gym | Style from | Landmarks from the games |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nuvema | small | small | – | – | Pallet | Professor Juniper's lab, player's house |
+| Accumula | small | small | yes | – | Cerulean | plaza (Team Plasma's speech), hillside houses |
+| Striaton | city | big | yes | Cilan, Chili, Cress | Celadon | Trainers' School, restaurant gym |
+| Nacrene | city | big | yes | Lenora | Pewter | Nacrene Museum (the gym), warehouses, café |
+| Castelia | big | big | yes | Burgh | Saffron | piers and harbour (port), Battle Company, Castelia Street |
+| Nimbasa | big | big | yes | Elesa | Celadon | amusement park, Ferris wheel, stadiums, Musical theater |
+| Driftveil | city | big | yes | Clay | Vermilion | market, cold storage, drawbridge |
+| Mistralton | city | big | yes | Skyla | Pewter | airport and runway |
+| Icirrus | city | big | yes | Brycen | Lavender (snowy) | marshes, Pokémon Fan Club |
+| Opelucid | city | big | yes | Drayden | Fuchsia | dragon village, Dragonspiral Tower road |
+| Lacunosa | small | small | yes | – | Lavender | the walled village |
+| Undella | small | small | yes | – | Vermilion | resort beach, villa, harbour (port) |
+| Black City | big | big | yes | – | Saffron | city of shops |
+| Aspertia | city | big | yes | Cheren | Pewter | lookout over the bay |
+| Floccesy | small | small | – | – | Pallet | ranch nearby |
+| Virbank | city | big | yes | Roxie | Vermilion | Pokéstar Studios, factory complex |
+| Humilau | city | big | yes | Marlon | Vermilion | houses on stilts over the water |
+| Lentimas | small | small | yes | – | Lavender | desert town, runway |
+| Pokémon League | – | big (in the League) | yes | Elite Four | – | the League building |
+
+## 5. Decisions
+
+1. Marts are separate buildings everywhere, Unova included: our premade Kanto Mart.
+2. The Mart and the Center are placed independently: the Mart can be anywhere in town, across town
+   from the Center included.
+3. Johto's cities have the big Pokémon Center (done: `edit_johto_centers.py`).
+4. Every town gets a Center and a Mart, the tiny ones too (the "–" in the Mart columns above become
+   Marts).
+5. Landmarks get their own sprites (art in progress: see the landmark art list).
