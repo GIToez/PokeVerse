@@ -73,8 +73,7 @@ REGIONS = {
                           ('Undella Town', 'Lentimas Town'): 'Reversal Mountain',
                           ('Striaton City', 'Nacrene City'): 'Wellspring Cave',
                           ('Humilau City', 'Giant Chasm'): 'Giant Chasm',
-                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass',
-                          ('Lacunosa Town', 'Undella Town'): 'Seaside Cave'}),
+                          ('Floccesy Town', 'Virbank City'): 'Floccesy Ranch Pass'}),
 }
 FLY_BARRIER = J.FLY_BARRIER
 LAYOUT = CONCEPT = BOX = REGION = None
@@ -514,6 +513,11 @@ def build(base, out_path):
         if 0 <= x - f.x0 < f.w and 0 <= y - f.y0 < f.h:
             hall[y - f.y0, x - f.x0] = True
     mount &= ~hall
+    notch = np.zeros((f.h, f.w), bool)              # short runs of rock a route crosses: cut through
+    for x, y in C.NOTCHES:
+        if 0 <= x - f.x0 < f.w and 0 <= y - f.y0 < f.h:
+            notch[y - f.y0, x - f.x0] = True
+    mount &= ~(notch & ~J.grow(hall, 6))
     road = K.road_mask(f, route_d) & land & ~mount & ~water & ~ball
     road_d = J.distance(~road)
 
@@ -856,8 +860,11 @@ def build(base, out_path):
         elif z == Z + 2:
             below[y - f.y0, x - f.x0] = True
     for k, cave in enumerate(caves):
-        cave_tiles = C.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX,
-                                  below=below)       # spawns: phase 2
+        if cave.get('ruins'):
+            cave_tiles = C.build_ruins(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX)
+        else:
+            cave_tiles = C.build_cave(cave, brushes, under, np.random.default_rng(seed + 50 + k), BOX,
+                                      below=below)   # spawns: phase 2
         assert not set(cave_tiles) & set(new_tiles), '%s overlaps other new tiles' % cave['name']
         new_tiles.update(cave_tiles)
         for (x, y, z) in cave_tiles:

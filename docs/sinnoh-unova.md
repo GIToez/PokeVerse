@@ -128,6 +128,12 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   where it must, as a winding gully of the cave's dirt), so every cave is reached on foot
   (walkcheck), Iron Island and Victory Road aside (by sea, as in the games). Turnback Cave's runs
   down from Sendoff Spring along the cliffs to Route 214.
+- **Ruins and short rock (2026-12-12):** Solaceon Ruins and Relic Castle are ruins, not caves
+  (`region_caves.build_ruins`): square chambers of laid sandstone in rows under the ground,
+  joined like a maze by straight passages, statues in the chambers' corners and candles on the
+  walls. A route crossing less than 24 tiles of rock gets a notch cut through it for the road
+  instead of a cave a few tiles long (Route 13 by Undella, Route 14), and Seaside Cave is a cave of
+  its own by the coast at its landmark. Caves' mouths keep beside the roads, never on them.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

@@ -23,6 +23,8 @@ import autoborder
 import build_johto as J
 import pvmap
 
+NOTCHES = set()           # tiles plan() cuts out of the rock so a road runs on through (a short run of rock)
+NOTCH_UNDER = 24          # a route crossing less rock than this gets a notch cut through it, not a cave
 PASS_SMALLEST = 14        # tiles of rock a route crosses before it gets a cave under it
 MOUTH_IN = 5              # a mouth's stairs sit this far into the rock
 HALL_HALF = 2             # a ravine's half width (5 wide)
@@ -97,7 +99,12 @@ def _rooms(path, rng):
     return rooms
 
 
+RUINS = {'Solaceon Ruins': ('tiled sandstone floor', 3, 3), 'Relic Castle': ('dark tiled sandstone', 4, 4)}  # floor, rows, cols
+
+
 def size_of(name):
+    if name in RUINS:
+        return 'ruins'
     if name in BIG:
         return 'big'
     return 'simple' if name.startswith('Pass between') or name in ('Seaside Cave', 'Oreburgh Gate',
@@ -110,6 +117,7 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
     inside = lambda x, y: 0 <= x - f.x0 < f.w and 0 <= y - f.y0 < f.h
     rock = lambda x, y: inside(x, y) and mount[y - f.y0, x - f.x0]
     caves, cut, holes = [], set(), {}
+    NOTCHES.clear()
     taken = set()
 
     def add(name, mouths, path, cells, quiet=False):
@@ -128,7 +136,7 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
         taken.update(area)
         rooms = _rooms(path, rng) + [(path[-1][0], path[-1][1], 8)]
         caves.append({'name': name, 'box': box, 'mouths': [(x, y, fc) for (x, y), fc in mouths],
-                      'path': path, 'rooms': rooms, 'size': size, 'region_box': (f.x0, f.y0, f.x1, f.y1)})
+                      'path': path, 'rooms': rooms, 'size': size, 'ruins': RUINS.get(name), 'region_box': (f.x0, f.y0, f.x1, f.y1)})
         cut.update(cells)
         for (x, y), fc in mouths:
             holes[(x, y)] = fc
@@ -144,7 +152,14 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
                 runs.append((start, i - 1))
                 start = None
         for i0, i1 in runs:
-            if i1 - i0 + 1 < PASS_SMALLEST or i0 < 2 or i1 > len(line) - 3:
+            if i1 - i0 + 1 < NOTCH_UNDER:
+                # a short run of rock: the road runs on through a notch cut in it (a cave there
+                # would be a few tiles from end to end)
+                for x, y in line[max(i0 - 3, 0):i1 + 4]:
+                    NOTCHES.update((x + dx, y + dy) for dx in range(-4, 5) for dy in range(-4, 5)
+                                   if dx * dx + dy * dy <= 20)
+                continue
+            if i0 < 2 or i1 > len(line) - 3:
                 continue
             a_edge, b_edge = line[i0 - 1], line[i1 + 1]
             a_in = (line[min(i0 + 4, i1)][0] - a_edge[0], line[min(i0 + 4, i1)][1] - a_edge[1])
@@ -205,7 +220,10 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
     route_d = np.full((f.h, f.w), np.inf)
     for pts in route_pts:
         route_d = np.minimum(route_d, f.seg_dist(pts))
-    faces &= route_d < 14
+    faces &= (route_d < 14) & (route_d > 6)       # beside the road, not on it
+    for x, y in NOTCHES:
+        if inside(x, y):
+            faces[y - f.y0, x - f.x0] = False
     for name in cave_names:
         if name in have or name not in landmarks:
             continue
@@ -237,6 +255,8 @@ def plan(f, mount, land, water, keep_off, route_pts, route_names, pass_names, la
                     deep = (sa[0] + int(rng.integers(-8, 9)), sa[1] - (40 if big else 22))
                 mid = ((sa[0] + deep[0]) // 2 + int(rng.integers(-6, 7)), (sa[1] + deep[1]) // 2)
                 path = [sa, (sa[0], sa[1] - 6), mid, deep]
+                if name in RUINS:     # the ruins' rooms, in rows north of the mouth
+                    path = [sa, (sa[0], sa[1] - RUIN_STEP * (RUINS[name][1] + 1))]
                 if big:
                     side = rng.choice([-1, 1])
                     path += [(deep[0] + side * 30, deep[1] + int(rng.integers(-10, 11))),
@@ -475,7 +495,7 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
     for (x, y) in up:
         assert got[y - f.y0, x - f.x0], '%s: its stairs at %d,%d are out of reach' % (cave['name'], x, y)
 
-    wall = J.dilate(floor, WALL) & ~floor
+    wall = J.erode(J.dilate(floor, WALL + 2), 3) & ~floor     # (closed: no one-tile slit of nothing between)
     assert not (occupied & (floor | wall)).any(), '%s overlaps existing tiles' % cave['name']
     cave_b, earth = brushes['cave'], brushes['earth']
     cave_items = [(i, c) for i, c in cave_b.items if c > 0]
@@ -546,3 +566,94 @@ def pvmap_blocks(item):
         import os
         _OTB = pvmap.Otb(os.path.join(J.ROOT, 'core/server/data/items/items.otb'))
     return _OTB.blocks(item)
+
+
+# ---------------------------------------------------------------------------------------------
+# Ruins (Solaceon Ruins, Relic Castle): square chambers of laid stone in rows under the ground,
+# joined by straight passages, statues in the chambers' corners and candles on the walls.
+
+RUIN_STEP = 15            # from one chamber's middle to the next
+RUIN_HALF = 4             # a chamber's floor: this far each side of its middle (9 by 9)
+RUIN_STATUES = [1457, 1466]   # gargoyle and cobra pedestals
+CANDLE = 3944
+
+
+def build_ruins(cave, brushes, present, rng, box, z=8):
+    floor_name, rows, cols = cave['ruins']
+    f = J.Field(43, cave['box'])
+    X, Y = f.X, f.Y
+    ex, ey, fc = cave['mouths'][0]
+    bx0, by0 = box[:2]
+    occupied = present[f.y0 - by0:f.y1 - by0 + 1, f.x0 - bx0:f.x1 - bx0 + 1]
+    forbid = J.dilate(occupied, 2 * WALL + 1)
+    centres = {(r, c): (ex + (c - (cols - 1) / 2.0) * RUIN_STEP, ey - 13 - r * RUIN_STEP)
+               for r in range(rows) for c in range(cols)}
+    centres = {k: (int(round(x)), int(round(y))) for k, (x, y) in centres.items()}
+    room = {k: (abs(X - x) <= RUIN_HALF) & (abs(Y - y) <= RUIN_HALF) for k, (x, y) in centres.items()}
+    room = {k: m for k, m in room.items() if not (m & forbid).any() and m.any()}
+    # the way in: from the stairs north into the nearest front chamber
+    first = min((k for k in room if k[0] == 0), key=lambda k: abs(centres[k][0] - ex), default=None)
+    assert first is not None, '%s: no room for its chambers' % cave['name']
+    floor = (abs(X - ex) <= 2) & (Y >= ey - 6) & (Y <= ey + 1)
+    fx, fy = centres[first]
+    floor |= (abs(X - ex) <= 2) & (Y <= ey - 4) & (Y >= fy)
+    floor |= (abs(Y - (ey - 6)) <= 2) & (X >= min(ex, fx) - 2) & (X <= max(ex, fx) + 2)
+    floor |= (abs(X - fx) <= 2) & (Y <= ey - 4) & (Y >= fy)
+    # the chambers joined like a maze: a random spanning tree, and a loop or two
+    keys = list(room)
+    joined, edges = {first}, []
+    nbrs = lambda k: [(k[0] + dr, k[1] + dc) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (k[0] + dr, k[1] + dc) in room]
+    frontier = [(first, n) for n in nbrs(first)]
+    while frontier:
+        a, b = frontier.pop(int(rng.integers(len(frontier))))
+        if b in joined:
+            continue
+        joined.add(b)
+        edges.append((a, b))
+        frontier += [(b, n) for n in nbrs(b) if n not in joined]
+    spare = [(a, b) for a in joined for b in nbrs(a) if b in joined and a < b and (a, b) not in edges and (b, a) not in edges]
+    for i in rng.permutation(len(spare))[:max(1, len(joined) // 4)]:
+        edges.append(spare[i])
+    for k in joined:
+        floor |= room[k]
+    for a, b in edges:
+        (ax, ay), (bx, by) = centres[a], centres[b]
+        if ay == by:
+            floor |= (abs(Y - ay) <= 2) & (X >= min(ax, bx)) & (X <= max(ax, bx))
+        else:
+            floor |= (abs(X - ax) <= 2) & (Y >= min(ay, by)) & (Y <= max(ay, by))
+    floor &= ~((abs(X - ex) <= 4) & (Y > ey + 1) & (Y <= ey + 8))      # the earth behind the stairs
+    wall = J.erode(J.dilate(floor, WALL + 2), 3) & ~floor     # (closed: no one-tile slit of nothing between)
+    assert not (occupied & (floor | wall)).any(), '%s overlaps existing tiles' % cave['name']
+    # statues in each chamber's corners, candles on the walls
+    deco = {}
+    for k in joined:
+        x, y = centres[k]
+        for dx, dy in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+            if rng.random() < 0.7:
+                deco[(x + dx, y + dy)] = [RUIN_STATUES[int(rng.integers(len(RUIN_STATUES)))]]
+    floor_b, earth = brushes[floor_name], brushes['earth']
+    floor_items = [(i, c) for i, c in floor_b.items if c > 0]
+    earth_items = [(i, c) for i, c in earth.items if c > 0]
+
+    def brush_at(x, y):
+        ix, iy = x - f.x0, y - f.y0
+        if not (0 <= ix < f.w and 0 <= iy < f.h):
+            return None
+        return floor_b if floor[iy, ix] else earth if wall[iy, ix] else None
+
+    tiles = {}
+    for iy, ix in np.argwhere(floor | wall):
+        x, y = ix + f.x0, iy + f.y0
+        center = brush_at(x, y)
+        items = [J.pick(rng, floor_items if center is floor_b else earth_items)]
+        if center is floor_b:
+            items += brushes.borders_for(center, [brush_at(x + dx, y + dy) for dx, dy in autoborder.NEIGHBOURS])
+            if (x, y) == (ex, ey):
+                items.append(STAIRS_UP[fc])
+            else:
+                items += deco.get((x, y), [])
+        elif iy + 1 < f.h and floor[iy + 1, ix] and rng.random() < 0.18:
+            items.append(CANDLE)
+        tiles[(x, y, z)] = pvmap.RawTile(0, 0, None, b''.join(pvmap.item_node(i) for i in items))
+    return tiles
