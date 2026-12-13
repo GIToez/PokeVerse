@@ -9918,7 +9918,7 @@
   </spawn>
   <spawn centerx="1061" centery="1164" centerz="5" radius="1"/>
   <spawn centerx="955" centery="1165" centerz="5" radius="1">
-    <monster name="Poochyena" x="0" y="-1" z="5" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="-1" y="-1" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="988" centery="1165" centerz="5" radius="1">
     <npc name="Mart" x="-1" y="1" z="5" spawntime="60" level="0"/>
@@ -17979,7 +17979,7 @@
   <spawn centerx="4236" centery="2587" centerz="6" radius="1"/>
   <spawn centerx="4210" centery="2592" centerz="6" radius="1">
     <monster name="Spinarak" x="-1" y="-1" z="6" spawntime="60" level="0"/>
-    <monster name="Ariados" x="1" y="-1" z="6" spawntime="60" level="0"/>
+    <monster name="Ariados" x="0" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="4229" centery="2593" centerz="6" radius="1">
     <monster name="Venonat" x="1" y="-1" z="6" spawntime="60" level="0"/>

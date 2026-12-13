@@ -83,11 +83,65 @@ Each region is built in this order, one at a time, starting with Sinnoh:
   since 2026-12-10, hidden in `hidden-regions.txt`. Unova's south coast runs past y 809, so the north
   side of Hoenn's fly barrier moved down to y 960 (Hoenn's land starts at y 998). Still to come:
   the towns' buildings, the caves, the boats, area names and the regions' fences.
-- **Land audit (2026-12-10):** bridges are Kanto's (like Nugget Bridge): a wooden deck one floor
-  up on pillars, railed both sides, square on the road, over a few tiles of each bank; a wooden ramp
-  up at the west end and wooden stairs down at the east end (stairs only go up north or west); routes run in straight legs with a turn now and then; lakes have ragged shores; each
+- **Land audit (2026-12-10):** bridges are Kanto's: a wooden deck one floor up on pillars, railed
+  both sides, square on the road, from high bank to high bank (like Nugget Bridge's north end and
+  Silence Bridge): round each end the bank is raised a floor with cliffs down to the water, and the
+  road climbs onto it by ordinary ramps well back from the river. A bridge with an end in a town
+  (Victory Road's, by the Pokémon League) lies level with the road instead. routes run in straight legs with a turn now and then; lakes have ragged shores; each
   mountain tier's cliff wanders on its own (no even rings); the feet of the mountains and the
   snowfields' edges wave every few dozen tiles instead of running straight.
+- **Mountains like Kanto's (2026-12-11):** mountain tops are mostly grass on the lower tiers, with
+  more bare rock higher up; each range's summits rise to different heights (Mt. Coronet is no
+  longer one even band, broad ranges have several tops with saddles between); a town is all snow
+  or none (no snow patches in a town's clearing). Stark Mountain stays bare rock (a volcano).
+- **Organic landscape (2026-12-11):** cliffs are thick like Kanto's (a band of rock of wandering
+  width at the foot of every rise, with boulders), hills fewer and bigger with rough outlines,
+  mountains in broad terraces (a tier every 16 tiles, summits from tier 2 to 5) instead of stacked
+  rings, open meadows between groves and tree lines along the cliffs, patchy beaches, roads that
+  turn more often with rougher edges. The rock bands' width wanders from none (a sheer drop) to a
+  broad slope, snowy rock on the snowfields; a town among mountains opens on a valley along its
+  roads instead of a ring of cliffs; Stark Mountain is one volcanic cone with a lava crater.
+- **Caves (2026-12-11, `region_caves.py`; made Kanto's the next day):** one floor down, like Mt.
+  Moon and Rock Tunnel: brown cave dirt behind dirt walls in solid earth, a way of uneven width
+  with side passages (dead ends opening into chambers, passages off those, loops back), rock
+  standing between passages, earth pillars in the big rooms, gravel patches, mud rock clusters and
+  stones. A mouth is Kanto's hole (stairs down in cave dirt, ringed by its dirt edges) at the end
+  of a ravine of the same dirt, Kanto's earthen stairs up below it.
+  Where a route runs into a range and out the far side, a cave takes it underneath, a mouth in a
+  ravine at each end (Sinnoh: Mt. Coronet x4, Ruin Maniac Cave on Route 214; Unova: Chargestone
+  Cave, Twist Mountain, Seaside Cave on Route 13, and a pass on Route 14); the cave landmarks get
+  one mouth in the nearest rock face, or under a rock mound raised for them (Sinnoh: Oreburgh Gate,
+  Oreburgh Mine, Ravaged Path, Wayward Cave, Iron Island, Turnback Cave, Victory Road, Solaceon
+  Ruins; Unova: Wellspring Cave, Giant Chasm, Relic Castle). Every pass is walked through end to
+  end underground, and the cliffs' rock leaves room between rises, so every town of both regions
+  is reached on foot from every other (walkcheck), Sinnoh's League and Battle Zone aside (by sea).
+  Wild Pokémon in the caves come with the spawns (phase 2).
+- **Cave sizes (2026-12-12):** the games' great caves are big (`region_caves.BIG`: Mt. Coronet,
+  Victory Road, Iron Island, Turnback Cave, Wayward Cave, Oreburgh Mine, Twist Mountain,
+  Chargestone Cave, Giant Chasm, Relic Castle): a side passage every 8 tiles, passages off
+  passages three deep, a landmark cave running on round a wide bend, and a floor below (floor 9)
+  down Kanto's hole in a far chamber, its own maze of passages. The caves a route only passes
+  through stay simple (a way and a side passage or two: Oreburgh Gate, Ravaged Path, Ruin Maniac
+  Cave, Seaside Cave, the unnamed passes); the rest are in between. Chargestone Cave is the pass
+  under Route 6 again (a mouth where the rock is thin stands in the open). A lone cave's ravine
+  gets a way on to a road, the cheapest one (over open ground where it can, through a rise only
+  where it must, as a winding gully of the cave's dirt), so every cave is reached on foot
+  (walkcheck), Iron Island and Victory Road aside (by sea, as in the games). Turnback Cave's runs
+  down from Sendoff Spring along the cliffs to Route 214.
+- **Ruins and short rock (2026-12-12):** Solaceon Ruins and Relic Castle are ruins, not caves
+  (`region_caves.build_ruins`): square chambers of laid sandstone in rows under the ground,
+  joined like a maze by straight passages, statues in the chambers' corners and candles on the
+  walls. A route crossing less than 24 tiles of rock gets a notch cut through it for the road
+  instead of a cave a few tiles long (Route 13 by Undella, Route 14), and Seaside Cave is a cave of
+  its own by the coast at its landmark. Caves' mouths keep beside the roads, never on them.
+- **One open world (2026-12-12, `edit_world_fence.py`, run after `build_region.py`):** the lines
+  between Hoenn and Unova, Hoenn and Sinnoh, round the box of sea south of Johto, the Orange
+  Islands' west side and the stub south of Johto's coast fence come out, and the gaps where the
+  map had nothing (between Sinnoh and the Orange Islands, west of Hoenn) are filled with sea. One
+  fence runs round the outside where the map ends (buoys on the sea, the invisible wall above), so
+  players fly and surf between every region; the boats are the easy way. Kanto's, Johto's coast
+  and the no-fly zones are untouched. A stray bracket of wall on floor 2 north of the Orange
+  Islands goes too.
 - **Johto's roads** were brought into line with Kanto's on the dev map the same day
   (`edit_johto_roads.py`).
 

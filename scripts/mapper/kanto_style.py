@@ -11,8 +11,8 @@ import numpy as np
 import build_johto as J
 
 ROAD_HALF = (3.0, 4.2)      # a road's half-width range, tiles (Kanto's roads are 6 to 8 wide)
-ROAD_RAGGED = 1.6           # how far the edge wanders in and out, tiles
-ROAD_TURN_EVERY = 110       # a route turns about this often (tiles): straight legs between turns
+ROAD_RAGGED = 2.2           # how far the edge wanders in and out, tiles
+ROAD_TURN_EVERY = 65        # a route turns about this often (tiles): straight legs between turns
 ROAD_TURN = (6, 22)         # how far off the straight line a turn takes it (tiles)
 PATCH_NEAR = (2.5, 16)      # dirt patches: from this far to this far off a road
 PATCH_SHARE = (0.22, 0.33)  # noise cut-offs for patches near a road and out in the wilderness
