@@ -115118,4 +115118,244 @@
   <spawn centerx="219" centery="683" centerz="7" radius="1">
     <npc name="Silas Moreno" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2543" centery="549" centerz="7" radius="1">
+    <npc name="NPC Noctowl" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2546" centery="549" centerz="7" radius="1">
+    <npc name="NPC Xatu" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2549" centery="549" centerz="7" radius="1">
+    <npc name="NPC Crobat" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2551" centery="549" centerz="7" radius="1">
+    <npc name="NPC Skarmory" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2257" centery="712" centerz="7" radius="1">
+    <npc name="NPC Noctowl" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2260" centery="712" centerz="7" radius="1">
+    <npc name="NPC Xatu" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2263" centery="712" centerz="7" radius="1">
+    <npc name="NPC Crobat" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2265" centery="712" centerz="7" radius="1">
+    <npc name="NPC Skarmory" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2257" centery="395" centerz="7" radius="1">
+    <npc name="NPC Noctowl" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2260" centery="395" centerz="7" radius="1">
+    <npc name="NPC Xatu" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2263" centery="395" centerz="7" radius="1">
+    <npc name="NPC Crobat" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2265" centery="395" centerz="7" radius="1">
+    <npc name="NPC Skarmory" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2122" centery="474" centerz="7" radius="1">
+    <npc name="NPC Noctowl" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2125" centery="474" centerz="7" radius="1">
+    <npc name="NPC Xatu" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2128" centery="474" centerz="7" radius="1">
+    <npc name="NPC Crobat" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2130" centery="474" centerz="7" radius="1">
+    <npc name="NPC Skarmory" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2514" centery="377" centerz="7" radius="1">
+    <npc name="NPC Noctowl" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2517" centery="377" centerz="7" radius="1">
+    <npc name="NPC Xatu" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2520" centery="377" centerz="7" radius="1">
+    <npc name="NPC Crobat" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2522" centery="377" centerz="7" radius="1">
+    <npc name="NPC Skarmory" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="295" centery="1464" centerz="7" radius="1">
+    <npc name="NPC Swellow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="298" centery="1464" centerz="7" radius="1">
+    <npc name="NPC Altaria" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="301" centery="1464" centerz="7" radius="1">
+    <npc name="NPC Pelipper" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="303" centery="1464" centerz="7" radius="1">
+    <npc name="NPC Tropius" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="804" centery="1421" centerz="7" radius="1">
+    <npc name="NPC Swellow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="807" centery="1421" centerz="7" radius="1">
+    <npc name="NPC Altaria" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="810" centery="1421" centerz="7" radius="1">
+    <npc name="NPC Pelipper" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="812" centery="1421" centerz="7" radius="1">
+    <npc name="NPC Tropius" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="483" centery="1207" centerz="7" radius="1">
+    <npc name="NPC Swellow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="486" centery="1207" centerz="7" radius="1">
+    <npc name="NPC Altaria" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="489" centery="1207" centerz="7" radius="1">
+    <npc name="NPC Pelipper" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="491" centery="1207" centerz="7" radius="1">
+    <npc name="NPC Tropius" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1301" centery="1307" centerz="6" radius="1">
+    <npc name="NPC Swellow" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1304" centery="1307" centerz="6" radius="1">
+    <npc name="NPC Altaria" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1307" centery="1307" centerz="6" radius="1">
+    <npc name="NPC Pelipper" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1309" centery="1307" centerz="6" radius="1">
+    <npc name="NPC Tropius" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1754" centery="1399" centerz="6" radius="1">
+    <npc name="NPC Swellow" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1757" centery="1399" centerz="6" radius="1">
+    <npc name="NPC Altaria" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1760" centery="1399" centerz="6" radius="1">
+    <npc name="NPC Pelipper" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1762" centery="1399" centerz="6" radius="1">
+    <npc name="NPC Tropius" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="769" centery="3103" centerz="7" radius="1">
+    <npc name="NPC Staraptor" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="772" centery="3103" centerz="7" radius="1">
+    <npc name="NPC Honchkrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="775" centery="3103" centerz="7" radius="1">
+    <npc name="NPC Drifblim" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="777" centery="3103" centerz="7" radius="1">
+    <npc name="NPC Togekiss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1009" centery="2824" centerz="7" radius="1">
+    <npc name="NPC Staraptor" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1012" centery="2824" centerz="7" radius="1">
+    <npc name="NPC Honchkrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1015" centery="2824" centerz="7" radius="1">
+    <npc name="NPC Drifblim" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1017" centery="2824" centerz="7" radius="1">
+    <npc name="NPC Togekiss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1294" centery="3006" centerz="7" radius="1">
+    <npc name="NPC Staraptor" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1297" centery="3006" centerz="7" radius="1">
+    <npc name="NPC Honchkrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1300" centery="3006" centerz="7" radius="1">
+    <npc name="NPC Drifblim" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1302" centery="3006" centerz="7" radius="1">
+    <npc name="NPC Togekiss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1522" centery="2940" centerz="7" radius="1">
+    <npc name="NPC Staraptor" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1525" centery="2940" centerz="7" radius="1">
+    <npc name="NPC Honchkrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1528" centery="2940" centerz="7" radius="1">
+    <npc name="NPC Drifblim" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1530" centery="2940" centerz="7" radius="1">
+    <npc name="NPC Togekiss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1828" centery="3149" centerz="7" radius="1">
+    <npc name="NPC Staraptor" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1831" centery="3149" centerz="7" radius="1">
+    <npc name="NPC Honchkrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1834" centery="3149" centerz="7" radius="1">
+    <npc name="NPC Drifblim" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1836" centery="3149" centerz="7" radius="1">
+    <npc name="NPC Togekiss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="808" centery="716" centerz="7" radius="1">
+    <npc name="NPC Unfezant" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="811" centery="716" centerz="7" radius="1">
+    <npc name="NPC Braviary" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="814" centery="716" centerz="7" radius="1">
+    <npc name="NPC Mandibuzz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="816" centery="716" centerz="7" radius="1">
+    <npc name="NPC Swanna" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="782" centery="586" centerz="7" radius="1">
+    <npc name="NPC Unfezant" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="785" centery="586" centerz="7" radius="1">
+    <npc name="NPC Braviary" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="788" centery="586" centerz="7" radius="1">
+    <npc name="NPC Mandibuzz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="790" centery="586" centerz="7" radius="1">
+    <npc name="NPC Swanna" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="468" centery="516" centerz="7" radius="1">
+    <npc name="NPC Unfezant" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="471" centery="516" centerz="7" radius="1">
+    <npc name="NPC Braviary" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="474" centery="516" centerz="7" radius="1">
+    <npc name="NPC Mandibuzz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="476" centery="516" centerz="7" radius="1">
+    <npc name="NPC Swanna" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="725" centery="253" centerz="7" radius="1">
+    <npc name="NPC Unfezant" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="728" centery="253" centerz="7" radius="1">
+    <npc name="NPC Braviary" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="731" centery="253" centerz="7" radius="1">
+    <npc name="NPC Mandibuzz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="733" centery="253" centerz="7" radius="1">
+    <npc name="NPC Swanna" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="216" centery="677" centerz="7" radius="1">
+    <npc name="NPC Unfezant" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="219" centery="677" centerz="7" radius="1">
+    <npc name="NPC Braviary" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="222" centery="677" centerz="7" radius="1">
+    <npc name="NPC Mandibuzz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="224" centery="677" centerz="7" radius="1">
+    <npc name="NPC Swanna" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

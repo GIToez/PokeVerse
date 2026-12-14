@@ -161,6 +161,17 @@ too, are for premium players; the boats sail for everyone.
 | Sinnoh | Jubilife, Eterna, Hearthome, Veilstone, Sunyshore |
 | Unova | Castelia, Nimbasa, Driftveil, Opelucid, Aspertia |
 
+## 9. Map marks and the stalls
+
+`scripts/mapper/build_town_marks.py` writes the map marks (the pins on the minimap and the world
+map, the Pokepedia map's places) of every town of Johto, Hoenn, Sinnoh and Unova: its Pokémon
+Center, Poké Mart, fly taxi and ships, between the "generated town marks" lines of the client's
+`game_minimap/pokeverse.lua` and the server's `026-guide.lua` (Kanto's and the Orange Islands' are
+written by hand). It also puts four flying Pokémon in the stalls of every taxi stand copied from
+Vermilion's, as Vermilion's has: Johto's Noctowl, Xatu, Crobat and Skarmory; Hoenn's Swellow,
+Altaria, Pelipper and Tropius; Sinnoh's Staraptor, Honchkrow, Drifblim and Togekiss; Unova's
+Unfezant, Braviary, Mandibuzz and Swanna. Rerun it after the taxis or harbours move.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
