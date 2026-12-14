@@ -115058,4 +115058,19 @@
   <spawn centerx="349" centery="474" centerz="9" radius="1">
     <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="728" centery="3094" centerz="6" radius="1">
+    <npc name="Captain Silas Harrow" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1194" centery="2548" centerz="6" radius="1">
+    <npc name="Captain Odette Frost" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1447" centery="2856" centerz="6" radius="1">
+    <npc name="Captain Barnaby Wake" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="721" centery="838" centerz="6" radius="1">
+    <npc name="Captain Marina Pell" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1231" centery="467" centerz="6" radius="1">
+    <npc name="Captain Cyrus Holt" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

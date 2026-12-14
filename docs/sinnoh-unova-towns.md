@@ -126,6 +126,26 @@ towns keep the small one.
   (`043-fishing.lua`); no starter grounds yet for Turtwig, Chimchar, Piplup, Snivy, Tepig or
   Oshawott.
 
+## 7. Harbours
+
+`scripts/mapper/build_region_ports.py` copies a harbour onto the coast nearest each port town, tile
+for tile with every floor, and paves a path from its stairs to the town's streets:
+Cinnabar's (pier south to the big ship) at Castelia and the Fight Area, Moro Island's (stone pier
+east to the galleon) at Canalave, Snowpoint and Undella. `scripts/mapper/link_ports.py` then gives
+every captain every port: a captain's own trips stay as they were, a missing port is added the way
+most captains list it, a new port for 250 and open to everyone.
+
+| Port | Captain |
+| --- | --- |
+| Canalave | Captain Silas Harrow |
+| Snowpoint | Captain Odette Frost |
+| Fight Area | Captain Barnaby Wake |
+| Castelia | Captain Marina Pell |
+| Undella | Captain Cyrus Holt |
+
+Local ferries from the games (Iron Island, Fullmoon Island, Resort Area, the League, Liberty
+Garden, P2 Laboratory, Humilau) are not built yet.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

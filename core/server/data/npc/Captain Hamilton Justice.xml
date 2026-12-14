@@ -5,6 +5,6 @@
 	<parameters>
         <parameter key="module_travel" value="1"/>
 		<parameter key="message_greet" value="Justice for the honored. Justice for the brave. Justice is my motto, my pride, sailor. Where are you going? If you don't know where to sail, say {travel}."/>
-        <parameter key="travel_destinations" value="ascorbia,4431,1783,6,80,false,-1,5;pummelo,3079,1741,6,50,false,-1,2;mandarin north,2968,2297,6,100,false,-1,4;trovitopolis,3425,3230,6,250,false,-1,6;"/>
+        <parameter key="travel_destinations" value="ascorbia,4431,1783,6,80,false,-1,5;pummelo,3079,1741,6,50,false,-1,2;mandarin north,2968,2297,6,100,false,-1,4;trovitopolis,3425,3230,6,250,false,-1,6;canalave,726,3096,6,250,false;castelia,723,838,6,250,false;cinnabar,3373,1087,6,250;dewford,453,1993,6,250;fight area,1449,2856,6,250,false;lilycove,1360,1361,6,250;mikan,2679,2499,6,100,false,-1,6;moro,4259,2929,6,70,false,-1,5;olivine,2135,569,5,250,true;petalburg,297,1698,6,250;slateport,752,1738,6,250,true;snowpoint,1192,2550,6,250,false;sunburst,3039,2642,6,325,false;tangelo,2721,2860,6,50,false;undella,1229,469,6,250,false;vermilion,3858,641,5,200,false,-1,2;"/>
     </parameters>
 </npc>
