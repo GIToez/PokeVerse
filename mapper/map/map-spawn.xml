@@ -81626,4 +81626,307 @@
   <spawn centerx="2466" centery="950" centerz="10" radius="1">
     <monster name="Geodude" x="0" y="0" z="10" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="737" centery="3369" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="738" centery="3369" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="825" centery="3298" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="826" centery="3298" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="846" centery="3304" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="826" centery="3147" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="827" centery="3147" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="811" centery="3133" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="675" centery="3112" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="676" centery="3112" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="695" centery="3102" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1052" centery="3123" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1053" centery="3123" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1057" centery="3146" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="862" centery="3026" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="863" centery="3026" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="855" centery="3044" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1034" centery="2865" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1035" centery="2865" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1021" centery="2890" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1274" centery="3063" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1275" centery="3063" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1284" centery="3097" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1378" centery="2978" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1379" centery="2978" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1393" centery="2990" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1580" centery="2967" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1581" centery="2967" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1567" centery="2960" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1345" centery="3244" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1346" centery="3244" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1364" centery="3265" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1242" centery="2871" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1243" centery="2871" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1138" centery="2561" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1139" centery="2561" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1150" centery="2578" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1816" centery="3187" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1817" centery="3187" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1805" centery="3217" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1567" centery="3226" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1568" centery="3226" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1448" centery="2801" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1449" centery="2801" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1604" centery="2687" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1605" centery="2687" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1652" centery="2828" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1653" centery="2828" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1256" centery="851" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1257" centery="851" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1213" centery="674" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1214" centery="674" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1229" centery="668" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1218" centery="587" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1219" centery="587" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1211" centery="602" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1077" centery="627" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1078" centery="627" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1065" centery="622" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="761" centery="757" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="762" centery="757" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="755" centery="726" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="751" centery="525" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="752" centery="525" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="773" centery="516" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="487" centery="558" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="488" centery="558" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="494" centery="587" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="234" centery="409" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="235" centery="409" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="258" centery="418" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="489" centery="241" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="490" centery="241" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="472" centery="242" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="716" centery="282" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="717" centery="282" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="731" centery="304" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1107" centery="287" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1108" centery="287" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1124" centery="295" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1176" centery="435" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1177" centery="435" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1175" centery="448" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1025" centery="509" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1026" centery="509" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1040" centery="521" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="238" centery="711" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="239" centery="711" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="256" centery="725" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="286" centery="619" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="287" centery="619" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="302" centery="627" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="407" centery="757" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="408" centery="757" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="394" centery="773" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1306" centery="299" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1307" centery="299" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1291" centery="300" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1131" centery="487" centerz="7" radius="1">
+    <npc name="Nurse Joy's Chansey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1132" centery="487" centerz="7" radius="1">
+    <npc name="Nurse Joy" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1147" centery="494" centerz="7" radius="1">
+    <npc name="Mart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>
