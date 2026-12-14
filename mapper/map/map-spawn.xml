@@ -115073,4 +115073,49 @@
   <spawn centerx="1222" centery="484" centerz="6" radius="1">
     <npc name="Captain Cyrus Holt" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="298" centery="1470" centerz="7" radius="1">
+    <npc name="Callum Reid" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="807" centery="1427" centerz="7" radius="1">
+    <npc name="Imogen Hart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="486" centery="1213" centerz="7" radius="1">
+    <npc name="Dorian Vale" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1304" centery="1313" centerz="6" radius="1">
+    <npc name="Felicity Marsh" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1757" centery="1405" centerz="6" radius="1">
+    <npc name="Rhett Calloway" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="772" centery="3109" centerz="7" radius="1">
+    <npc name="Wren Sutton" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1012" centery="2830" centerz="7" radius="1">
+    <npc name="Bram Whitlock" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1297" centery="3012" centerz="7" radius="1">
+    <npc name="Clara Venn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1525" centery="2946" centerz="7" radius="1">
+    <npc name="Otto Lindgren" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1831" centery="3155" centerz="7" radius="1">
+    <npc name="Juniper Shaw" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="811" centery="722" centerz="7" radius="1">
+    <npc name="Theo Blackwell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="785" centery="592" centerz="7" radius="1">
+    <npc name="Ingrid Moss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="471" centery="522" centerz="7" radius="1">
+    <npc name="Felix Rowe" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="728" centery="259" centerz="7" radius="1">
+    <npc name="Hazel Quint" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="219" centery="683" centerz="7" radius="1">
+    <npc name="Silas Moreno" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

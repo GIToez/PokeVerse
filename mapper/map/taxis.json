@@ -1,0 +1,293 @@
+{
+ "hoenn": [
+  {
+   "town": "Rustboro",
+   "taxi": "Callum Reid",
+   "at": [
+    298,
+    1470,
+    7
+   ],
+   "landing": [
+    299,
+    1471,
+    7
+   ],
+   "gate": [
+    298,
+    1473
+   ],
+   "path": 0
+  },
+  {
+   "town": "Mauville",
+   "taxi": "Imogen Hart",
+   "at": [
+    807,
+    1427,
+    7
+   ],
+   "landing": [
+    808,
+    1428,
+    7
+   ],
+   "gate": [
+    807,
+    1430
+   ],
+   "path": 0
+  },
+  {
+   "town": "Fallarbor",
+   "taxi": "Dorian Vale",
+   "at": [
+    486,
+    1213,
+    7
+   ],
+   "landing": [
+    487,
+    1214,
+    7
+   ],
+   "gate": [
+    486,
+    1216
+   ],
+   "path": 0
+  },
+  {
+   "town": "Lilycove",
+   "taxi": "Felicity Marsh",
+   "at": [
+    1304,
+    1313,
+    6
+   ],
+   "landing": [
+    1305,
+    1314,
+    6
+   ],
+   "gate": [
+    1304,
+    1316
+   ],
+   "path": 0
+  },
+  {
+   "town": "Mossdeep",
+   "taxi": "Rhett Calloway",
+   "at": [
+    1757,
+    1405,
+    6
+   ],
+   "landing": [
+    1758,
+    1406,
+    6
+   ],
+   "gate": [
+    1757,
+    1408
+   ],
+   "path": 0
+  }
+ ],
+ "sinnoh": [
+  {
+   "town": "Jubilife",
+   "taxi": "Wren Sutton",
+   "at": [
+    772,
+    3109,
+    7
+   ],
+   "landing": [
+    773,
+    3110,
+    7
+   ],
+   "gate": [
+    772,
+    3112
+   ],
+   "path": 8
+  },
+  {
+   "town": "Eterna",
+   "taxi": "Bram Whitlock",
+   "at": [
+    1012,
+    2830,
+    7
+   ],
+   "landing": [
+    1013,
+    2831,
+    7
+   ],
+   "gate": [
+    1012,
+    2833
+   ],
+   "path": 11
+  },
+  {
+   "town": "Hearthome",
+   "taxi": "Clara Venn",
+   "at": [
+    1297,
+    3012,
+    7
+   ],
+   "landing": [
+    1298,
+    3013,
+    7
+   ],
+   "gate": [
+    1297,
+    3015
+   ],
+   "path": 4
+  },
+  {
+   "town": "Veilstone",
+   "taxi": "Otto Lindgren",
+   "at": [
+    1525,
+    2946,
+    7
+   ],
+   "landing": [
+    1526,
+    2947,
+    7
+   ],
+   "gate": [
+    1525,
+    2949
+   ],
+   "path": 17
+  },
+  {
+   "town": "Sunyshore",
+   "taxi": "Juniper Shaw",
+   "at": [
+    1831,
+    3155,
+    7
+   ],
+   "landing": [
+    1832,
+    3156,
+    7
+   ],
+   "gate": [
+    1831,
+    3158
+   ],
+   "path": 4
+  }
+ ],
+ "unova": [
+  {
+   "town": "Castelia",
+   "taxi": "Theo Blackwell",
+   "at": [
+    811,
+    722,
+    7
+   ],
+   "landing": [
+    812,
+    723,
+    7
+   ],
+   "gate": [
+    811,
+    725
+   ],
+   "path": 18
+  },
+  {
+   "town": "Nimbasa",
+   "taxi": "Ingrid Moss",
+   "at": [
+    785,
+    592,
+    7
+   ],
+   "landing": [
+    786,
+    593,
+    7
+   ],
+   "gate": [
+    785,
+    595
+   ],
+   "path": 23
+  },
+  {
+   "town": "Driftveil",
+   "taxi": "Felix Rowe",
+   "at": [
+    471,
+    522,
+    7
+   ],
+   "landing": [
+    472,
+    523,
+    7
+   ],
+   "gate": [
+    471,
+    525
+   ],
+   "path": 4
+  },
+  {
+   "town": "Opelucid",
+   "taxi": "Hazel Quint",
+   "at": [
+    728,
+    259,
+    7
+   ],
+   "landing": [
+    729,
+    260,
+    7
+   ],
+   "gate": [
+    728,
+    262
+   ],
+   "path": 3
+  },
+  {
+   "town": "Aspertia",
+   "taxi": "Silas Moreno",
+   "at": [
+    219,
+    683,
+    7
+   ],
+   "landing": [
+    220,
+    684,
+    7
+   ],
+   "gate": [
+    219,
+    686
+   ],
+   "path": 6
+  }
+ ]
+}

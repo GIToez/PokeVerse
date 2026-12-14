@@ -146,6 +146,21 @@ open to everyone.
 Local ferries from the games (Iron Island, Fullmoon Island, Resort Area, the League, Liberty
 Garden, P2 Laboratory, Humilau) are not built yet.
 
+## 8. Fly taxis
+
+`scripts/mapper/build_region_taxis.py` builds a taxi stand in five big cities of Hoenn, Sinnoh and
+Unova, as Johto's were: Vermilion's bird stable copied near the Pokémon Center, its sign by the
+gate, the way out of its open side kept clear and a path paved like the town's streets to them
+(Hoenn's towns have paving no brush lays: their stands go by a street, over the grass). Each taxi
+flies to its region's other four (`npc/scripts/travels.lua`). The fly taxis, Kanto's and Johto's
+too, are for premium players; the boats sail for everyone.
+
+| Region | Taxis |
+| --- | --- |
+| Hoenn | Rustboro, Mauville, Fallarbor (Slateport and Petalburg have no room), Lilycove, Mossdeep |
+| Sinnoh | Jubilife, Eterna, Hearthome, Veilstone, Sunyshore |
+| Unova | Castelia, Nimbasa, Driftveil, Opelucid, Aspertia |
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

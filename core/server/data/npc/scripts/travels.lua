@@ -94,6 +94,97 @@ local TRAVELS = {
         {name = "goldenrod", destination = {x = 2261, y = 719, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
         {name = "ecruteak", destination = {x = 2261, y = 402, z = 7}, price = 100, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
         {name = "olivine", destination = {x = 2126, y = 481, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },    -- Hoenn, Sinnoh and Unova: five big cities each, the stand by the Pokemon Center a copy of
+    -- Vermilion's (scripts/mapper/build_region_taxis.py); each taxi flies to its region's others
+    ["Callum Reid"] = { -- taxi rustboro
+        {name = "mauville", destination = {x = 808, y = 1428, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "fallarbor", destination = {x = 487, y = 1214, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "lilycove", destination = {x = 1305, y = 1314, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mossdeep", destination = {x = 1758, y = 1406, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Imogen Hart"] = { -- taxi mauville
+        {name = "rustboro", destination = {x = 299, y = 1471, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "fallarbor", destination = {x = 487, y = 1214, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "lilycove", destination = {x = 1305, y = 1314, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mossdeep", destination = {x = 1758, y = 1406, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Dorian Vale"] = { -- taxi fallarbor
+        {name = "rustboro", destination = {x = 299, y = 1471, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mauville", destination = {x = 808, y = 1428, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "lilycove", destination = {x = 1305, y = 1314, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mossdeep", destination = {x = 1758, y = 1406, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Felicity Marsh"] = { -- taxi lilycove
+        {name = "rustboro", destination = {x = 299, y = 1471, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mauville", destination = {x = 808, y = 1428, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "fallarbor", destination = {x = 487, y = 1214, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mossdeep", destination = {x = 1758, y = 1406, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Rhett Calloway"] = { -- taxi mossdeep
+        {name = "rustboro", destination = {x = 299, y = 1471, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "mauville", destination = {x = 808, y = 1428, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "fallarbor", destination = {x = 487, y = 1214, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "lilycove", destination = {x = 1305, y = 1314, z = 6}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Wren Sutton"] = { -- taxi jubilife
+        {name = "eterna", destination = {x = 1013, y = 2831, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "hearthome", destination = {x = 1298, y = 3013, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "veilstone", destination = {x = 1526, y = 2947, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "sunyshore", destination = {x = 1832, y = 3156, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Bram Whitlock"] = { -- taxi eterna
+        {name = "jubilife", destination = {x = 773, y = 3110, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "hearthome", destination = {x = 1298, y = 3013, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "veilstone", destination = {x = 1526, y = 2947, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "sunyshore", destination = {x = 1832, y = 3156, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Clara Venn"] = { -- taxi hearthome
+        {name = "jubilife", destination = {x = 773, y = 3110, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "eterna", destination = {x = 1013, y = 2831, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "veilstone", destination = {x = 1526, y = 2947, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "sunyshore", destination = {x = 1832, y = 3156, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Otto Lindgren"] = { -- taxi veilstone
+        {name = "jubilife", destination = {x = 773, y = 3110, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "eterna", destination = {x = 1013, y = 2831, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "hearthome", destination = {x = 1298, y = 3013, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "sunyshore", destination = {x = 1832, y = 3156, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Juniper Shaw"] = { -- taxi sunyshore
+        {name = "jubilife", destination = {x = 773, y = 3110, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "eterna", destination = {x = 1013, y = 2831, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "hearthome", destination = {x = 1298, y = 3013, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "veilstone", destination = {x = 1526, y = 2947, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Theo Blackwell"] = { -- taxi castelia
+        {name = "nimbasa", destination = {x = 786, y = 593, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "driftveil", destination = {x = 472, y = 523, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "opelucid", destination = {x = 729, y = 260, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "aspertia", destination = {x = 220, y = 684, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Ingrid Moss"] = { -- taxi nimbasa
+        {name = "castelia", destination = {x = 812, y = 723, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "driftveil", destination = {x = 472, y = 523, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "opelucid", destination = {x = 729, y = 260, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "aspertia", destination = {x = 220, y = 684, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Felix Rowe"] = { -- taxi driftveil
+        {name = "castelia", destination = {x = 812, y = 723, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "nimbasa", destination = {x = 786, y = 593, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "opelucid", destination = {x = 729, y = 260, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "aspertia", destination = {x = 220, y = 684, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Hazel Quint"] = { -- taxi opelucid
+        {name = "castelia", destination = {x = 812, y = 723, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "nimbasa", destination = {x = 786, y = 593, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "driftveil", destination = {x = 472, y = 523, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "aspertia", destination = {x = 220, y = 684, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+    },
+    ["Silas Moreno"] = { -- taxi aspertia
+        {name = "castelia", destination = {x = 812, y = 723, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "nimbasa", destination = {x = 786, y = 593, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "driftveil", destination = {x = 472, y = 523, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
+        {name = "opelucid", destination = {x = 729, y = 260, z = 7}, price = 150, outfits = FLY_OUTFITS, stepDelay = JOHTO_STEP},
     },
 }
 
@@ -215,6 +306,10 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
         if (LAST_TRAVEl[cid]) then
             if (getPlayerMoney(cid) < LAST_TRAVEl[cid].price) then
                 selfSay(string.format(__L(cid, "You need %s dollars to travel there."), LAST_TRAVEl[cid].price), cid)
+
+            elseif (LAST_TRAVEl[cid].outfits == FLY_OUTFITS and not isPremium(cid)) then
+                -- the fly taxis are for premium players; boats sail for everyone
+                selfSay("Only premium players can fly by taxi. The boats at the harbours sail for everyone.", cid)
 
             elseif (getPlayerMounted(cid) or isPokemonOnline(cid)) then
                 selfSay("You can't travel while you have a Pokemon out of its ball.", cid)
