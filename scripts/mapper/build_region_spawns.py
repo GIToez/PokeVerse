@@ -38,10 +38,15 @@ from spawn_audit import AreaIndex, REGIONS, WATER, region_of  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, 'core', 'server', 'data')
 SPAWN_XML = os.path.join(DATA, 'world', 'map-spawn.xml')
-BOXES = {name: (x0, y0, x1, y1) for name, x0, y0, x1, y1 in REGIONS if name in ('Johto', 'Hoenn')}
+# the regions this script redoes (--regions picks some of them)
+BOXES = {name: (x0, y0, x1, y1) for name, x0, y0, x1, y1 in REGIONS if name in ('Johto', 'Hoenn', 'Sinnoh', 'Unova')}
+# Johto's and Hoenn's tables are Bulbapedia's; Sinnoh's (Platinum) and Unova's (Black 2 and White 2)
+# come from PokeAPI (fetch_region_encounters.py)
 ENCOUNTERS = {
     'johto': json.load(open(os.path.join(HERE, 'johto_encounters.json'))),
     'hoenn': json.load(open(os.path.join(HERE, 'hoenn_encounters.json'))),
+    'sinnoh': json.load(open(os.path.join(HERE, 'sinnoh_encounters.json'))),
+    'unova': json.load(open(os.path.join(HERE, 'unova_encounters.json'))),
 }
 MONSTER_NAMES = {'Nidoran♀': 'Nidorana', 'Nidoran♂': 'Nidorano', "Farfetch'd": 'Farfetchd'}
 
@@ -77,10 +82,13 @@ NO_SPAWN_GROUND = re.compile(r'roof|wooden|marble|tile|pavement|asphalt|iron|tim
                              r'^floor$|^water$')
 ROAD_GROUND = re.compile(r'^dirt$|pavement|stone tile|sandstone tile')
 
-J, HN = 'johto', 'hoenn'
+J, HN, SN, UN = 'johto', 'hoenn', 'sinnoh', 'unova'
 
 
 def t(game, place, *subs):
+    """A place's tables; with no parts named, Sinnoh's and Unova's places use all their parts."""
+    if not subs and game in (SN, UN):
+        subs = tuple(sorted(ENCOUNTERS[game][place]))
     return [(game, place, s) for s in (subs or ('main',))]
 
 
@@ -172,6 +180,93 @@ AREAS = {
            for town, route in (('Dewford', '106'), ('Pacifidlog', '131'), ('Mossdeep', '125'),
                                ('Sootopolis', '126'))
            for pre in ('Around', 'Outskirts of') if (pre, town) != ('Around', 'Sootopolis')},
+    },
+    'Sinnoh': {
+        **{'Route %d' % n: {'kind': 'route', 'tables': t(SN, 'Route %d' % n)}
+           for n in (201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218,
+                     219, 221, 222, 225, 227, 229)},
+        # the sea routes' islands and beaches
+        **{'Route %d' % n: {'kind': 'route', 'tables': t(SN, 'Sea Route %d' % n), 'floors_max': 7}
+           for n in (220, 223, 230)},
+        'Eterna Forest': {'kind': 'forest', 'tables': t(SN, 'Eterna Forest')},
+        'Great Marsh': {'kind': 'route', 'tables': t(SN, 'Great Marsh')},
+        'Trophy Garden': {'kind': 'route', 'tables': t(SN, 'Trophy Garden')},
+        'Pokemon Mansion': {'kind': 'route', 'tables': t(SN, 'Trophy Garden')},
+        'Valley Windworks': {'kind': 'route', 'tables': t(SN, 'Valley Windworks')},
+        'Fuego Ironworks': {'kind': 'route', 'tables': t(SN, 'Fuego Ironworks')},
+        'Sendoff Spring': {'kind': 'route', 'tables': t(SN, 'Sendoff Spring')},
+        'Valor Lakefront': {'kind': 'route', 'tables': t(SN, 'Valor Lakefront')},
+        'Resort Area': {'kind': 'route', 'tables': t(SN, 'Resort Area')},
+        'Battle Zone': {'kind': 'route', 'tables': t(SN, 'Route 225')},
+        'Old Chateau': {'kind': 'forest', 'tables': t(SN, 'Old Chateau')},
+        'Lost Tower': {'kind': 'route', 'tables': t(SN, 'Lost Tower')},
+        'Spear Pillar': {'kind': 'mountain', 'tables': t(SN, 'Mt Coronet')},
+        'Stark Mountain': {'kind': 'mountain', 'tables': t(SN, 'Stark Mountain')},
+        'Iron Island': {'kind': 'cave', 'tables': t(SN, 'Iron Island')},
+        'Oreburgh Gate': {'kind': 'cave', 'tables': t(SN, 'Oreburgh Gate')},
+        'Oreburgh Mine': {'kind': 'cave', 'tables': t(SN, 'Oreburgh Mine')},
+        'Wayward Cave': {'kind': 'cave', 'tables': t(SN, 'Wayward Cave')},
+        'Ravaged Path': {'kind': 'cave', 'tables': t(SN, 'Ravaged Path')},
+        'Ruin Maniac Cave': {'kind': 'cave', 'tables': t(SN, 'Ruin Maniac Cave')},
+        'Solaceon Ruins': {'kind': 'cave', 'tables': [('unown', '', '')]},
+        'Turnback Cave': {'kind': 'cave', 'tables': t(SN, 'Turnback Cave')},
+        'Snowpoint Temple': {'kind': 'cave', 'tables': t(SN, 'Snowpoint Temple')},
+        'Victory Road': {'kind': 'cave', 'tables': t(SN, 'Victory Road')},
+        # the land round the towns takes the nearest route's table
+        **{'%s %s' % (pre, town): {'kind': 'route', 'tables': t(SN, route)}
+           for town, route in (('Twinleaf Town', 'Route 201'), ('Sandgem Town', 'Route 202'),
+                               ('Jubilife City', 'Route 203'), ('Canalave City', 'Route 218'),
+                               ('Oreburgh City', 'Route 207'), ('Floaroma Town', 'Route 205'),
+                               ('Eterna City', 'Route 211'), ('Hearthome City', 'Route 208'),
+                               ('Solaceon Town', 'Route 209'), ('Celestic Town', 'Route 210'),
+                               ('Veilstone City', 'Route 215'), ('Pastoria City', 'Route 212'),
+                               ('Snowpoint City', 'Route 217'), ('Sunyshore City', 'Route 222'),
+                               ('Valor Lakefront', 'Valor Lakefront'), ('Resort Area', 'Resort Area'),
+                               ('Fight Area', 'Route 225'), ('Survival Area', 'Route 225'))
+           for pre in ('Around', 'Outskirts of')},
+    },
+    'Unova': {
+        **{'Route %d' % n: {'kind': 'route', 'tables': t(UN, 'Route %d' % n)}
+           for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, 23)},
+        # Route 10 is closed in Black 2 and White 2: the next route's table
+        'Route 10': {'kind': 'route', 'tables': t(UN, 'Route 9')},
+        **{'Route %d' % n: {'kind': 'route', 'tables': t(UN, 'Route %d' % n), 'floors_max': 7} for n in (17, 21)},
+        'Pinwheel Forest': {'kind': 'forest', 'tables': t(UN, 'Pinwheel Forest')},
+        'Lostlorn Forest': {'kind': 'forest', 'tables': t(UN, 'Lostlorn Forest')},
+        'Dreamyard': {'kind': 'route', 'tables': t(UN, 'Dreamyard')},
+        'Desert Resort': {'kind': 'route', 'tables': t(UN, 'Desert Resort')},
+        'Abundant Shrine': {'kind': 'route', 'tables': t(UN, 'Abundant Shrine')},
+        'Moor of Icirrus': {'kind': 'route', 'tables': t(UN, 'Moor Of Icirrus')},
+        # the bridges' own Pokemon are their shadows' birds: the land at their ends adds the next route's
+        'Driftveil Drawbridge': {'kind': 'route', 'tables': t(UN, 'Driftveil Drawbridge') + t(UN, 'Route 5')},
+        'Village Bridge': {'kind': 'route', 'tables': t(UN, 'Village Bridge')},
+        # the land at the big bridges' ends
+        'Skyarrow Bridge': {'kind': 'route', 'tables': t(UN, 'Pinwheel Forest', 'outside')},
+        'Tubeline Bridge': {'kind': 'route', 'tables': t(UN, 'Route 8')},
+        'Marvelous Bridge': {'kind': 'route', 'tables': t(UN, 'Marvelous Bridge') + t(UN, 'Route 16')},
+        'Virbank Complex': {'kind': 'route', 'tables': t(UN, 'Virbank Complex')},
+        'P2 Laboratory': {'kind': 'route', 'tables': t(UN, 'P2 Laboratory')},
+        'Celestial Tower': {'kind': 'route', 'tables': t(UN, 'Celestial Tower')},
+        'Dragonspiral Tower': {'kind': 'route', 'tables': t(UN, 'Dragonspiral Tower')},
+        'Village of Dragons': {'kind': 'route', 'tables': t(UN, 'Dragonspiral Tower')},
+        'Twist Mountain': {'kind': 'mountain', 'tables': t(UN, 'Twist Mountain')},
+        'Reversal Mountain': {'kind': 'mountain', 'tables': t(UN, 'Reversal Mountain')},
+        'Chargestone Cave': {'kind': 'cave', 'tables': t(UN, 'Chargestone Cave')},
+        'Wellspring Cave': {'kind': 'cave', 'tables': t(UN, 'Wellspring Cave')},
+        'Relic Castle': {'kind': 'cave', 'tables': t(UN, 'Relic Castle')},
+        'Seaside Cave': {'kind': 'cave', 'tables': t(UN, 'Seaside Cave')},
+        'Giant Chasm': {'kind': 'cave', 'tables': t(UN, 'Giant Chasm')},
+        **{'%s %s' % (pre, town): {'kind': 'route', 'tables': t(UN, route)}
+           for town, route in (('Nuvema Town', 'Route 1'), ('Accumula Town', 'Route 2'),
+                               ('Striaton City', 'Route 3'), ('Nacrene City', 'Route 3'),
+                               ('Castelia City', 'Route 4'), ('Nimbasa City', 'Route 5'),
+                               ('Driftveil City', 'Route 6'), ('Mistralton City', 'Route 7'),
+                               ('Icirrus City', 'Route 8'), ('Opelucid City', 'Route 9'),
+                               ('Lacunosa Town', 'Route 13'), ('Undella Town', 'Route 14'),
+                               ('Black City', 'Route 15'), ('Lentimas Town', 'Reversal Mountain'),
+                               ('Floccesy Town', 'Route 20'), ('Aspertia City', 'Route 19'),
+                               ('Virbank City', 'Route 20'), ('Humilau City', 'Route 22'))
+           for pre in ('Around', 'Outskirts of')},
     },
 }
 
@@ -431,21 +526,38 @@ def write_spawn_file(pieces, tail, new):
 
 
 def main():
+    global SPAWN_XML, AREAS, BOXES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--map', default=os.path.join(DATA, 'world', 'map.otbm'))
     ap.add_argument('--cache', default=os.path.join(ROOT, 'build', 'region-ground.npz'))
     ap.add_argument('--seed', type=int, default=31)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--report', default=os.path.join(ROOT, 'build', 'region-spawns.json'))
+    ap.add_argument('--spawns', default=SPAWN_XML, help='the spawn file to redo (map-spawn.xml)')
+    ap.add_argument('--regions', default='Johto,Hoenn',
+                    help='the regions to redo, of %s (one at a time keeps the grids small)' % ','.join(BOXES))
     args = ap.parse_args()
+    SPAWN_XML = args.spawns
+    sel = args.regions.split(',')
+    AREAS = {r: a for r, a in AREAS.items() if r in sel}
+    BOXES = {r: b for r, b in BOXES.items() if r in sel}
     rng = np.random.default_rng(args.seed)
 
-    tiles = load_ground(args.map, args.cache)
+    cache = args.cache if sel == ['Johto', 'Hoenn'] else args.cache.replace('.npz', '-%s.npz' % '-'.join(sel).lower())
+    tiles = load_ground(args.map, cache)
     names = item_names()
     pieces, tail = read_spawn_file()
     blocks = [p for p in pieces if not isinstance(p, str)]
     known = server_monsters()
     released = {e['name'] for b in blocks for e in b['entries'] if e['kind'] == 'monster'} & known
+    # Sinnoh's and Unova's Pokemon spawn nowhere yet: every species their tables name that the server has
+    for r in sel:
+        if r in ('Sinnoh', 'Unova'):
+            for place in ENCOUNTERS[r.lower()].values():
+                for sub in place.values():
+                    for method, table in sub.items():
+                        if method != 'levels':
+                            released |= {MONSTER_NAMES.get(n, n) for n in table} & known
     species = Species(released)
     idx = AreaIndex()
 

@@ -43,17 +43,21 @@ ROUTE = re.compile(r'^Route 0*(\d+)(?: - .*)?$')
 REGIONS = [
     ('johto', 'Johto', (1700, 20, 3048, 1270)),
     ('orange', 'Orange Islands', (2641, 1311, 4647, 3486)),
+    ('unova', 'Unova', (0, 0, 1750, 960)),
+    ('sinnoh', 'Sinnoh', (100, 2250, 2300, 3742)),
     ('hoenn', 'Hoenn', (48, 773, 2224, 2304)),
     ('kanto', 'Kanto', None),
 ]
 # the Places list's order
-REGION_ORDER = ['kanto', 'johto', 'orange', 'hoenn', 'other']
+REGION_ORDER = ['kanto', 'johto', 'orange', 'hoenn', 'sinnoh', 'unova', 'other']
 # where the region's name is drawn when zoomed out (the middle of its cities otherwise)
 REGION_SPOTS = {
     'kanto': (3720, 600),
     'johto': (2420, 640),
     'orange': (3600, 2450),
     'hoenn': (860, 1560),
+    'sinnoh': (1200, 3000),
+    'unova': (760, 520),
 }
 
 CITIES = [
@@ -75,6 +79,16 @@ CITIES = [
     ('Dewford', 408, 2005), ('Slateport', 728, 1787), ('Mauville', 777, 1451), ('Verdanturf', 544, 1510),
     ('Fallarbor', 475, 1143), ('Lavaridge', 572, 1326), ('Fortree', 996, 1151), ('Lilycove', 1354, 1313),
     ('Mossdeep', 1732, 1429), ('Sootopolis', 1576, 1547), ('Pacifidlog', 1311, 1762),
+    # Sinnoh and Unova (their layouts' town spots)
+    ('Snowpoint', 1134, 2574), ('Eterna', 1028, 2877), ('Celestic', 1247, 2881), ('Floaroma', 858, 3036),
+    ('Jubilife', 826, 3164), ('Canalave', 680, 3126), ('Oreburgh', 1047, 3136), ('Sandgem', 831, 3306),
+    ('Twinleaf', 740, 3381), ('Hearthome', 1270, 3079), ('Solaceon', 1379, 2990), ('Veilstone', 1582, 2985),
+    ('Pastoria', 1345, 3259), ('Valor Lakefront', 1563, 3236), ('Sunyshore', 1814, 3202), ('Fight Area', 1449, 2814),
+    ('Survival Area', 1591, 2710), ('Resort Area', 1638, 2833), ('Castelia', 755, 772), ('Nimbasa', 755, 541),
+    ('Driftveil', 485, 574), ('Mistralton', 241, 422), ('Icirrus', 485, 255), ('Opelucid', 717, 297),
+    ('Lacunosa', 1112, 297), ('Undella', 1181, 445), ('Black', 1021, 525), ('Nacrene', 1074, 642),
+    ('Striaton', 1223, 601), ('Accumula', 1219, 683), ('Nuvema', 1257, 863), ('Aspertia', 238, 726),
+    ('Floccesy', 292, 627), ('Virbank', 406, 772), ('Humilau', 1302, 313), ('Lentimas', 1135, 498),
 ]
 
 # area name: the name on the map (None keeps it)
@@ -100,6 +114,8 @@ LANDMARKS = {
     'Cave of Fear': None, 'Mountain Living Stone': None,
     'Petalburg Woods': None, 'Meteor Falls': None, 'Mt. Chimney': None, 'Jagged Pass': None,
     'Route 111 Desert': 'Desert', 'Mt. Pyre': None, 'Ever Grande': None,
+    # Sinnoh and Unova
+    'Spear Pillar': None, 'Iron Island': None, 'Old Chateau': None, 'Valley Windworks': None, 'Fuego Ironworks': None, 'Lost Tower': None, 'Amity Square': None, 'Wayward Cave': None, 'Trophy Garden': None, 'Snowpoint Temple': None, 'Solaceon Ruins': None, 'Victory Road': None, 'Fullmoon Island': None, 'Newmoon Island': None, 'Sendoff Spring': None, 'Turnback Cave': None, 'Oreburgh Mine': None, 'Oreburgh Gate': None, 'Ravaged Path': None, 'Pokemon Mansion': None, 'Ruin Maniac Cave': None, 'Vista Lighthouse': None, 'Pal Park': None, 'Great Marsh': None, 'Eterna Forest': None, 'Stark Mountain': None, 'Battle Zone': None, 'Skyarrow Bridge': None, 'Driftveil Drawbridge': None, 'Relic Castle': None, 'Chargestone Cave': None, 'Celestial Tower': None, 'Dragonspiral Tower': None, 'Anville Town': None, 'Moor of Icirrus': None, 'Lostlorn Forest': None, 'Abundant Shrine': None, 'Wellspring Cave': None, 'P2 Laboratory': None, 'World Tournament': None, 'Giant Chasm': None, 'Village Bridge': None, 'Tubeline Bridge': None, 'Marvelous Bridge': None, 'Entralink': None, 'Liberty Garden': None, 'Dreamyard': None, 'Join Avenue': None, 'Pokestar Studios': None, 'Seaside Cave': None, 'Desert Resort': None, 'Twist Mountain': None, 'Reversal Mountain': None, 'Pinwheel Forest': None,
 }
 
 # name: (kind, x, y): moves a name, or adds one the areas don't have
@@ -199,13 +215,23 @@ dofile(HOENN)
 for _, a in ipairs(AREAS_HOENN) do
     out(a[7], a[1], a[2], a[3], a[4], a[5], a[6])
 end
+dofile(SINNOH)
+for _, a in ipairs(AREAS_SINNOH) do
+    out(a[7], a[1], a[2], a[3], a[4], a[5], a[6])
+end
+dofile(UNOVA)
+for _, a in ipairs(AREAS_UNOVA) do
+    out(a[7], a[1], a[2], a[3], a[4], a[5], a[6])
+end
 '''
 
 
 def read_areas():
-    script = 'LEGACY = %r; JOHTO = %r; HOENN = %r; OFFSET = %d\n%s' % (
+    script = 'LEGACY = %r; JOHTO = %r; HOENN = %r; SINNOH = %r; UNOVA = %r; OFFSET = %d\n%s' % (
         LEGACY, os.path.join(MODERN, 'game_environment/areas_johto.lua'),
-        os.path.join(MODERN, 'game_environment/areas_hoenn.lua'), LEGACY_OFFSET_X, DUMP)
+        os.path.join(MODERN, 'game_environment/areas_hoenn.lua'),
+        os.path.join(MODERN, 'game_environment/areas_sinnoh.lua'),
+        os.path.join(MODERN, 'game_environment/areas_unova.lua'), LEGACY_OFFSET_X, DUMP)
     try:
         text = subprocess.run(['lua', '-e', script], check=True, capture_output=True, text=True).stdout
     except FileNotFoundError:

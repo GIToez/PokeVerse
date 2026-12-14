@@ -108,6 +108,24 @@ towns keep the small one.
    separate Kanto Mart, in every town but Nuvema.
 5. Landmarks are built from the map's own pieces (`scripts/mapper/landmarks.py`), not new sprites.
 
+## 6. Names and wild Pokémon
+
+- **Area names** (the banner on entering a place, the region's weather, the map's labels):
+  `scripts/mapper/build_region_areas.py` writes `areas_sinnoh.lua` and `areas_unova.lua` from the
+  map: towns from their houses and staff, routes from the layout's paths (Sinnoh's 201-230, Unova's
+  1-22 with its bridges), landmarks, and "Around"/"Outskirts of" each town. Rerun it after the
+  towns or routes move, then `build_map_labels.py` for the map's names.
+- **Wild Pokémon** follow PokeAPI: Platinum for Sinnoh, Black 2 and White 2 for Unova
+  (`fetch_region_encounters.py` writes `sinnoh_encounters.json` and `unova_encounters.json`).
+  Rustling grass, dust clouds and bridge shadows count a tenth, so Audino and Excadrill stay rare.
+  `build_region_spawns.py --regions Sinnoh` (then `--regions Unova`) spreads them at Kanto's
+  density; the land round a town takes its nearest route's table, towns have none.
+- Left for later: Tranquill isn't on the server yet; Route 10 uses Route 9's table (Route 10 is
+  closed in Black 2 and White 2); Fullmoon and Newmoon Island, Pal Park, Liberty Garden and the
+  Battle Zone's towns have no wild Pokémon; fishing still uses Kanto's pool in both regions
+  (`043-fishing.lua`); no starter grounds yet for Turtwig, Chimchar, Piplup, Snivy, Tepig or
+  Oshawott.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

@@ -88,6 +88,9 @@ Weather.CLIMATES = {
 Weather.REGIONS = {
     { id = "johto", name = "Johto", climate = "temperate", from = { x = 1700, y = 20 }, to = { x = 3048, y = 1270 } },
     { id = "orange", name = "Orange Islands", climate = "tropical", from = { x = 2641, y = 1311 }, to = { x = 4647, y = 3486 } },
+    -- Unova's box takes in a strip of Hoenn's northern sea, so it comes first
+    { id = "unova", name = "Unova", climate = "temperate", from = { x = 0, y = 0 }, to = { x = 1750, y = 960 } },
+    { id = "sinnoh", name = "Sinnoh", climate = "temperate", from = { x = 100, y = 2250 }, to = { x = 2300, y = 3742 } },
     { id = "hoenn", name = "Hoenn", climate = "warm", from = { x = 48, y = 773 }, to = { x = 2224, y = 2304 } },
     { id = "kanto", name = "Kanto", climate = "temperate" },
 }

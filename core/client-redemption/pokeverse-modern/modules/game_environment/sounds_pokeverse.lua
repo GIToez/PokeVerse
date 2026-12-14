@@ -75,6 +75,14 @@ end
 dofile("areas_johto.lua")
 addGenerated(AREAS_JOHTO, SOUNDS_POKEVERSE)
 AREAS_JOHTO = nil
+-- Unova and Sinnoh (by scripts/mapper/build_region_areas.py), before Hoenn: Unova's box takes in a
+-- strip of Hoenn's northern sea
+dofile("areas_unova.lua")
+addGenerated(AREAS_UNOVA, SOUNDS_POKEVERSE)
+AREAS_UNOVA = nil
+dofile("areas_sinnoh.lua")
+addGenerated(AREAS_SINNOH, SOUNDS_POKEVERSE)
+AREAS_SINNOH = nil
 dofile("areas_hoenn.lua")
 addGenerated(AREAS_HOENN, SOUNDS_POKEVERSE)
 AREAS_HOENN = nil
@@ -100,5 +108,7 @@ local function region(x0, y0, x1, y1, name)
 end
 region(1700, 20, 3048, 1270, "Johto")
 region(2641, 1311, 4647, 3486, "Orange Islands")
+region(0, 0, 1750, 960, "Unova")
+region(100, 2250, 2300, 3742, "Sinnoh")
 region(48, 773, 2224, 2304, "Hoenn")
 region(0, 0, 4689, 3600, "Kanto")

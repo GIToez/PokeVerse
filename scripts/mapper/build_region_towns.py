@@ -168,7 +168,7 @@ def door_front(pf):
     return [(ox + dx * i + side[0] * j, oy + dy * i + side[1] * j) for i in range(3) for j in (0, 1)]
 
 
-def plan(name, spec, area, centre, size, sizes, prefabs, rng):
+def plan(name, spec, area, centre, size, sizes, prefabs, rng, banned=()):
     """Where the town's streets, square and buildings go, Kanto's way (Viridian, Cerulean,
     Vermilion, Lavender): buildings in loose clusters round a square, each on its own island of
     grass, and broad paving winding between them, from the routes in and to every door, widening
@@ -225,7 +225,11 @@ def plan(name, spec, area, centre, size, sizes, prefabs, rng):
     def place(n, score, need=True, gap=GAP):
         w, h = sizes[n]
         fr = door_front(prefabs[n])
-        bad = table(~ok | square | front | entry)
+        avoid = np.zeros((H, W), bool)
+        for bx, by in banned:          # spots a building's door couldn't be joined from on an earlier try
+            if 0 <= by - y0 < H and 0 <= bx - x0 < W:
+                avoid[max(by - y0 - 6, 0):by - y0 + 6, max(bx - x0 - 6, 0):bx - x0 + 6] = True
+        bad = table(~ok | square | front | entry | avoid)
         near = table(taken | front)
         best = None
         body = 0
@@ -335,10 +339,10 @@ def plan(name, spec, area, centre, size, sizes, prefabs, rng):
     walk = paved | front | square
     lab, _ = ndimage.label(walk, np.ones((3, 3)))
     home = set(np.unique(lab[square & walk])) - {0}
-    lost = [n for n, bx, by in out['buildings']
+    lost = [(n, bx, by) for n, bx, by in out['buildings']
             if lab[by - y0 + door_front(prefabs[n])[0][1], bx - x0 + door_front(prefabs[n])[0][0]] not in home]
     if lost:
-        print('  %s: %d doors not joined to the square: %s' % (name, len(lost), ', '.join(lost)))
+        print('  %s: %d doors not joined to the square: %s' % (name, len(lost), ', '.join(b[0] for b in lost)))
     out['lost'] = lost
     to_set = lambda m: {(c + x0, r + y0) for r, c in zip(*np.nonzero(m))}
     out['streets'] = to_set(paved & ~front)
@@ -426,7 +430,22 @@ def main():
     for name, spec, centre, size in todo:
         rng = np.random.default_rng(sum(map(ord, name)))
         area = Area(read[name], boxes[name], B)
-        p = plan(name, spec, area, centre, size, sizes, prefabs, rng)
+        # a building whose door can't be joined to the square: a house is left out, a Center, Mart or
+        # Gym is put elsewhere (up to three tries)
+        banned = []
+        for attempt in range(3):
+            p = plan(name, spec, area, centre, size, sizes, prefabs, np.random.default_rng(sum(map(ord, name)) + attempt),
+                     banned)
+            key = [b for b in p['lost'] if b[0] in ('center', 'small center', 'mart', 'gym')]
+            if not key:
+                break
+            banned += [(x + sizes[n][0] // 2, y + sizes[n][1] // 2) for n, x, y in key]
+            print('  %s: again, with the %s elsewhere' % (name, ', '.join(b[0] for b in key)))
+        gone = [b for b in p['lost'] if b[0] not in ('center', 'small center', 'mart', 'gym')]
+        if gone:
+            p['buildings'] = [b for b in p['buildings'] if b not in gone]
+            p['houses'] -= len(gone)
+            print('  %s: %d houses left out (no way to their doors)' % (name, len(gone)))
         paving = STYLE[spec[3]]
         edit = johto_edit.Edit(read[name])
 
