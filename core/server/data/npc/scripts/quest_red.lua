@@ -17,8 +17,15 @@ function sayStory(...) return npcHandler:sayStory(...) end
 local FIRST_POKEMON_STORAGE = 8506
 local FIRSTY_CITY_STORAGE = 8507
 
-local starterTowns = { "pallet", "viridian", "pewter", "cerulean", "saffron", "celadon", "vermilion", "fuchsia" }
-local inverseStarterTowns = table.inverse(starterTowns)
+-- the towns of the region the trainer told Professor Oak about (config/startRegions.lua)
+local function townFor(region, msg)
+    for _, town in ipairs(region.towns) do
+        if (town:lower() == msg) then
+            return town
+        end
+    end
+    return nil
+end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
     if (not npcHandler:isFocused(cid)) then
@@ -29,24 +36,39 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
 
     if (--getCreatureStorage(cid, FIRSTY_CITY_STORAGE) ~= QUEST_STATUS.FINISHED and
             getCreatureStorage(cid, FIRST_POKEMON_STORAGE) == QUEST_STATUS.FINISHED) then
-        msg = string.lower(msg):gsub("%s+town$", "")
-        if (inverseStarterTowns[msg]) then
-            local townId = getTownId(msg)
+        local region = getPlayerStartRegion(cid)
+        msg = string.lower(msg):gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+town$", ""):gsub("%s+city$", "")
+        local town = townFor(region, msg)
+        if (town) then
+            local townId = getTownId(town)
             doPlayerSetTown(cid, townId)
-            if (msg == "pallet") then
+            if (town == "Pallet") then
                 selfSay("Good choice! Here you go! Go see Professor Oak in his lab, he has some missions that will teach you the basics.", cid)
-            else
+            elseif (town == region.towns[1]) then
+                selfSay(string.format(__L(cid, "Good choice! %s is where every trainer from %s starts. Good luck!"), town, region.name), cid)
+            elseif (region.name == "Kanto") then
                 selfSay("Here you go! Good luck! Remember that Pallet is always open to trainers that want to help!", cid)
+            else
+                selfSay("Here you go! Good luck!", cid)
             end
             doCreatureSetStorage(cid, FIRSTY_CITY_STORAGE, QUEST_STATUS.FINISHED)
             doTeleportThing(cid, getTownTemplePosition(townId), false)
-            doPlayerPopupFYI(cid, string.format(__L(cid, 'You are now in %s! Try to walk around and talk with NPCs to start out quests!\nSimple speak out "Hi" and "Quest".'), msg))
+            doPlayerPopupFYI(cid, string.format(__L(cid, 'You are now in %s! Try to walk around and talk with NPCs to start out quests!\nSimple speak out "Hi" and "Quest".'), town))
             doSendPlayerExtendedOpcode(cid, EXTENDED_IDS.GAMEPLAY_TUTORIAL_IMAGE, "") -- Hide
             doSendPlayerExtendedOpcode(cid, EXTENDED_IDS.GAMEPLAY_TUTORIAL_TEXT, "") -- Hide
 
         else
-            selfSay("Now, which city do you want to start in? If you're new, I recommend {Pallet}: Professor Oak and his assistants have missions there that teach you fishing, Headbutt and more.", cid)
-            selfSay("You can also pick {Viridian}, {Pewter}, {Cerulean}, {Saffron}, {Celadon}, {Vermilion} or {Fuchsia}.", cid)
+            local others = {}
+            for i = 2, #region.towns do
+                others[#others + 1] = region.towns[i]
+            end
+            if (region.name == "Kanto") then
+                selfSay("Now, which city do you want to start in? If you're new, I recommend {Pallet}: Professor Oak and his assistants have missions there that teach you fishing, Headbutt and more.", cid)
+            else
+                selfSay(string.format(__L(cid, "Now, which %s town do you want to start in? If you're new, I recommend {%s}, where the region's story begins."),
+                    region.name, region.towns[1]), cid)
+            end
+            selfSay(string.format(__L(cid, "You can also pick %s."), formatStartChoices(others)), cid)
         end
     end
 

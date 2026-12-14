@@ -41,8 +41,33 @@ end
 local TALKSTATE_CONFIRM = 200
 local TALKSTATE_CONFIRM_SEX = 201
 local TALKSTATE_FIX_ASK = 202
---local starterTowns = { "viridian", "pewter", "cerulean", "saffron", "celadon", "vermilion", "fuchsia" }
---local inverseStarterTowns = table.inverse(starterTowns)
+
+local TALKSTATE_REGION = 203
+
+-- The region the trainer named this time (config/startRegions.lua), nil until they do
+local function chosenRegion(cid)
+    return getStartRegion(getPlayerStorageValue(cid, playersStorages.startRegion))
+end
+
+local function starterIn(region, msg)
+    for _, name in ipairs(region.starters) do
+        if (msgcontains(msg, name:lower())) then
+            return name
+        end
+    end
+    return nil
+end
+
+local function askRegion(cid)
+    selfSay(string.format(__L(cid, "Welcome to the world of Pokemon! Tell me, which region are you from? %s"),
+        formatStartChoices(getStartRegionNames())), cid)
+    npcHandler.talkState[cid] = TALKSTATE_REGION
+end
+
+local function askStarter(cid, region)
+    selfSay(string.format(__L(cid, "You can choose %s. What is your choice? (Or another {region}.)"),
+        formatStartChoices(region.starters)), cid)
+end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
     if (not npcHandler:isFocused(cid)) then
@@ -86,30 +111,34 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
     end
 
     if (getCreatureStorage(cid, FIRST_POKEMON_STORAGE) ~= QUEST_STATUS.FINISHED and not getPlayerGotStarterPokemon(cid)) then
-        if (msgcontains(msg, 'charmander')) then
-            lastChoice[cid] = 'Charmander'
-            npcHandler.talkState[cid] = TALKSTATE_CONFIRM
-            selfSay("{YES} or {NO}", cid)
-            selfSay("Do you really want a Charmander? {Yes} or {No}", cid)
+        local region = chosenRegion(cid)
+        local starter = region and starterIn(region, msg)
+        if (npcHandler.talkState[cid] == TALKSTATE_REGION or not region) then
+            local picked = getStartRegion(msg)
+            if (picked) then
+                setPlayerStorageValue(cid, playersStorages.startRegion, picked.name)
+                selfSay(string.format(__L(cid, "%s! Then your first partner is one of its Pokemon. You can choose %s. What is your choice?"),
+                    picked.name, formatStartChoices(picked.starters)), cid)
+                npcHandler.talkState[cid] = nil
+            else
+                askRegion(cid)
+            end
 
-        elseif (msgcontains(msg, 'squirtle')) then
-            lastChoice[cid] = 'Squirtle'
-            npcHandler.talkState[cid] = TALKSTATE_CONFIRM
-            selfSay("{YES} or {NO}", cid)
-            selfSay("Do you really want a Squirtle? {Yes} or {No}", cid)
+        elseif (msgcontains(msg, 'region')) then
+            askRegion(cid)
 
-        elseif (msgcontains(msg, 'bulbasaur')) then
-            lastChoice[cid] = 'Bulbasaur'
+        elseif (starter) then
+            lastChoice[cid] = starter
             npcHandler.talkState[cid] = TALKSTATE_CONFIRM
             selfSay("{YES} or {NO}", cid)
-            selfSay("Do you really want a Bulbasaur? {Yes} or {No}", cid)
+            selfSay(string.format(__L(cid, "Do you really want %s %s? {Yes} or {No}"), starter:find("^[AEIOU]") and "an" or "a", starter), cid)
 
         elseif (npcHandler.talkState[cid] == TALKSTATE_CONFIRM) then
             if (msgcontains(msg, { 'yes', 'sim' })) then
                 selfSay("Should your Pokemon be {female} or {male}?", cid)
                 npcHandler.talkState[cid] = TALKSTATE_CONFIRM_SEX
             else
-                selfSay("You can choose a {Charmander} or a {Squirtle} or a {Bulbasaur}. What is your choice?", cid)
+                askStarter(cid, region)
                 npcHandler.talkState[cid] = nil
             end
 
@@ -128,7 +157,6 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
                 doPlayerAddMainItems(cid)
                 doPokedexObtained(cid, lastChoice[cid])
                 doCreatureSetStorage(cid, FIRST_POKEMON_STORAGE, QUEST_STATUS.FINISHED)
-                --                          selfSay("Here is, congratulations! Now which city you want to start out? {Viridian}, {Pewter}, {Cerulean}, {Saffron}, {Celadon}, {Vermilion} or {Fuchsia}.", cid)
                 selfSay("Good choice! Congratulations, here is your first {Pokemon}! Now, let's see if you're able to call him out of the Pokeball.", cid)
                 doSendPlayerExtendedOpcode(cid, EXTENDED_IDS.GAMEPLAY_TUTORIAL_TEXT, __L(cid, "Press F1, or left-click the first slot of the pokebar on the left, to call your Pokemon out. Then say hi to Professor Oak again."))
                 doSendPlayerExtendedOpcode(cid, EXTENDED_IDS.GAMEPLAY_TUTORIAL_IMAGE, "002-callPokemon")
@@ -143,7 +171,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
             return true
 
         else
-            selfSay("You can choose a {Charmander} or a {Squirtle} or a {Bulbasaur}. What is your choice?", cid)
+            askStarter(cid, region)
         end
 
         --    elseif (getCreatureStorage(cid, FIRSTY_CITY_STORAGE) ~= QUEST_STATUS.FINISHED and
@@ -186,8 +214,13 @@ end)
 
 npcHandler:setCallback(CALLBACK_GREET, function(cid)
     if (getSamePosition(getNpcPos(), TUTORIAL_OAK_POSITION) and getCreatureStorage(cid, FIRST_POKEMON_STORAGE) ~= QUEST_STATUS.FINISHED) then
-        selfSay("You can choose a {Charmander} or a {Squirtle} or a {Bulbasaur}. What is your choice?", cid)
         npcHandler:addFocus(cid)
+        local region = chosenRegion(cid)
+        if (region) then
+            askStarter(cid, region)
+        else
+            askRegion(cid)
+        end
         return false
     end
 

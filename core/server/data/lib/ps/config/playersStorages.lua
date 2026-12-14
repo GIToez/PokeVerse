@@ -135,7 +135,7 @@ playersStorages = {
     megaClient = base + 132, -- 1 while the trainer's client has the Mega HUD (it says hello at login)
     megaCharges = base + 133, -- "C<hit>|<hit taken>|<boss hit>|<target id>|<hits in a row on it>": when the gauge last charged (MegaEvolution)
     megaPvp = base + 134, -- the restricted PvP the trainer was last seen in ("duel", "arena", "tournament"), so entering one empties the gauge
-    megaStarter = base + 135, -- the starter Professor Oak (or the beginner NPC) gave: "Bulbasaur", "Charmander" or "Squirtle"
+    megaStarter = base + 135, -- the starter Professor Oak (or the beginner NPC) gave: "Bulbasaur", "Chikorita", "Treecko", ...
     megaResearch = base + 136, -- "R<line>=<defeats>,...": Oak's Mega research, wild defeats per Mega Stone line
     beltDefense = base + 137, -- 1 while the Bag's Defense mode switch is on (BeltSwitches)
     beltAutoSwapOff = base + 138, -- 1 while the Bag's Auto swap switch is off; it starts on (BeltSwitches)
@@ -144,5 +144,6 @@ playersStorages = {
     warpStyles = base + 141, -- "login=beam;teleport=spin": the Warp Styles the trainer equipped where they differ from the defaults (WarpStyles)
     pokeTraderClient = base + 142, -- 1 while the trainer's client has the PokeTrader auction window (it says hello at login)
     pokeTraderNpc = base + 143, -- the name of the PokeTrader NPC whose auction window the trainer has open (PokeTrader)
+    startRegion = base + 144, -- the region the trainer told Professor Oak they come from ("Kanto", "Johto", ...): their starters and Red's towns
     -- tournamentWeekWinnerStorage = base + 65
 }
