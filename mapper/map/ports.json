@@ -1,23 +1,23 @@
 {
- "canalave": {
-  "town": "Canalave City",
-  "harbour": "moro",
-  "captain": "Captain Silas Harrow",
+ "castelia": {
+  "town": "Castelia City",
+  "harbour": "cinnabar",
+  "captain": "Captain Marina Pell",
   "at": [
-   728,
-   3094,
+   721,
+   838,
    6
   ],
   "arrive": [
-   726,
-   3096,
+   723,
+   838,
    6
   ],
   "stairs": [
-   699,
-   3096
+   723,
+   816
   ],
-  "path": 22
+  "path": 29
  },
  "snowpoint": {
   "town": "Snowpoint City",
@@ -37,66 +37,66 @@
    1165,
    2550
   ],
-  "path": 3
+  "path": 1550
+ },
+ "canalave": {
+  "town": "Canalave City",
+  "harbour": "dewford",
+  "captain": "Captain Silas Harrow",
+  "at": [
+   727,
+   3096,
+   6
+  ],
+  "arrive": [
+   727,
+   3097,
+   6
+  ],
+  "stairs": [
+   715,
+   3107
+  ],
+  "path": 23
  },
  "fight area": {
   "town": "Fight Area",
-  "harbour": "cinnabar",
+  "harbour": "slateport",
   "captain": "Captain Barnaby Wake",
   "at": [
    1447,
-   2856,
+   2846,
    6
   ],
   "arrive": [
-   1449,
-   2856,
+   1451,
+   2845,
    6
   ],
   "stairs": [
-   1449,
-   2834
+   1454,
+   2828
   ],
-  "path": 20
- },
- "castelia": {
-  "town": "Castelia City",
-  "harbour": "cinnabar",
-  "captain": "Captain Marina Pell",
-  "at": [
-   721,
-   838,
-   6
-  ],
-  "arrive": [
-   723,
-   838,
-   6
-  ],
-  "stairs": [
-   723,
-   816
-  ],
-  "path": 12
+  "path": 19
  },
  "undella": {
   "town": "Undella Town",
-  "harbour": "moro",
+  "harbour": "kumquat",
   "captain": "Captain Cyrus Holt",
   "at": [
-   1231,
-   467,
+   1222,
+   484,
    6
   ],
   "arrive": [
-   1229,
-   469,
+   1222,
+   486,
    6
   ],
   "stairs": [
-   1202,
-   469
+   1213,
+   462
   ],
-  "path": 22
+  "path": 36
  }
 }

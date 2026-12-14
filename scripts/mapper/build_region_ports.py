@@ -7,6 +7,11 @@ Each harbour is one of Kanto's or the Orange Islands', copied tile for tile with
 with its masts and its cabin below deck, the pier, the stairs up from the shore):
   cinnabar   Cinnabar's: a raised pier south from the shore to a big ship (for a shore with the sea south)
   moro       Moro Island's: a stone pier east from the shore to a galleon (for a shore with the sea east)
+  kumquat    Kumquat Island's: a wooden pier south off the beach, a galleon at its side
+  slateport  Slateport's beach dock: a dark wooden pier south to a small ship
+  dewford    Dewford's: a dark wooden pier east off the beach to a small ship
+Each port takes the first of its list that fits and no other port has, so no two look alike (the
+lists are the closest fits to each town, PV_DEBUG=1 prints them).
 The harbour goes where it fits the coast nearest the town: the ship and the pier over open sea, the
 stairs on open land, nothing built over. A path paved like the town joins the stairs to its streets.
 The captain stands where the copied harbour's captain stands, and players arrive where they arrive
@@ -43,15 +48,26 @@ HARBOURS = {
                  'arrive': (3373, 1087, 6)},
     'moro': {'seed': (4261, 2927, 6), 'box': (4229, 2912, 4272, 2945), 'captain': (4261, 2927, 6),
              'arrive': (4259, 2929, 6)},
+    # its pier runs on the ground across the beach, up stairs at the dock: walked onto from the grass
+    'kumquat': {'seed': (3466, 1762, 6), 'box': (3446, 1738, 3476, 1778), 'captain': (3466, 1762, 6),
+                'arrive': (3466, 1764, 6), 'ground_pier': True, 'approach': [(3457, 1740)]},
+    'slateport': {'seed': (658, 1905, 6), 'box': (648, 1883, 672, 1912), 'captain': (658, 1905, 6),
+                  'arrive': (662, 1904, 6)},
+    'dewford': {'seed': (453, 1992, 6), 'box': (432, 1984, 462, 2004), 'captain': (453, 1992, 6),
+                'arrive': (453, 1993, 6)},
 }
 # the ports: the town, which harbour, the captain's name, how the town's spot is named in travel lists
 PORTS = [
-    ('Canalave City', 'sinnoh', None, 'Captain Silas Harrow', 'canalave'),
-    ('Snowpoint City', 'sinnoh', 'moro', 'Captain Odette Frost', 'snowpoint'),
-    ('Fight Area', 'sinnoh', 'cinnabar', 'Captain Barnaby Wake', 'fight area'),
-    ('Castelia City', 'unova', 'cinnabar', 'Captain Marina Pell', 'castelia'),
-    ('Undella Town', 'unova', 'moro', 'Captain Cyrus Holt', 'undella'),
+    ('Castelia City', 'unova', ['cinnabar'], 'Captain Marina Pell', 'castelia'),
+    ('Snowpoint City', 'sinnoh', ['moro'], 'Captain Odette Frost', 'snowpoint'),
+    ('Canalave City', 'sinnoh', ['dewford', 'moro'], 'Captain Silas Harrow', 'canalave'),
+    ('Fight Area', 'sinnoh', ['slateport', 'kumquat'], 'Captain Barnaby Wake', 'fight area'),
+    ('Undella Town', 'unova', ['kumquat', 'slateport', 'moro'], 'Captain Cyrus Holt', 'undella'),
 ]
+# towns on snow: the grass round them (and round their harbour) is snowed over
+SNOW_TOWNS = {'Snowpoint City'}
+SNOW_RADIUS = 75
+PLAZA = 2           # the paved square round the foot of a harbour's stairs (tiles each way)
 NATURAL_GROUND = {'grass', 'lawn', 'dirt', 'sand', 'snow'}
 SEARCH = 95       # how far from the town's spot the harbour may stand
 
@@ -85,6 +101,20 @@ class Harbour:
                     deck.add(n)
                     todo.append(n)
         foot = {(x + dx, y + dy) for x, y in deck for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        if spec.get('ground_pier'):
+            # the pier on the ground: the wooden floor joined to the deck's footprint
+            todo = list(foot)
+            while todo:
+                x, y = todo.pop()
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (x + dx, y + dy)
+                    t = raw.get((n[0], n[1], Z))
+                    ids = johto_edit.ids_of(t) if t else []
+                    b = B.by_item.get(ids[0]) if ids else None
+                    if n not in foot and x0 <= n[0] <= x1 and y0 <= n[1] <= y1 and b is not None and b.name.startswith('wooden floor'):
+                        foot.add(n)
+                        todo.append(n)
+            foot |= {(x + dx, y + dy) for x, y in list(foot) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
         cx, cy, cz = spec['captain']
         self.origin = (cx, cy)
         self.tiles = {}           # (dx, dy, z): RawTile, copied whole
@@ -104,6 +134,8 @@ class Harbour:
                     kind[d] = 'W'
                     if len(ids) > 1:
                         self.tiles[d + (z,)] = t
+                elif ids[0] in B.border_item_ids:
+                    kind[d] = 'B'         # the shore's edge (shallow water): the town's own stays
                 elif b is not None and b.name in NATURAL_GROUND:
                     kind[d] = 'N'
                     extra = [i for i in ids[1:] if i not in natural]
@@ -136,6 +168,9 @@ class Harbour:
                 if kind.get(p) in ('N', None):
                     self.stairs.append(p)
                     self.need.setdefault(p, 'L')
+        for ax, ay in spec.get('approach', ()):
+            self.stairs.append((ax - cx, ay - cy))
+            self.need[(ax - cx, ay - cy)] = 'L'
         self.captain = (0, 0, cz)
         ax, ay, az = spec['arrive']
         self.arrive = (ax - cx, ay - cy, az)
@@ -143,6 +178,34 @@ class Harbour:
         xs = [d[0] for d in self.need]
         ys = [d[1] for d in self.need]
         self.span = (min(xs), min(ys), max(xs), max(ys))
+
+
+def snow_over(edit, area, B, brush, houses, block, corner, town, harbour):
+    """Snows over the grass round a snowy town and its harbour: the ground becomes snow, its trees snow
+    firs, the flowers and tufts go; brush gets the snow tiles so their borders are redone."""
+    snow = B['snow']
+    rng = np.random.default_rng(7)
+    green = {'grass', 'lawn'}
+    trees = {i for i, _ in J.BIG_TREES}
+    small = {i for t in (J.BUSHES, J.TUFTS, J.FERNS, J.FLOWERS) for i, _ in t}
+    for (x, y), ids in area.ids.items():
+        if not ids or (x, y) in houses or (x, y) in brush:
+            continue
+        near = min((x - town[0]) ** 2 + (y - town[1]) ** 2, (x - harbour[0]) ** 2 + (y - harbour[1]) ** 2)
+        b = B.by_item.get(ids[0])
+        if near > SNOW_RADIUS ** 2 or b is None or b.name not in green:
+            continue
+        rest = []
+        for i in ids[1:]:
+            if i in trees:
+                rest.append(J.SNOW_FIR)
+            elif i in small or i in B.border_item_ids:
+                continue
+            else:
+                rest.append(i)
+        ground = [i for i, w in snow.items if w > 0] or [i for i, _ in snow.items]
+        edit.set((x, y, Z), [int(rng.choice(ground))] + rest)
+        brush[(x, y)] = snow
 
 
 def place(h, grid, origin, approach_dist):
@@ -226,7 +289,7 @@ def main():
     for n, h in harbours.items():
         print('%s: %d tiles, stairs %s, span %s' % (n, len(h.tiles), h.stairs, h.span))
 
-    new_tiles, staff, report = {}, [], {}
+    new_tiles, staff, report, used = {}, [], {}, set()
     for town, region, which, captain, key in PORTS:
         tx, ty, _ = layouts[region]['towns'][town]
         bx0, by0, bx1, by1 = boxes[town]
@@ -269,17 +332,21 @@ def main():
         dist[~np.isfinite(cost)] = np.inf
         dist[dist >= 1e8] = np.inf
         dist += np.sqrt((xx + bx0 - tx) ** 2 + (yy + by0 - ty) ** 2) * 0.05
-        options = [which] if which else list(harbours)
+        options = [n for n in which if n not in used] or which
         found = []
         for n in options:
             b = place(harbours[n], grid, (tx, ty), dist)
             if b:
                 found.append((b[0], n, b[1], b[2]))
+        if os.environ.get('PV_DEBUG'):
+            print('   %s fits: %s' % (town, ', '.join('%s %.0f' % (f[1], f[0]) for f in sorted(found))))
         if not found:
             print('%s: no spot for a harbour' % town)
             continue
-        found.sort()
+        # the first harbour of the town's list that fits
+        found.sort(key=lambda f: options.index(f[1]))
         d, n, px, py = found[0]
+        used.add(n)
         h = harbours[n]
         ox, oy = int(px) + bx0, int(py) + by0
         edit = johto_edit.Edit(raw)
@@ -318,6 +385,15 @@ def main():
                     gq = (q[1] - by0, q[0] - bx0)
                     if grid[gq] == 'L' and not block[gq] or q == start:
                         brush[q] = B[style]
+        # a small paved square at the foot of the stairs
+        for ddx in range(-PLAZA, PLAZA + 1):
+            for ddy in range(-PLAZA, PLAZA + 1):
+                q = (start[0] + ddx, start[1] + ddy)
+                gq = (q[1] - by0, q[0] - bx0)
+                if 0 <= gq[0] < Hd and 0 <= gq[1] < Wd and grid[gq] == 'L' and not block[gq] and q not in houses:
+                    brush[q] = B[style]
+        if town in SNOW_TOWNS:
+            snow_over(edit, area, B, brush, houses, block, (bx0, by0), (tx, ty), (ox, oy))
         rng = np.random.default_rng(sum(map(ord, town)))
 
         def pick(br):
@@ -329,7 +405,9 @@ def main():
             if k in brush:
                 return brush[k]
             ids = edit.get(k + (Z,))
-            return B.by_item.get(ids[0]) if ids else None
+            b = B.by_item.get(ids[0]) if ids else None
+            # a pier on the ground keeps its own edges: no wooden borders spill onto the path
+            return None if b is not None and b.name.startswith('wooden floor') else b
         ring = {(a + dx, b + dy) for (a, b) in brush for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
         for k in ring:
             gk = (k[1] - by0, k[0] - bx0)
@@ -344,7 +422,7 @@ def main():
             cur = edit.get(k + (Z,)) or [pick(center)]
             g = cur[0] if B.by_item.get(cur[0]) is center else pick(center)
             rest = [i for i in cur[1:] if i not in B.border_item_ids and B.by_item.get(i) is None]
-            if k in brush:
+            if brush.get(k) is B[style]:
                 rest = [i for i in rest if i not in natural]
             edit.set(k + (Z,), [g] + border + rest)
         tiles, _ = edit.tiles()

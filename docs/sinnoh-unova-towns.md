@@ -128,20 +128,20 @@ towns keep the small one.
 
 ## 7. Harbours
 
-`scripts/mapper/build_region_ports.py` copies a harbour onto the coast nearest each port town, tile
-for tile with every floor, and paves a path from its stairs to the town's streets:
-Cinnabar's (pier south to the big ship) at Castelia and the Fight Area, Moro Island's (stone pier
-east to the galleon) at Canalave, Snowpoint and Undella. `scripts/mapper/link_ports.py` then gives
-every captain every port: a captain's own trips stay as they were, a missing port is added the way
-most captains list it, a new port for 250 and open to everyone.
+`scripts/mapper/build_region_ports.py` copies an existing harbour onto the coast nearest each port
+town, tile for tile with every floor, a different one for each port, paves a small square at the
+foot of its stairs and a path from there to the town's streets, and snows over the grass round
+Snowpoint. `scripts/mapper/link_ports.py` then gives every captain every port: a captain's own trips
+stay as they were, a missing port is added the way most captains list it, a new port for 250 and
+open to everyone.
 
-| Port | Captain |
-| --- | --- |
-| Canalave | Captain Silas Harrow |
-| Snowpoint | Captain Odette Frost |
-| Fight Area | Captain Barnaby Wake |
-| Castelia | Captain Marina Pell |
-| Undella | Captain Cyrus Holt |
+| Port | Harbour copied | Captain |
+| --- | --- | --- |
+| Castelia | Cinnabar's big ship, long wooden pier | Captain Marina Pell |
+| Snowpoint | Moro Island's galleon, stone pier | Captain Odette Frost |
+| Canalave | Dewford's small ship, dark wooden pier | Captain Silas Harrow |
+| Fight Area | Slateport's beach boat, dark wooden pier | Captain Barnaby Wake |
+| Undella | Kumquat Island's galleon, pier across the beach | Captain Cyrus Holt |
 
 Local ferries from the games (Iron Island, Fullmoon Island, Resort Area, the League, Liberty
 Garden, P2 Laboratory, Humilau) are not built yet.
