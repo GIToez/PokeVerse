@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Impidimp" nameDescription="an Impidimp" race="blood" experience="5" speed="250" manacost="0" minLevel="20" maxLevel="30" sex="1">
+<monster name="Impidimp" nameDescription="an Impidimp" race="blood" experience="5" speed="250" manacost="0" minLevel="5" maxLevel="15" sex="1">
 	<health now="45" max="45"/>
 	<look type="4605" corpse="32921"/>
 	<targetchange interval="5000" chance="8"/>

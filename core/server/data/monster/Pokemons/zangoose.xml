@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Zangoose" nameDescription="a Zangoose" race="blood" experience="10" speed="290" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Zangoose" nameDescription="a Zangoose" race="blood" experience="10" speed="290" manacost="0" minLevel="55" maxLevel="65">
 	<health now="73" max="73"/>
 	<look type="1514" corpse="28818"/>
 	<targetchange interval="5000" chance="8"/>

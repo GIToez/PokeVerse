@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Loudred" nameDescription="a Loudred" race="blood" experience="10" speed="248" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Loudred" nameDescription="a Loudred" race="blood" experience="10" speed="248" manacost="0" minLevel="25" maxLevel="35">
 	<health now="84" max="84"/>
 	<look type="1473" corpse="28777"/>
 	<targetchange interval="5000" chance="8"/>

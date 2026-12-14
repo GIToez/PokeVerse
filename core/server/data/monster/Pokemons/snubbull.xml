@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Snubbull" nameDescription="a Snubbull" race="blood" experience="7" speed="230" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Snubbull" nameDescription="a Snubbull" race="blood" experience="7" speed="230" manacost="0" minLevel="15" maxLevel="25">
 	<health now="60" max="60"/>
 	<look type="1035" head="0" body="0" legs="0" feet="0" corpse="17598"/>
 	<targetchange interval="5000" chance="8"/>

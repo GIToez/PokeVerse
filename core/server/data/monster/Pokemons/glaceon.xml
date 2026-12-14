@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Glaceon" nameDescription="a Glaceon" race="blood" experience="10" speed="265" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Glaceon" nameDescription="a Glaceon" race="blood" experience="10" speed="265" manacost="0" minLevel="55" maxLevel="65">
 	<health now="65" max="65"/>
 	<look type="2780" corpse="30706"/>
 	<targetchange interval="5000" chance="8"/>

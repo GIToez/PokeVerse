@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Tropius" nameDescription="a Tropius" race="blood" experience="15" speed="251" manacost="0" minLevel="70" maxLevel="80">
+<monster name="Tropius" nameDescription="a Tropius" race="blood" experience="15" speed="251" manacost="0" minLevel="30" maxLevel="40">
 	<health now="99" max="99"/>
 	<look type="1536" corpse="28840"/>
 	<targetchange interval="5000" chance="8"/>

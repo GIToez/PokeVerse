@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Swadloon" nameDescription="a Swadloon" race="blood" experience="10" speed="242" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Swadloon" nameDescription="a Swadloon" race="blood" experience="10" speed="242" manacost="0" minLevel="25" maxLevel="35">
 	<health now="55" max="55"/>
 	<look type="4295" corpse="32301"/>
 	<targetchange interval="5000" chance="8"/>

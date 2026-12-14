@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Lumineon" nameDescription="a Lumineon" race="blood" experience="10" speed="291" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Lumineon" nameDescription="a Lumineon" race="blood" experience="10" speed="291" manacost="0" minLevel="50" maxLevel="60">
 	<health now="69" max="69"/>
 	<look type="2766" corpse="30678"/>
 	<targetchange interval="5000" chance="8"/>

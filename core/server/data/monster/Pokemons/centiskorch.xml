@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Centiskorch" nameDescription="a Centiskorch" race="blood" experience="10" speed="265" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Centiskorch" nameDescription="a Centiskorch" race="blood" experience="10" speed="265" manacost="0" minLevel="60" maxLevel="70">
 	<health now="100" max="100"/>
 	<look type="4597" corpse="32905"/>
 	<targetchange interval="5000" chance="8"/>

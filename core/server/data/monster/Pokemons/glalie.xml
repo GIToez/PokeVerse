@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Glalie" nameDescription="a Glalie" race="blood" experience="10" speed="280" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Glalie" nameDescription="a Glalie" race="blood" experience="10" speed="280" manacost="0" minLevel="50" maxLevel="60">
 	<health now="80" max="80"/>
 	<look type="1541" corpse="28845"/>
 	<targetchange interval="5000" chance="8"/>

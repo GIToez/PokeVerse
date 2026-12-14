@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Linoone" nameDescription="a Linoone" race="blood" experience="12" speed="300" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Linoone" nameDescription="a Linoone" race="blood" experience="12" speed="300" manacost="0" minLevel="45" maxLevel="55">
 	<health now="78" max="78"/>
 	<look type="1443" corpse="28747"/>
 	<targetchange interval="5000" chance="8"/>

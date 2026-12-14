@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Deerling" nameDescription="a Deerling" race="blood" experience="5" speed="275" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Deerling" nameDescription="a Deerling" race="blood" experience="5" speed="275" manacost="0" minLevel="15" maxLevel="25">
 	<health now="60" max="60"/>
 	<look type="4339" corpse="32389"/>
 	<targetchange interval="5000" chance="8"/>

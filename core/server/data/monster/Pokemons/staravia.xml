@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Staravia" nameDescription="a Staravia" race="blood" experience="10" speed="280" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Staravia" nameDescription="a Staravia" race="blood" experience="10" speed="280" manacost="0" minLevel="20" maxLevel="30">
 	<health now="55" max="55"/>
 	<look type="2706" corpse="30558"/>
 	<targetchange interval="5000" chance="8"/>

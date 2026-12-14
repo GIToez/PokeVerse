@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Talonflame" nameDescription="a Talonflame" race="blood" experience="15" speed="326" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Talonflame" nameDescription="a Talonflame" race="blood" experience="15" speed="326" manacost="0" minLevel="75" maxLevel="85">
 	<health now="78" max="78"/>
 	<look type="4417" corpse="32545"/>
 	<targetchange interval="5000" chance="8"/>

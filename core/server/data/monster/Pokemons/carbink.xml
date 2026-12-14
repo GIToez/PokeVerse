@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Carbink" nameDescription="a Carbink" race="blood" experience="15" speed="250" manacost="0" minLevel="70" maxLevel="80" sex="2">
+<monster name="Carbink" nameDescription="a Carbink" race="blood" experience="15" speed="250" manacost="0" minLevel="55" maxLevel="65" sex="2">
 	<health now="50" max="50"/>
 	<look type="4456" corpse="32623"/>
 	<targetchange interval="5000" chance="8"/>

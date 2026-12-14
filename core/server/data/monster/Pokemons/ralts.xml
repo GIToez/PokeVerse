@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Ralts" nameDescription="a Ralts" race="blood" experience="5" speed="240" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Ralts" nameDescription="a Ralts" race="blood" experience="5" speed="240" manacost="0" minLevel="1" maxLevel="10">
 	<health now="28" max="28"/>
 	<look type="1459" corpse="28763"/>
 	<targetchange interval="5000" chance="8"/>

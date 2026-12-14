@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Seedot" nameDescription="a Seedot" race="blood" experience="5" speed="230" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Seedot" nameDescription="a Seedot" race="blood" experience="5" speed="230" manacost="0" minLevel="1" maxLevel="10">
 	<health now="40" max="40"/>
 	<look type="1452" corpse="28756"/>
 	<targetchange interval="5000" chance="8"/>

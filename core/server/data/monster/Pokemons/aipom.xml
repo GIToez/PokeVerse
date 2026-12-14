@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Aipom" nameDescription="an Aipom" race="blood" experience="7" speed="285" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Aipom" nameDescription="an Aipom" race="blood" experience="7" speed="285" manacost="0" minLevel="25" maxLevel="35">
 	<health now="55" max="55"/>
 	<look type="991" head="0" body="0" legs="0" feet="0" corpse="17579"/>
 	<targetchange interval="5000" chance="8"/>

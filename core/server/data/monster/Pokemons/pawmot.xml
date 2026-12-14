@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Pawmot" nameDescription="a Pawmot" race="blood" experience="15" speed="305" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Pawmot" nameDescription="a Pawmot" race="blood" experience="15" speed="305" manacost="0" minLevel="60" maxLevel="70">
 	<health now="70" max="70"/>
 	<look type="4666" corpse="33043"/>
 	<targetchange interval="5000" chance="8"/>

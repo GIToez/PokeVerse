@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Krookodile" nameDescription="a Krookodile" race="blood" experience="15" speed="292" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Krookodile" nameDescription="a Krookodile" race="blood" experience="15" speed="292" manacost="0" minLevel="75" maxLevel="85">
 	<health now="95" max="95"/>
 	<look type="4307" corpse="32325"/>
 	<targetchange interval="5000" chance="8"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Dusclops" nameDescription="a Dusclops" race="blood" experience="10" speed="225" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Dusclops" nameDescription="a Dusclops" race="blood" experience="10" speed="225" manacost="0" minLevel="35" maxLevel="45">
 	<health now="40" max="40"/>
 	<look type="1535" corpse="28839"/>
 	<targetchange interval="5000" chance="8"/>

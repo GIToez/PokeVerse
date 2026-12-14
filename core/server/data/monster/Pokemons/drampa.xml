@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Drampa" nameDescription="a Drampa" race="blood" experience="15" speed="236" manacost="0" minLevel="70" maxLevel="80">
+<monster name="Drampa" nameDescription="a Drampa" race="blood" experience="15" speed="236" manacost="0" minLevel="55" maxLevel="65">
 	<health now="78" max="78"/>
 	<look type="4528" corpse="32767"/>
 	<targetchange interval="5000" chance="8"/>

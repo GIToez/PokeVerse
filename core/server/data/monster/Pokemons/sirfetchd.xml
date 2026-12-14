@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sirfetchd" nameDescription="a Sirfetchd" race="blood" experience="10" speed="265" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Sirfetchd" nameDescription="a Sirfetchd" race="blood" experience="10" speed="265" manacost="0" minLevel="70" maxLevel="80">
 	<health now="62" max="62"/>
 	<look type="4611" corpse="32933"/>
 	<targetchange interval="5000" chance="8"/>

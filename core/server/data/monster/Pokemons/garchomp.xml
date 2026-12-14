@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Garchomp" nameDescription="a Garchomp" race="blood" experience="15" speed="302" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Garchomp" nameDescription="a Garchomp" race="blood" experience="15" speed="302" manacost="0" minLevel="100" maxLevel="100">
 	<health now="108" max="108"/>
 	<look type="2754" corpse="30654"/>
 	<targetchange interval="5000" chance="8"/>

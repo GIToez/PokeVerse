@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Clauncher" nameDescription="a Clauncher" race="blood" experience="5" speed="244" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Clauncher" nameDescription="a Clauncher" race="blood" experience="5" speed="244" manacost="0" minLevel="10" maxLevel="20">
 	<health now="50" max="50"/>
 	<look type="4445" corpse="32601"/>
 	<targetchange interval="5000" chance="8"/>

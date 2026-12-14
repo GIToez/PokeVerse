@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Drapion" nameDescription="a Drapion" race="blood" experience="10" speed="295" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Drapion" nameDescription="a Drapion" race="blood" experience="10" speed="295" manacost="0" minLevel="60" maxLevel="70">
 	<health now="70" max="70"/>
 	<look type="2761" corpse="30668"/>
 	<targetchange interval="5000" chance="8"/>

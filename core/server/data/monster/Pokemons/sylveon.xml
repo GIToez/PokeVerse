@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sylveon" nameDescription="a Sylveon" race="blood" experience="10" speed="260" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Sylveon" nameDescription="a Sylveon" race="blood" experience="10" speed="260" manacost="0" minLevel="55" maxLevel="65">
 	<health now="95" max="95"/>
 	<look type="4453" corpse="32617"/>
 	<targetchange interval="5000" chance="8"/>

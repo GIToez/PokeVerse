@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Luxio" nameDescription="a Luxio" race="blood" experience="10" speed="260" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Luxio" nameDescription="a Luxio" race="blood" experience="10" speed="260" manacost="0" minLevel="25" maxLevel="35">
 	<health now="60" max="60"/>
 	<look type="2713" corpse="30572"/>
 	<targetchange interval="5000" chance="8"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Amoonguss" nameDescription="an Amoonguss" race="blood" experience="10" speed="230" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Amoonguss" nameDescription="an Amoonguss" race="blood" experience="10" speed="230" manacost="0" minLevel="50" maxLevel="60">
 	<health now="114" max="114"/>
 	<look type="4345" corpse="32401"/>
 	<targetchange interval="5000" chance="8"/>

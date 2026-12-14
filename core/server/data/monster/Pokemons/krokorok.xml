@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Krokorok" nameDescription="a Krokorok" race="blood" experience="10" speed="274" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Krokorok" nameDescription="a Krokorok" race="blood" experience="10" speed="274" manacost="0" minLevel="25" maxLevel="35">
 	<health now="60" max="60"/>
 	<look type="4306" corpse="32323"/>
 	<targetchange interval="5000" chance="8"/>

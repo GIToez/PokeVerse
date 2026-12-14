@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Hattrem" nameDescription="a Hattrem" race="blood" experience="10" speed="249" manacost="0" minLevel="40" maxLevel="50" sex="0">
+<monster name="Hattrem" nameDescription="a Hattrem" race="blood" experience="10" speed="249" manacost="0" minLevel="25" maxLevel="35" sex="0">
 	<health now="57" max="57"/>
 	<look type="4603" corpse="32917"/>
 	<targetchange interval="5000" chance="8"/>

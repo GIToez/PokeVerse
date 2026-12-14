@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Rellor" nameDescription="a Rellor" race="blood" experience="10" speed="230" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Rellor" nameDescription="a Rellor" race="blood" experience="10" speed="230" manacost="0" minLevel="10" maxLevel="20">
 	<health now="41" max="41"/>
 	<look type="4687" corpse="33085"/>
 	<targetchange interval="5000" chance="8"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Breloom" nameDescription="a Breloom" race="blood" experience="10" speed="270" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Breloom" nameDescription="a Breloom" race="blood" experience="10" speed="270" manacost="0" minLevel="45" maxLevel="55">
 	<health now="60" max="60"/>
 	<look type="1465" corpse="28769"/>
 	<targetchange interval="5000" chance="8"/>

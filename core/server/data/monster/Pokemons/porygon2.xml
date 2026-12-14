@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Porygon2" nameDescription="a Porygon2" race="blood" experience="15" speed="260" manacost="0" sex="2" minLevel="85" maxLevel="95">
+<monster name="Porygon2" nameDescription="a Porygon2" race="blood" experience="15" speed="260" manacost="0" sex="2" minLevel="75" maxLevel="85">
 	<health now="85" max="85"/>
 	<look type="1059" head="0" body="0" legs="0" feet="0" corpse="17622"/>
 	<targetchange interval="5000" chance="8"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Joltik" nameDescription="a Joltik" race="blood" experience="5" speed="265" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Joltik" nameDescription="a Joltik" race="blood" experience="5" speed="265" manacost="0" minLevel="15" maxLevel="25">
 	<health now="50" max="50"/>
 	<look type="4349" corpse="32409"/>
 	<targetchange interval="5000" chance="8"/>

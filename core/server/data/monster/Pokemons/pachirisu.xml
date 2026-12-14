@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Pachirisu" nameDescription="a Pachirisu" race="blood" experience="10" speed="295" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Pachirisu" nameDescription="a Pachirisu" race="blood" experience="10" speed="295" manacost="0" minLevel="20" maxLevel="30">
 	<health now="60" max="60"/>
 	<look type="2726" corpse="30598"/>
 	<targetchange interval="5000" chance="8"/>

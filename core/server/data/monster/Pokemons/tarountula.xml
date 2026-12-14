@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Tarountula" nameDescription="a Tarountula" race="blood" experience="5" speed="220" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Tarountula" nameDescription="a Tarountula" race="blood" experience="5" speed="220" manacost="0" minLevel="1" maxLevel="10">
 	<health now="35" max="35"/>
 	<look type="4660" corpse="33031"/>
 	<targetchange interval="5000" chance="8"/>

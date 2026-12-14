@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Pelipper" nameDescription="a Pelipper" race="blood" experience="10" speed="265" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Pelipper" nameDescription="a Pelipper" race="blood" experience="10" speed="265" manacost="0" minLevel="60" maxLevel="70">
 	<health now="60" max="60"/>
 	<look type="1458" corpse="28762"/>
 	<targetchange interval="5000" chance="8"/>

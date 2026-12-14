@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Castform" nameDescription="a Castform" race="blood" experience="10" speed="270" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Castform" nameDescription="a Castform" race="blood" experience="10" speed="270" manacost="0" minLevel="55" maxLevel="65">
 	<health now="70" max="70"/>
 	<look type="1530" corpse="28834"/>
 	<targetchange interval="5000" chance="8"/>

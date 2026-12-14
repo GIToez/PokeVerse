@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Honchkrow" nameDescription="a Honchkrow" race="blood" experience="12" speed="271" manacost="0" minLevel="50" maxLevel="60">
+<monster name="Honchkrow" nameDescription="a Honchkrow" race="blood" experience="12" speed="271" manacost="0" minLevel="65" maxLevel="75">
 	<health now="100" max="100"/>
 	<look type="2739" corpse="30624"/>
 	<targetchange interval="5000" chance="8"/>

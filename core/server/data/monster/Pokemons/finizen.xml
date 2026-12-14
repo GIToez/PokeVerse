@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Finizen" nameDescription="a Finizen" race="blood" experience="5" speed="275" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Finizen" nameDescription="a Finizen" race="blood" experience="5" speed="275" manacost="0" minLevel="15" maxLevel="25">
 	<health now="70" max="70"/>
 	<look type="4695" corpse="33101"/>
 	<targetchange interval="5000" chance="8"/>

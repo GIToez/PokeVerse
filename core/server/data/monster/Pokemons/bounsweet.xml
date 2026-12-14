@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bounsweet" nameDescription="a Bounsweet" race="blood" experience="5" speed="232" manacost="0" minLevel="20" maxLevel="30" sex="0">
+<monster name="Bounsweet" nameDescription="a Bounsweet" race="blood" experience="5" speed="232" manacost="0" minLevel="1" maxLevel="10" sex="0">
 	<health now="42" max="42"/>
 	<look type="4510" corpse="32731"/>
 	<targetchange interval="5000" chance="8"/>

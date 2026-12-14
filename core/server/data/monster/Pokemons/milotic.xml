@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Milotic" nameDescription="a Milotic" race="blood" experience="15" speed="281" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Milotic" nameDescription="a Milotic" race="blood" experience="15" speed="281" manacost="0" minLevel="60" maxLevel="70">
 	<health now="95" max="95"/>
 	<look type="1529" corpse="28833"/>
 	<targetchange interval="5000" chance="8"/>

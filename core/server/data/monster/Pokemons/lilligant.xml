@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Lilligant" nameDescription="a Lilligant" race="blood" experience="10" speed="290" manacost="0" minLevel="40" maxLevel="50" sex="0">
+<monster name="Lilligant" nameDescription="a Lilligant" race="blood" experience="10" speed="290" manacost="0" minLevel="50" maxLevel="60" sex="0">
 	<health now="70" max="70"/>
 	<look type="4303" corpse="32317"/>
 	<targetchange interval="5000" chance="8"/>

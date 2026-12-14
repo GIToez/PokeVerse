@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Houndour" nameDescription="a Houndour" shiny="Shiny Houndour" race="blood" experience="10" speed="265" manacost="0" minLevel="30" maxLevel="40">
+<monster name="Houndour" nameDescription="a Houndour" shiny="Shiny Houndour" race="blood" experience="10" speed="265" manacost="0" minLevel="25" maxLevel="35">
 	<health now="45" max="45"/>
 	<look type="1054" head="0" body="0" legs="0" feet="0" corpse="17617"/>
 	<targetchange interval="5000" chance="8"/>

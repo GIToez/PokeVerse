@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Gardevoir" nameDescription="a Gardevoir" race="blood" experience="15" speed="280" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Gardevoir" nameDescription="a Gardevoir" race="blood" experience="15" speed="280" manacost="0" minLevel="75" maxLevel="85">
 	<health now="68" max="68"/>
 	<look type="1460" corpse="28765"/>
 	<targetchange interval="5000" chance="8"/>

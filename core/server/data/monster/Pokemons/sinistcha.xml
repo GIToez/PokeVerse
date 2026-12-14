@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sinistcha" nameDescription="a Sinistcha" race="blood" experience="10" speed="270" manacost="0" minLevel="40" maxLevel="50" sex="2">
+<monster name="Sinistcha" nameDescription="a Sinistcha" race="blood" experience="10" speed="270" manacost="0" minLevel="60" maxLevel="70" sex="2">
 	<health now="71" max="71"/>
 	<look type="4736" corpse="33183"/>
 	<targetchange interval="5000" chance="8"/>

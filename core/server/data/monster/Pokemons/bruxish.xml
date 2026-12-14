@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bruxish" nameDescription="a Bruxish" race="blood" experience="10" speed="292" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Bruxish" nameDescription="a Bruxish" race="blood" experience="10" speed="292" manacost="0" minLevel="55" maxLevel="65">
 	<health now="68" max="68"/>
 	<look type="4527" corpse="32765"/>
 	<targetchange interval="5000" chance="8"/>

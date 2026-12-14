@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Feebas" nameDescription="a Feebas" race="blood" experience="10" speed="280" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Feebas" nameDescription="a Feebas" race="blood" experience="10" speed="280" manacost="0" minLevel="1" maxLevel="10">
 	<health now="20" max="20"/>
 	<look type="1528" corpse="28832"/>
 	<targetchange interval="5000" chance="8"/>

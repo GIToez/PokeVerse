@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Glimmora" nameDescription="a Glimmora" race="blood" experience="10" speed="286" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Glimmora" nameDescription="a Glimmora" race="blood" experience="10" speed="286" manacost="0" minLevel="65" maxLevel="75">
 	<health now="83" max="83"/>
 	<look type="4702" corpse="33115"/>
 	<targetchange interval="5000" chance="8"/>

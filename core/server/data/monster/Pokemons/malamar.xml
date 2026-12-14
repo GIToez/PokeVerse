@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Malamar" nameDescription="a Malamar" race="blood" experience="10" speed="273" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Malamar" nameDescription="a Malamar" race="blood" experience="10" speed="273" manacost="0" minLevel="50" maxLevel="60">
 	<health now="86" max="86"/>
 	<look type="4440" corpse="32591"/>
 	<targetchange interval="5000" chance="8"/>

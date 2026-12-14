@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Drednaw" nameDescription="a Drednaw" race="blood" experience="10" speed="274" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Drednaw" nameDescription="a Drednaw" race="blood" experience="10" speed="274" manacost="0" minLevel="50" maxLevel="60">
 	<health now="90" max="90"/>
 	<look type="4582" corpse="32875"/>
 	<targetchange interval="5000" chance="8"/>

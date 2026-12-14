@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Escavalier" nameDescription="an Escavalier" race="blood" experience="10" speed="220" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Escavalier" nameDescription="an Escavalier" race="blood" experience="10" speed="220" manacost="0" minLevel="50" maxLevel="60">
 	<health now="70" max="70"/>
 	<look type="4343" corpse="32397"/>
 	<targetchange interval="5000" chance="8"/>

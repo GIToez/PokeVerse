@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Rhyperior" nameDescription="a Rhyperior" race="blood" experience="15" speed="240" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Rhyperior" nameDescription="a Rhyperior" race="blood" experience="15" speed="240" manacost="0" minLevel="80" maxLevel="90">
 	<health now="115" max="115"/>
 	<look type="2773" corpse="30692"/>
 	<targetchange interval="5000" chance="8"/>

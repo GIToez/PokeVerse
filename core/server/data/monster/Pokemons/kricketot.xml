@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Kricketot" nameDescription="a Kricketot" race="blood" experience="5" speed="225" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Kricketot" nameDescription="a Kricketot" race="blood" experience="5" speed="225" manacost="0" minLevel="1" maxLevel="10">
 	<health now="37" max="37"/>
 	<look type="2710" corpse="30566"/>
 	<targetchange interval="5000" chance="8"/>

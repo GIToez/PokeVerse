@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Lickilicky" nameDescription="a Lickilicky" race="blood" experience="15" speed="250" manacost="0" minLevel="60" maxLevel="70">
+<monster name="Lickilicky" nameDescription="a Lickilicky" race="blood" experience="15" speed="250" manacost="0" minLevel="55" maxLevel="65">
 	<health now="110" max="110"/>
 	<look type="2772" corpse="30690"/>
 	<targetchange interval="5000" chance="8"/>

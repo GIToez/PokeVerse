@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Duosion" nameDescription="a Duosion" race="blood" experience="10" speed="230" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Duosion" nameDescription="a Duosion" race="blood" experience="10" speed="230" manacost="0" minLevel="25" maxLevel="35">
 	<health now="65" max="65"/>
 	<look type="4332" corpse="32375"/>
 	<targetchange interval="5000" chance="8"/>

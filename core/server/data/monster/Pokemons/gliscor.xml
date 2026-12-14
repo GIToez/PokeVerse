@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Gliscor" nameDescription="a Gliscor" race="blood" experience="10" speed="295" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Gliscor" nameDescription="a Gliscor" race="blood" experience="10" speed="295" manacost="0" minLevel="60" maxLevel="70">
 	<health now="75" max="75"/>
 	<look type="2781" corpse="30708"/>
 	<targetchange interval="5000" chance="8"/>

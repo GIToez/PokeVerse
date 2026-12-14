@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Dragapult" nameDescription="a Dragapult" race="blood" experience="15" speed="342" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Dragapult" nameDescription="a Dragapult" race="blood" experience="15" speed="342" manacost="0" minLevel="100" maxLevel="100">
 	<health now="88" max="88"/>
 	<look type="4631" corpse="32973"/>
 	<targetchange interval="5000" chance="8"/>

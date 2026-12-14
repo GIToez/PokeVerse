@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Flygon" nameDescription="a Flygon" race="blood" experience="15" speed="300" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Flygon" nameDescription="a Flygon" race="blood" experience="15" speed="300" manacost="0" minLevel="80" maxLevel="90">
 	<health now="80" max="80"/>
 	<look type="1509" corpse="28813"/>
 	<targetchange interval="5000" chance="8"/>

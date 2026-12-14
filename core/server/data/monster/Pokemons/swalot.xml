@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Swalot" nameDescription="a Swalot" race="blood" experience="10" speed="255" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Swalot" nameDescription="a Swalot" race="blood" experience="10" speed="255" manacost="0" minLevel="55" maxLevel="65">
 	<health now="100" max="100"/>
 	<look type="1496" corpse="28800"/>
 	<targetchange interval="5000" chance="8"/>

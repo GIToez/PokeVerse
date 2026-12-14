@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Spritzee" nameDescription="a Spritzee" race="blood" experience="10" speed="223" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Spritzee" nameDescription="a Spritzee" race="blood" experience="10" speed="223" manacost="0" minLevel="15" maxLevel="25">
 	<health now="78" max="78"/>
 	<look type="4436" corpse="32583"/>
 	<targetchange interval="5000" chance="8"/>

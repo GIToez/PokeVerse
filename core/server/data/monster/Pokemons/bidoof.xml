@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bidoof" nameDescription="a Bidoof" race="blood" experience="5" speed="231" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Bidoof" nameDescription="a Bidoof" race="blood" experience="5" speed="231" manacost="0" minLevel="5" maxLevel="15">
 	<health now="59" max="59"/>
 	<look type="2708" corpse="30562"/>
 	<targetchange interval="5000" chance="8"/>
