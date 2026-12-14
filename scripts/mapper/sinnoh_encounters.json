@@ -1,0 +1,7267 @@
+{
+ "Acuity Lakefront": {
+  "main": {
+   "land": {
+    "Sneasel": 28.33,
+    "Snorunt": 11.11,
+    "Snover": 36.67,
+    "Swinub": 19.44,
+    "Ursaring": 4.44
+   },
+   "levels": {
+    "Sneasel": [
+     33,
+     35
+    ],
+    "Snorunt": [
+     32,
+     33
+    ],
+    "Snover": [
+     32,
+     35
+    ],
+    "Swinub": [
+     32,
+     34
+    ],
+    "Ursaring": [
+     35,
+     35
+    ]
+   }
+  }
+ },
+ "Canalave City": {
+  "main": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 13.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67,
+    "Staryu": 5.0
+   },
+   "levels": {
+    "Finneon": [
+     10,
+     25
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Staryu": [
+     20,
+     50
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ]
+   },
+   "water": {
+    "Gastrodon": 1.0,
+    "Shellos": 30.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0
+   }
+  }
+ },
+ "Celestic Town": {
+  "main": {
+   "fishing": {
+    "Corphish": 13.33,
+    "Crawdaunt": 5.0,
+    "Goldeen": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Seaking": 1.67
+   },
+   "levels": {
+    "Corphish": [
+     30,
+     40
+    ],
+    "Crawdaunt": [
+     40,
+     55
+    ],
+    "Goldeen": [
+     15,
+     35
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     40,
+     55
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Eterna City": {
+  "main": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Whiscash": [
+     30,
+     55
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Eterna Forest": {
+  "main": {
+   "land": {
+    "Beautifly": 0.41,
+    "Bidoof": 4.13,
+    "Budew": 16.53,
+    "Buneary": 11.57,
+    "Cascoon": 2.07,
+    "Caterpie": 1.65,
+    "Dustox": 0.41,
+    "Gastly": 3.31,
+    "Hoothoot": 4.13,
+    "Kakuna": 1.65,
+    "Kricketot": 8.26,
+    "Metapod": 1.65,
+    "Nincada": 9.09,
+    "Pineco": 3.31,
+    "Seedot": 3.31,
+    "Silcoon": 2.07,
+    "Slakoth": 16.53,
+    "Weedle": 1.65,
+    "Wurmple": 8.26
+   },
+   "levels": {
+    "Beautifly": [
+     14,
+     14
+    ],
+    "Bidoof": [
+     12,
+     12
+    ],
+    "Budew": [
+     10,
+     12
+    ],
+    "Buneary": [
+     11,
+     13
+    ],
+    "Cascoon": [
+     12,
+     12
+    ],
+    "Caterpie": [
+     13,
+     13
+    ],
+    "Dustox": [
+     14,
+     14
+    ],
+    "Gastly": [
+     13,
+     13
+    ],
+    "Hoothoot": [
+     12,
+     12
+    ],
+    "Kakuna": [
+     13,
+     13
+    ],
+    "Kricketot": [
+     10,
+     12
+    ],
+    "Metapod": [
+     13,
+     13
+    ],
+    "Nincada": [
+     11,
+     14
+    ],
+    "Pineco": [
+     13,
+     13
+    ],
+    "Seedot": [
+     13,
+     13
+    ],
+    "Silcoon": [
+     12,
+     12
+    ],
+    "Slakoth": [
+     10,
+     11
+    ],
+    "Weedle": [
+     13,
+     13
+    ],
+    "Wurmple": [
+     10,
+     10
+    ]
+   }
+  }
+ },
+ "Fuego Ironworks": {
+  "main": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 13.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67,
+    "Shellder": 5.0
+   },
+   "land": {
+    "Aron": 15.49,
+    "Floatzel": 17.61,
+    "Gastrodon": 17.61,
+    "Magmar": 28.17,
+    "Magnemite": 21.13
+   },
+   "levels": {
+    "Aron": [
+     30,
+     31
+    ],
+    "Finneon": [
+     10,
+     25
+    ],
+    "Floatzel": [
+     29,
+     31
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Magmar": [
+     28,
+     29
+    ],
+    "Magnemite": [
+     28,
+     30
+    ],
+    "Shellder": [
+     20,
+     50
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ]
+   },
+   "water": {
+    "Gastrodon": 1.0,
+    "Shellos": 30.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0
+   }
+  }
+ },
+ "Great Marsh": {
+  "area-1": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 5.88,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Noctowl": 5.88,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 9.12,
+    "Toxicroak": 2.94,
+    "Tropius": 14.71,
+    "Wooper": 14.71,
+    "Yanma": 9.12
+   },
+   "levels": {
+    "Arbok": [
+     30,
+     30
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     28,
+     28
+    ],
+    "Carnivine": [
+     28,
+     30
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     28,
+     30
+    ],
+    "Drapion": [
+     28,
+     30
+    ],
+    "Exeggcute": [
+     28,
+     30
+    ],
+    "Gulpin": [
+     28,
+     30
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kangaskhan": [
+     28,
+     30
+    ],
+    "Kecleon": [
+     28,
+     30
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Noctowl": [
+     28,
+     30
+    ],
+    "Paras": [
+     28,
+     30
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     28,
+     30
+    ],
+    "Skorupi": [
+     28,
+     30
+    ],
+    "Tangela": [
+     28,
+     31
+    ],
+    "Toxicroak": [
+     28,
+     30
+    ],
+    "Tropius": [
+     28,
+     30
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     28,
+     31
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  },
+  "area-2": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 5.88,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Noctowl": 5.88,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 9.12,
+    "Toxicroak": 2.94,
+    "Tropius": 14.71,
+    "Wooper": 14.71,
+    "Yanma": 9.12
+   },
+   "levels": {
+    "Arbok": [
+     30,
+     30
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     28,
+     28
+    ],
+    "Carnivine": [
+     28,
+     30
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     28,
+     30
+    ],
+    "Drapion": [
+     28,
+     30
+    ],
+    "Exeggcute": [
+     28,
+     30
+    ],
+    "Gulpin": [
+     28,
+     30
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kangaskhan": [
+     28,
+     30
+    ],
+    "Kecleon": [
+     28,
+     30
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Noctowl": [
+     28,
+     30
+    ],
+    "Paras": [
+     28,
+     30
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     28,
+     30
+    ],
+    "Skorupi": [
+     28,
+     30
+    ],
+    "Tangela": [
+     28,
+     31
+    ],
+    "Toxicroak": [
+     28,
+     30
+    ],
+    "Tropius": [
+     28,
+     30
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     28,
+     31
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  },
+  "area-3": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 11.76,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Hoothoot": 2.94,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Noctowl": 2.94,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 17.94,
+    "Toxicroak": 2.94,
+    "Tropius": 2.94,
+    "Wooper": 11.76,
+    "Yanma": 9.12
+   },
+   "levels": {
+    "Arbok": [
+     29,
+     29
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     27,
+     28
+    ],
+    "Carnivine": [
+     28,
+     29
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     28,
+     29
+    ],
+    "Drapion": [
+     28,
+     29
+    ],
+    "Exeggcute": [
+     28,
+     29
+    ],
+    "Gulpin": [
+     28,
+     29
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     27,
+     27
+    ],
+    "Kangaskhan": [
+     28,
+     29
+    ],
+    "Kecleon": [
+     28,
+     29
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Noctowl": [
+     28,
+     28
+    ],
+    "Paras": [
+     28,
+     29
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     28,
+     29
+    ],
+    "Skorupi": [
+     28,
+     29
+    ],
+    "Tangela": [
+     27,
+     30
+    ],
+    "Toxicroak": [
+     28,
+     29
+    ],
+    "Tropius": [
+     28,
+     29
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     28,
+     30
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  },
+  "area-4": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 11.76,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Hoothoot": 2.94,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Noctowl": 2.94,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 17.94,
+    "Toxicroak": 2.94,
+    "Tropius": 2.94,
+    "Wooper": 11.76,
+    "Yanma": 9.12
+   },
+   "levels": {
+    "Arbok": [
+     29,
+     29
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     27,
+     28
+    ],
+    "Carnivine": [
+     28,
+     29
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     28,
+     29
+    ],
+    "Drapion": [
+     28,
+     29
+    ],
+    "Exeggcute": [
+     28,
+     29
+    ],
+    "Gulpin": [
+     28,
+     29
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     27,
+     27
+    ],
+    "Kangaskhan": [
+     28,
+     29
+    ],
+    "Kecleon": [
+     28,
+     29
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Noctowl": [
+     28,
+     28
+    ],
+    "Paras": [
+     28,
+     29
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     28,
+     29
+    ],
+    "Skorupi": [
+     28,
+     29
+    ],
+    "Tangela": [
+     27,
+     30
+    ],
+    "Toxicroak": [
+     28,
+     29
+    ],
+    "Tropius": [
+     28,
+     29
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     28,
+     30
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  },
+  "area-5": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 11.76,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Hoothoot": 5.88,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 9.12,
+    "Toxicroak": 2.94,
+    "Tropius": 2.94,
+    "Wooper": 11.76,
+    "Yanma": 17.94
+   },
+   "levels": {
+    "Arbok": [
+     28,
+     28
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     26,
+     27
+    ],
+    "Carnivine": [
+     27,
+     28
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     27,
+     28
+    ],
+    "Drapion": [
+     27,
+     28
+    ],
+    "Exeggcute": [
+     27,
+     28
+    ],
+    "Gulpin": [
+     27,
+     28
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     26,
+     27
+    ],
+    "Kangaskhan": [
+     27,
+     28
+    ],
+    "Kecleon": [
+     27,
+     28
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Paras": [
+     27,
+     28
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     27,
+     28
+    ],
+    "Skorupi": [
+     27,
+     28
+    ],
+    "Tangela": [
+     27,
+     29
+    ],
+    "Toxicroak": [
+     27,
+     28
+    ],
+    "Tropius": [
+     27,
+     28
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     26,
+     29
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  },
+  "area-6": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Carvanha": 15.0,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Arbok": 2.35,
+    "Bibarel": 11.76,
+    "Carnivine": 2.94,
+    "Croagunk": 2.94,
+    "Drapion": 2.94,
+    "Exeggcute": 2.94,
+    "Gulpin": 2.94,
+    "Hoothoot": 5.88,
+    "Kangaskhan": 2.94,
+    "Kecleon": 2.94,
+    "Paras": 2.94,
+    "Quagsire": 5.88,
+    "Shroomish": 2.94,
+    "Skorupi": 2.94,
+    "Tangela": 9.12,
+    "Toxicroak": 2.94,
+    "Tropius": 2.94,
+    "Wooper": 11.76,
+    "Yanma": 17.94
+   },
+   "levels": {
+    "Arbok": [
+     28,
+     28
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bibarel": [
+     26,
+     27
+    ],
+    "Carnivine": [
+     27,
+     28
+    ],
+    "Carvanha": [
+     30,
+     55
+    ],
+    "Croagunk": [
+     27,
+     28
+    ],
+    "Drapion": [
+     27,
+     28
+    ],
+    "Exeggcute": [
+     27,
+     28
+    ],
+    "Gulpin": [
+     27,
+     28
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     26,
+     27
+    ],
+    "Kangaskhan": [
+     27,
+     28
+    ],
+    "Kecleon": [
+     27,
+     28
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Paras": [
+     27,
+     28
+    ],
+    "Quagsire": [
+     20,
+     40
+    ],
+    "Shroomish": [
+     27,
+     28
+    ],
+    "Skorupi": [
+     27,
+     28
+    ],
+    "Tangela": [
+     27,
+     29
+    ],
+    "Toxicroak": [
+     27,
+     28
+    ],
+    "Tropius": [
+     27,
+     28
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Wooper": [
+     20,
+     30
+    ],
+    "Yanma": [
+     26,
+     29
+    ]
+   },
+   "water": {
+    "Quagsire": 10.0,
+    "Wooper": 90.0
+   }
+  }
+ },
+ "Iron Island": {
+  "1f": {
+   "land": {
+    "Geodude": 35.0,
+    "Golbat": 10.0,
+    "Graveler": 35.0,
+    "Onix": 10.0,
+    "Zubat": 10.0
+   },
+   "levels": {
+    "Geodude": [
+     30,
+     32
+    ],
+    "Golbat": [
+     32,
+     32
+    ],
+    "Graveler": [
+     31,
+     33
+    ],
+    "Onix": [
+     31,
+     33
+    ],
+    "Zubat": [
+     30,
+     30
+    ]
+   }
+  },
+  "b1f-left": {
+   "land": {
+    "Golbat": 14.29,
+    "Graveler": 67.14,
+    "Mawile": 5.71,
+    "Onix": 7.14,
+    "Sableye": 5.71
+   },
+   "levels": {
+    "Golbat": [
+     30,
+     32
+    ],
+    "Graveler": [
+     30,
+     33
+    ],
+    "Mawile": [
+     30,
+     31
+    ],
+    "Onix": [
+     31,
+     33
+    ],
+    "Sableye": [
+     30,
+     31
+    ]
+   }
+  },
+  "b1f-right": {
+   "land": {
+    "Golbat": 14.29,
+    "Graveler": 67.14,
+    "Mawile": 5.71,
+    "Onix": 7.14,
+    "Sableye": 5.71
+   },
+   "levels": {
+    "Golbat": [
+     30,
+     32
+    ],
+    "Graveler": [
+     30,
+     33
+    ],
+    "Mawile": [
+     30,
+     31
+    ],
+    "Onix": [
+     31,
+     33
+    ],
+    "Sableye": [
+     30,
+     31
+    ]
+   }
+  },
+  "b2f-left": {
+   "land": {
+    "Golbat": 14.29,
+    "Graveler": 52.86,
+    "Mawile": 5.71,
+    "Onix": 14.29,
+    "Sableye": 5.71,
+    "Steelix": 7.14
+   },
+   "levels": {
+    "Golbat": [
+     31,
+     33
+    ],
+    "Graveler": [
+     31,
+     34
+    ],
+    "Mawile": [
+     31,
+     32
+    ],
+    "Onix": [
+     32,
+     32
+    ],
+    "Sableye": [
+     31,
+     32
+    ],
+    "Steelix": [
+     33,
+     35
+    ]
+   }
+  },
+  "b2f-right": {
+   "land": {
+    "Golbat": 14.29,
+    "Graveler": 52.86,
+    "Mawile": 5.71,
+    "Onix": 14.29,
+    "Sableye": 5.71,
+    "Steelix": 7.14
+   },
+   "levels": {
+    "Golbat": [
+     31,
+     33
+    ],
+    "Graveler": [
+     31,
+     34
+    ],
+    "Mawile": [
+     31,
+     32
+    ],
+    "Onix": [
+     32,
+     32
+    ],
+    "Sableye": [
+     31,
+     32
+    ],
+    "Steelix": [
+     33,
+     35
+    ]
+   }
+  },
+  "b3f": {
+   "land": {
+    "Golbat": 12.5,
+    "Graveler": 46.25,
+    "Mawile": 5.0,
+    "Onix": 12.5,
+    "Sableye": 5.0,
+    "Steelix": 18.75
+   },
+   "levels": {
+    "Golbat": [
+     31,
+     33
+    ],
+    "Graveler": [
+     31,
+     34
+    ],
+    "Mawile": [
+     31,
+     32
+    ],
+    "Onix": [
+     32,
+     32
+    ],
+    "Sableye": [
+     31,
+     32
+    ],
+    "Steelix": [
+     32,
+     35
+    ]
+   }
+  },
+  "main": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 13.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67,
+    "Qwilfish": 5.0
+   },
+   "levels": {
+    "Finneon": [
+     10,
+     25
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pelipper": [
+     20,
+     40
+    ],
+    "Qwilfish": [
+     20,
+     50
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Pelipper": 9.0,
+    "Tentacool": 30.0,
+    "Tentacruel": 1.0,
+    "Wingull": 60.0
+   }
+  }
+ },
+ "Lake Acuity": {
+  "main": {
+   "fishing": {
+    "Goldeen": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 16.67
+   },
+   "land": {
+    "Bibarel": 18.33,
+    "Golduck": 8.33,
+    "Lunatone": 4.44,
+    "Psyduck": 2.78,
+    "Sneasel": 5.56,
+    "Snorunt": 11.11,
+    "Snover": 40.56,
+    "Solrock": 4.44,
+    "Teddiursa": 4.44
+   },
+   "levels": {
+    "Bibarel": [
+     39,
+     40
+    ],
+    "Goldeen": [
+     15,
+     20
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     40,
+     41
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     38
+    ],
+    "Seaking": [
+     25,
+     55
+    ],
+    "Sneasel": [
+     41,
+     41
+    ],
+    "Snorunt": [
+     39,
+     40
+    ],
+    "Snover": [
+     38,
+     41
+    ],
+    "Solrock": [
+     40,
+     41
+    ],
+    "Teddiursa": [
+     40,
+     41
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Lake Valor": {
+  "main": {
+   "fishing": {
+    "Goldeen": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 16.67
+   },
+   "land": {
+    "Bibarel": 29.01,
+    "Golduck": 9.26,
+    "Lunatone": 4.94,
+    "Psyduck": 9.26,
+    "Solrock": 4.94,
+    "Staravia": 29.01,
+    "Wobbuffet": 13.58
+   },
+   "levels": {
+    "Bibarel": [
+     39,
+     41
+    ],
+    "Goldeen": [
+     15,
+     20
+    ],
+    "Golduck": [
+     20,
+     41
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     40,
+     41
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     39
+    ],
+    "Seaking": [
+     25,
+     55
+    ],
+    "Solrock": [
+     40,
+     41
+    ],
+    "Staravia": [
+     38,
+     40
+    ],
+    "Wobbuffet": [
+     38,
+     41
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Lake Verity": {
+  "after-galactic-intervention": {
+   "fishing": {
+    "Goldeen": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 16.67
+   },
+   "land": {
+    "Bidoof": 38.27,
+    "Lunatone": 4.94,
+    "Solrock": 4.94,
+    "Starly": 38.27,
+    "Wobbuffet": 13.58
+   },
+   "levels": {
+    "Bidoof": [
+     2,
+     4
+    ],
+    "Goldeen": [
+     15,
+     20
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     4,
+     4
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     25,
+     55
+    ],
+    "Solrock": [
+     4,
+     4
+    ],
+    "Starly": [
+     2,
+     4
+    ],
+    "Wobbuffet": [
+     3,
+     4
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  },
+  "before-galactic-intervention": {
+   "fishing": {
+    "Goldeen": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 16.67
+   },
+   "land": {
+    "Bidoof": 39.56,
+    "Lunatone": 4.4,
+    "Solrock": 4.4,
+    "Starly": 39.56,
+    "Wobbuffet": 12.09
+   },
+   "levels": {
+    "Bidoof": [
+     2,
+     4
+    ],
+    "Goldeen": [
+     15,
+     20
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     4,
+     4
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     25,
+     55
+    ],
+    "Solrock": [
+     4,
+     4
+    ],
+    "Starly": [
+     2,
+     4
+    ],
+    "Wobbuffet": [
+     3,
+     4
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Lost Tower": {
+  "1f": {
+   "land": {
+    "Duskull": 14.29,
+    "Gastly": 60.71,
+    "Zubat": 25.0
+   },
+   "levels": {
+    "Duskull": [
+     17,
+     19
+    ],
+    "Gastly": [
+     17,
+     20
+    ],
+    "Zubat": [
+     17,
+     19
+    ]
+   }
+  },
+  "2f": {
+   "land": {
+    "Duskull": 14.29,
+    "Gastly": 60.71,
+    "Zubat": 25.0
+   },
+   "levels": {
+    "Duskull": [
+     17,
+     19
+    ],
+    "Gastly": [
+     17,
+     20
+    ],
+    "Zubat": [
+     17,
+     19
+    ]
+   }
+  },
+  "3f": {
+   "land": {
+    "Duskull": 14.18,
+    "Gastly": 60.28,
+    "Golbat": 0.71,
+    "Zubat": 24.82
+   },
+   "levels": {
+    "Duskull": [
+     18,
+     20
+    ],
+    "Gastly": [
+     18,
+     21
+    ],
+    "Golbat": [
+     21,
+     21
+    ],
+    "Zubat": [
+     18,
+     20
+    ]
+   }
+  },
+  "4f": {
+   "land": {
+    "Duskull": 12.42,
+    "Gastly": 62.73,
+    "Golbat": 3.11,
+    "Zubat": 21.74
+   },
+   "levels": {
+    "Duskull": [
+     18,
+     20
+    ],
+    "Gastly": [
+     18,
+     21
+    ],
+    "Golbat": [
+     21,
+     21
+    ],
+    "Zubat": [
+     18,
+     20
+    ]
+   }
+  },
+  "5f": {
+   "land": {
+    "Duskull": 12.42,
+    "Gastly": 59.63,
+    "Golbat": 6.21,
+    "Zubat": 21.74
+   },
+   "levels": {
+    "Duskull": [
+     19,
+     21
+    ],
+    "Gastly": [
+     19,
+     22
+    ],
+    "Golbat": [
+     22,
+     22
+    ],
+    "Zubat": [
+     19,
+     21
+    ]
+   }
+  }
+ },
+ "Maniac Tunnel": {
+  "26-plus-different-unown-caught": {
+   "land": {
+    "Geodude": 80.0,
+    "Hippopotas": 20.0
+   },
+   "levels": {
+    "Geodude": [
+     23,
+     25
+    ],
+    "Hippopotas": [
+     24,
+     26
+    ]
+   }
+  }
+ },
+ "Mt Coronet": {
+  "1f-from-exterior": {
+   "land": {
+    "Chingling": 12.22,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 27.78,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Chingling": [
+     36,
+     38
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "1f-route-207": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Bronzor": 14.29,
+    "Chingling": 7.14,
+    "Clefairy": 14.29,
+    "Geodude": 21.43,
+    "Machop": 7.14,
+    "Meditite": 21.43,
+    "Nosepass": 3.57,
+    "Zubat": 10.71
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bronzor": [
+     18,
+     18
+    ],
+    "Chingling": [
+     17,
+     19
+    ],
+    "Clefairy": [
+     17,
+     17
+    ],
+    "Geodude": [
+     17,
+     19
+    ],
+    "Golbat": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     20,
+     55
+    ],
+    "Machop": [
+     20,
+     20
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Meditite": [
+     18,
+     20
+    ],
+    "Nosepass": [
+     18,
+     18
+    ],
+    "Whiscash": [
+     30,
+     55
+    ],
+    "Zubat": [
+     18,
+     30
+    ]
+   },
+   "water": {
+    "Golbat": 10.0,
+    "Zubat": 90.0
+   }
+  },
+  "1f-route-211": {
+   "land": {
+    "Bronzor": 14.29,
+    "Chingling": 7.14,
+    "Cleffa": 14.29,
+    "Geodude": 21.43,
+    "Machop": 7.14,
+    "Meditite": 21.43,
+    "Nosepass": 3.57,
+    "Zubat": 10.71
+   },
+   "levels": {
+    "Bronzor": [
+     14,
+     14
+    ],
+    "Chingling": [
+     13,
+     15
+    ],
+    "Cleffa": [
+     13,
+     13
+    ],
+    "Geodude": [
+     13,
+     15
+    ],
+    "Machop": [
+     16,
+     16
+    ],
+    "Meditite": [
+     14,
+     16
+    ],
+    "Nosepass": [
+     14,
+     14
+    ],
+    "Zubat": [
+     14,
+     15
+    ]
+   }
+  },
+  "1f-route-216": {
+   "land": {
+    "Bronzor": 14.29,
+    "Chingling": 7.14,
+    "Clefairy": 14.29,
+    "Golbat": 10.71,
+    "Graveler": 21.43,
+    "Machoke": 7.14,
+    "Meditite": 21.43,
+    "Nosepass": 3.57
+   },
+   "levels": {
+    "Bronzor": [
+     33,
+     33
+    ],
+    "Chingling": [
+     32,
+     34
+    ],
+    "Clefairy": [
+     32,
+     32
+    ],
+    "Golbat": [
+     33,
+     34
+    ],
+    "Graveler": [
+     32,
+     34
+    ],
+    "Machoke": [
+     35,
+     35
+    ],
+    "Meditite": [
+     33,
+     35
+    ],
+    "Nosepass": [
+     33,
+     33
+    ]
+   }
+  },
+  "2f": {
+   "land": {
+    "Bronzong": 11.11,
+    "Chingling": 12.22,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chingling": [
+     36,
+     38
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "3f": {
+   "land": {
+    "Bronzong": 11.11,
+    "Chingling": 12.22,
+    "Clefairy": 11.11,
+    "Golbat": 14.44,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 17.22,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chingling": [
+     36,
+     38
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "4f": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Dragonair": 1.67,
+    "Dratini": 13.33,
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Whiscash": 5.0
+   },
+   "land": {
+    "Bronzong": 11.11,
+    "Chingling": 12.22,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chingling": [
+     36,
+     38
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Dragonair": [
+     20,
+     55
+    ],
+    "Dratini": [
+     15,
+     25
+    ],
+    "Golbat": [
+     20,
+     40
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     38
+    ],
+    "Whiscash": [
+     20,
+     50
+    ],
+    "Zubat": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Golbat": 10.0,
+    "Zubat": 90.0
+   }
+  },
+  "4f-small-room": {
+   "land": {
+    "Bronzong": 11.11,
+    "Chimecho": 0.56,
+    "Chingling": 11.67,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chimecho": [
+     39,
+     39
+    ],
+    "Chingling": [
+     36,
+     38
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "5f": {
+   "land": {
+    "Bronzong": 11.11,
+    "Chimecho": 9.44,
+    "Chingling": 2.78,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chimecho": [
+     39,
+     40
+    ],
+    "Chingling": [
+     36,
+     36
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     39
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     39
+    ]
+   }
+  },
+  "6f": {
+   "land": {
+    "Bronzong": 11.11,
+    "Chimecho": 12.22,
+    "Clefairy": 11.11,
+    "Golbat": 15.0,
+    "Graveler": 16.67,
+    "Lunatone": 4.44,
+    "Machoke": 5.56,
+    "Medicham": 16.67,
+    "Nosepass": 2.78,
+    "Solrock": 4.44
+   },
+   "levels": {
+    "Bronzong": [
+     37,
+     37
+    ],
+    "Chimecho": [
+     39,
+     41
+    ],
+    "Clefairy": [
+     36,
+     36
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Graveler": [
+     36,
+     38
+    ],
+    "Lunatone": [
+     38,
+     40
+    ],
+    "Machoke": [
+     39,
+     39
+    ],
+    "Medicham": [
+     37,
+     39
+    ],
+    "Nosepass": [
+     37,
+     37
+    ],
+    "Solrock": [
+     38,
+     40
+    ]
+   }
+  },
+  "b1f": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Bronzor": 14.29,
+    "Chingling": 7.14,
+    "Clefairy": 14.29,
+    "Golbat": 10.71,
+    "Graveler": 21.43,
+    "Machoke": 7.14,
+    "Meditite": 21.43,
+    "Nosepass": 3.57
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Bronzor": [
+     33,
+     33
+    ],
+    "Chingling": [
+     32,
+     34
+    ],
+    "Clefairy": [
+     32,
+     32
+    ],
+    "Golbat": [
+     20,
+     40
+    ],
+    "Graveler": [
+     32,
+     34
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Machoke": [
+     35,
+     35
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Meditite": [
+     33,
+     35
+    ],
+    "Nosepass": [
+     33,
+     33
+    ],
+    "Whiscash": [
+     30,
+     55
+    ],
+    "Zubat": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Golbat": 10.0,
+    "Zubat": 90.0
+   }
+  },
+  "exterior-blizzard": {
+   "land": {
+    "Abomasnow": 19.8,
+    "Absol": 8.42,
+    "Chingling": 10.89,
+    "Golbat": 4.95,
+    "Loudred": 10.89,
+    "Lunatone": 3.96,
+    "Machoke": 4.95,
+    "Medicham": 14.85,
+    "Noctowl": 4.95,
+    "Nosepass": 2.48,
+    "Snover": 9.9,
+    "Solrock": 3.96
+   },
+   "levels": {
+    "Abomasnow": [
+     38,
+     39
+    ],
+    "Absol": [
+     38,
+     40
+    ],
+    "Chingling": [
+     37,
+     39
+    ],
+    "Golbat": [
+     38,
+     38
+    ],
+    "Loudred": [
+     39,
+     40
+    ],
+    "Lunatone": [
+     38,
+     39
+    ],
+    "Machoke": [
+     40,
+     40
+    ],
+    "Medicham": [
+     38,
+     40
+    ],
+    "Noctowl": [
+     39,
+     39
+    ],
+    "Nosepass": [
+     38,
+     38
+    ],
+    "Snover": [
+     36,
+     36
+    ],
+    "Solrock": [
+     38,
+     39
+    ]
+   }
+  },
+  "exterior-snowfall": {
+   "land": {
+    "Abomasnow": 19.8,
+    "Absol": 8.42,
+    "Chingling": 10.89,
+    "Golbat": 4.95,
+    "Loudred": 10.89,
+    "Lunatone": 3.96,
+    "Machoke": 4.95,
+    "Medicham": 14.85,
+    "Noctowl": 4.95,
+    "Nosepass": 2.48,
+    "Snover": 9.9,
+    "Solrock": 3.96
+   },
+   "levels": {
+    "Abomasnow": [
+     38,
+     39
+    ],
+    "Absol": [
+     38,
+     40
+    ],
+    "Chingling": [
+     37,
+     39
+    ],
+    "Golbat": [
+     38,
+     38
+    ],
+    "Loudred": [
+     39,
+     40
+    ],
+    "Lunatone": [
+     38,
+     39
+    ],
+    "Machoke": [
+     40,
+     40
+    ],
+    "Medicham": [
+     38,
+     40
+    ],
+    "Noctowl": [
+     39,
+     39
+    ],
+    "Nosepass": [
+     38,
+     38
+    ],
+    "Snover": [
+     36,
+     36
+    ],
+    "Solrock": [
+     38,
+     39
+    ]
+   }
+  }
+ },
+ "Old Chateau": {
+  "2f": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "2f-left-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "2f-leftmost-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "2f-middle-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "2f-private-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "2f-right-room": {
+   "land": {
+    "Gastly": 83.33,
+    "Gengar": 16.67
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ],
+    "Gengar": [
+     17,
+     17
+    ]
+   }
+  },
+  "2f-rightmost-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "dining-room": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  },
+  "entrance": {
+   "land": {
+    "Gastly": 100.0
+   },
+   "levels": {
+    "Gastly": [
+     14,
+     17
+    ]
+   }
+  }
+ },
+ "Oreburgh Gate": {
+  "1f": {
+   "land": {
+    "Geodude": 15.0,
+    "Psyduck": 35.0,
+    "Zubat": 50.0
+   },
+   "levels": {
+    "Geodude": [
+     5,
+     7
+    ],
+    "Psyduck": [
+     5,
+     7
+    ],
+    "Zubat": [
+     5,
+     8
+    ]
+   }
+  },
+  "b1f": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Geodude": 15.0,
+    "Golbat": 5.0,
+    "Psyduck": 35.0,
+    "Zubat": 45.0
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Geodude": [
+     6,
+     8
+    ],
+    "Golbat": [
+     10,
+     40
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     8,
+     30
+    ],
+    "Whiscash": [
+     30,
+     55
+    ],
+    "Zubat": [
+     6,
+     30
+    ]
+   },
+   "water": {
+    "Golbat": 5.0,
+    "Golduck": 5.0,
+    "Psyduck": 60.0,
+    "Zubat": 30.0
+   }
+  }
+ },
+ "Oreburgh Mine": {
+  "1f": {
+   "land": {
+    "Geodude": 71.07,
+    "Onix": 8.26,
+    "Zubat": 20.66
+   },
+   "levels": {
+    "Geodude": [
+     4,
+     8
+    ],
+    "Onix": [
+     6,
+     8
+    ],
+    "Zubat": [
+     5,
+     7
+    ]
+   }
+  },
+  "b1f": {
+   "land": {
+    "Geodude": 71.07,
+    "Onix": 8.26,
+    "Zubat": 20.66
+   },
+   "levels": {
+    "Geodude": [
+     5,
+     9
+    ],
+    "Onix": [
+     7,
+     9
+    ],
+    "Zubat": [
+     6,
+     8
+    ]
+   }
+  }
+ },
+ "Pastoria City": {
+  "main": {
+   "fishing": {
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "levels": {
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Gastrodon": 1.0,
+    "Shellos": 30.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 5.0,
+    "Wingull": 4.0
+   }
+  }
+ },
+ "Pokemon League": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Luvdisc": 5.0,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "levels": {
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Luvdisc": [
+     20,
+     30
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Pelipper": [
+     30,
+     50
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Tentacruel": [
+     30,
+     50
+    ],
+    "Wingull": [
+     30,
+     40
+    ]
+   },
+   "water": {
+    "Pelipper": 35.0,
+    "Tentacruel": 5.0,
+    "Wingull": 60.0
+   }
+  }
+ },
+ "Ravaged Path": {
+  "main": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Psyduck": 35.0,
+    "Zubat": 65.0
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Golbat": [
+     20,
+     40
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     4,
+     30
+    ],
+    "Whiscash": [
+     30,
+     55
+    ],
+    "Zubat": [
+     3,
+     30
+    ]
+   },
+   "water": {
+    "Golbat": 5.0,
+    "Golduck": 5.0,
+    "Psyduck": 60.0,
+    "Zubat": 30.0
+   }
+  }
+ },
+ "Resort Area": {
+  "main": {
+   "fishing": {
+    "Magikarp": 100.0
+   },
+   "levels": {
+    "Golduck": [
+     35,
+     55
+    ],
+    "Magikarp": [
+     1,
+     100
+    ],
+    "Psyduck": [
+     35,
+     45
+    ]
+   },
+   "water": {
+    "Golduck": 90.0,
+    "Psyduck": 10.0
+   }
+  }
+ },
+ "Route 201": {
+  "main": {
+   "land": {
+    "Bidoof": 31.4,
+    "Doduo": 16.53,
+    "Growlithe": 3.31,
+    "Kricketot": 8.26,
+    "Nidoran♀": 4.55,
+    "Nidoran♂": 4.55,
+    "Starly": 31.4
+   },
+   "levels": {
+    "Bidoof": [
+     2,
+     3
+    ],
+    "Doduo": [
+     2,
+     2
+    ],
+    "Growlithe": [
+     2,
+     2
+    ],
+    "Kricketot": [
+     3,
+     3
+    ],
+    "Nidoran♀": [
+     2,
+     3
+    ],
+    "Nidoran♂": [
+     2,
+     3
+    ],
+    "Starly": [
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "Route 202": {
+  "main": {
+   "land": {
+    "Bidoof": 31.4,
+    "Growlithe": 3.31,
+    "Kricketot": 8.26,
+    "Sentret": 9.09,
+    "Shinx": 12.4,
+    "Starly": 19.01,
+    "Zigzagoon": 16.53
+   },
+   "levels": {
+    "Bidoof": [
+     2,
+     4
+    ],
+    "Growlithe": [
+     2,
+     2
+    ],
+    "Kricketot": [
+     3,
+     4
+    ],
+    "Sentret": [
+     2,
+     4
+    ],
+    "Shinx": [
+     3,
+     4
+    ],
+    "Starly": [
+     2,
+     4
+    ],
+    "Zigzagoon": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "Route 203": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Abra": 6.82,
+    "Bidoof": 15.0,
+    "Cubone": 18.18,
+    "Kricketot": 9.09,
+    "Lotad": 3.64,
+    "Pineco": 3.64,
+    "Seedot": 3.64,
+    "Shinx": 11.36,
+    "Starly": 24.09,
+    "Zubat": 4.55
+   },
+   "levels": {
+    "Abra": [
+     4,
+     5
+    ],
+    "Bidoof": [
+     4,
+     7
+    ],
+    "Cubone": [
+     4,
+     4
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kricketot": [
+     4,
+     5
+    ],
+    "Lotad": [
+     6,
+     6
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pineco": [
+     6,
+     6
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Seedot": [
+     6,
+     6
+    ],
+    "Shinx": [
+     4,
+     5
+    ],
+    "Starly": [
+     4,
+     7
+    ],
+    "Zubat": [
+     4,
+     4
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 204": {
+  "north-towards-floaroma-town": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Bidoof": 12.38,
+    "Budew": 12.38,
+    "Caterpie": 3.96,
+    "Kricketot": 9.9,
+    "Lotad": 3.96,
+    "Pineco": 3.96,
+    "Seedot": 3.96,
+    "Shinx": 7.43,
+    "Starly": 12.38,
+    "Sunkern": 10.89,
+    "Weedle": 3.96,
+    "Wurmple": 9.9,
+    "Zubat": 4.95
+   },
+   "levels": {
+    "Bidoof": [
+     9,
+     11
+    ],
+    "Budew": [
+     8,
+     10
+    ],
+    "Caterpie": [
+     10,
+     10
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kricketot": [
+     8,
+     9
+    ],
+    "Lotad": [
+     10,
+     10
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pineco": [
+     10,
+     10
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Seedot": [
+     10,
+     10
+    ],
+    "Shinx": [
+     9,
+     10
+    ],
+    "Starly": [
+     9,
+     11
+    ],
+    "Sunkern": [
+     9,
+     11
+    ],
+    "Weedle": [
+     10,
+     10
+    ],
+    "Wurmple": [
+     9,
+     9
+    ],
+    "Zubat": [
+     8,
+     8
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  },
+  "south-towards-jubilife-city": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Bidoof": 13.89,
+    "Budew": 13.89,
+    "Caterpie": 4.44,
+    "Kricketot": 11.11,
+    "Lotad": 4.44,
+    "Pineco": 4.44,
+    "Seedot": 4.44,
+    "Shinx": 8.33,
+    "Starly": 13.89,
+    "Weedle": 4.44,
+    "Wurmple": 11.11,
+    "Zubat": 5.56
+   },
+   "levels": {
+    "Bidoof": [
+     4,
+     6
+    ],
+    "Budew": [
+     3,
+     5
+    ],
+    "Caterpie": [
+     5,
+     5
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kricketot": [
+     3,
+     4
+    ],
+    "Lotad": [
+     5,
+     5
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pineco": [
+     5,
+     5
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Seedot": [
+     5,
+     5
+    ],
+    "Shinx": [
+     4,
+     5
+    ],
+    "Starly": [
+     4,
+     6
+    ],
+    "Weedle": [
+     5,
+     5
+    ],
+    "Wurmple": [
+     4,
+     4
+    ],
+    "Zubat": [
+     3,
+     3
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 205": {
+  "east-towards-eterna-city": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Beautifly": 0.5,
+    "Bidoof": 14.85,
+    "Budew": 34.65,
+    "Cascoon": 4.95,
+    "Dustox": 0.5,
+    "Hoothoot": 4.95,
+    "Kricketot": 9.9,
+    "Lotad": 3.96,
+    "Silcoon": 4.95,
+    "Slowpoke": 10.89,
+    "Wurmple": 9.9
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Beautifly": [
+     15,
+     15
+    ],
+    "Bidoof": [
+     12,
+     14
+    ],
+    "Budew": [
+     12,
+     14
+    ],
+    "Cascoon": [
+     14,
+     14
+    ],
+    "Dustox": [
+     15,
+     15
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     12,
+     12
+    ],
+    "Kricketot": [
+     12,
+     13
+    ],
+    "Lotad": [
+     13,
+     14
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Silcoon": [
+     14,
+     14
+    ],
+    "Slowpoke": [
+     14,
+     15
+    ],
+    "Whiscash": [
+     30,
+     55
+    ],
+    "Wurmple": [
+     13,
+     13
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  },
+  "south-towards-floaroma-town": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 13.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67,
+    "Shellder": 5.0
+   },
+   "land": {
+    "Bidoof": 8.2,
+    "Buizel": 12.3,
+    "Hoppip": 18.03,
+    "Pachirisu": 8.2,
+    "Shellos": 53.28
+   },
+   "levels": {
+    "Bidoof": [
+     10,
+     10
+    ],
+    "Buizel": [
+     10,
+     11
+    ],
+    "Finneon": [
+     10,
+     25
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoppip": [
+     10,
+     12
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pachirisu": [
+     9,
+     11
+    ],
+    "Shellder": [
+     20,
+     50
+    ],
+    "Shellos": [
+     9,
+     30
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ]
+   },
+   "water": {
+    "Gastrodon": 9.0,
+    "Shellos": 60.0,
+    "Tentacool": 30.0,
+    "Tentacruel": 1.0
+   }
+  }
+ },
+ "Route 206": {
+  "main": {
+   "land": {
+    "Baltoy": 10.89,
+    "Geodude": 14.85,
+    "Gligar": 14.85,
+    "Kricketune": 9.9,
+    "Larvitar": 19.8,
+    "Machop": 9.9,
+    "Ponyta": 14.85,
+    "Zubat": 4.95
+   },
+   "levels": {
+    "Baltoy": [
+     16,
+     19
+    ],
+    "Geodude": [
+     16,
+     18
+    ],
+    "Gligar": [
+     16,
+     18
+    ],
+    "Kricketune": [
+     17,
+     18
+    ],
+    "Larvitar": [
+     16,
+     16
+    ],
+    "Machop": [
+     17,
+     19
+    ],
+    "Ponyta": [
+     16,
+     17
+    ],
+    "Zubat": [
+     17,
+     17
+    ]
+   }
+  }
+ },
+ "Route 207": {
+  "main": {
+   "land": {
+    "Geodude": 14.85,
+    "Kricketot": 9.9,
+    "Machop": 22.28,
+    "Phanpy": 19.8,
+    "Ponyta": 17.33,
+    "Stantler": 10.89,
+    "Zubat": 4.95
+   },
+   "levels": {
+    "Geodude": [
+     5,
+     7
+    ],
+    "Kricketot": [
+     5,
+     6
+    ],
+    "Machop": [
+     5,
+     8
+    ],
+    "Phanpy": [
+     5,
+     7
+    ],
+    "Ponyta": [
+     5,
+     7
+    ],
+    "Stantler": [
+     5,
+     7
+    ],
+    "Zubat": [
+     5,
+     5
+    ]
+   }
+  }
+ },
+ "Route 208": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Bibarel": 14.41,
+    "Bidoof": 9.01,
+    "Budew": 18.02,
+    "Dunsparce": 18.02,
+    "Ralts": 6.76,
+    "Roselia": 12.16,
+    "Seviper": 3.6,
+    "Smeargle": 9.91,
+    "Zangoose": 3.6,
+    "Zubat": 4.5
+   },
+   "levels": {
+    "Bibarel": [
+     18,
+     20
+    ],
+    "Bidoof": [
+     18,
+     18
+    ],
+    "Budew": [
+     18,
+     19
+    ],
+    "Dunsparce": [
+     18,
+     18
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     20
+    ],
+    "Ralts": [
+     17,
+     18
+    ],
+    "Roselia": [
+     19,
+     20
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Seviper": [
+     20,
+     20
+    ],
+    "Smeargle": [
+     18,
+     20
+    ],
+    "Zangoose": [
+     20,
+     20
+    ],
+    "Zubat": [
+     19,
+     19
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 209": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Bibarel": 12.4,
+    "Chansey": 8.68,
+    "Duskull": 4.13,
+    "Kirlia": 9.09,
+    "Ralts": 19.01,
+    "Roselia": 10.33,
+    "Snubbull": 16.53,
+    "Staravia": 12.4,
+    "Vulpix": 3.31,
+    "Zubat": 4.13
+   },
+   "levels": {
+    "Bibarel": [
+     18,
+     19
+    ],
+    "Chansey": [
+     17,
+     19
+    ],
+    "Duskull": [
+     17,
+     17
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kirlia": [
+     18,
+     19
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Ralts": [
+     17,
+     19
+    ],
+    "Roselia": [
+     19,
+     20
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Snubbull": [
+     18,
+     19
+    ],
+    "Staravia": [
+     18,
+     19
+    ],
+    "Vulpix": [
+     17,
+     19
+    ],
+    "Zubat": [
+     19,
+     19
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 210": {
+  "south-towards-solaceon-town": {
+   "land": {
+    "Chansey": 8.42,
+    "Geodude": 9.9,
+    "Hoothoot": 4.95,
+    "Miltank": 5.45,
+    "Noctowl": 4.95,
+    "Nuzleaf": 1.98,
+    "Pineco": 3.96,
+    "Ponyta": 28.22,
+    "Roselia": 7.43,
+    "Scyther": 7.43,
+    "Seedot": 1.98,
+    "Staravia": 9.9,
+    "Tauros": 5.45
+   },
+   "levels": {
+    "Chansey": [
+     19,
+     21
+    ],
+    "Geodude": [
+     18,
+     18
+    ],
+    "Hoothoot": [
+     20,
+     20
+    ],
+    "Miltank": [
+     20,
+     21
+    ],
+    "Noctowl": [
+     21,
+     21
+    ],
+    "Nuzleaf": [
+     19,
+     19
+    ],
+    "Pineco": [
+     19,
+     21
+    ],
+    "Ponyta": [
+     19,
+     21
+    ],
+    "Roselia": [
+     20,
+     21
+    ],
+    "Scyther": [
+     19,
+     21
+    ],
+    "Seedot": [
+     21,
+     21
+    ],
+    "Staravia": [
+     19,
+     19
+    ],
+    "Tauros": [
+     19,
+     21
+    ]
+   }
+  },
+  "west-towards-celestic-town": {
+   "fishing": {
+    "Barboach": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 16.67
+   },
+   "land": {
+    "Bagon": 10.89,
+    "Bibarel": 9.9,
+    "Hoothoot": 4.95,
+    "Machoke": 10.89,
+    "Machop": 13.37,
+    "Meditite": 14.85,
+    "Noctowl": 4.95,
+    "Scyther": 7.43,
+    "Seviper": 3.96,
+    "Swablu": 14.85,
+    "Zangoose": 3.96
+   },
+   "levels": {
+    "Bagon": [
+     28,
+     30
+    ],
+    "Barboach": [
+     15,
+     20
+    ],
+    "Bibarel": [
+     28,
+     28
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hoothoot": [
+     27,
+     27
+    ],
+    "Machoke": [
+     29,
+     30
+    ],
+    "Machop": [
+     28,
+     29
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Meditite": [
+     27,
+     29
+    ],
+    "Noctowl": [
+     27,
+     27
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Scyther": [
+     27,
+     29
+    ],
+    "Seviper": [
+     29,
+     30
+    ],
+    "Swablu": [
+     27,
+     27
+    ],
+    "Whiscash": [
+     25,
+     55
+    ],
+    "Zangoose": [
+     29,
+     30
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 211": {
+  "east-towards-celestic-town": {
+   "land": {
+    "Bronzor": 7.14,
+    "Chingling": 10.71,
+    "Graveler": 14.29,
+    "Machoke": 10.71,
+    "Meditite": 42.86,
+    "Noctowl": 7.14,
+    "Zubat": 7.14
+   },
+   "levels": {
+    "Bronzor": [
+     29,
+     29
+    ],
+    "Chingling": [
+     28,
+     30
+    ],
+    "Graveler": [
+     28,
+     28
+    ],
+    "Machoke": [
+     29,
+     30
+    ],
+    "Meditite": [
+     27,
+     29
+    ],
+    "Noctowl": [
+     29,
+     29
+    ],
+    "Zubat": [
+     28,
+     28
+    ]
+   }
+  },
+  "west-towards-eterna-city": {
+   "land": {
+    "Bidoof": 9.9,
+    "Bronzor": 12.87,
+    "Chingling": 7.43,
+    "Hoothoot": 4.95,
+    "Machop": 15.35,
+    "Meditite": 29.7,
+    "Teddiursa": 3.96,
+    "Tyrogue": 10.89,
+    "Zubat": 4.95
+   },
+   "levels": {
+    "Bidoof": [
+     14,
+     14
+    ],
+    "Bronzor": [
+     14,
+     16
+    ],
+    "Chingling": [
+     14,
+     16
+    ],
+    "Hoothoot": [
+     15,
+     15
+    ],
+    "Machop": [
+     14,
+     15
+    ],
+    "Meditite": [
+     13,
+     15
+    ],
+    "Teddiursa": [
+     15,
+     16
+    ],
+    "Tyrogue": [
+     14,
+     16
+    ],
+    "Zubat": [
+     14,
+     14
+    ]
+   }
+  }
+ },
+ "Route 212": {
+  "east-towards-pastoria-city": {
+   "fishing": {
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "land": {
+    "Buizel": 16.67,
+    "Croagunk": 6.17,
+    "Ekans": 4.94,
+    "Grimer": 13.58,
+    "Lombre": 2.47,
+    "Lotad": 2.47,
+    "Quagsire": 18.52,
+    "Shellos": 35.19
+   },
+   "levels": {
+    "Buizel": [
+     23,
+     25
+    ],
+    "Croagunk": [
+     24,
+     25
+    ],
+    "Ekans": [
+     23,
+     26
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Grimer": [
+     23,
+     26
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lombre": [
+     23,
+     23
+    ],
+    "Lotad": [
+     26,
+     26
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Quagsire": [
+     24,
+     26
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ]
+   },
+   "water": {
+    "Gastrodon": 9.0,
+    "Shellos": 60.0,
+    "Tentacool": 30.0,
+    "Tentacruel": 1.0
+   }
+  },
+  "north-towards-hearthome-city": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Kirlia": 12.35,
+    "Marill": 27.78,
+    "Ralts": 6.17,
+    "Roselia": 21.6,
+    "Smeargle": 13.58,
+    "Staravia": 18.52
+   },
+   "levels": {
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Kirlia": [
+     22,
+     24
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Marill": [
+     21,
+     23
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Ralts": [
+     22,
+     22
+    ],
+    "Roselia": [
+     22,
+     24
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Smeargle": [
+     21,
+     24
+    ],
+    "Staravia": [
+     21,
+     23
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 213": {
+  "main": {
+   "fishing": {
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "land": {
+    "Buizel": 21.6,
+    "Chatot": 24.69,
+    "Shellos": 27.78,
+    "Swellow": 13.58,
+    "Wingull": 12.35
+   },
+   "levels": {
+    "Buizel": [
+     23,
+     25
+    ],
+    "Chatot": [
+     23,
+     25
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Swellow": [
+     25,
+     26
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Gastrodon": 1.0,
+    "Shellos": 4.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 5.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Route 214": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Geodude": 8.26,
+    "Graveler": 18.6,
+    "Houndour": 16.94,
+    "Poochyena": 9.09,
+    "Rhyhorn": 23.14,
+    "Spoink": 16.53,
+    "Vulpix": 3.31,
+    "Zubat": 4.13
+   },
+   "levels": {
+    "Geodude": [
+     21,
+     21
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Graveler": [
+     22,
+     24
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Houndour": [
+     22,
+     24
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Poochyena": [
+     23,
+     24
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Rhyhorn": [
+     21,
+     24
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Spoink": [
+     21,
+     23
+    ],
+    "Vulpix": [
+     24,
+     24
+    ],
+    "Zubat": [
+     22,
+     22
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Route 215": {
+  "main": {
+   "land": {
+    "Abra": 5.56,
+    "Drowzee": 22.22,
+    "Kadabra": 5.56,
+    "Lickitung": 5.56,
+    "Marill": 25.0,
+    "Scyther": 8.33,
+    "Staravia": 27.78
+   },
+   "levels": {
+    "Abra": [
+     19,
+     19
+    ],
+    "Drowzee": [
+     19,
+     20
+    ],
+    "Kadabra": [
+     21,
+     22
+    ],
+    "Lickitung": [
+     20,
+     20
+    ],
+    "Marill": [
+     20,
+     22
+    ],
+    "Scyther": [
+     20,
+     22
+    ],
+    "Staravia": [
+     19,
+     22
+    ]
+   }
+  }
+ },
+ "Route 216": {
+  "main": {
+   "land": {
+    "Graveler": 11.67,
+    "Meditite": 16.67,
+    "Sneasel": 19.44,
+    "Snorunt": 5.56,
+    "Snover": 36.67,
+    "Ursaring": 4.44,
+    "Zubat": 5.56
+   },
+   "levels": {
+    "Graveler": [
+     35,
+     35
+    ],
+    "Meditite": [
+     32,
+     33
+    ],
+    "Sneasel": [
+     33,
+     35
+    ],
+    "Snorunt": [
+     33,
+     33
+    ],
+    "Snover": [
+     32,
+     35
+    ],
+    "Ursaring": [
+     35,
+     35
+    ],
+    "Zubat": [
+     32,
+     32
+    ]
+   }
+  }
+ },
+ "Route 217": {
+  "main": {
+   "land": {
+    "Delibird": 16.53,
+    "Piloswine": 9.09,
+    "Sneasel": 21.07,
+    "Snorunt": 8.26,
+    "Snover": 27.27,
+    "Swinub": 14.46,
+    "Ursaring": 3.31
+   },
+   "levels": {
+    "Delibird": [
+     32,
+     33
+    ],
+    "Piloswine": [
+     34,
+     35
+    ],
+    "Sneasel": [
+     33,
+     35
+    ],
+    "Snorunt": [
+     33,
+     33
+    ],
+    "Snover": [
+     32,
+     35
+    ],
+    "Swinub": [
+     32,
+     34
+    ],
+    "Ursaring": [
+     35,
+     35
+    ]
+   }
+  }
+ },
+ "Route 218": {
+  "main": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 18.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67
+   },
+   "land": {
+    "Chatot": 22.22,
+    "Floatzel": 22.22,
+    "Gastrodon": 19.44,
+    "Mr. Mime": 13.89,
+    "Voltorb": 22.22
+   },
+   "levels": {
+    "Chatot": [
+     28,
+     30
+    ],
+    "Finneon": [
+     10,
+     25
+    ],
+    "Floatzel": [
+     29,
+     31
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Mr. Mime": [
+     29,
+     31
+    ],
+    "Shellos": [
+     20,
+     30
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Voltorb": [
+     28,
+     29
+    ]
+   },
+   "water": {
+    "Gastrodon": 1.0,
+    "Shellos": 30.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0
+   }
+  }
+ },
+ "Route 219": {
+  "main": {
+   "fishing": {
+    "Finneon": 13.33,
+    "Gyarados": 18.33,
+    "Lumineon": 16.67,
+    "Magikarp": 51.67
+   },
+   "levels": {
+    "Finneon": [
+     15,
+     20
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     25,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pelipper": [
+     20,
+     40
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Pelipper": 1.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Route 221": {
+  "main": {
+   "fishing": {
+    "Finneon": 13.33,
+    "Gyarados": 18.33,
+    "Lumineon": 16.67,
+    "Magikarp": 51.67
+   },
+   "land": {
+    "Farfetch'd": 21.98,
+    "Floatzel": 19.23,
+    "Girafarig": 13.74,
+    "Nidorina": 6.04,
+    "Nidorino": 6.04,
+    "Roselia": 19.23,
+    "Sudowoodo": 13.74
+   },
+   "levels": {
+    "Farfetch'd": [
+     28,
+     29
+    ],
+    "Finneon": [
+     15,
+     20
+    ],
+    "Floatzel": [
+     28,
+     31
+    ],
+    "Girafarig": [
+     28,
+     30
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     25,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Nidorina": [
+     30,
+     30
+    ],
+    "Nidorino": [
+     31,
+     31
+    ],
+    "Pelipper": [
+     20,
+     40
+    ],
+    "Roselia": [
+     28,
+     30
+    ],
+    "Sudowoodo": [
+     29,
+     31
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Pelipper": 1.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Route 222": {
+  "main": {
+   "fishing": {
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "land": {
+    "Chatot": 9.9,
+    "Electabuzz": 19.8,
+    "Flaaffy": 10.89,
+    "Floatzel": 19.8,
+    "Luxio": 4.95,
+    "Magnemite": 4.95,
+    "Magneton": 2.48,
+    "Pelipper": 2.48,
+    "Skitty": 19.8,
+    "Wingull": 4.95
+   },
+   "levels": {
+    "Chatot": [
+     38,
+     38
+    ],
+    "Electabuzz": [
+     39,
+     41
+    ],
+    "Flaaffy": [
+     38,
+     41
+    ],
+    "Floatzel": [
+     38,
+     41
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Luxio": [
+     38,
+     40
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Magnemite": [
+     39,
+     39
+    ],
+    "Magneton": [
+     41,
+     41
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Pelipper": [
+     30,
+     50
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Skitty": [
+     39,
+     40
+    ],
+    "Tentacool": [
+     30,
+     40
+    ],
+    "Tentacruel": [
+     30,
+     50
+    ],
+    "Wingull": [
+     30,
+     40
+    ]
+   },
+   "water": {
+    "Pelipper": 1.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Route 224": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Luvdisc": 5.0,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0
+   },
+   "land": {
+    "Beautifly": 9.55,
+    "Bellsprout": 18.18,
+    "Dustox": 9.55,
+    "Floatzel": 9.09,
+    "Gastrodon": 4.55,
+    "Gloom": 2.27,
+    "Natu": 18.18,
+    "Oddish": 9.09,
+    "Pelipper": 4.55,
+    "Roselia": 9.09,
+    "Shuckle": 3.64,
+    "Weepinbell": 2.27
+   },
+   "levels": {
+    "Beautifly": [
+     52,
+     52
+    ],
+    "Bellsprout": [
+     49,
+     49
+    ],
+    "Dustox": [
+     52,
+     52
+    ],
+    "Floatzel": [
+     50,
+     50
+    ],
+    "Gastrodon": [
+     35,
+     55
+    ],
+    "Gloom": [
+     51,
+     51
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Luvdisc": [
+     20,
+     30
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Natu": [
+     50,
+     50
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Oddish": [
+     49,
+     49
+    ],
+    "Pelipper": [
+     35,
+     55
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Roselia": [
+     50,
+     50
+    ],
+    "Shuckle": [
+     52,
+     52
+    ],
+    "Tentacruel": [
+     35,
+     55
+    ],
+    "Weepinbell": [
+     51,
+     51
+    ]
+   },
+   "water": {
+    "Gastrodon": 10.0,
+    "Pelipper": 60.0,
+    "Tentacruel": 30.0
+   }
+  }
+ },
+ "Route 225": {
+  "main": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Banette": 9.9,
+    "Fearow": 24.75,
+    "Graveler": 9.9,
+    "Machoke": 12.38,
+    "Makuhita": 19.8,
+    "Mankey": 0.99,
+    "Primeape": 9.9,
+    "Raticate": 7.43,
+    "Rattata": 2.48,
+    "Spearow": 2.48
+   },
+   "levels": {
+    "Banette": [
+     48,
+     50
+    ],
+    "Barboach": [
+     10,
+     25
+    ],
+    "Fearow": [
+     48,
+     50
+    ],
+    "Golduck": [
+     35,
+     55
+    ],
+    "Graveler": [
+     49,
+     49
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Machoke": [
+     48,
+     50
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Makuhita": [
+     48,
+     49
+    ],
+    "Mankey": [
+     47,
+     47
+    ],
+    "Primeape": [
+     49,
+     50
+    ],
+    "Psyduck": [
+     35,
+     45
+    ],
+    "Raticate": [
+     49,
+     50
+    ],
+    "Rattata": [
+     47,
+     47
+    ],
+    "Spearow": [
+     47,
+     47
+    ],
+    "Whiscash": [
+     30,
+     55
+    ]
+   },
+   "water": {
+    "Golduck": 90.0,
+    "Psyduck": 10.0
+   }
+  }
+ },
+ "Route 227": {
+  "main": {
+   "fishing": {
+    "Barboach": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 15.0
+   },
+   "land": {
+    "Camerupt": 10.99,
+    "Fearow": 16.48,
+    "Golbat": 5.49,
+    "Graveler": 8.24,
+    "Numel": 2.75,
+    "Rhydon": 10.99,
+    "Rhyhorn": 2.75,
+    "Skarmory": 2.75,
+    "Spinda": 21.98,
+    "Torkoal": 12.09,
+    "Weezing": 5.49
+   },
+   "levels": {
+    "Barboach": [
+     10,
+     25
+    ],
+    "Camerupt": [
+     53,
+     53
+    ],
+    "Fearow": [
+     51,
+     53
+    ],
+    "Golbat": [
+     51,
+     51
+    ],
+    "Graveler": [
+     51,
+     53
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Numel": [
+     51,
+     51
+    ],
+    "Poliwag": [
+     35,
+     45
+    ],
+    "Poliwhirl": [
+     35,
+     55
+    ],
+    "Rhydon": [
+     54,
+     54
+    ],
+    "Rhyhorn": [
+     52,
+     52
+    ],
+    "Skarmory": [
+     53,
+     53
+    ],
+    "Spinda": [
+     53,
+     54
+    ],
+    "Torkoal": [
+     51,
+     53
+    ],
+    "Weezing": [
+     52,
+     52
+    ],
+    "Whiscash": [
+     30,
+     55
+    ]
+   },
+   "water": {
+    "Poliwag": 30.0,
+    "Poliwhirl": 70.0
+   }
+  }
+ },
+ "Route 228": {
+  "main": {
+   "fishing": {
+    "Barboach": 13.33,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Whiscash": 16.67
+   },
+   "land": {
+    "Beldum": 18.18,
+    "Cacnea": 9.55,
+    "Cacturne": 18.18,
+    "Diglett": 9.55,
+    "Dugtrio": 13.64,
+    "Hippowdon": 13.64,
+    "Rhydon": 13.64,
+    "Sandslash": 3.64
+   },
+   "levels": {
+    "Barboach": [
+     15,
+     20
+    ],
+    "Beldum": [
+     51,
+     52
+    ],
+    "Cacnea": [
+     50,
+     50
+    ],
+    "Cacturne": [
+     50,
+     52
+    ],
+    "Diglett": [
+     49,
+     49
+    ],
+    "Dugtrio": [
+     50,
+     52
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Hippowdon": [
+     50,
+     51
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Poliwag": [
+     35,
+     45
+    ],
+    "Poliwhirl": [
+     35,
+     55
+    ],
+    "Rhydon": [
+     50,
+     52
+    ],
+    "Sandslash": [
+     49,
+     50
+    ],
+    "Whiscash": [
+     25,
+     55
+    ]
+   },
+   "water": {
+    "Poliwag": 30.0,
+    "Poliwhirl": 70.0
+   }
+  }
+ },
+ "Route 229": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Ariados": 8.26,
+    "Beautifly": 5.37,
+    "Dustox": 5.37,
+    "Illumise": 4.13,
+    "Ledian": 8.26,
+    "Lombre": 3.31,
+    "Nuzleaf": 3.31,
+    "Pidgey": 10.33,
+    "Pineco": 3.31,
+    "Pinsir": 16.53,
+    "Roselia": 18.6,
+    "Venomoth": 8.26,
+    "Venonat": 0.83,
+    "Volbeat": 4.13
+   },
+   "levels": {
+    "Ariados": [
+     50,
+     50
+    ],
+    "Beautifly": [
+     48,
+     48
+    ],
+    "Dustox": [
+     48,
+     48
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Illumise": [
+     49,
+     49
+    ],
+    "Ledian": [
+     50,
+     50
+    ],
+    "Lombre": [
+     48,
+     48
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Masquerain": [
+     35,
+     55
+    ],
+    "Nuzleaf": [
+     48,
+     48
+    ],
+    "Pidgey": [
+     47,
+     50
+    ],
+    "Pineco": [
+     48,
+     48
+    ],
+    "Pinsir": [
+     48,
+     49
+    ],
+    "Roselia": [
+     48,
+     50
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Surskit": [
+     35,
+     45
+    ],
+    "Venomoth": [
+     49,
+     49
+    ],
+    "Venonat": [
+     48,
+     48
+    ],
+    "Volbeat": [
+     49,
+     49
+    ]
+   },
+   "water": {
+    "Masquerain": 5.0,
+    "Surskit": 95.0
+   }
+  }
+ },
+ "Ruin Maniac Cave": {
+  "0-9-different-unown-caught": {
+   "land": {
+    "Geodude": 95.0,
+    "Hippopotas": 5.0
+   },
+   "levels": {
+    "Geodude": [
+     21,
+     23
+    ],
+    "Hippopotas": [
+     22,
+     24
+    ]
+   }
+  },
+  "10-25-different-unown-caught": {
+   "land": {
+    "Geodude": 90.0,
+    "Hippopotas": 10.0
+   },
+   "levels": {
+    "Geodude": [
+     22,
+     24
+    ],
+    "Hippopotas": [
+     23,
+     25
+    ]
+   }
+  }
+ },
+ "Sea Route 220": {
+  "main": {
+   "fishing": {
+    "Chinchou": 5.0,
+    "Finneon": 13.33,
+    "Gyarados": 13.33,
+    "Lumineon": 16.67,
+    "Magikarp": 51.67
+   },
+   "levels": {
+    "Chinchou": [
+     20,
+     50
+    ],
+    "Finneon": [
+     15,
+     20
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     25,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Pelipper": [
+     20,
+     40
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ],
+    "Wingull": [
+     20,
+     30
+    ]
+   },
+   "water": {
+    "Pelipper": 1.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Sea Route 223": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Octillery": 6.67,
+    "Remoraid": 13.33,
+    "Wailmer": 13.33,
+    "Wailord": 1.67
+   },
+   "levels": {
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Mantyke": [
+     30,
+     40
+    ],
+    "Octillery": [
+     20,
+     50
+    ],
+    "Pelipper": [
+     30,
+     50
+    ],
+    "Remoraid": [
+     15,
+     25
+    ],
+    "Tentacruel": [
+     30,
+     50
+    ],
+    "Wailmer": [
+     30,
+     40
+    ],
+    "Wailord": [
+     40,
+     55
+    ]
+   },
+   "water": {
+    "Mantyke": 10.0,
+    "Pelipper": 30.0,
+    "Tentacruel": 60.0
+   }
+  }
+ },
+ "Sea Route 226": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Horsea": 15.0,
+    "Magikarp": 51.67,
+    "Relicanth": 5.0,
+    "Seadra": 15.0
+   },
+   "land": {
+    "Banette": 9.9,
+    "Fearow": 19.8,
+    "Graveler": 9.9,
+    "Krabby": 19.8,
+    "Machoke": 12.38,
+    "Mankey": 0.99,
+    "Primeape": 9.9,
+    "Raticate": 7.43,
+    "Rattata": 2.48,
+    "Wingull": 7.43
+   },
+   "levels": {
+    "Banette": [
+     48,
+     50
+    ],
+    "Fearow": [
+     48,
+     50
+    ],
+    "Graveler": [
+     49,
+     49
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Horsea": [
+     10,
+     25
+    ],
+    "Krabby": [
+     48,
+     49
+    ],
+    "Machoke": [
+     48,
+     50
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Mankey": [
+     47,
+     47
+    ],
+    "Pelipper": [
+     35,
+     55
+    ],
+    "Primeape": [
+     49,
+     50
+    ],
+    "Raticate": [
+     49,
+     50
+    ],
+    "Rattata": [
+     47,
+     47
+    ],
+    "Relicanth": [
+     20,
+     50
+    ],
+    "Seadra": [
+     30,
+     55
+    ],
+    "Tentacruel": [
+     35,
+     55
+    ],
+    "Wingull": [
+     35,
+     49
+    ]
+   },
+   "water": {
+    "Pelipper": 30.0,
+    "Tentacruel": 10.0,
+    "Wingull": 60.0
+   }
+  }
+ },
+ "Sea Route 230": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Octillery": 5.0,
+    "Remoraid": 15.0,
+    "Wailmer": 13.33,
+    "Wailord": 1.67
+   },
+   "land": {
+    "Bellsprout": 18.02,
+    "Corsola": 18.02,
+    "Floatzel": 11.26,
+    "Gloom": 2.25,
+    "Oddish": 9.01,
+    "Pelipper": 22.52,
+    "Roselia": 4.5,
+    "Togepi": 9.91,
+    "Weepinbell": 2.25,
+    "Wingull": 2.25
+   },
+   "levels": {
+    "Bellsprout": [
+     47,
+     47
+    ],
+    "Corsola": [
+     48,
+     48
+    ],
+    "Floatzel": [
+     48,
+     50
+    ],
+    "Gloom": [
+     49,
+     49
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     20,
+     50
+    ],
+    "Oddish": [
+     47,
+     47
+    ],
+    "Pelipper": [
+     35,
+     55
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Roselia": [
+     49,
+     49
+    ],
+    "Sealeo": [
+     35,
+     55
+    ],
+    "Tentacruel": [
+     35,
+     55
+    ],
+    "Togepi": [
+     48,
+     50
+    ],
+    "Wailmer": [
+     30,
+     40
+    ],
+    "Wailord": [
+     40,
+     55
+    ],
+    "Weepinbell": [
+     49,
+     49
+    ],
+    "Wingull": [
+     48,
+     48
+    ]
+   },
+   "water": {
+    "Pelipper": 30.0,
+    "Sealeo": 60.0,
+    "Tentacruel": 10.0
+   }
+  }
+ },
+ "Sendoff Spring": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "land": {
+    "Bibarel": 16.67,
+    "Chingling": 12.22,
+    "Dusclops": 15.0,
+    "Golbat": 5.56,
+    "Graveler": 25.0,
+    "Lunatone": 4.44,
+    "Solrock": 4.44,
+    "Staravia": 16.67
+   },
+   "levels": {
+    "Bibarel": [
+     37,
+     38
+    ],
+    "Chingling": [
+     37,
+     39
+    ],
+    "Dusclops": [
+     39,
+     40
+    ],
+    "Golbat": [
+     38,
+     38
+    ],
+    "Goldeen": [
+     10,
+     25
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Graveler": [
+     37,
+     39
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lunatone": [
+     39,
+     40
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Seaking": [
+     30,
+     55
+    ],
+    "Solrock": [
+     39,
+     40
+    ],
+    "Staravia": [
+     38,
+     40
+    ]
+   },
+   "water": {
+    "Golduck": 100.0
+   }
+  }
+ },
+ "Snowpoint Temple": {
+  "1f": {
+   "land": {
+    "Golbat": 80.0,
+    "Smoochum": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Smoochum": [
+     47,
+     49
+    ],
+    "Sneasel": [
+     49,
+     49
+    ]
+   }
+  },
+  "b1f": {
+   "land": {
+    "Golbat": 80.0,
+    "Jynx": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Jynx": [
+     47,
+     49
+    ],
+    "Sneasel": [
+     49,
+     49
+    ]
+   }
+  },
+  "b2f": {
+   "land": {
+    "Golbat": 80.0,
+    "Jynx": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Jynx": [
+     48,
+     50
+    ],
+    "Sneasel": [
+     50,
+     50
+    ]
+   }
+  },
+  "b3f": {
+   "land": {
+    "Golbat": 80.0,
+    "Jynx": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Jynx": [
+     48,
+     50
+    ],
+    "Sneasel": [
+     50,
+     50
+    ]
+   }
+  },
+  "b4f": {
+   "land": {
+    "Golbat": 80.0,
+    "Jynx": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Jynx": [
+     49,
+     51
+    ],
+    "Sneasel": [
+     51,
+     51
+    ]
+   }
+  },
+  "b5f": {
+   "land": {
+    "Golbat": 80.0,
+    "Jynx": 10.0,
+    "Sneasel": 10.0
+   },
+   "levels": {
+    "Golbat": [
+     47,
+     50
+    ],
+    "Jynx": [
+     49,
+     51
+    ],
+    "Sneasel": [
+     51,
+     51
+    ]
+   }
+  }
+ },
+ "Solaceon Ruins": {
+  "1f": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "2f": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b1f-a": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b1f-b": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b1f-c": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b2f-a": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b2f-b": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b2f-c": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b3f-a": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b3f-b": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b3f-c": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b3f-d": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b3f-e": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b4f-a": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b4f-b": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b4f-c": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b4f-d": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  },
+  "b5f": {
+   "land": {
+    "Unown": 100.0
+   },
+   "levels": {
+    "Unown": [
+     20,
+     30
+    ]
+   }
+  }
+ },
+ "Stark Mountain": {
+  "entrance": {
+   "land": {
+    "Golbat": 20.0,
+    "Graveler": 15.0,
+    "Magcargo": 20.0,
+    "Rhydon": 20.0,
+    "Rhyhorn": 5.0,
+    "Slugma": 5.0,
+    "Weezing": 15.0
+   },
+   "levels": {
+    "Golbat": [
+     52,
+     52
+    ],
+    "Graveler": [
+     51,
+     53
+    ],
+    "Magcargo": [
+     54,
+     54
+    ],
+    "Rhydon": [
+     54,
+     54
+    ],
+    "Rhyhorn": [
+     52,
+     52
+    ],
+    "Slugma": [
+     52,
+     52
+    ],
+    "Weezing": [
+     51,
+     53
+    ]
+   }
+  },
+  "inside": {
+   "land": {
+    "Golbat": 10.0,
+    "Graveler": 15.0,
+    "Koffing": 5.0,
+    "Magcargo": 40.0,
+    "Rhydon": 10.0,
+    "Slugma": 5.0,
+    "Weezing": 15.0
+   },
+   "levels": {
+    "Golbat": [
+     53,
+     53
+    ],
+    "Graveler": [
+     52,
+     54
+    ],
+    "Koffing": [
+     53,
+     53
+    ],
+    "Magcargo": [
+     53,
+     55
+    ],
+    "Rhydon": [
+     55,
+     55
+    ],
+    "Slugma": [
+     53,
+     53
+    ],
+    "Weezing": [
+     52,
+     54
+    ]
+   }
+  },
+  "main": {
+   "land": {
+    "Camerupt": 14.08,
+    "Fearow": 21.13,
+    "Golbat": 7.04,
+    "Graveler": 10.56,
+    "Numel": 3.52,
+    "Rhydon": 14.08,
+    "Rhyhorn": 3.52,
+    "Skarmory": 3.52,
+    "Torkoal": 15.49,
+    "Weezing": 7.04
+   },
+   "levels": {
+    "Camerupt": [
+     53,
+     53
+    ],
+    "Fearow": [
+     51,
+     53
+    ],
+    "Golbat": [
+     51,
+     51
+    ],
+    "Graveler": [
+     51,
+     53
+    ],
+    "Numel": [
+     51,
+     51
+    ],
+    "Rhydon": [
+     54,
+     54
+    ],
+    "Rhyhorn": [
+     52,
+     52
+    ],
+    "Skarmory": [
+     53,
+     53
+    ],
+    "Torkoal": [
+     51,
+     53
+    ],
+    "Weezing": [
+     52,
+     52
+    ]
+   }
+  }
+ },
+ "Sunyshore City": {
+  "main": {
+   "fishing": {
+    "Gyarados": 13.33,
+    "Magikarp": 51.67,
+    "Octillery": 15.0,
+    "Remoraid": 15.0,
+    "Staryu": 5.0
+   },
+   "levels": {
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Octillery": [
+     30,
+     55
+    ],
+    "Pelipper": [
+     30,
+     50
+    ],
+    "Remoraid": [
+     10,
+     25
+    ],
+    "Staryu": [
+     20,
+     50
+    ],
+    "Tentacool": [
+     30,
+     40
+    ],
+    "Tentacruel": [
+     30,
+     50
+    ],
+    "Wingull": [
+     30,
+     40
+    ]
+   },
+   "water": {
+    "Pelipper": 1.0,
+    "Tentacool": 60.0,
+    "Tentacruel": 9.0,
+    "Wingull": 30.0
+   }
+  }
+ },
+ "Trophy Garden": {
+  "main": {
+   "land": {
+    "Azurill": 3.33,
+    "Bonsly": 3.33,
+    "Castform": 3.33,
+    "Chansey": 3.33,
+    "Clefairy": 3.33,
+    "Cleffa": 3.33,
+    "Ditto": 3.33,
+    "Eevee": 3.33,
+    "Happiny": 3.33,
+    "Igglybuff": 3.33,
+    "Jigglypuff": 3.33,
+    "Kricketune": 10.0,
+    "Marill": 3.33,
+    "Meowth": 3.33,
+    "Mime Jr.": 3.33,
+    "Minun": 3.33,
+    "Pichu": 10.0,
+    "Pikachu": 3.33,
+    "Plusle": 3.33,
+    "Roselia": 10.0,
+    "Staravia": 13.33
+   },
+   "levels": {
+    "Azurill": [
+     22,
+     22
+    ],
+    "Bonsly": [
+     22,
+     22
+    ],
+    "Castform": [
+     22,
+     22
+    ],
+    "Chansey": [
+     22,
+     22
+    ],
+    "Clefairy": [
+     22,
+     22
+    ],
+    "Cleffa": [
+     22,
+     22
+    ],
+    "Ditto": [
+     22,
+     22
+    ],
+    "Eevee": [
+     22,
+     22
+    ],
+    "Happiny": [
+     22,
+     22
+    ],
+    "Igglybuff": [
+     22,
+     22
+    ],
+    "Jigglypuff": [
+     22,
+     22
+    ],
+    "Kricketune": [
+     22,
+     23
+    ],
+    "Marill": [
+     22,
+     22
+    ],
+    "Meowth": [
+     22,
+     22
+    ],
+    "Mime Jr.": [
+     22,
+     22
+    ],
+    "Minun": [
+     22,
+     22
+    ],
+    "Pichu": [
+     21,
+     22
+    ],
+    "Pikachu": [
+     22,
+     24
+    ],
+    "Plusle": [
+     22,
+     22
+    ],
+    "Roselia": [
+     22,
+     23
+    ],
+    "Staravia": [
+     22,
+     24
+    ]
+   }
+  }
+ },
+ "Turnback Cave": {
+  "after-pillar-3": {
+   "land": {
+    "Bronzong": 12.5,
+    "Chimecho": 13.75,
+    "Dusclops": 16.88,
+    "Golbat": 15.62,
+    "Haunter": 31.25,
+    "Lunatone": 5.0,
+    "Solrock": 5.0
+   },
+   "levels": {
+    "Bronzong": [
+     45,
+     45
+    ],
+    "Chimecho": [
+     45,
+     47
+    ],
+    "Dusclops": [
+     46,
+     48
+    ],
+    "Golbat": [
+     45,
+     47
+    ],
+    "Haunter": [
+     45,
+     47
+    ],
+    "Lunatone": [
+     45,
+     47
+    ],
+    "Solrock": [
+     45,
+     47
+    ]
+   }
+  },
+  "before-pillar-1": {
+   "land": {
+    "Bronzor": 12.42,
+    "Chingling": 13.66,
+    "Dusclops": 14.29,
+    "Duskull": 3.11,
+    "Gastly": 31.06,
+    "Golbat": 15.53,
+    "Lunatone": 4.97,
+    "Solrock": 4.97
+   },
+   "levels": {
+    "Bronzor": [
+     15,
+     15
+    ],
+    "Chingling": [
+     16,
+     18
+    ],
+    "Dusclops": [
+     16,
+     18
+    ],
+    "Duskull": [
+     18,
+     18
+    ],
+    "Gastly": [
+     15,
+     17
+    ],
+    "Golbat": [
+     17,
+     18
+    ],
+    "Lunatone": [
+     18,
+     18
+    ],
+    "Solrock": [
+     18,
+     18
+    ]
+   }
+  },
+  "between-pillars-1-and-2": {
+   "land": {
+    "Bronzor": 12.42,
+    "Chimecho": 0.62,
+    "Chingling": 13.66,
+    "Dusclops": 14.29,
+    "Duskull": 2.48,
+    "Golbat": 15.53,
+    "Haunter": 31.06,
+    "Lunatone": 4.97,
+    "Solrock": 4.97
+   },
+   "levels": {
+    "Bronzor": [
+     25,
+     25
+    ],
+    "Chimecho": [
+     28,
+     28
+    ],
+    "Chingling": [
+     26,
+     28
+    ],
+    "Dusclops": [
+     26,
+     28
+    ],
+    "Duskull": [
+     28,
+     28
+    ],
+    "Golbat": [
+     25,
+     27
+    ],
+    "Haunter": [
+     25,
+     27
+    ],
+    "Lunatone": [
+     28,
+     28
+    ],
+    "Solrock": [
+     28,
+     28
+    ]
+   }
+  },
+  "between-pillars-2-and-3": {
+   "land": {
+    "Bronzong": 12.5,
+    "Chimecho": 13.75,
+    "Dusclops": 16.88,
+    "Golbat": 15.62,
+    "Haunter": 31.25,
+    "Lunatone": 5.0,
+    "Solrock": 5.0
+   },
+   "levels": {
+    "Bronzong": [
+     35,
+     35
+    ],
+    "Chimecho": [
+     36,
+     38
+    ],
+    "Dusclops": [
+     36,
+     38
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Haunter": [
+     35,
+     37
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "pillar-1": {
+   "land": {
+    "Bronzor": 12.42,
+    "Chingling": 13.66,
+    "Dusclops": 14.29,
+    "Duskull": 3.11,
+    "Gastly": 31.06,
+    "Golbat": 15.53,
+    "Lunatone": 4.97,
+    "Solrock": 4.97
+   },
+   "levels": {
+    "Bronzor": [
+     15,
+     15
+    ],
+    "Chingling": [
+     16,
+     18
+    ],
+    "Dusclops": [
+     16,
+     18
+    ],
+    "Duskull": [
+     18,
+     18
+    ],
+    "Gastly": [
+     15,
+     17
+    ],
+    "Golbat": [
+     17,
+     18
+    ],
+    "Lunatone": [
+     18,
+     18
+    ],
+    "Solrock": [
+     18,
+     18
+    ]
+   }
+  },
+  "pillar-2": {
+   "land": {
+    "Bronzong": 12.5,
+    "Chimecho": 13.75,
+    "Dusclops": 16.88,
+    "Golbat": 15.62,
+    "Haunter": 31.25,
+    "Lunatone": 5.0,
+    "Solrock": 5.0
+   },
+   "levels": {
+    "Bronzong": [
+     35,
+     35
+    ],
+    "Chimecho": [
+     36,
+     38
+    ],
+    "Dusclops": [
+     36,
+     38
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Haunter": [
+     35,
+     37
+    ],
+    "Lunatone": [
+     38,
+     38
+    ],
+    "Solrock": [
+     38,
+     38
+    ]
+   }
+  },
+  "pillar-3": {
+   "land": {
+    "Bronzong": 12.5,
+    "Chimecho": 13.75,
+    "Dusclops": 16.88,
+    "Golbat": 15.62,
+    "Haunter": 31.25,
+    "Lunatone": 5.0,
+    "Solrock": 5.0
+   },
+   "levels": {
+    "Bronzong": [
+     35,
+     35
+    ],
+    "Chimecho": [
+     36,
+     37
+    ],
+    "Dusclops": [
+     36,
+     37
+    ],
+    "Golbat": [
+     37,
+     38
+    ],
+    "Haunter": [
+     35,
+     37
+    ],
+    "Lunatone": [
+     37,
+     37
+    ],
+    "Solrock": [
+     37,
+     37
+    ]
+   }
+  }
+ },
+ "Twinleaf Town": {
+  "main": {
+   "fishing": {
+    "Goldeen": 15.0,
+    "Gyarados": 18.33,
+    "Magikarp": 51.67,
+    "Seaking": 15.0
+   },
+   "levels": {
+    "Goldeen": [
+     15,
+     35
+    ],
+    "Golduck": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Psyduck": [
+     20,
+     30
+    ],
+    "Seaking": [
+     30,
+     55
+    ]
+   },
+   "water": {
+    "Golduck": 10.0,
+    "Psyduck": 90.0
+   }
+  }
+ },
+ "Valley Windworks": {
+  "main": {
+   "fishing": {
+    "Finneon": 15.0,
+    "Gyarados": 13.33,
+    "Lumineon": 15.0,
+    "Magikarp": 51.67,
+    "Shellder": 5.0
+   },
+   "land": {
+    "Buizel": 15.43,
+    "Electrike": 24.69,
+    "Mareep": 13.58,
+    "Pachirisu": 6.17,
+    "Shellos": 27.78,
+    "Shinx": 12.35
+   },
+   "levels": {
+    "Buizel": [
+     9,
+     11
+    ],
+    "Electrike": [
+     9,
+     10
+    ],
+    "Finneon": [
+     10,
+     25
+    ],
+    "Gastrodon": [
+     20,
+     40
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lumineon": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Mareep": [
+     10,
+     12
+    ],
+    "Pachirisu": [
+     9,
+     11
+    ],
+    "Shellder": [
+     20,
+     50
+    ],
+    "Shellos": [
+     9,
+     30
+    ],
+    "Shinx": [
+     10,
+     10
+    ],
+    "Tentacool": [
+     20,
+     30
+    ],
+    "Tentacruel": [
+     20,
+     40
+    ]
+   },
+   "water": {
+    "Gastrodon": 9.0,
+    "Shellos": 60.0,
+    "Tentacool": 30.0,
+    "Tentacruel": 1.0
+   }
+  }
+ },
+ "Valor Lakefront": {
+  "main": {
+   "land": {
+    "Bibarel": 18.52,
+    "Girafarig": 15.43,
+    "Houndour": 12.35,
+    "Kricketune": 12.35,
+    "Nidorina": 6.79,
+    "Nidorino": 6.79,
+    "Staravia": 27.78
+   },
+   "levels": {
+    "Bibarel": [
+     25,
+     27
+    ],
+    "Girafarig": [
+     26,
+     28
+    ],
+    "Houndour": [
+     27,
+     28
+    ],
+    "Kricketune": [
+     26,
+     27
+    ],
+    "Nidorina": [
+     27,
+     28
+    ],
+    "Nidorino": [
+     27,
+     28
+    ],
+    "Staravia": [
+     26,
+     28
+    ]
+   }
+  }
+ },
+ "Victory Road": {
+  "1f": {
+   "land": {
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 33.33,
+    "Onix": 16.67,
+    "Rhydon": 12.5,
+    "Rhyhorn": 16.67,
+    "Steelix": 4.17
+   },
+   "levels": {
+    "Gabite": [
+     41,
+     41
+    ],
+    "Golbat": [
+     42,
+     43
+    ],
+    "Graveler": [
+     40,
+     42
+    ],
+    "Onix": [
+     41,
+     42
+    ],
+    "Rhydon": [
+     41,
+     43
+    ],
+    "Rhyhorn": [
+     41,
+     41
+    ],
+    "Steelix": [
+     42,
+     42
+    ]
+   }
+  },
+  "2f": {
+   "land": {
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 20.83,
+    "Magneton": 25.0,
+    "Onix": 4.17,
+    "Steelix": 33.33
+   },
+   "levels": {
+    "Gabite": [
+     43,
+     43
+    ],
+    "Golbat": [
+     41,
+     44
+    ],
+    "Graveler": [
+     41,
+     43
+    ],
+    "Magneton": [
+     41,
+     43
+    ],
+    "Onix": [
+     42,
+     42
+    ],
+    "Steelix": [
+     42,
+     44
+    ]
+   }
+  },
+  "b1f": {
+   "fishing": {
+    "Gyarados": 33.33,
+    "Magikarp": 66.67
+   },
+   "land": {
+    "Azumarill": 25.0,
+    "Floatzel": 25.0,
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 20.83,
+    "Onix": 8.33,
+    "Steelix": 4.17
+   },
+   "levels": {
+    "Azumarill": [
+     41,
+     43
+    ],
+    "Floatzel": [
+     30,
+     50
+    ],
+    "Gabite": [
+     43,
+     43
+    ],
+    "Golbat": [
+     30,
+     50
+    ],
+    "Graveler": [
+     41,
+     43
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ],
+    "Onix": [
+     42,
+     42
+    ],
+    "Steelix": [
+     44,
+     44
+    ]
+   },
+   "water": {
+    "Floatzel": 90.0,
+    "Golbat": 10.0
+   }
+  },
+  "inside": {
+   "land": {
+    "Floatzel": 29.17,
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 33.33,
+    "Onix": 16.67,
+    "Steelix": 4.17
+   },
+   "levels": {
+    "Floatzel": [
+     47,
+     49
+    ],
+    "Gabite": [
+     50,
+     50
+    ],
+    "Golbat": [
+     49,
+     50
+    ],
+    "Graveler": [
+     47,
+     49
+    ],
+    "Onix": [
+     48,
+     50
+    ],
+    "Steelix": [
+     50,
+     50
+    ]
+   }
+  },
+  "inside-b1f": {
+   "fishing": {
+    "Gyarados": 33.33,
+    "Magikarp": 66.67
+   },
+   "land": {
+    "Azumarill": 25.0,
+    "Dewgong": 12.5,
+    "Floatzel": 25.0,
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 20.83
+   },
+   "levels": {
+    "Azumarill": [
+     47,
+     49
+    ],
+    "Dewgong": [
+     35,
+     55
+    ],
+    "Floatzel": [
+     35,
+     55
+    ],
+    "Gabite": [
+     49,
+     49
+    ],
+    "Golbat": [
+     47,
+     50
+    ],
+    "Graveler": [
+     47,
+     49
+    ],
+    "Gyarados": [
+     30,
+     55
+    ],
+    "Lapras": [
+     35,
+     55
+    ],
+    "Magikarp": [
+     3,
+     25
+    ]
+   },
+   "water": {
+    "Dewgong": 30.0,
+    "Floatzel": 60.0,
+    "Lapras": 10.0
+   }
+  },
+  "inside-exit": {
+   "land": {
+    "Floatzel": 29.17,
+    "Gabite": 4.17,
+    "Golbat": 12.5,
+    "Graveler": 33.33,
+    "Onix": 16.67,
+    "Steelix": 4.17
+   },
+   "levels": {
+    "Floatzel": [
+     47,
+     49
+    ],
+    "Gabite": [
+     50,
+     50
+    ],
+    "Golbat": [
+     49,
+     49
+    ],
+    "Graveler": [
+     47,
+     49
+    ],
+    "Onix": [
+     48,
+     50
+    ],
+    "Steelix": [
+     50,
+     50
+    ]
+   }
+  }
+ },
+ "Wayward Cave": {
+  "1f": {
+   "land": {
+    "Bronzor": 21.28,
+    "Geodude": 40.43,
+    "Onix": 21.99,
+    "Sandshrew": 5.67,
+    "Zubat": 10.64
+   },
+   "levels": {
+    "Bronzor": [
+     18,
+     20
+    ],
+    "Geodude": [
+     17,
+     20
+    ],
+    "Onix": [
+     18,
+     20
+    ],
+    "Sandshrew": [
+     17,
+     18
+    ],
+    "Zubat": [
+     17,
+     19
+    ]
+   }
+  },
+  "b1f": {
+   "land": {
+    "Bronzor": 21.43,
+    "Geodude": 17.86,
+    "Gible": 25.71,
+    "Onix": 22.14,
+    "Sandshrew": 5.71,
+    "Zubat": 7.14
+   },
+   "levels": {
+    "Bronzor": [
+     18,
+     20
+    ],
+    "Geodude": [
+     18,
+     20
+    ],
+    "Gible": [
+     17,
+     20
+    ],
+    "Onix": [
+     18,
+     20
+    ],
+    "Sandshrew": [
+     18,
+     20
+    ],
+    "Zubat": [
+     19,
+     19
+    ]
+   }
+  }
+ }
+}

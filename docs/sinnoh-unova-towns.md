@@ -1,6 +1,6 @@
 # Sinnoh and Unova towns: Kanto audit and design proposal
 
-Approved with changes (2026-12-12): see Decisions. Nothing is built yet.
+Approved with changes (2026-12-12): see Decisions. Built on the dev map (PR #439): towns, area names and wild Pokémon.
 
 ## 1. How Kanto's cities are laid out (the standard)
 
@@ -37,8 +37,9 @@ towns keep the small one.
 ## 2. Rules for Sinnoh and Unova
 
 - **Big Pokémon Center** in every city and every gym town; **small Center** in the small towns.
-- **A Poké Mart** in every town, a separate building (our premade Kanto Mart, in Unova too),
-  placed anywhere in town on its own: it does not need to be near the Center.
+- **A Poké Mart** where the games have one (every city, some small towns: see Decisions), a
+  separate building (our premade Kanto Mart, in Unova too), placed anywhere in town on its own:
+  it does not need to be near the Center.
 - **Gym** in the eight gym towns of each region, at the edge, as in the games.
 - **Each town copies a Kanto city's style** (houses, paving), chosen by what the town is like.
 - **Landmarks from the games**, using existing Kanto buildings where one fits (towers, museums,
@@ -61,13 +62,13 @@ towns keep the small one.
 | Solaceon | small | small | yes | – | Lavender | Day Care, Solaceon Ruins, Pokémon News Press |
 | Veilstone | big | big | dept. store | Maylene | Saffron | Department Store, Game Corner, Galactic HQ |
 | Pastoria | city | big | yes | Crasher Wake | Fuchsia | Great Marsh gate |
-| Celestic | small | small | yes | – | Lavender | Celestic Ruins shrine, Elder's house |
+| Celestic | small | small | – | – | Lavender | Celestic Ruins shrine, Elder's house |
 | Snowpoint | city | big | yes | Candice | Vermilion (snowy) | harbour (port), Snowpoint Temple |
 | Sunyshore | city | big | yes | Volkner | Vermilion | Vista Lighthouse, solar walkways, market |
-| Valor Lakefront | small | small | yes | – | Cerulean | Hotel Grand Lake, restaurant |
+| Valor Lakefront | small | small | – | – | Cerulean | Hotel Grand Lake, restaurant |
 | Pokémon League | – | big (in the League) | yes | Elite Four | – | the League building |
-| Fight Area | small | big | yes | – | Vermilion | Battle Park, harbour (S.S. Spiral) |
-| Survival Area | small | small | yes | – | Lavender | Battleground |
+| Fight Area | small | big | – | – | Vermilion | Battle Park, harbour (S.S. Spiral) |
+| Survival Area | small | small | – | – | Lavender | Battleground |
 | Resort Area | small | small | – | – | Pallet | Ribbon Syndicate villa |
 
 ## 4. Unova
@@ -88,7 +89,7 @@ towns keep the small one.
 | Undella | small | small | yes | – | Vermilion | resort beach, villa, harbour (port) |
 | Black City | big | big | yes | – | Saffron | city of shops |
 | Aspertia | city | big | yes | Cheren | Pewter | lookout over the bay |
-| Floccesy | small | small | – | – | Pallet | ranch nearby |
+| Floccesy | small | small | yes | – | Pallet | ranch nearby |
 | Virbank | city | big | yes | Roxie | Vermilion | Pokéstar Studios, factory complex |
 | Humilau | city | big | yes | Marlon | Vermilion | houses on stilts over the water |
 | Lentimas | small | small | yes | – | Lavender | desert town, runway |
@@ -100,6 +101,37 @@ towns keep the small one.
 2. The Mart and the Center are placed independently: the Mart can be anywhere in town, across town
    from the Center included.
 3. Johto's cities have the big Pokémon Center (done: `edit_johto_centers.py`).
-4. Every town gets a Center and a Mart, the tiny ones too (the "–" in the Mart columns above become
-   Marts).
-5. Landmarks get their own sprites (art in progress: see the landmark art list).
+4. Marts where the games have them (2026-12-13: "a mart in every big town, mimic the games"):
+   every city, and the small towns the games give one (Bulbapedia's Poké Mart locations). Sinnoh:
+   none in Twinleaf, Celestic, Valor Lakefront or the Battle Zone's areas; Veilstone has the
+   department store. Unova's Marts are in the Pokémon Center in the games; here they are the
+   separate Kanto Mart, in every town but Nuvema.
+5. Landmarks are built from the map's own pieces (`scripts/mapper/landmarks.py`), not new sprites.
+
+## 6. Names and wild Pokémon
+
+- **Area names** (the banner on entering a place, the region's weather, the map's labels):
+  `scripts/mapper/build_region_areas.py` writes `areas_sinnoh.lua` and `areas_unova.lua` from the
+  map: towns from their houses and staff, routes from the layout's paths (Sinnoh's 201-230, Unova's
+  1-22 with its bridges), landmarks, and "Around"/"Outskirts of" each town. Rerun it after the
+  towns or routes move, then `build_map_labels.py` for the map's names.
+- **Wild Pokémon** follow PokeAPI: Platinum for Sinnoh, Black 2 and White 2 for Unova
+  (`fetch_region_encounters.py` writes `sinnoh_encounters.json` and `unova_encounters.json`).
+  Rustling grass, dust clouds and bridge shadows count a tenth, so Audino and Excadrill stay rare.
+  `build_region_spawns.py --regions Sinnoh` (then `--regions Unova`) spreads them at Kanto's
+  density; the land round a town takes its nearest route's table, towns have none.
+- Left for later: Tranquill isn't on the server yet; Route 10 uses Route 9's table (Route 10 is
+  closed in Black 2 and White 2); Fullmoon and Newmoon Island, Pal Park, Liberty Garden and the
+  Battle Zone's towns have no wild Pokémon; fishing still uses Kanto's pool in both regions
+  (`043-fishing.lua`); no starter grounds yet for Turtwig, Chimchar, Piplup, Snivy, Tepig or
+  Oshawott.
+
+## Work in progress
+
+- **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
+  from Kanto's big Center: the Center's shell as the base, a 5-wide white tower of the Centers' wall
+  faces with bevelled corners up its height, a 7-wide ring of windows (the observation deck, one
+  tile right and down from the tower, telescopes), a Center-style roof with a red rounded cap,
+  stairs inside. Not on the dev map yet (only previewed). Still to do: the cliff and the path up
+  to the door; the red stripes and white roof edges need new recoloured pieces (a client release);
+  the small grey square in the cap's middle; a walk test from the door to the deck.

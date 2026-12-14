@@ -39,6 +39,8 @@ WATER = set(range(4608, 4626)) | {4664, 4665, 4666} | set(range(4820, 4826))
 REGIONS = [  # 079-weather.lua's Weather.REGIONS
     ('Johto', 1700, 20, 3048, 1270),
     ('Orange Islands', 2641, 1311, 4647, 3486),
+    ('Unova', 0, 0, 1750, 960),
+    ('Sinnoh', 100, 2250, 2300, 3742),
     ('Hoenn', 48, 773, 2224, 2304),
 ]
 W, H = 6400, 4096  # past the map's far corner
@@ -112,6 +114,8 @@ class AreaIndex:
         self.ids = {'?': 0}
         self.grid = {}
         gen = generated_areas(os.path.join(ENV, 'areas_johto.lua'), 'AREAS_JOHTO') + \
+            generated_areas(os.path.join(ENV, 'areas_unova.lua'), 'AREAS_UNOVA') + \
+            generated_areas(os.path.join(ENV, 'areas_sinnoh.lua'), 'AREAS_SINNOH') + \
             generated_areas(os.path.join(ENV, 'areas_hoenn.lua'), 'AREAS_HOENN')
         legacy = legacy_areas()
         world = generated_areas(os.path.join(ENV, 'areas_world.lua'), 'AREAS_WORLD')
