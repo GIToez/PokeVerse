@@ -3,6 +3,6 @@ Module
   description: PokeVerse Admin window: server events and staff tools, shown only to staff
   author: PokeVerse
   sandboxed: true
-  scripts: [ admin ]
+  scripts: [ admin_places, admin ]
   @onLoad: init()
   @onUnload: terminate()

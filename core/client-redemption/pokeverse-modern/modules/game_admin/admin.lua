@@ -19,7 +19,7 @@ local DECO_REFRESH_SECONDS = 5
 local PLAYERS_REFRESH_SECONDS = 5
 local BAN_CONFIRM_MS = 4000
 
-local TABS = { 'boosts', 'events', 'players', 'world', 'decorations', 'server', 'commands' }
+local TABS = { 'boosts', 'events', 'players', 'world', 'decorations', 'server', 'teleport', 'commands' }
 local STAFF_NAMES = { 'Tutor', 'Senior Tutor', 'Gamemaster', 'Community Manager', 'God' }
 local COMMAND_GROUPS = { 'Players', 'Moving', 'Staff', 'Events', 'World', 'Server', 'Other' }
 local BAN_REASON_LABELS = { [4] = 'Offensive talk', [5] = 'Spamming', [6] = 'Advertising', [10] = 'Bug abuse',
@@ -757,6 +757,62 @@ local function buildServer()
     end
 end
 
+-- teleport: ADMIN_PLACES (admin_places.lua, scripts/mapper/build_admin_places.py) -------------------
+
+local PLACE_KINDS = { { 'city', 'Cities' }, { 'port', 'Harbours' }, { 'route', 'Routes' }, { 'landmark', 'Landmarks' } }
+local teleport = { region = nil }
+
+local function fillTeleport()
+    local panel = window.teleport.panel
+    local list = panel.list
+    list:destroyChildren()
+    local filter = trim(panel.search:getText()):lower()
+    local shown = 0
+    for _, kind in ipairs(PLACE_KINDS) do
+        local picked = {}
+        for _, place in ipairs(ADMIN_PLACES or {}) do
+            if place[2] == kind[1] and (not teleport.region or place[1] == teleport.region)
+                    and (filter == '' or place[3]:lower():find(filter, 1, true)) then
+                table.insert(picked, place)
+            end
+        end
+        if #picked > 0 then
+            local row = g_ui.createWidget('AdminSection', list)
+            row.label:setText(tr(kind[2]))
+            local perRow = 4
+            local lines = math.ceil(#picked / perRow)
+            row:setHeight(lines * 26 + (lines - 1) * 6)
+            for _, place in ipairs(picked) do
+                local command = string.format('/goto %d,%d,%d', place[4], place[5], place[6])
+                commandButton(row.buttons, 'AdminSectionButton', place[3], '/goto', fixedCommand(command),
+                    string.format('%s (%d, %d, %d)', command, place[4], place[5], place[6]))
+                shown = shown + 1
+            end
+        end
+    end
+    if shown == 0 then
+        local label = g_ui.createWidget('AdminMuted', list)
+        label:setText(tr('No place has that name.'))
+    end
+end
+
+local function buildTeleport()
+    local panel = window.teleport.panel
+    local combo = panel.region
+    combo:clearOptions()
+    combo:addOption(tr('Every region'), '')
+    local map = modules.game_minimap and modules.game_minimap.PokeverseMap
+    for _, region in ipairs(map and map.getRegions and map.getRegions() or {}) do
+        combo:addOption(tr(region.name), region.id)
+    end
+    combo.onOptionChange = function(_, _, id)
+        teleport.region = (id ~= '' and id) or nil
+        fillTeleport()
+    end
+    panel.search.onTextChange = fillTeleport
+    fillTeleport()
+end
+
 -- decorations -------------------------------------------------------------------------------------
 
 local function askDecorations()
@@ -879,7 +935,7 @@ end
 local function tabAccess(name)
     local events = tonumber(state and state.eventsAccess) or 5
     local needs = { boosts = tonumber(state and state.broadcastAccess) or 3, events = events, players = 1, world = events,
-                    decorations = events, server = 3, commands = 1 }
+                    decorations = events, server = 3, teleport = 3, commands = 1 }
     return needs[name] or 5
 end
 
@@ -1172,6 +1228,7 @@ function init()
     end, 'Put the player\'s own outfit back now'):setWidth(130)
 
     buildServer()
+    buildTeleport()
 
     local commandPanel = window.commands.panel
     commandPanel.run.onClick = function() run(commandPanel.text:getText()) end
