@@ -1,6 +1,6 @@
 # Sinnoh and Unova towns: Kanto audit and design proposal
 
-Approved with changes (2026-12-12): see Decisions. Nothing is built yet.
+Approved with changes (2026-12-12): see Decisions. Built on the dev map (PR #439): towns, area names and wild Pokémon.
 
 ## 1. How Kanto's cities are laid out (the standard)
 
