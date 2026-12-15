@@ -209,6 +209,36 @@ caught away from the starting towns (36 each, levels 20-30): Turtwig near Pastor
 Oreburgh, Piplup near Snowpoint, Snivy near Mistralton, Tepig in the desert near Castelia and
 Oshawott near Icirrus.
 
+## 11. Fishing and Headbutt
+
+Like the other regions, Sinnoh and Unova have their own fishing and Headbutt Pokemon, on top of
+Kanto's, which are everywhere (`043-fishing.lua`, `036-headbutt.lua`). One or two per skill tier,
+ordered by their wild levels like Kanto's pools. The region comes from where the trainer stands
+(`getPlayerWildRegion`, the weather's region boxes).
+
+| Skill | Sinnoh fishing | Unova fishing | Sinnoh Headbutt | Unova Headbutt |
+| --- | --- | --- | --- | --- |
+| 0 | Mantyke | Tympole | Starly | Sewaddle, Venipede |
+| 5 | Wingull | Ducklett | | |
+| 10 | Barboach | Panpour | Burmy | Pidove |
+| 15 | Finneon | Tynamo | | |
+| 20 | Buizel | Basculin | Cherubi | Cottonee |
+| 25 | Shellos | Frillish | Combee | Woobat |
+| 30 | Remoraid | Shellos | Buneary | Karrablast |
+| 35 | Chinchou | Palpitoad | Staravia | Deerling |
+| 40 | Bibarel | Wailmer | Aipom | Swadloon, Whirlipede |
+| 45 | Lumineon | Jellicent | Wormadam | Sawsbuck |
+| 50 | Floatzel, Octillery | Simipour, Eelektrik | Mothim | Escavalier |
+| 55 | | | Lopunny | Unfezant |
+| 60 | Gastrodon, Whiscash | Alomomola, Stunfisk | Vespiquen | Scolipede |
+| 65 | | | Heracross | Braviary |
+| 70 | Pelipper | Swanna | Ambipom | Leavanny |
+| 75 | Mantine | Seismitoad | Staraptor | |
+| 80 | | Eelektross | Honchkrow | |
+
+The Angler's fishing guide has Sinnoh and Unova tabs (a client release; older clients keep their
+four tabs).
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

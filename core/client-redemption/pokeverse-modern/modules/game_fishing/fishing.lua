@@ -35,7 +35,7 @@ local function typeLabel(name)
     return TYPE_LABELS[name] or (name:sub(1, 1):upper() .. name:sub(2))
 end
 
-local REGION_TABS = { 'kanto', 'orange', 'hoenn', 'johto' }
+local REGION_TABS = { 'kanto', 'orange', 'johto', 'hoenn', 'sinnoh', 'unova' }
 
 local function regionName(key)
     for _, r in ipairs(guide.regions or {}) do
@@ -199,6 +199,8 @@ end
 local function refreshTabs()
     for _, key in ipairs(REGION_TABS) do
         local tab = window.tabs[key]
+        -- a server from before Sinnoh and Unova sends no pools for them
+        tab:setVisible(guide.regions == nil or regionName(key) ~= key)
         tab:setText(regionName(key))
         tab:setOn(region == key)
         tab.pin:setVisible(guide.region == key)

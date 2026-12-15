@@ -234,19 +234,27 @@ FishingWindow < UIWindow
 
     FishingTab
       id: kanto
-      width: 104
+      width: 68
 
     FishingTab
       id: orange
-      width: 144
-
-    FishingTab
-      id: hoenn
-      width: 104
+      width: 106
 
     FishingTab
       id: johto
-      width: 104
+      width: 68
+
+    FishingTab
+      id: hoenn
+      width: 68
+
+    FishingTab
+      id: sinnoh
+      width: 72
+
+    FishingTab
+      id: unova
+      width: 64
 
   ScrollablePanel
     id: list

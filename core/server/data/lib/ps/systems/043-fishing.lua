@@ -45,7 +45,9 @@ local DROPS = {
         kantoPokemon = { { name = "Magikarp", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Marill", maxAmount = 4 } },
         hoennPokemon = { { name = "Lotad", maxAmount = 4 } },
-        johtoPokemon = { { name = "Magikarp", maxAmount = 4 } }
+        johtoPokemon = { { name = "Magikarp", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Mantyke", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Tympole", maxAmount = 4 }}
     },
     {
         skill = 5,
@@ -58,7 +60,9 @@ local DROPS = {
         kantoPokemon = { { name = "Poliwag", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Wooper", maxAmount = 4 } },
         hoennPokemon = { { name = "Wingull", maxAmount = 4 } },
-        johtoPokemon = { { name = "Poliwag", maxAmount = 4 } }
+        johtoPokemon = { { name = "Poliwag", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Wingull", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Ducklett", maxAmount = 4 }}
     },
     {
         skill = 10,
@@ -71,7 +75,9 @@ local DROPS = {
         kantoPokemon = { { name = "Krabby", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Chinchou", maxAmount = 4 } },
         hoennPokemon = { { name = "Azurill", maxAmount = 4 } },
-        johtoPokemon = { { name = "Krabby", maxAmount = 4 } }
+        johtoPokemon = { { name = "Krabby", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Barboach", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Panpour", maxAmount = 4 }}
     },
     {
         skill = 15,
@@ -84,7 +90,9 @@ local DROPS = {
         kantoPokemon = { { name = "Shellder", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Remoraid", maxAmount = 4 } },
         hoennPokemon = { { name = "Marill", maxAmount = 4 } },
-        johtoPokemon = { { name = "Shellder", maxAmount = 4 } }
+        johtoPokemon = { { name = "Shellder", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Finneon", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Tynamo", maxAmount = 4 }}
     },
     {
         skill = 20,
@@ -97,7 +105,9 @@ local DROPS = {
         kantoPokemon = { { name = "Horsea", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Qwilfish", maxAmount = 4 } },
         hoennPokemon = { { name = "Spheal", maxAmount = 4 } },
-        johtoPokemon = { { name = "Horsea", maxAmount = 4 } }
+        johtoPokemon = { { name = "Horsea", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Buizel", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Basculin", maxAmount = 4 }}
     },
     {
         skill = 25,
@@ -110,7 +120,9 @@ local DROPS = {
         kantoPokemon = { { name = "Goldeen", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Corsola", maxAmount = 4 } },
         hoennPokemon = { { name = "Barboach", maxAmount = 4 } },
-        johtoPokemon = { { name = "Goldeen", maxAmount = 4 } }
+        johtoPokemon = { { name = "Goldeen", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Shellos", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Frillish", maxAmount = 4 }}
     },
     {
         skill = 30,
@@ -123,7 +135,9 @@ local DROPS = {
         kantoPokemon = { { name = "Tentacool", maxAmount = 4 }, { name = "Psyduck", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Wooper", maxAmount = 4 } },
         hoennPokemon = { { name = "Surskit", maxAmount = 4 } },
-        johtoPokemon = { { name = "Tentacool", maxAmount = 4 }, { name = "Chinchou", maxAmount = 4 } }
+        johtoPokemon = { { name = "Tentacool", maxAmount = 4 }, { name = "Chinchou", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Remoraid", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Shellos", maxAmount = 4 }}
     },
     {
         skill = 35,
@@ -136,7 +150,9 @@ local DROPS = {
         kantoPokemon = { { name = "Slowpoke", maxAmount = 4 }, { name = "Staryu", maxAmount = 4 }, { name = "Seel", maxAmount = 4 } },
         orangeArchipelagoPokemon = { { name = "Chinchou", maxAmount = 4 } },
         hoennPokemon = { { name = "Carvanha", maxAmount = 4 } },
-        johtoPokemon = { { name = "Staryu", maxAmount = 4 }, { name = "Corsola", maxAmount = 4 } }
+        johtoPokemon = { { name = "Staryu", maxAmount = 4 }, { name = "Corsola", maxAmount = 4 } },
+        sinnohPokemon = {{ name = "Chinchou", maxAmount = 4 }},
+        unovaPokemon = {{ name = "Palpitoad", maxAmount = 4 }}
     },
     {
         skill = 40,
@@ -149,7 +165,9 @@ local DROPS = {
         kantoPokemon = { { name = "Poliwhirl", maxAmount = 3 } },
         orangeArchipelagoPokemon = { { name = "Remoraid", maxAmount = 3 }, { name = "Marill", maxAmount = 3 } },
         hoennPokemon = { { name = "Wailmer", maxAmount = 3 }, { name = "Barboach", maxAmount = 3 } },
-        johtoPokemon = { { name = "Poliwhirl", maxAmount = 3 }, { name = "Remoraid", maxAmount = 3 } }
+        johtoPokemon = { { name = "Poliwhirl", maxAmount = 3 }, { name = "Remoraid", maxAmount = 3 } },
+        sinnohPokemon = {{ name = "Bibarel", maxAmount = 3 }},
+        unovaPokemon = {{ name = "Wailmer", maxAmount = 3 }}
     },
     {
         skill = 45,
@@ -162,7 +180,9 @@ local DROPS = {
         kantoPokemon = { { name = "Seaking", maxAmount = 3 }, { name = "Starmie", maxAmount = 3 } },
         orangeArchipelagoPokemon = { { name = "Corsola", maxAmount = 3 } },
         hoennPokemon = { { name = "Corphish", maxAmount = 3 }, { name = "Clamperl", maxAmount = 3 } },
-        johtoPokemon = { { name = "Seaking", maxAmount = 3 }, { name = "Qwilfish", maxAmount = 3 } }
+        johtoPokemon = { { name = "Seaking", maxAmount = 3 }, { name = "Qwilfish", maxAmount = 3 } },
+        sinnohPokemon = {{ name = "Lumineon", maxAmount = 3 }},
+        unovaPokemon = {{ name = "Jellicent", maxAmount = 3 }}
     },
     {
         skill = 50,
@@ -175,7 +195,9 @@ local DROPS = {
         kantoPokemon = { { name = "Kingler", maxAmount = 2 } },
         orangeArchipelagoPokemon = { { name = "Mantine", maxAmount = 2 }, { name = "Qwilfish", maxAmount = 2 } },
         hoennPokemon = { { name = "Luvdisc", maxAmount = 2 }, { name = "Crawdaunt", maxAmount = 2 }, { name = "Huntail", maxAmount = 2 } },
-        johtoPokemon = { { name = "Kingler", maxAmount = 2 }, { name = "Lanturn", maxAmount = 2 } }
+        johtoPokemon = { { name = "Kingler", maxAmount = 2 }, { name = "Lanturn", maxAmount = 2 } },
+        sinnohPokemon = {{ name = "Floatzel", maxAmount = 2 }, { name = "Octillery", maxAmount = 2 }},
+        unovaPokemon = {{ name = "Simipour", maxAmount = 2 }, { name = "Eelektrik", maxAmount = 2 }}
     },
     {
         skill = 60,
@@ -188,7 +210,9 @@ local DROPS = {
         kantoPokemon = { { name = "Seadra", maxAmount = 2 } },
         orangeArchipelagoPokemon = { { name = "Lanturn", maxAmount = 2 }, { name = "Quagsire", maxAmount = 2 } },
         hoennPokemon = { { name = "Sharpedo", maxAmount = 2 }, { name = "Whiscash", maxAmount = 2 }, { name = "Feebas", maxAmount = 2 } },
-        johtoPokemon = { { name = "Seadra", maxAmount = 2 }, { name = "Dratini", maxAmount = 2 } }
+        johtoPokemon = { { name = "Seadra", maxAmount = 2 }, { name = "Dratini", maxAmount = 2 } },
+        sinnohPokemon = {{ name = "Gastrodon", maxAmount = 2 }, { name = "Whiscash", maxAmount = 2 }},
+        unovaPokemon = {{ name = "Alomomola", maxAmount = 2 }, { name = "Stunfisk", maxAmount = 2 }}
     },
     {
         skill = 70,
@@ -201,7 +225,9 @@ local DROPS = {
         kantoPokemon = { { name = "Cloyster", maxAmount = 1 }, { name = "Dewgong", maxAmount = 2 } },
         orangeArchipelagoPokemon = { { name = "Politoed", maxAmount = 1 } },
         hoennPokemon = { { name = "Gorebyss", maxAmount = 1 }, { name = "Relicanth", maxAmount = 1 } },
-        johtoPokemon = { { name = "Tentacruel", maxAmount = 1 } }
+        johtoPokemon = { { name = "Tentacruel", maxAmount = 1 } },
+        sinnohPokemon = {{ name = "Pelipper", maxAmount = 1 }},
+        unovaPokemon = {{ name = "Swanna", maxAmount = 1 }}
     },
     {
         skill = 75,
@@ -214,7 +240,9 @@ local DROPS = {
         kantoPokemon = { { name = "Tentacruel", maxAmount = 1 }, { name = "Lapras", maxAmount = 1 } },
         orangeArchipelagoPokemon = {},
         hoennPokemon = { { name = "Wailord", maxAmount = 1 } },
-        johtoPokemon = { { name = "Dragonair", maxAmount = 1 } }
+        johtoPokemon = { { name = "Dragonair", maxAmount = 1 } },
+        sinnohPokemon = {{ name = "Mantine", maxAmount = 1 }},
+        unovaPokemon = {{ name = "Seismitoad", maxAmount = 1 }}
     },
     {
         skill = 80,
@@ -227,7 +255,9 @@ local DROPS = {
         kantoPokemon = { { name = "Gyarados", maxAmount = 1 } },
         orangeArchipelagoPokemon = { { name = "Octillery", maxAmount = 1 } },
         hoennPokemon = { { name = "Milotic", maxAmount = 1 } },
-        johtoPokemon = { { name = "Gyarados", maxAmount = 1 } }
+        johtoPokemon = { { name = "Gyarados", maxAmount = 1 } },
+        sinnohPokemon = {},
+        unovaPokemon = {{ name = "Eelektross", maxAmount = 1 }}
     },
 }
 
@@ -244,20 +274,14 @@ local function getPlayerFishinablePokemons(cid, pokemon, rodItemId)
     local r = {}
 
     local skill = getPlayerSkill(cid, PLAYER_SKILL_FISHING)
-    local isInOl = getPlayerInsideOrangeArchipelago(cid)
-    local isInJohto = getPlayerInsideJohto(cid)
-    local isInHoenn = not isInJohto and getPlayerInsideHoenn(cid)
+    local regionPool = WILD_REGION_POOLS[getPlayerWildRegion(cid)]
     local level = isCreature(pokemon) and getMonsterLevel(pokemon) or 1
 
     for _, v in pairs(DROPS) do
         if (v.skill <= skill and level >= v.minLevel and table.find(v.rods, rodItemId)) then
             r[#r + 1] = { maxLevel = v.maxLevel, pokemon = v.kantoPokemon }
-            if (isInJohto) then
-                r[#r + 1] = { maxLevel = v.maxLevel, pokemon = v.johtoPokemon }
-            elseif (isInOl) then
-                r[#r + 1] = { maxLevel = v.maxLevel, pokemon = v.orangeArchipelagoPokemon }
-            elseif (isInHoenn) then
-                r[#r + 1] = { maxLevel = v.maxLevel, pokemon = v.hoennPokemon }
+            if (regionPool) then
+                r[#r + 1] = { maxLevel = v.maxLevel, pokemon = v[regionPool] }
             end
         end
     end
@@ -418,8 +442,9 @@ end
 
 -- The Angler's fishing map (rank 4): what bites in each region, by fishing skill, marked when the
 -- trainer's skill already reaches it
-local REGIONS = { { key = "kantoPokemon", name = "Kanto" }, { key = "orangeArchipelagoPokemon", name = "Orange Archipelago" },
-                  { key = "hoennPokemon", name = "Hoenn" }, { key = "johtoPokemon", name = "Johto" } }
+local REGIONS = { { key = "kantoPokemon", name = "Kanto" }, { key = "orangeArchipelagoPokemon", name = "Orange Islands" },
+                  { key = "hoennPokemon", name = "Hoenn" }, { key = "johtoPokemon", name = "Johto" },
+                  { key = "sinnohPokemon", name = "Sinnoh" }, { key = "unovaPokemon", name = "Unova" } }
 
 Fishing.sendGuide = function(cid)
     if (not Vocations.perk(cid, "angler", "mapRank")) then
@@ -455,7 +480,7 @@ end
 -- A tier's levels are the trainer's own Pokemon's: from minLevel, and past maxLevel the low tiers
 -- drop out once POKEMON_NUMBER_TO_ACTIVATE_MAX_LEVEL tiers are open.
 local REGION_KEYS = { kantoPokemon = "kanto", orangeArchipelagoPokemon = "orange", hoennPokemon = "hoenn",
-                      johtoPokemon = "johto" }
+                      johtoPokemon = "johto", sinnohPokemon = "sinnoh", unovaPokemon = "unova" }
 local ROD_NAMES = { [OLD_ROD_ITEMID] = "Old Rod", [GOOD_ROD_ITEMID] = "Good Rod", [SUPER_ROD_ITEMID] = "Super Rod",
                     [CRANE1_ITEMID] = "Cranes", [CRANE2_ITEMID] = "Cranes", [CRANE3_ITEMID] = "Cranes", [CRANE4_ITEMID] = "Cranes" }
 local ROD_ORDER = { OLD_ROD_ITEMID, GOOD_ROD_ITEMID, SUPER_ROD_ITEMID, CRANE1_ITEMID }
@@ -465,14 +490,7 @@ local function sendFishing(cid, data)
 end
 
 local function currentRegion(cid)
-    if (getPlayerInsideJohto(cid)) then
-        return "johto"
-    elseif (getPlayerInsideOrangeArchipelago(cid)) then
-        return "orange"
-    elseif (getPlayerInsideHoenn(cid)) then
-        return "hoenn"
-    end
-    return "kanto"
+    return getPlayerWildRegion(cid)
 end
 
 local function skillProgress(cid, skill)
