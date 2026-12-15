@@ -293,6 +293,31 @@ their caves as in the games, joining up a floor further down at Lugia's chamber:
 A walk test reaches Lugia's chamber from the water (by the islet) and from the main island's path,
 and back out through both entrances.
 
+## 14. City sewers
+
+Every walkable gym city gets a sewer under it as Kanto's do (`scripts/mapper/build_city_sewers.py`):
+one of Kanto's seven culverts (Pewter, Cerulean, Celadon, Saffron, Viridian, Vermilion,
+Fuchsia) copied whole on the two floors below the town, the cities taking them in turn so
+neighbouring towns don't share a plan (where a town's turn doesn't fit, the smallest that does).
+Trainers get in as in Kanto, by a sewer grate in the street (430, used to climb down) over each of
+the culvert's ladders up that comes out on open road with room round it; the ladders under a
+building go. Only the culvert is copied: Kanto's neighbours (Pewter's metro station, Mt. Moon's
+rock) are left behind, with earth laid round the culvert afresh. Its wild Pokemon are the region's
+own at levels 3-8, on the spots Kanto's culvert has them; Kanto's trainers in it are left out.
+
+| City | Region | Culvert | Street grates | Pokemon |
+|---|---|---|---|---|
+| Violet | Johto | Pewter | 3 | 75 |
+| Azalea | Johto | Cerulean | 2 | 76 |
+| Goldenrod | Johto | Celadon | 3 | 88 |
+| Ecruteak | Johto | Saffron | 4 | 103 |
+| Olivine | Johto | Viridian | 2 | 57 |
+| Blackthorn | Johto | Fuchsia | 3 | 76 |
+
+Mahogany has none: the floors under it are taken (the Rocket Hideout), which is its underground
+in the games. Johto's sewer Pokemon: Rattata and Sentret, Zubat, now and then Abra above; Koffing,
+Spinarak, Grimer and Zubat below.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

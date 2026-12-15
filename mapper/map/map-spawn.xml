@@ -117686,4 +117686,1429 @@
   <spawn centerx="2086" centery="648" centerz="9" radius="1">
     <monster name="Seadra" x="0" y="0" z="9" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2492" centery="537" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2502" centery="537" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2514" centery="537" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2525" centery="537" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2536" centery="537" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2545" centery="537" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2556" centery="537" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2503" centery="546" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2544" centery="547" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2491" centery="550" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2524" centery="550" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2556" centery="548" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2514" centery="554" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2534" centery="552" centerz="8" radius="1">
+    <monster name="Abra" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2491" centery="560" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2503" centery="559" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2514" centery="559" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2524" centery="561" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2535" centery="559" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2546" centery="561" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2555" centery="559" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2509" centery="571" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2491" centery="572" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2525" centery="570" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2541" centery="572" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2555" centery="570" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2502" centery="581" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2514" centery="581" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2536" centery="579" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2547" centery="579" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2493" centery="583" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2524" centery="583" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2556" centery="583" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2514" centery="588" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2534" centery="586" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2491" centery="594" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2505" centery="593" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2525" centery="594" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2545" centery="594" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2556" centery="592" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2502" centery="604" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2511" centery="604" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2533" centery="604" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2545" centery="604" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2491" centery="605" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2523" centery="605" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2555" centery="603" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2507" centery="550" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2496" centery="553" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2524" centery="551" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2545" centery="553" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2557" centery="553" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2491" centery="561" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2526" centery="561" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2557" centery="565" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2548" centery="564" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2510" centery="565" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2519" centery="567" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2538" centery="567" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2499" centery="567" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2493" centery="570" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2525" centery="573" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2556" centery="573" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2534" centery="577" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2512" centery="576" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2548" centery="577" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2492" centery="579" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2500" centery="581" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2525" centery="583" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2558" centery="583" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2503" centery="590" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2524" centery="589" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2556" centery="589" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2494" centery="591" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2546" centery="592" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2340" centery="1003" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2356" centery="1003" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2375" centery="1004" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2392" centery="1004" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2408" centery="1004" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2427" centery="1003" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2442" centery="1003" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2339" centery="1013" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2355" centery="1013" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2374" centery="1012" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2391" centery="1012" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2407" centery="1012" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2426" centery="1013" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2441" centery="1013" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2340" centery="1023" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2357" centery="1022" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2375" centery="1022" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2392" centery="1022" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2408" centery="1022" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2426" centery="1022" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2442" centery="1023" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2339" centery="1033" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2355" centery="1033" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2375" centery="1033" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2392" centery="1033" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2407" centery="1033" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2427" centery="1033" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2440" centery="1032" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2339" centery="1044" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2356" centery="1045" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2374" centery="1045" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2391" centery="1045" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2407" centery="1045" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2425" centery="1045" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2441" centery="1044" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2339" centery="1055" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2355" centery="1055" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2374" centery="1056" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2391" centery="1056" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2407" centery="1056" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2426" centery="1055" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2441" centery="1055" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2339" centery="1016" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2356" centery="1015" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2371" centery="1015" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2389" centery="1016" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2405" centery="1015" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2421" centery="1015" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2436" centery="1016" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2379" centery="1024" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2396" centery="1025" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2339" centery="1030" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2356" centery="1029" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2405" centery="1029" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2436" centery="1030" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2388" centery="1036" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2339" centery="1043" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2356" centery="1042" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2370" centery="1043" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2406" centery="1043" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2421" centery="1042" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2436" centery="1043" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2388" centery="1049" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2339" centery="1055" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2356" centery="1056" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2405" centery="1054" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2436" centery="1055" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2379" centery="1061" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2396" centery="1062" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2339" centery="1069" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2356" centery="1070" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2371" centery="1070" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2389" centery="1069" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2405" centery="1070" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2421" centery="1068" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2436" centery="1069" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2239" centery="701" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2251" centery="701" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2263" centery="701" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2275" centery="701" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2288" centery="701" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2299" centery="701" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2311" centery="701" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2323" centery="701" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2347" centery="701" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2307" centery="709" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2240" centery="710" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2322" centery="710" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2346" centery="712" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2249" centery="712" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2262" centery="712" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2276" centery="711" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2294" centery="711" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2334" centery="714" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2283" centery="717" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2238" centery="720" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2265" centery="720" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2322" centery="722" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2347" centery="722" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2295" centery="722" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2252" centery="728" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2262" centery="729" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2275" centery="728" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2288" centery="728" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2299" centery="728" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2333" centery="730" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2240" centery="731" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2322" centery="732" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2347" centery="731" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2265" centery="738" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2295" centery="741" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2281" centery="740" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2238" centery="743" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2322" centery="742" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2272" centery="747" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2296" centery="747" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2251" centery="748" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2311" centery="747" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2238" centery="755" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2250" centery="754" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2263" centery="753" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2275" centery="755" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2287" centery="755" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2299" centery="755" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2311" centery="755" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2321" centery="753" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2254" centery="710" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2263" centery="710" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2264" centery="710" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2292" centery="710" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2304" centery="710" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2319" centery="712" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2280" centery="715" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2246" centery="714" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2275" centery="717" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2321" centery="718" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2288" centery="719" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2316" centery="720" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2240" centery="721" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2244" centery="727" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2254" centery="728" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2266" centery="728" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2296" centery="729" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2306" centery="728" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2321" centery="730" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2315" centery="733" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2238" centery="734" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2302" centery="734" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2252" centery="735" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2263" centery="735" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2291" centery="735" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2321" centery="738" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2274" centery="743" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2244" centery="743" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2316" centery="745" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2282" centery="746" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2238" centery="751" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2289" centery="753" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2260" centery="754" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2271" centery="753" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2320" centery="752" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2296" centery="754" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2308" centery="755" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2249" centery="755" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2247" centery="376" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2259" centery="376" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2272" centery="376" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2284" centery="378" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2295" centery="376" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2309" centery="376" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2321" centery="376" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2333" centery="376" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2345" centery="376" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2247" centery="387" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2262" centery="387" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2280" centery="387" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2297" centery="389" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2313" centery="387" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2331" centery="387" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2345" centery="388" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2270" centery="391" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2323" centery="392" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2256" centery="393" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2291" centery="396" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2247" centery="399" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2263" centery="401" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2278" centery="401" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2315" centery="401" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2330" centery="401" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2345" centery="401" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2304" centery="400" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2301" centery="411" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2247" centery="413" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2262" centery="411" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2278" centery="412" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2315" centery="411" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2331" centery="411" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2345" centery="411" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2290" centery="414" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2271" centery="416" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2248" centery="422" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2264" centery="424" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2279" centery="422" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2295" centery="424" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2314" centery="424" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2331" centery="424" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2343" centery="424" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2247" centery="434" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2260" centery="433" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2273" centery="433" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2283" centery="433" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2297" centery="434" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2308" centery="433" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2319" centery="433" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2333" centery="433" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2343" centery="434" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2255" centery="378" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2264" centery="380" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2286" centery="378" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2296" centery="378" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2306" centery="380" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2331" centery="380" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2275" centery="379" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2315" centery="379" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2324" centery="379" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2343" centery="383" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2248" centery="385" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2289" centery="388" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2297" centery="388" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2305" centery="391" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2344" centery="392" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2249" centery="393" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2290" centery="395" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2258" centery="399" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2271" centery="398" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2312" centery="398" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2322" centery="398" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2282" centery="399" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2333" centery="399" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2248" centery="406" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2345" centery="406" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2259" centery="405" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2319" centery="405" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2272" centery="412" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2312" centery="414" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2323" centery="412" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2248" centery="413" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2261" centery="413" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2281" centery="413" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2296" centery="413" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2334" centery="413" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2288" centery="418" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2305" centery="419" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2345" centery="419" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2250" centery="424" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2289" centery="426" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2305" centery="427" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2343" centery="428" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2249" centery="433" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2259" centery="432" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2268" centery="432" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2277" centery="432" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2293" centery="432" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2302" centery="432" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2315" centery="434" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2327" centery="432" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2337" centery="432" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2100" centery="461" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2110" centery="460" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2132" centery="460" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2145" centery="460" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2122" centery="467" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2100" centery="473" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2144" centery="472" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2112" centery="475" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2132" centery="474" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2122" centery="482" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2098" centery="485" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2144" centery="487" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2114" centery="487" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2131" centery="489" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2098" centery="497" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2145" centery="497" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2113" centery="502" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2130" centery="502" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2099" centery="510" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2143" centery="508" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2121" centery="511" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2134" centery="516" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2111" centery="516" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2098" centery="519" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2145" centery="521" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2122" centery="527" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2098" centery="532" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2112" centery="530" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2133" centery="530" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2145" centery="530" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2103" centery="461" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2139" centery="461" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2113" centery="461" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2129" centery="461" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2142" centery="466" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2099" centery="469" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2105" centery="475" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2138" centery="475" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2104" centery="486" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2122" centery="487" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2140" centery="486" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2105" centery="496" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2122" centery="494" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2140" centery="494" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2105" centery="504" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2138" centery="502" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2121" centery="506" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2106" centery="515" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2131" centery="514" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2138" centery="513" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2142" centery="522" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2098" centery="522" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2142" centery="529" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2100" centery="529" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2110" centery="529" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2123" centery="530" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2133" centery="530" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2702" centery="395" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2720" centery="395" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2733" centery="395" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2746" centery="395" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2760" centery="395" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2776" centery="395" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2702" centery="406" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2718" centery="406" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2760" centery="406" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2776" centery="408" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2732" centery="415" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2746" centery="417" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2702" centery="417" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2718" centery="417" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2759" centery="419" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2774" centery="418" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2702" centery="430" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2718" centery="428" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2758" centery="428" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2776" centery="430" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2733" centery="431" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2744" centery="433" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2702" centery="439" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2720" centery="441" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2760" centery="441" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2776" centery="441" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2731" centery="451" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2744" centery="451" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2702" centery="451" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2718" centery="451" centerz="8" radius="1">
+    <monster name="Zubat" x="0" y="0" z="8" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2760" centery="451" centerz="8" radius="1">
+    <monster name="Sentret" x="0" y="0" z="8" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2774" centery="450" centerz="8" radius="1">
+    <monster name="Rattata" x="0" y="0" z="8" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2696" centery="410" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2713" centery="410" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2722" centery="409" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2740" centery="409" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2756" centery="409" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2770" centery="409" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2783" centery="409" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2705" centery="410" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2695" centery="418" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2728" centery="419" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2782" centery="417" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2712" centery="420" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2750" centery="420" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2767" centery="419" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2697" centery="426" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2721" centery="426" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2738" centery="427" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2760" centery="425" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2776" centery="427" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2706" centery="426" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2783" centery="427" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="3"/>
+  </spawn>
+  <spawn centerx="2752" centery="429" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2727" centery="432" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2767" centery="430" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2697" centery="433" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2717" centery="437" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2759" centery="435" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2775" centery="435" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2704" centery="438" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2740" centery="436" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2783" centery="438" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2694" centery="443" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="5"/>
+  </spawn>
+  <spawn centerx="2728" centery="444" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2751" centery="446" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2768" centery="445" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="7"/>
+  </spawn>
+  <spawn centerx="2712" centery="445" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2783" centery="447" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2697" centery="452" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2707" centery="452" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2722" centery="452" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2735" centery="452" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="4"/>
+  </spawn>
+  <spawn centerx="2746" centery="454" centerz="9" radius="1">
+    <monster name="Spinarak" x="0" y="0" z="9" spawntime="60" level="8"/>
+  </spawn>
+  <spawn centerx="2756" centery="453" centerz="9" radius="1">
+    <monster name="Grimer" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
+  <spawn centerx="2773" centery="453" centerz="9" radius="1">
+    <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="6"/>
+  </spawn>
 </spawns>
