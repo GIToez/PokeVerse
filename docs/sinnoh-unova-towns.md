@@ -239,6 +239,17 @@ ordered by their wild levels like Kanto's pools. The region comes from where the
 The Angler's fishing guide has Sinnoh and Unova tabs (a client release; older clients keep their
 four tabs).
 
+## 12. Cave Pokemon
+
+The caves under Sinnoh's and Unova's routes and towns (region_caves.py) have the Pokemon of the
+cave their games have there (`build_region_spawns.py --regions Sinnoh --below-only`, then Unova):
+Mt. Coronet under Routes 208, 210, 211, 215 and 216 and the towns beside them, Wayward Cave under
+Route 206, Oreburgh Mine under Oreburgh, Ravaged Path under Routes 205 and 214, Victory Road under
+Route 223, Stark Mountain round the Battle Zone, Unown under Solaceon; Mistralton Cave under Unova's
+Route 6, Twist Mountain under Route 7, Giant Chasm under Route 22, Seaside Cave round Humilau and
+Wellspring Cave round Nacrene. Each floor deeper is one evolution step further on, at the caves'
+rate (20 per 1,000 tiles). Only floors 8 and deeper are redone: 610 Pokemon (Sinnoh 403, Unova 207).
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
