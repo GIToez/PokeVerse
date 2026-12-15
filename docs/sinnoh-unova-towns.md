@@ -263,10 +263,35 @@ one tile up and left of the ocean floor (13291) under it, which takes them back 
 | Undella Bay / Abyssal Ruins | the bay east of Undella | 4,923 tiles, 39 Pokemon | 2,071 tiles, 17 Pokemon, broken buildings | 4 + 2 |
 | Snowpoint Frozen Sea | north-east of Snowpoint's harbour | 4,992, 40 | 2,073, 17 | 3 + 2 |
 | Sunyshore Coast | south-east of Sunyshore | 4,960, 40 | 2,067, 17 | 3 + 2 |
+| Whirl Islands (Johto) | round the islets east of the main island | 2,736, 22 | 1,040, 8 (Whirl Islands Depths) | 4 + 1 |
 
 The Abyssal Ruins' floor has the remains of buildings: rectangles of broken stone wall with most of
 the wall gone, fallen columns, rubble. Pieces that would wall off part of a floor are left out, and a
 walk test reaches every dive spot from each floor's landing.
+
+The Whirl Islands' seabed is built round the islets in bands (`islets` shape), and keeps 8 tiles
+clear of the islands' caves on floors 8 and 9, so the sea and the caves never run into each other.
+
+### The Whirl Islands' caves
+
+`scripts/mapper/build_whirl_caves.py` (run it before the Whirl Islands sea hunt) gives the islands
+their caves as in the games, joining up a floor further down at Lugia's chamber:
+
+- **Entrances** sit flush in the foot of a south-facing rock face, as every Kanto entrance does
+  (459 + 8260 + 8202 on the surface, the stone ramp 1392 with its top half 1393 below). The main
+  island's south-west entrance has it in place of the old Johto hole; the north-east islet gets one
+  copied whole from a working entrance (656,1218,7), with a gap in the rocky shore so a trainer can
+  surf up to it. The main island's old north entrance, a hole on the rock's north side where the
+  rock drew over it, is filled in.
+- **Floor 8**: the main island's own cave, and a small chamber under the islet.
+- **Ways down**: the islands' own hole (6130) with grey stone stairs (7924) a tile north below it.
+- **Floor 9**: a cave in the islands' grey style (mountain-top ground, mountain rock with its
+  boulder edge, no Kanto dirt) joining the ways down, with side passages and chambers, running west
+  to Lugia's chamber (no wild Pokemon there). Zubat, Golbat, Seel, Krabby, Horsea, Slowpoke and
+  Shellder elsewhere: 21 on its open floor.
+
+A walk test reaches Lugia's chamber from the water (by the islet) and from the main island's path,
+and back out through both entrances.
 
 ## Work in progress
 
