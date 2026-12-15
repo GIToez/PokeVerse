@@ -250,6 +250,24 @@ Route 6, Twist Mountain under Route 7, Giant Chasm under Route 22, Seaside Cave 
 Wellspring Cave round Nacrene. Each floor deeper is one evolution step further on, at the caves'
 rate (20 per 1,000 tiles). Only floors 8 and deeper are redone: 610 Pokemon (Sinnoh 403, Unova 207).
 
+## 13. Sea hunts
+
+Three underwater hunts, made like Kanto's Sea Fish and Sea Cold (`scripts/mapper/build_sea_hunts.py`):
+a seabed one floor down under open sea, with a smaller deep floor under it, Kanto's seabed ground,
+algae, debris and stones, ringed by earth with its dirt-wall edge. Kanto's dive spots take trainers
+down and up: a whirlpool on the water (8632; the Oxygen Mask and a Pokemon that can Dive) lands them
+one tile up and left of the ocean floor (13291) under it, which takes them back up.
+
+| Hunt | Where | Floor 8 | Floor 9 | Dive spots |
+| --- | --- | --- | --- | --- |
+| Undella Bay / Abyssal Ruins | the bay east of Undella | 4,923 tiles, 39 Pokemon | 2,071 tiles, 17 Pokemon, broken buildings | 4 + 2 |
+| Snowpoint Frozen Sea | north-east of Snowpoint's harbour | 4,992, 40 | 2,073, 17 | 3 + 2 |
+| Sunyshore Coast | south-east of Sunyshore | 4,960, 40 | 2,067, 17 | 3 + 2 |
+
+The Abyssal Ruins' floor has the remains of buildings: rectangles of broken stone wall with most of
+the wall gone, fallen columns, rubble. Pieces that would wall off part of a floor are left out, and a
+walk test reaches every dive spot from each floor's landing.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
