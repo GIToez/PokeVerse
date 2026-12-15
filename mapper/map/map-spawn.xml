@@ -117032,4 +117032,514 @@
   <spawn centerx="348" centery="474" centerz="9" radius="1">
     <monster name="Joltik" x="0" y="0" z="9" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="1264" centery="2463" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1227" centery="2437" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1229" centery="2468" centerz="8" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1267" centery="2459" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1241" centery="2450" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1230" centery="2496" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1239" centery="2494" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1245" centery="2476" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1284" centery="2469" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1247" centery="2482" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1257" centery="2459" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1256" centery="2490" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1231" centery="2449" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1223" centery="2489" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1260" centery="2430" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1223" centery="2467" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1240" centery="2463" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1230" centery="2479" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1264" centery="2431" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1264" centery="2451" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1237" centery="2498" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1235" centery="2440" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1255" centery="2437" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1223" centery="2474" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1290" centery="2467" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1280" centery="2476" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1257" centery="2485" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1216" centery="2447" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1238" centery="2475" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1237" centery="2464" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1236" centery="2437" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1250" centery="2488" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1238" centery="2457" centerz="8" radius="1">
+    <monster name="Spheal" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1289" centery="2474" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1275" centery="2480" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1212" centery="2469" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1235" centery="2458" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1216" centery="2453" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1205" centery="2461" centerz="8" radius="1">
+    <monster name="Seel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1263" centery="2457" centerz="8" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1241" centery="2490" centerz="9" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1238" centery="2461" centerz="9" radius="1">
+    <monster name="Walrein" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1250" centery="2466" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1253" centery="2454" centerz="9" radius="1">
+    <monster name="Walrein" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1236" centery="2458" centerz="9" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1237" centery="2471" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1225" centery="2479" centerz="9" radius="1">
+    <monster name="Lumineon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1245" centery="2482" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1250" centery="2450" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1272" centery="2473" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1231" centery="2473" centerz="9" radius="1">
+    <monster name="Walrein" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1236" centery="2484" centerz="9" radius="1">
+    <monster name="Cloyster" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1238" centery="2454" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1265" centery="2465" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1256" centery="2447" centerz="9" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1268" centery="2466" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1232" centery="2466" centerz="9" radius="1">
+    <monster name="Sealeo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1980" centery="3196" centerz="8" radius="1">
+    <monster name="Shellos" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1925" centery="3179" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1970" centery="3177" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1959" centery="3181" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1957" centery="3210" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1937" centery="3224" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1949" centery="3209" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1953" centery="3183" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1961" centery="3184" centerz="8" radius="1">
+    <monster name="Luvdisc" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1938" centery="3176" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1944" centery="3219" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1922" centery="3182" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1915" centery="3227" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1956" centery="3219" centerz="8" radius="1">
+    <monster name="Buizel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1896" centery="3238" centerz="8" radius="1">
+    <monster name="Buizel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1980" centery="3205" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1906" centery="3211" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1930" centery="3226" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1966" centery="3215" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1928" centery="3175" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1929" centery="3191" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1974" centery="3170" centerz="8" radius="1">
+    <monster name="Buizel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1959" centery="3176" centerz="8" radius="1">
+    <monster name="Buizel" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1934" centery="3174" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1956" centery="3213" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1954" centery="3167" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1946" centery="3201" centerz="8" radius="1">
+    <monster name="Shellos" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1944" centery="3175" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1964" centery="3190" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1940" centery="3229" centerz="8" radius="1">
+    <monster name="Shellos" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1973" centery="3220" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1943" centery="3183" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1967" centery="3173" centerz="8" radius="1">
+    <monster name="Shellos" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1923" centery="3235" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1976" centery="3185" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1974" centery="3216" centerz="8" radius="1">
+    <monster name="Luvdisc" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1943" centery="3172" centerz="8" radius="1">
+    <monster name="Shellos" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1978" centery="3188" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1930" centery="3171" centerz="8" radius="1">
+    <monster name="Finneon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1971" centery="3215" centerz="8" radius="1">
+    <monster name="Clamperl" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1966" centery="3207" centerz="9" radius="1">
+    <monster name="Gastrodon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1961" centery="3194" centerz="9" radius="1">
+    <monster name="Huntail" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1921" centery="3220" centerz="9" radius="1">
+    <monster name="Mantine" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1962" centery="3185" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1944" centery="3188" centerz="9" radius="1">
+    <monster name="Gastrodon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1961" centery="3198" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1961" centery="3204" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1940" centery="3175" centerz="9" radius="1">
+    <monster name="Huntail" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1955" centery="3177" centerz="9" radius="1">
+    <monster name="Gastrodon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1932" centery="3184" centerz="9" radius="1">
+    <monster name="Lanturn" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1932" centery="3203" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1966" centery="3197" centerz="9" radius="1">
+    <monster name="Lanturn" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1933" centery="3199" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1939" centery="3210" centerz="9" radius="1">
+    <monster name="Mantine" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1957" centery="3192" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1938" centery="3189" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1955" centery="3203" centerz="9" radius="1">
+    <monster name="Octillery" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1305" centery="415" centerz="8" radius="1">
+    <monster name="Basculin" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1293" centery="440" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1349" centery="445" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1310" centery="430" centerz="8" radius="1">
+    <monster name="Wailmer" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1361" centery="423" centerz="8" radius="1">
+    <monster name="Basculin" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1336" centery="449" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1349" centery="449" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1339" centery="426" centerz="8" radius="1">
+    <monster name="Luvdisc" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1359" centery="416" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1360" centery="450" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1327" centery="438" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1272" centery="416" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1346" centery="427" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1321" centery="417" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1335" centery="437" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1279" centery="427" centerz="8" radius="1">
+    <monster name="Luvdisc" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1351" centery="440" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1286" centery="467" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1347" centery="417" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1278" centery="437" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1286" centery="425" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1340" centery="441" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1296" centery="416" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1289" centery="418" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1308" centery="425" centerz="8" radius="1">
+    <monster name="Basculin" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1312" centery="436" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1333" centery="442" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1343" centery="424" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1314" centery="422" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1364" centery="450" centerz="8" radius="1">
+    <monster name="Basculin" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1300" centery="454" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1281" centery="423" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1323" centery="432" centerz="8" radius="1">
+    <monster name="Wailmer" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1290" centery="432" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1365" centery="435" centerz="8" radius="1">
+    <monster name="Frillish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1329" centery="428" centerz="8" radius="1">
+    <monster name="Luvdisc" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1337" centery="406" centerz="8" radius="1">
+    <monster name="Mantyke" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1357" centery="444" centerz="8" radius="1">
+    <monster name="Basculin" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1327" centery="434" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1335" centery="432" centerz="9" radius="1">
+    <monster name="Eelektross" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1351" centery="444" centerz="9" radius="1">
+    <monster name="Alomomola" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1343" centery="432" centerz="9" radius="1">
+    <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1345" centery="416" centerz="9" radius="1">
+    <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1296" centery="439" centerz="9" radius="1">
+    <monster name="Wailord" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1288" centery="438" centerz="9" radius="1">
+    <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1312" centery="423" centerz="9" radius="1">
+    <monster name="Wailord" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1283" centery="447" centerz="9" radius="1">
+    <monster name="Alomomola" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1278" centery="418" centerz="9" radius="1">
+    <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1304" centery="429" centerz="9" radius="1">
+    <monster name="Mantine" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1347" centery="431" centerz="9" radius="1">
+    <monster name="Eelektross" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1282" centery="457" centerz="9" radius="1">
+    <monster name="Alomomola" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1333" centery="417" centerz="9" radius="1">
+    <monster name="Jellicent" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1285" centery="451" centerz="9" radius="1">
+    <monster name="Alomomola" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1283" centery="426" centerz="9" radius="1">
+    <monster name="Jellicent" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1296" centery="420" centerz="9" radius="1">
+    <monster name="Alomomola" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1290" centery="447" centerz="9" radius="1">
+    <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
 </spawns>
