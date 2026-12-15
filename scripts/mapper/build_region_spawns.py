@@ -275,7 +275,8 @@ def floor_change_items():
     """Items that move a creature to another floor or place (ladders, holes, stairs, teleports)."""
     src = open(os.path.join(DATA, 'items', 'items.xml'), encoding='latin-1').read()
     out = set()
-    for m in re.finditer(r'<item (?:id="(\d+)"|fromid="(\d+)" toid="(\d+)")(.*?)</item>', src, re.S):
+    # an item's own attributes only: a self-closing <item .../> must not run on into the next item
+    for m in re.finditer(r'<item (?:id="(\d+)"|fromid="(\d+)" toid="(\d+)")([^>]*/>|(?:(?!<item ).)*?</item>)', src, re.S):
         if 'key="floorchange"' in m.group(4) or re.search(r'key="type" value="teleport"', m.group(4)):
             lo = int(m.group(1) or m.group(2))
             hi = int(m.group(1) or m.group(3))
@@ -536,10 +537,14 @@ def main():
     ap.add_argument('--spawns', default=SPAWN_XML, help='the spawn file to redo (map-spawn.xml)')
     ap.add_argument('--regions', default='Johto,Hoenn',
                     help='the regions to redo, of %s (one at a time keeps the grids small)' % ','.join(BOXES))
+    ap.add_argument('--below-only', action='store_true',
+                    help="only the caves (floors 8 and deeper) of Sinnoh and Unova, with BELOW's tables")
     args = ap.parse_args()
     SPAWN_XML = args.spawns
     sel = args.regions.split(',')
     AREAS = {r: a for r, a in AREAS.items() if r in sel}
+    if args.below_only:
+        AREAS = {r: below_areas(r, a) for r, a in AREAS.items()}
     BOXES = {r: b for r, b in BOXES.items() if r in sel}
     rng = np.random.default_rng(args.seed)
 
@@ -683,6 +688,46 @@ def main():
     json.dump(report, open(args.report, 'w'), indent=1)
     if not args.dry_run:
         write_spawn_file(pieces, tail, new)
+
+
+# --below-only: the caves under Sinnoh's and Unova's routes and towns (region_caves.py) take the cave
+# the games have there; a cave with its own area keeps its own table. Only floors 8 and deeper are
+# redone, so the land above (its towns' low-level Pokemon, the starters' grounds) stays as it is.
+BELOW = {
+    'Sinnoh': {
+        **{a: 'Mt Coronet' for a in ('Route 208', 'Route 210', 'Route 211', 'Route 215', 'Route 216',
+                                     'Outskirts of Celestic Town', 'Around Eterna City', 'Eterna City',
+                                     'Outskirts of Eterna City', 'Around Hearthome City',
+                                     'Outskirts of Hearthome City')},
+        'Route 206': 'Wayward Cave',
+        **{a: 'Oreburgh Mine' for a in ('Oreburgh City', 'Outskirts of Oreburgh City')},
+        **{a: 'Oreburgh Gate' for a in ('Around Jubilife City', 'Jubilife City')},
+        **{a: 'Ravaged Path' for a in ('Route 205', 'Route 214', 'Around Floaroma Town', 'Floaroma Town',
+                                       'Outskirts of Floaroma Town')},
+        **{a: 'unown' for a in ('Around Solaceon Town', 'Outskirts of Solaceon Town')},
+        'Route 223': 'Victory Road',
+        **{a: 'Stark Mountain' for a in ('Outskirts of Resort Area', 'Route 229', 'Outskirts of Survival Area')},
+    },
+    'Unova': {
+        'Route 6': 'Mistralton Cave',
+        'Route 7': 'Twist Mountain',
+        'Route 22': 'Giant Chasm',
+        **{a: 'Seaside Cave' for a in ('Around Humilau City', 'Outskirts of Humilau City')},
+        **{a: 'Wellspring Cave' for a in ('Around Nacrene City', 'Route 3')},
+    },
+}
+
+
+def below_areas(region, areas):
+    game = SN if region == 'Sinnoh' else UN
+    out = {}
+    for a, spec in areas.items():
+        if spec['kind'] == 'cave' or spec['kind'] == 'mountain':
+            out[a] = dict(spec, floors_min=8)
+    for a, place in BELOW.get(region, {}).items():
+        tables = [('unown', '', '')] if place == 'unown' else t(game, place)
+        out[a] = {'kind': 'cave', 'tables': tables, 'floors_min': 8}
+    return out
 
 
 def in_floors(spec, z):
