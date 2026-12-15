@@ -478,6 +478,36 @@ function getPlayerInsideJohto(cid)
     return isInRange(getCreaturePosition(cid), {x = 1700, y = 20, z = 7}, {x = 3048, y = 1270, z = 7}, true)
 end
 
+function getPlayerInsideSinnoh(cid)
+    return isInRange(getCreaturePosition(cid), {x = 100, y = 2250, z = 7}, {x = 2300, y = 3742, z = 7}, true)
+end
+
+function getPlayerInsideUnova(cid)
+    return isInRange(getCreaturePosition(cid), {x = 0, y = 0, z = 7}, {x = 1750, y = 960, z = 7}, true)
+end
+
+-- The region of the wild Pokemon a trainer finds where they stand (fishing and Headbutt pools):
+-- "johto", "orange", "unova", "sinnoh", "hoenn" or "kanto". The boxes overlap at sea, so the
+-- order is 079-weather.lua's: Johto, the Orange Islands, Unova and Sinnoh before Hoenn.
+function getPlayerWildRegion(cid)
+    if (getPlayerInsideJohto(cid)) then
+        return "johto"
+    elseif (getPlayerInsideOrangeArchipelago(cid)) then
+        return "orange"
+    elseif (getPlayerInsideUnova(cid)) then
+        return "unova"
+    elseif (getPlayerInsideSinnoh(cid)) then
+        return "sinnoh"
+    elseif (getPlayerInsideHoenn(cid)) then
+        return "hoenn"
+    end
+    return "kanto"
+end
+
+-- each region's own pool in the fishing and Headbutt tables (Kanto's is everywhere)
+WILD_REGION_POOLS = { johto = "johtoPokemon", orange = "orangeArchipelagoPokemon", hoenn = "hoennPokemon",
+                      sinnoh = "sinnohPokemon", unova = "unovaPokemon" }
+
 function doCreatureTrueDamage(cid, amount, effect, textColor, position)
     if (amount >= 0) then
         return

@@ -1977,15 +1977,18 @@ local function testFishingGuide(cid)
     become(cid, "angler", 4)
     sent = captureFishing(function() Fishing.onClientMessage(cid, '{"action":"open"}') end)
     local guide = sent[1] or {}
-    check("fishing guide sent at rank 4", guide.type == "guide" and guide.rank == 4 and #(guide.regions or {}) == 4,
+    check("fishing guide sent at rank 4", guide.type == "guide" and guide.rank == 4 and #(guide.regions or {}) == 6,
         tostring(guide.type))
     local first = (guide.tiers or {})[1] or {}
     check("guide: Magikarp at skill 0 everywhere", first.skill == 0 and (first.pools or {}).kanto and
         first.pools.kanto[1] == "Magikarp", first.skill)
-    local hoenn, numbered, missing = false, 0, {}
+    local hoenn, unova, numbered, missing = false, false, 0, {}
     for _, tier in ipairs(guide.tiers or {}) do
         for _, name in ipairs((tier.pools or {}).hoenn or {}) do
             hoenn = hoenn or name == "Surskit"
+        end
+        for _, name in ipairs((tier.pools or {}).unova or {}) do
+            unova = unova or name == "Tympole"
         end
     end
     for name, info in pairs(guide.pokemon or {}) do
@@ -1996,6 +1999,7 @@ local function testFishingGuide(cid)
         end
     end
     check("guide: Surskit in a Hoenn pool", hoenn)
+    check("guide: Tympole in a Unova pool", unova)
     check("guide: every Pokemon has a portrait number", numbered > 0 and #missing == 0, table.concat(missing, ", "))
     local rods = {}
     for _, rod in ipairs(guide.rods or {}) do
