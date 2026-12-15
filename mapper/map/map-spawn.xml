@@ -117542,4 +117542,139 @@
   <spawn centerx="1290" centery="447" centerz="9" radius="1">
     <monster name="Relicanth" x="0" y="0" z="9" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2070" centery="587" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2071" centery="611" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2073" centery="596" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2000" centery="612" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2036" centery="679" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1994" centery="706" centerz="8" radius="1">
+    <monster name="Qwilfish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1985" centery="692" centerz="8" radius="1">
+    <monster name="Horsea" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2060" centery="640" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2023" centery="675" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2053" centery="653" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1977" centery="705" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2062" centery="653" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2027" centery="655" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2043" centery="657" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2002" centery="615" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1982" centery="688" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2004" centery="692" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2031" centery="590" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2004" centery="611" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2048" centery="597" centerz="8" radius="1">
+    <monster name="Qwilfish" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2018" centery="597" centerz="8" radius="1">
+    <monster name="Corsola" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2028" centery="670" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2049" centery="588" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2052" centery="584" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1981" centery="708" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2055" centery="640" centerz="8" radius="1">
+    <monster name="Shellder" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2064" centery="616" centerz="8" radius="1">
+    <monster name="Corsola" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2058" centery="662" centerz="8" radius="1">
+    <monster name="Krabby" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2054" centery="672" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1987" centery="696" centerz="8" radius="1">
+    <monster name="Tentacool" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2070" centery="666" centerz="8" radius="1">
+    <monster name="Chinchou" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2054" centery="647" centerz="8" radius="1">
+    <monster name="Remoraid" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2058" centery="585" centerz="8" radius="1">
+    <monster name="Corsola" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2041" centery="664" centerz="9" radius="1">
+    <monster name="Kingler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2048" centery="640" centerz="9" radius="1">
+    <monster name="Starmie" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2046" centery="660" centerz="9" radius="1">
+    <monster name="Kingler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2018" centery="660" centerz="9" radius="1">
+    <monster name="Seadra" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2024" centery="647" centerz="9" radius="1">
+    <monster name="Mantine" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2021" centery="658" centerz="9" radius="1">
+    <monster name="Seadra" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2018" centery="642" centerz="9" radius="1">
+    <monster name="Starmie" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2051" centery="650" centerz="9" radius="1">
+    <monster name="Kingler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2024" centery="654" centerz="9" radius="1">
+    <monster name="Kingler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2035" centery="653" centerz="9" radius="1">
+    <monster name="Tentacruel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2032" centery="668" centerz="9" radius="1">
+    <monster name="Mantine" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2016" centery="648" centerz="9" radius="1">
+    <monster name="Tentacruel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

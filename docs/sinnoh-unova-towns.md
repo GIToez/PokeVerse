@@ -263,6 +263,11 @@ one tile up and left of the ocean floor (13291) under it, which takes them back 
 | Undella Bay / Abyssal Ruins | the bay east of Undella | 4,923 tiles, 39 Pokemon | 2,071 tiles, 17 Pokemon, broken buildings | 4 + 2 |
 | Snowpoint Frozen Sea | north-east of Snowpoint's harbour | 4,992, 40 | 2,073, 17 | 3 + 2 |
 | Sunyshore Coast | south-east of Sunyshore | 4,960, 40 | 2,067, 17 | 3 + 2 |
+| Whirl Islands (Johto) | round the Whirl Islands | 4,066, 33 | 1,500, 12 (the Whirl Islands Depths) | 4 + 2 |
+
+The Whirl Islands' seabed follows the islets: a band round each, channels between them, the whirlpools
+in the gaps, and one chamber under the middle for the Depths. It keeps 8 tiles of nothing between its
+earth and the Whirl Islands cave on the same floor (CAVE_GAP), so the two never touch.
 
 The Abyssal Ruins' floor has the remains of buildings: rectangles of broken stone wall with most of
 the wall gone, fallen columns, rubble. Pieces that would wall off part of a floor are left out, and a
