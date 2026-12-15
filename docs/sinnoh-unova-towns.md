@@ -126,6 +126,52 @@ towns keep the small one.
   (`043-fishing.lua`); no starter grounds yet for Turtwig, Chimchar, Piplup, Snivy, Tepig or
   Oshawott.
 
+## 7. Harbours
+
+`scripts/mapper/build_region_ports.py` copies an existing harbour onto the coast nearest each port
+town, tile for tile with every floor, a different one for each port, paves a small square at the
+foot of its stairs and a path from there to the town's streets, and snows over the grass round
+Snowpoint. `scripts/mapper/link_ports.py` then gives every captain every port: a captain's own trips
+stay as they were, a missing port is added the way most captains list it, a new port for 250 and
+open to everyone.
+
+| Port | Harbour copied | Captain |
+| --- | --- | --- |
+| Castelia | Cinnabar's big ship, long wooden pier | Captain Marina Pell |
+| Snowpoint | Moro Island's galleon, stone pier | Captain Odette Frost |
+| Canalave | Dewford's small ship, dark wooden pier | Captain Silas Harrow |
+| Fight Area | Slateport's beach boat, dark wooden pier | Captain Barnaby Wake |
+| Undella | Kumquat Island's galleon, pier across the beach | Captain Cyrus Holt |
+
+Local ferries from the games (Iron Island, Fullmoon Island, Resort Area, the League, Liberty
+Garden, P2 Laboratory, Humilau) are not built yet.
+
+## 8. Fly taxis
+
+`scripts/mapper/build_region_taxis.py` builds a taxi stand in five big cities of Hoenn, Sinnoh and
+Unova, as Johto's were: Vermilion's bird stable copied near the Pokémon Center, its sign by the
+gate, the way out of its open side kept clear and a path paved like the town's streets to them
+(Hoenn's towns have paving no brush lays: their stands go by a street, over the grass). Each taxi
+flies to its region's other four (`npc/scripts/travels.lua`). The fly taxis, Kanto's and Johto's
+too, are for premium players; the boats sail for everyone.
+
+| Region | Taxis |
+| --- | --- |
+| Hoenn | Rustboro, Mauville, Fallarbor (Slateport and Petalburg have no room), Lilycove, Mossdeep |
+| Sinnoh | Jubilife, Eterna, Hearthome, Veilstone, Sunyshore |
+| Unova | Castelia, Nimbasa, Driftveil, Opelucid, Aspertia |
+
+## 9. Map marks and the stalls
+
+`scripts/mapper/build_town_marks.py` writes the map marks (the pins on the minimap and the world
+map, the Pokepedia map's places) of every town of Johto, Hoenn, Sinnoh and Unova: its Pokémon
+Center, Poké Mart, fly taxi and ships, between the "generated town marks" lines of the client's
+`game_minimap/pokeverse.lua` and the server's `026-guide.lua` (Kanto's and the Orange Islands' are
+written by hand). It also puts four flying Pokémon in the stalls of every taxi stand copied from
+Vermilion's, as Vermilion's has: Johto's Noctowl, Xatu, Crobat and Skarmory; Hoenn's Swellow,
+Altaria, Pelipper and Tropius; Sinnoh's Staraptor, Honchkrow, Drifblim and Togekiss; Unova's
+Unfezant, Braviary, Mandibuzz and Swanna. Rerun it after the taxis or harbours move.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

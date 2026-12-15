@@ -5,6 +5,6 @@
     <parameters>
         <parameter key="module_travel" value="1"/>
         <parameter key="message_greet" value="Ahoy |PLAYERNAME|, welcome aboard the S.S. Aqua. If you don't know where to sail, say {travel}."/>
-        <parameter key="travel_destinations" value="vermilion,3858,641,5,250,true"/>
+        <parameter key="travel_destinations" value="vermilion,3858,641,5,250,true;ascorbia,4431,1783,6,160,false,-1,5;canalave,727,3097,6,250,false;castelia,723,838,6,250,false;cinnabar,3373,1087,6,250;dewford,453,1993,6,250;fight area,1451,2845,6,250,false;kumquat,3466,1764,6,250,false,-1,3;lilycove,1360,1361,6,250;mandarin north,2968,2297,6,100,false,-1,4;mikan,2679,2499,6,100,false,-1,6;moro,4259,2929,6,70,false,-1,5;petalburg,297,1698,6,250;pummelo,3079,1741,6,200,false,-1,2;slateport,752,1738,6,250,true;snowpoint,1192,2550,6,250,false;sunburst,3039,2642,6,325,false;tangelo,2721,2860,6,50,false;trovitopolis,3425,3230,6,100,false,-1,6;undella,1222,486,6,250,false;"/>
     </parameters>
 </npc>

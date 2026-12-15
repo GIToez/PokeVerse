@@ -333,43 +333,49 @@ AdminWindow < UIWindow
     FishingTab
       id: boostsTab
       !text: tr('Boosts')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('boosts')
 
     FishingTab
       id: eventsTab
       !text: tr('Events')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('events')
 
     FishingTab
       id: playersTab
       !text: tr('Players')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('players')
 
     FishingTab
       id: worldTab
       !text: tr('World')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('world')
 
     FishingTab
       id: decorationsTab
       !text: tr('Decorations')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('decorations')
 
     FishingTab
       id: serverTab
       !text: tr('Server')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('server')
+
+    FishingTab
+      id: teleportTab
+      !text: tr('Teleport')
+      width: 83
+      @onClick: modules.game_admin.showTab('teleport')
 
     FishingTab
       id: commandsTab
       !text: tr('Commands')
-      width: 96
+      width: 83
       @onClick: modules.game_admin.showTab('commands')
 
   AdminText
@@ -1260,6 +1266,62 @@ AdminWindow < UIWindow
         layout:
           type: verticalBox
           spacing: 8
+
+  // Teleport: every city, harbour, route and landmark (admin_places.lua), a click runs /goto
+  AdminPage
+    id: teleport
+
+    FishingPanel
+      id: panel
+      anchors.fill: parent
+
+      FishingPanelTitle
+        id: title
+        !text: tr('Teleport')
+
+      AdminMuted
+        !text: tr('A click takes you there (/goto). Typing filters the names.')
+        text-auto-resize: true
+        anchors.right: parent.right
+        anchors.verticalCenter: title.verticalCenter
+
+      ComboBox
+        id: region
+        width: 170
+        height: 30
+        anchors.top: title.bottom
+        anchors.left: parent.left
+        margin-top: 10
+
+      PVField
+        id: search
+        !placeholder: tr('Name of a place')
+        height: 30
+        anchors.top: title.bottom
+        anchors.left: region.right
+        anchors.right: parent.right
+        margin: 10 0 0 8
+        padding-left: 10
+        max-length: 40
+
+      ScrollablePanel
+        id: list
+        vertical-scrollbar: listScroll
+        anchors.top: search.bottom
+        anchors.left: parent.left
+        anchors.right: listScroll.left
+        anchors.bottom: parent.bottom
+        margin: 10 4 0 0
+        layout:
+          type: verticalBox
+          spacing: 8
+
+      AdminScrollBar
+        id: listScroll
+        anchors.top: search.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 10
 
   // Commands: every staff command you can use; type one (or click it) and run it
   AdminPage

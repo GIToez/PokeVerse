@@ -166,6 +166,276 @@ GUIDES["Lavender"] = { -- Guide Darby
     {position = {x = 4210, y = 551, z = 7}, type = MAPMARK_BAG, description = "Berries Shop"},
 }
 
+-- generated town marks (scripts/mapper/build_town_marks.py): begin
+-- the Pokemon Center, Poke Mart, fly taxi and ships of the towns of Johto, Hoenn, Sinnoh and Unova
+GUIDES["Azalea"] = { -- Johto
+    {position = {x = 2391, y = 1038, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2376, y = 1029, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Blackthorn"] = { -- Johto
+    {position = {x = 2727, y = 385, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2760, y = 342, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Cherrygrove"] = { -- Johto
+    {position = {x = 2542, y = 834, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2561, y = 824, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Cianwood"] = { -- Johto
+    {position = {x = 1908, y = 638, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1915, y = 658, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Ecruteak"] = { -- Johto
+    {position = {x = 2294, y = 407, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2317, y = 384, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 2260, y = 401, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Goldenrod"] = { -- Johto
+    {position = {x = 2286, y = 726, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2252, y = 714, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 2260, y = 718, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Mahogany"] = { -- Johto
+    {position = {x = 2532, y = 391, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2543, y = 382, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 2517, y = 383, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["New Bark"] = { -- Johto
+    {position = {x = 2717, y = 805, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Olivine"] = { -- Johto
+    {position = {x = 2113, y = 497, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2131, y = 466, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 2125, y = 480, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+    {position = {x = 2135, y = 566, z = 5}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Violet"] = { -- Johto
+    {position = {x = 2518, y = 563, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 2538, y = 553, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 2546, y = 555, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Accumula"] = { -- Unova
+    {position = {x = 1213, y = 681, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1229, y = 668, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Aspertia"] = { -- Unova
+    {position = {x = 238, y = 719, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 256, y = 725, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 219, y = 683, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Black"] = { -- Unova
+    {position = {x = 1025, y = 517, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1040, y = 521, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Castelia"] = { -- Unova
+    {position = {x = 761, y = 765, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 755, y = 726, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 721, y = 838, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+    {position = {x = 811, y = 722, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Driftveil"] = { -- Unova
+    {position = {x = 487, y = 566, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 494, y = 587, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 471, y = 522, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Floccesy"] = { -- Unova
+    {position = {x = 286, y = 626, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 302, y = 627, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Humilau"] = { -- Unova
+    {position = {x = 1307, y = 308, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1290, y = 309, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Icirrus"] = { -- Unova
+    {position = {x = 489, y = 249, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 472, y = 242, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Lacunosa"] = { -- Unova
+    {position = {x = 1107, y = 294, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1124, y = 295, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Lentimas"] = { -- Unova
+    {position = {x = 1131, y = 494, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1147, y = 494, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Mistralton"] = { -- Unova
+    {position = {x = 234, y = 417, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 258, y = 418, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Nacrene"] = { -- Unova
+    {position = {x = 1077, y = 635, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1065, y = 622, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Nimbasa"] = { -- Unova
+    {position = {x = 751, y = 533, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 773, y = 516, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 785, y = 592, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Nuvema"] = { -- Unova
+    {position = {x = 1256, y = 858, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Opelucid"] = { -- Unova
+    {position = {x = 716, y = 290, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 731, y = 304, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 728, y = 259, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Striaton"] = { -- Unova
+    {position = {x = 1218, y = 595, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1211, y = 602, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Undella"] = { -- Unova
+    {position = {x = 1176, y = 442, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1175, y = 448, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1222, y = 484, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Virbank"] = { -- Unova
+    {position = {x = 407, y = 765, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 394, y = 773, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Canalave"] = { -- Sinnoh
+    {position = {x = 675, y = 3120, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 695, y = 3102, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 727, y = 3096, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Celestic"] = { -- Sinnoh
+    {position = {x = 1242, y = 2878, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Eterna"] = { -- Sinnoh
+    {position = {x = 1034, y = 2873, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1021, y = 2890, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1012, y = 2830, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Fight Area"] = { -- Sinnoh
+    {position = {x = 1448, y = 2808, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1447, y = 2846, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Floaroma"] = { -- Sinnoh
+    {position = {x = 862, y = 3033, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 855, y = 3044, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Hearthome"] = { -- Sinnoh
+    {position = {x = 1274, y = 3071, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1284, y = 3097, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1297, y = 3012, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Jubilife"] = { -- Sinnoh
+    {position = {x = 826, y = 3155, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 811, y = 3133, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 772, y = 3109, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Oreburgh"] = { -- Sinnoh
+    {position = {x = 1052, y = 3131, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1057, y = 3146, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Pastoria"] = { -- Sinnoh
+    {position = {x = 1345, y = 3252, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1364, y = 3265, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Resort Area"] = { -- Sinnoh
+    {position = {x = 1652, y = 2835, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Sandgem"] = { -- Sinnoh
+    {position = {x = 825, y = 3305, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 846, y = 3304, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Snowpoint"] = { -- Sinnoh
+    {position = {x = 1138, y = 2569, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1150, y = 2578, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1194, y = 2548, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Solaceon"] = { -- Sinnoh
+    {position = {x = 1378, y = 2985, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1393, y = 2990, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Sunyshore"] = { -- Sinnoh
+    {position = {x = 1816, y = 3195, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1805, y = 3217, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1831, y = 3155, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Survival Area"] = { -- Sinnoh
+    {position = {x = 1602, y = 2709, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Twinleaf"] = { -- Sinnoh
+    {position = {x = 737, y = 3376, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Valor Lakefront"] = { -- Sinnoh
+    {position = {x = 1567, y = 3233, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Veilstone"] = { -- Sinnoh
+    {position = {x = 1580, y = 2975, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1567, y = 2960, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1525, y = 2946, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Dewford"] = { -- Hoenn
+    {position = {x = 408, y = 2005, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 412, y = 1997, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 453, y = 1992, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Fallarbor"] = { -- Hoenn
+    {position = {x = 475, y = 1143, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 479, y = 1135, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 486, y = 1213, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Fortree"] = { -- Hoenn
+    {position = {x = 996, y = 1151, z = 5}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1000, y = 1143, z = 5}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Lavaridge"] = { -- Hoenn
+    {position = {x = 572, y = 1326, z = 5}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 576, y = 1318, z = 5}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Lilycove"] = { -- Hoenn
+    {position = {x = 1354, y = 1313, z = 6}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1358, y = 1305, z = 6}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1197, y = 1359, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+    {position = {x = 1304, y = 1313, z = 6}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Littleroot"] = { -- Hoenn
+    {position = {x = 513, y = 1832, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+}
+GUIDES["Mauville"] = { -- Hoenn
+    {position = {x = 777, y = 1451, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 781, y = 1443, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 807, y = 1427, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Mossdeep"] = { -- Hoenn
+    {position = {x = 1732, y = 1429, z = 6}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1736, y = 1421, z = 6}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 1757, y = 1405, z = 6}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Oldale"] = { -- Hoenn
+    {position = {x = 519, y = 1709, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 523, y = 1701, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Pacifidlog"] = { -- Hoenn
+    {position = {x = 1311, y = 1762, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1315, y = 1754, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Petalburg"] = { -- Hoenn
+    {position = {x = 396, y = 1689, z = 6}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 400, y = 1681, z = 6}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 294, y = 1699, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Rustboro"] = { -- Hoenn
+    {position = {x = 256, y = 1506, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 260, y = 1498, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 298, y = 1470, z = 7}, type = MAPMARK_STAR, description = "Travel Fly"},
+}
+GUIDES["Slateport"] = { -- Hoenn
+    {position = {x = 728, y = 1787, z = 6}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 732, y = 1779, z = 6}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+    {position = {x = 750, y = 1737, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+    {position = {x = 658, y = 1905, z = 6}, type = MAPMARK_FLAG, description = "Travel Ship"},
+}
+GUIDES["Sootopolis"] = { -- Hoenn
+    {position = {x = 1576, y = 1547, z = 5}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 1580, y = 1539, z = 5}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+GUIDES["Verdanturf"] = { -- Hoenn
+    {position = {x = 544, y = 1510, z = 7}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
+    {position = {x = 548, y = 1502, z = 7}, type = MAPMARK_DOLLAR, description = "Poke Mart"},
+}
+-- generated town marks: end
+
 --[[ These island haven't ship
 GUIDES["Guide Jo"] = { -- Valencia
     {position = {x = 2754, y = 2574, z = 5}, type = MAPMARK_TEMPLE, description = "Pokemon Center"},
