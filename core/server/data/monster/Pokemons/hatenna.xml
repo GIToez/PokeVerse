@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Hatenna" nameDescription="a Hatenna" race="blood" experience="5" speed="239" manacost="0" minLevel="20" maxLevel="30" sex="0">
+<monster name="Hatenna" nameDescription="a Hatenna" race="blood" experience="5" speed="239" manacost="0" minLevel="5" maxLevel="15" sex="0">
 	<health now="42" max="42"/>
 	<look type="4602" corpse="32915"/>
 	<targetchange interval="5000" chance="8"/>

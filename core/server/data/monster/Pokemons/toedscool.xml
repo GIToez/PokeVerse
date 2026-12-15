@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Toedscool" nameDescription="a Toedscool" race="blood" experience="10" speed="270" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Toedscool" nameDescription="a Toedscool" race="blood" experience="10" speed="270" manacost="0" minLevel="15" maxLevel="25">
 	<health now="40" max="40"/>
 	<look type="4684" corpse="33079"/>
 	<targetchange interval="5000" chance="8"/>

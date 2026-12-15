@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sandy Shocks" nameDescription="a Sandy Shocks" race="blood" experience="15" speed="301" manacost="0" minLevel="70" maxLevel="80" sex="2">
+<monster name="Sandy Shocks" nameDescription="a Sandy Shocks" race="blood" experience="15" speed="301" manacost="0" minLevel="75" maxLevel="85" sex="2">
 	<health now="85" max="85"/>
 	<look type="4719" corpse="33149"/>
 	<targetchange interval="5000" chance="8"/>

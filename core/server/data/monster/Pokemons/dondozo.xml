@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Dondozo" nameDescription="a Dondozo" race="blood" experience="15" speed="235" manacost="0" minLevel="70" maxLevel="80">
+<monster name="Dondozo" nameDescription="a Dondozo" race="blood" experience="15" speed="235" manacost="0" minLevel="75" maxLevel="85">
 	<health now="150" max="150"/>
 	<look type="4708" corpse="33127"/>
 	<targetchange interval="5000" chance="8"/>

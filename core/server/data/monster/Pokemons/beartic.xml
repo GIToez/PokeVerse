@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Beartic" nameDescription="a Beartic" race="blood" experience="10" speed="250" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Beartic" nameDescription="a Beartic" race="blood" experience="10" speed="250" manacost="0" minLevel="55" maxLevel="65">
 	<health now="95" max="95"/>
 	<look type="4368" corpse="32447"/>
 	<targetchange interval="5000" chance="8"/>

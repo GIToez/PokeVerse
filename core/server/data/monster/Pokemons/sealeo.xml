@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sealeo" nameDescription="a Sealeo" race="blood" experience="10" speed="245" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Sealeo" nameDescription="a Sealeo" race="blood" experience="10" speed="245" manacost="0" minLevel="30" maxLevel="40">
 	<health now="90" max="90"/>
 	<look type="1543" corpse="28847"/>
 	<targetchange interval="5000" chance="8"/>

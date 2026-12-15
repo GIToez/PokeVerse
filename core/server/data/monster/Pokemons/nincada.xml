@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Nincada" nameDescription="a Nincada" race="blood" experience="5" speed="240" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Nincada" nameDescription="a Nincada" race="blood" experience="5" speed="240" manacost="0" minLevel="5" maxLevel="15">
 	<health now="31" max="31"/>
 	<look type="1469" corpse="28773"/>
 	<targetchange interval="5000" chance="8"/>

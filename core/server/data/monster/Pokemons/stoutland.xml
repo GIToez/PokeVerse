@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Stoutland" nameDescription="a Stoutland" race="blood" experience="15" speed="280" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Stoutland" nameDescription="a Stoutland" race="blood" experience="15" speed="280" manacost="0" minLevel="70" maxLevel="80">
 	<health now="85" max="85"/>
 	<look type="4263" corpse="32237"/>
 	<targetchange interval="5000" chance="8"/>

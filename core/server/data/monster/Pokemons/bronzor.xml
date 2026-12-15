@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bronzor" nameDescription="a Bronzor" race="blood" experience="5" speed="223" manacost="0" minLevel="20" maxLevel="30" sex="2">
+<monster name="Bronzor" nameDescription="a Bronzor" race="blood" experience="5" speed="223" manacost="0" minLevel="10" maxLevel="20" sex="2">
 	<health now="57" max="57"/>
 	<look type="2745" corpse="30636"/>
 	<targetchange interval="5000" chance="8"/>

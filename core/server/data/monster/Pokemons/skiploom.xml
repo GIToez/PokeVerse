@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Skiploom" nameDescription="a Skiploom" shiny="Shiny Skiploom" race="blood" experience="10" speed="280" manacost="0" minLevel="30" maxLevel="40">
+<monster name="Skiploom" nameDescription="a Skiploom" shiny="Shiny Skiploom" race="blood" experience="10" speed="280" manacost="0" minLevel="20" maxLevel="30">
 	<health now="55" max="55"/>
 	<look type="989" head="0" body="0" legs="0" feet="0" corpse="17577"/>
 	<targetchange interval="5000" chance="8"/>

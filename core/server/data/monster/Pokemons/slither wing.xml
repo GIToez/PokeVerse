@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Slither Wing" nameDescription="a Slither Wing" race="blood" experience="15" speed="281" manacost="0" minLevel="70" maxLevel="80" sex="2">
+<monster name="Slither Wing" nameDescription="a Slither Wing" race="blood" experience="15" speed="281" manacost="0" minLevel="75" maxLevel="85" sex="2">
 	<health now="85" max="85"/>
 	<look type="4718" corpse="33147"/>
 	<targetchange interval="5000" chance="8"/>

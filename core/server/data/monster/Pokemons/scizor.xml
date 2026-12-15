@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Scizor" nameDescription="a Scizor" shiny="Shiny Scizor" race="blood" experience="15" speed="265" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Scizor" nameDescription="a Scizor" shiny="Shiny Scizor" race="blood" experience="15" speed="265" manacost="0" minLevel="65" maxLevel="75">
 	<health now="70" max="70"/>
 	<look type="1038" head="0" body="0" legs="0" feet="0" corpse="17601"/>
 	<targetchange interval="5000" chance="8"/>

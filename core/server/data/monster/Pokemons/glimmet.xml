@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Glimmet" nameDescription="a Glimmet" race="blood" experience="5" speed="260" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Glimmet" nameDescription="a Glimmet" race="blood" experience="5" speed="260" manacost="0" minLevel="15" maxLevel="25">
 	<health now="48" max="48"/>
 	<look type="4701" corpse="33113"/>
 	<targetchange interval="5000" chance="8"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Staraptor" nameDescription="a Staraptor" race="blood" experience="15" speed="300" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Staraptor" nameDescription="a Staraptor" race="blood" experience="15" speed="300" manacost="0" minLevel="55" maxLevel="65">
 	<health now="85" max="85"/>
 	<look type="2707" corpse="30560"/>
 	<targetchange interval="5000" chance="8"/>

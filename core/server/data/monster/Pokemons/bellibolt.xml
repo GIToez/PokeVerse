@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bellibolt" nameDescription="a Bellibolt" race="blood" experience="10" speed="245" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Bellibolt" nameDescription="a Bellibolt" race="blood" experience="10" speed="245" manacost="0" minLevel="55" maxLevel="65">
 	<health now="109" max="109"/>
 	<look type="4680" corpse="33071"/>
 	<targetchange interval="5000" chance="8"/>

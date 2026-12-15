@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Obstagoon" nameDescription="an Obstagoon" race="blood" experience="15" speed="295" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Obstagoon" nameDescription="an Obstagoon" race="blood" experience="15" speed="295" manacost="0" minLevel="80" maxLevel="90">
 	<health now="93" max="93"/>
 	<look type="4608" corpse="32927"/>
 	<targetchange interval="5000" chance="8"/>

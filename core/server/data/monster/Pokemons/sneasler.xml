@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sneasler" nameDescription="a Sneasler" race="blood" experience="10" speed="320" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Sneasler" nameDescription="a Sneasler" race="blood" experience="10" speed="320" manacost="0" minLevel="50" maxLevel="60">
 	<health now="80" max="80"/>
 	<look type="4646" corpse="33003"/>
 	<targetchange interval="5000" chance="8"/>

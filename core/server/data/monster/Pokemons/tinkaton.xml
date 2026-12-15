@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Tinkaton" nameDescription="a Tinkaton" race="blood" experience="15" speed="294" manacost="0" minLevel="85" maxLevel="95" sex="0">
+<monster name="Tinkaton" nameDescription="a Tinkaton" race="blood" experience="15" speed="294" manacost="0" minLevel="65" maxLevel="75" sex="0">
 	<health now="85" max="85"/>
 	<look type="4691" corpse="33093"/>
 	<targetchange interval="5000" chance="8"/>

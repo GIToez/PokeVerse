@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Grapploct" nameDescription="a Grapploct" race="blood" experience="10" speed="242" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Grapploct" nameDescription="a Grapploct" race="blood" experience="10" speed="242" manacost="0" minLevel="55" maxLevel="65">
 	<health now="80" max="80"/>
 	<look type="4599" corpse="32909"/>
 	<targetchange interval="5000" chance="8"/>

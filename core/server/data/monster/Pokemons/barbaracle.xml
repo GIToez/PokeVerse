@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Barbaracle" nameDescription="a Barbaracle" race="blood" experience="10" speed="268" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Barbaracle" nameDescription="a Barbaracle" race="blood" experience="10" speed="268" manacost="0" minLevel="60" maxLevel="70">
 	<health now="72" max="72"/>
 	<look type="4442" corpse="32595"/>
 	<targetchange interval="5000" chance="8"/>

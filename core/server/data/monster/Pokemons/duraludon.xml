@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Duraludon" nameDescription="a Duraludon" race="blood" experience="15" speed="285" manacost="0" minLevel="70" maxLevel="80">
+<monster name="Duraludon" nameDescription="a Duraludon" race="blood" experience="15" speed="285" manacost="0" minLevel="55" maxLevel="65">
 	<health now="70" max="70"/>
 	<look type="4628" corpse="32967"/>
 	<targetchange interval="5000" chance="8"/>

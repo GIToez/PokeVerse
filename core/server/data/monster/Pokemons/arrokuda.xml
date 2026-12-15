@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Arrokuda" nameDescription="an Arrokuda" race="blood" experience="5" speed="266" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Arrokuda" nameDescription="an Arrokuda" race="blood" experience="5" speed="266" manacost="0" minLevel="10" maxLevel="20">
 	<health now="41" max="41"/>
 	<look type="4592" corpse="32895"/>
 	<targetchange interval="5000" chance="8"/>

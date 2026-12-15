@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Delcatty" nameDescription="a Delcatty" race="blood" experience="10" speed="290" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Delcatty" nameDescription="a Delcatty" race="blood" experience="10" speed="290" manacost="0" minLevel="45" maxLevel="55">
 	<health now="70" max="70"/>
 	<look type="1480" corpse="28784"/>
 	<targetchange interval="5000" chance="8"/>

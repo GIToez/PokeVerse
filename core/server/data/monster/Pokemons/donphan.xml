@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Donphan" nameDescription="a Donphan" race="blood" experience="15" speed="250" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Donphan" nameDescription="a Donphan" race="blood" experience="15" speed="250" manacost="0" minLevel="40" maxLevel="50">
 	<health now="90" max="90"/>
 	<look type="1058" head="0" body="0" legs="0" feet="0" corpse="17621"/>
 	<targetchange interval="5000" chance="8"/>

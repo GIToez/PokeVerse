@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Armarouge" nameDescription="an Armarouge" race="blood" experience="10" speed="275" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Armarouge" nameDescription="an Armarouge" race="blood" experience="10" speed="275" manacost="0" minLevel="65" maxLevel="75">
 	<health now="85" max="85"/>
 	<look type="4677" corpse="33065"/>
 	<targetchange interval="5000" chance="8"/>

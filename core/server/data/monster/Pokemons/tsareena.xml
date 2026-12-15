@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Tsareena" nameDescription="a Tsareena" race="blood" experience="15" speed="272" manacost="0" minLevel="85" maxLevel="95" sex="0">
+<monster name="Tsareena" nameDescription="a Tsareena" race="blood" experience="15" speed="272" manacost="0" minLevel="65" maxLevel="75" sex="0">
 	<health now="72" max="72"/>
 	<look type="4512" corpse="32735"/>
 	<targetchange interval="5000" chance="8"/>

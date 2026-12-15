@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Bastiodon" nameDescription="a Bastiodon" race="blood" experience="10" speed="230" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Bastiodon" nameDescription="a Bastiodon" race="blood" experience="10" speed="230" manacost="0" minLevel="70" maxLevel="80">
 	<health now="60" max="60"/>
 	<look type="2720" corpse="30586"/>
 	<targetchange interval="5000" chance="8"/>

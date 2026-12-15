@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Gigalith" nameDescription="a Gigalith" race="blood" experience="15" speed="225" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Gigalith" nameDescription="a Gigalith" race="blood" experience="15" speed="225" manacost="0" minLevel="65" maxLevel="75">
 	<health now="85" max="85"/>
 	<look type="4280" corpse="32271"/>
 	<targetchange interval="5000" chance="8"/>

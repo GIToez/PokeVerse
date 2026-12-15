@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Chatot" nameDescription="a Chatot" race="blood" experience="10" speed="291" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Chatot" nameDescription="a Chatot" race="blood" experience="10" speed="291" manacost="0" minLevel="45" maxLevel="55">
 	<health now="76" max="76"/>
 	<look type="2750" corpse="30646"/>
 	<targetchange interval="5000" chance="8"/>

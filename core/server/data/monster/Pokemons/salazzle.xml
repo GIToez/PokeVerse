@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Salazzle" nameDescription="a Salazzle" race="blood" experience="10" speed="317" manacost="0" minLevel="40" maxLevel="50" sex="0">
+<monster name="Salazzle" nameDescription="a Salazzle" race="blood" experience="10" speed="317" manacost="0" minLevel="55" maxLevel="65" sex="0">
 	<health now="68" max="68"/>
 	<look type="4507" corpse="32725"/>
 	<targetchange interval="5000" chance="8"/>

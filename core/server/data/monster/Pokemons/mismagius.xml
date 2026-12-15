@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Mismagius" nameDescription="a Mismagius" race="blood" experience="12" speed="305" manacost="0" minLevel="50" maxLevel="60">
+<monster name="Mismagius" nameDescription="a Mismagius" race="blood" experience="12" speed="305" manacost="0" minLevel="60" maxLevel="70">
 	<health now="60" max="60"/>
 	<look type="2738" corpse="30622"/>
 	<targetchange interval="5000" chance="8"/>

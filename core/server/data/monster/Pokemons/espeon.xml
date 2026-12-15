@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Espeon" nameDescription="an Espeon" shiny="Shiny Espeon" race="blood" experience="15" speed="310" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Espeon" nameDescription="an Espeon" shiny="Shiny Espeon" race="blood" experience="15" speed="310" manacost="0" minLevel="55" maxLevel="65">
 	<health now="65" max="65"/>
 	<look type="997" head="0" body="0" legs="0" feet="0" corpse="17585"/>
 	<targetchange interval="5000" chance="8"/>

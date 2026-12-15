@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Grimmsnarl" nameDescription="a Grimmsnarl" race="blood" experience="15" speed="260" manacost="0" minLevel="85" maxLevel="95" sex="1">
+<monster name="Grimmsnarl" nameDescription="a Grimmsnarl" race="blood" experience="15" speed="260" manacost="0" minLevel="65" maxLevel="75" sex="1">
 	<health now="95" max="95"/>
 	<look type="4607" corpse="32925"/>
 	<targetchange interval="5000" chance="8"/>

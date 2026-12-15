@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Karrablast" nameDescription="a Karrablast" race="blood" experience="5" speed="260" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Karrablast" nameDescription="a Karrablast" race="blood" experience="5" speed="260" manacost="0" minLevel="15" maxLevel="25">
 	<health now="50" max="50"/>
 	<look type="4342" corpse="32395"/>
 	<targetchange interval="5000" chance="8"/>

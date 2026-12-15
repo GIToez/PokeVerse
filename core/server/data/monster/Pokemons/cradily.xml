@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Cradily" nameDescription="a Cradily" race="blood" experience="10" speed="243" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Cradily" nameDescription="a Cradily" race="blood" experience="10" speed="243" manacost="0" minLevel="70" maxLevel="80">
 	<health now="86" max="86"/>
 	<look type="1525" corpse="28829"/>
 	<targetchange interval="5000" chance="8"/>

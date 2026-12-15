@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Poipole" nameDescription="a Poipole" race="blood" experience="5" speed="273" manacost="0" minLevel="20" maxLevel="30" sex="2">
+<monster name="Poipole" nameDescription="a Poipole" race="blood" experience="5" speed="273" manacost="0" minLevel="40" maxLevel="50" sex="2">
 	<health now="67" max="67"/>
 	<look type="4551" corpse="32813"/>
 	<targetchange interval="5000" chance="8"/>

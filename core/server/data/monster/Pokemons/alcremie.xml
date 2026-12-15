@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Alcremie" nameDescription="an Alcremie" race="blood" experience="10" speed="264" manacost="0" minLevel="40" maxLevel="50" sex="0">
+<monster name="Alcremie" nameDescription="an Alcremie" race="blood" experience="10" speed="264" manacost="0" minLevel="50" maxLevel="60" sex="0">
 	<health now="65" max="65"/>
 	<look type="4614" corpse="32939"/>
 	<targetchange interval="5000" chance="8"/>

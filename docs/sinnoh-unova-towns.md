@@ -172,6 +172,43 @@ Vermilion's, as Vermilion's has: Johto's Noctowl, Xatu, Crobat and Skarmory; Hoe
 Altaria, Pelipper and Tropius; Sinnoh's Staraptor, Honchkrow, Drifblim and Togekiss; Unova's
 Unfezant, Braviary, Mandibuzz and Swanna. Rerun it after the taxis or harbours move.
 
+## 10. Where new trainers start
+
+Professor Oak's tutorial asks which region the trainer comes from and offers its three starters
+(bound to the trainer, so they can't be traded or sold). Red then offers that region's towns and
+recommends the games' starting town. The lists are in `lib/ps/config/startRegions.lua`.
+
+| Region | Starters | Recommended | Other towns Red offers |
+| --- | --- | --- | --- |
+| Kanto | Bulbasaur, Charmander, Squirtle | Pallet | Viridian, Pewter, Cerulean, Saffron, Celadon, Vermilion, Fuchsia (as before) |
+| Johto | Chikorita, Cyndaquil, Totodile | New Bark | Cherrygrove, Violet, Azalea, Goldenrod, Ecruteak, Olivine, Mahogany, Blackthorn |
+| Hoenn | Treecko, Torchic, Mudkip | Littleroot | Oldale, Petalburg, Rustboro, Slateport, Mauville, Verdanturf, Fallarbor, Lavaridge, Fortree, Lilycove |
+| Sinnoh | Turtwig, Chimchar, Piplup | Twinleaf | Sandgem, Jubilife, Canalave, Oreburgh, Floaroma, Eterna, Hearthome, Solaceon, Veilstone, Pastoria, Celestic, Snowpoint, Sunyshore, Valor Lakefront |
+| Unova | Snivy, Tepig, Oshawott | Nuvema | the other 17 towns |
+
+Red only offers towns a trainer can walk to from the starting town without Surf, Fly or another move
+(`scripts/mapper/walkcheck.py`), which leaves out the islands: Cinnabar, Cianwood, Dewford, Mossdeep,
+Sootopolis, Pacifidlog and Sinnoh's Battle Zone.
+
+**Wild levels.** A wild Pokemon's level range belongs to its species (`minLevel`/`maxLevel` in its
+monster file). Kanto's were set by hand, by how strong and how rare each Pokemon is (Rattata 1-10,
+Pidgey 5-15, Geodude 15-25, Rhyhorn 35-45); Gen 2 and later were mostly 20-30, 40-50 or 85-95. Those
+(544 species, not legendaries or babies) now follow Kanto: each gets the range of the Kanto Pokemon
+closest to it in base stats, evolution stage and catch rate. Starter lines copy Kanto's starters
+(20-30, 40-50, 85-95), the pseudo-legendary lines Dratini's (10-20, 45-55, 100) and the fossils
+Kanto's fossils (20-30, 70-80). The Orange Islands stay the high-level area: their spawns of species
+that got weaker keep their old level, fixed on the spawn (`level` in map-spawn.xml).
+
+**Around the starting towns.** Within 80 tiles of every town Red offers, at least half the wild
+Pokemon start at level 10 or lower and a fifth top out at 15, as around Kanto's towns (40-70%), and
+none start at 40 or higher. Strong Pokemon there became their first stage (Watchog to Patrat,
+Pelipper to Wingull); the rest became early Pokemon of the region with a shared type.
+
+**Starters in the wild.** Like Kanto's, Johto's and Hoenn's, Sinnoh's and Unova's starters can be
+caught away from the starting towns (36 each, levels 20-30): Turtwig near Pastoria, Chimchar near
+Oreburgh, Piplup near Snowpoint, Snivy near Mistralton, Tepig in the desert near Castelia and
+Oshawott near Icirrus.
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

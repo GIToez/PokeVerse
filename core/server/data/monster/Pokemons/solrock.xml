@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Solrock" nameDescription="a Solrock" race="blood" experience="10" speed="270" manacost="0" minLevel="40" maxLevel="50" sex="2">
+<monster name="Solrock" nameDescription="a Solrock" race="blood" experience="10" speed="270" manacost="0" minLevel="50" maxLevel="60" sex="2">
 	<health now="90" max="90"/>
 	<look type="1517" corpse="28821"/>
 	<targetchange interval="5000" chance="8"/>

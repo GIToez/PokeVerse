@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Kingambit" nameDescription="a Kingambit" race="blood" experience="15" speed="250" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Kingambit" nameDescription="a Kingambit" race="blood" experience="15" speed="250" manacost="0" minLevel="80" maxLevel="90">
 	<health now="100" max="100"/>
 	<look type="4714" corpse="33139"/>
 	<targetchange interval="5000" chance="8"/>

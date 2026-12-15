@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Dusknoir" nameDescription="a Dusknoir" race="blood" experience="15" speed="245" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Dusknoir" nameDescription="a Dusknoir" race="blood" experience="15" speed="245" manacost="0" minLevel="80" maxLevel="90">
 	<health now="45" max="45"/>
 	<look type="2786" corpse="30718"/>
 	<targetchange interval="5000" chance="8"/>

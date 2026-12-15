@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Flaaffy" nameDescription="a Flaaffy" shiny="Shiny Flaaffy" race="blood" experience="10" speed="245" manacost="0" minLevel="30" maxLevel="40">
+<monster name="Flaaffy" nameDescription="a Flaaffy" shiny="Shiny Flaaffy" race="blood" experience="10" speed="245" manacost="0" minLevel="25" maxLevel="35">
 	<health now="70" max="70"/>
 	<look type="981" head="0" body="0" legs="0" feet="0" corpse="17569"/>
 	<targetchange interval="5000" chance="8"/>

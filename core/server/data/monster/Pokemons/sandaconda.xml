@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Sandaconda" nameDescription="a Sandaconda" race="blood" experience="10" speed="271" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Sandaconda" nameDescription="a Sandaconda" race="blood" experience="10" speed="271" manacost="0" minLevel="50" maxLevel="60">
 	<health now="72" max="72"/>
 	<look type="4590" corpse="32891"/>
 	<targetchange interval="5000" chance="8"/>

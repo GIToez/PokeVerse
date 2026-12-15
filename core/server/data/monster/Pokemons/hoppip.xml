@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Hoppip" nameDescription="a Hoppip" shiny="Shiny Hoppip" race="blood" experience="7" speed="250" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Hoppip" nameDescription="a Hoppip" shiny="Shiny Hoppip" race="blood" experience="7" speed="250" manacost="0" minLevel="5" maxLevel="15">
 	<health now="35" max="35"/>
 	<look type="988" head="0" body="0" legs="0" feet="0" corpse="17576"/>
 	<targetchange interval="5000" chance="8"/>

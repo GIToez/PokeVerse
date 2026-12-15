@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Ferrothorn" nameDescription="a Ferrothorn" race="blood" experience="10" speed="220" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Ferrothorn" nameDescription="a Ferrothorn" race="blood" experience="10" speed="220" manacost="0" minLevel="45" maxLevel="55">
 	<health now="74" max="74"/>
 	<look type="4352" corpse="32415"/>
 	<targetchange interval="5000" chance="8"/>

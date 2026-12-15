@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Floette" nameDescription="a Floette" race="blood" experience="10" speed="252" manacost="0" minLevel="40" maxLevel="50" sex="0">
+<monster name="Floette" nameDescription="a Floette" race="blood" experience="10" speed="252" manacost="0" minLevel="25" maxLevel="35" sex="0">
 	<health now="54" max="54"/>
 	<look type="4424" corpse="32559"/>
 	<targetchange interval="5000" chance="8"/>

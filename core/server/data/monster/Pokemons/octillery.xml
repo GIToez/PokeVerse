@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Octillery" nameDescription="an Octillery" race="blood" experience="15" speed="245" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Octillery" nameDescription="an Octillery" race="blood" experience="15" speed="245" manacost="0" minLevel="50" maxLevel="60">
 	<health now="75" max="75"/>
 	<look type="1050" head="0" body="0" legs="0" feet="0" corpse="17613"/>
 	<targetchange interval="5000" chance="8"/>

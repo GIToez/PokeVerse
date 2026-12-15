@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Avalugg" nameDescription="an Avalugg" race="blood" experience="10" speed="228" manacost="0" minLevel="40" maxLevel="50">
+<monster name="Avalugg" nameDescription="an Avalugg" race="blood" experience="10" speed="228" manacost="0" minLevel="60" maxLevel="70">
 	<health now="95" max="95"/>
 	<look type="4466" corpse="32643"/>
 	<targetchange interval="5000" chance="8"/>

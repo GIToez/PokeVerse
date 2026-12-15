@@ -557,7 +557,8 @@ MegaEvolution.CRYSTAL_ITEM = 8636
 MegaEvolution.CRYSTAL_ACTION = 30761
 MegaEvolution.GUARDIAN = "Guardian Alakazam"
 MegaEvolution.GUARDIAN_TIME = 10 * 60
-MegaEvolution.STARTER_LINES = { Bulbasaur = "Venusaur", Charmander = "Charizard", Squirtle = "Blastoise" }
+MegaEvolution.STARTER_LINES = { Bulbasaur = "Venusaur", Charmander = "Charizard", Squirtle = "Blastoise",
+    Treecko = "Sceptile", Torchic = "Blaziken", Mudkip = "Swampert" }
 
 local RESEARCH = playersStorages.megaResearch
 local STARTER = playersStorages.megaStarter

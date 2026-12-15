@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Clobbopus" nameDescription="a Clobbopus" race="blood" experience="5" speed="232" manacost="0" minLevel="20" maxLevel="30">
+<monster name="Clobbopus" nameDescription="a Clobbopus" race="blood" experience="5" speed="232" manacost="0" minLevel="15" maxLevel="25">
 	<health now="50" max="50"/>
 	<look type="4598" corpse="32907"/>
 	<targetchange interval="5000" chance="8"/>

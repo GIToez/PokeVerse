@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<monster name="Scolipede" nameDescription="a Scolipede" race="blood" experience="15" speed="312" manacost="0" minLevel="85" maxLevel="95">
+<monster name="Scolipede" nameDescription="a Scolipede" race="blood" experience="15" speed="312" manacost="0" minLevel="55" maxLevel="65">
 	<health now="60" max="60"/>
 	<look type="4299" corpse="32309"/>
 	<targetchange interval="5000" chance="8"/>
