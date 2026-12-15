@@ -300,7 +300,21 @@ MUD_ROCKS = [5747, 5750, 5751, 5752, 5753, 5754]           # rock clusters (they
 MUD_ROCKS_STONE = [5866, 5867, 5868]
 BIG_STONE = (1300, 1301, 1302, 1303)                       # two by two
 PEBBLES = [3611, 3621, 3649, 1293, 1295]                   # small stones you can walk over
-BOULDERS = [3607, 3615, 3666]                              # a stone that blocks
+BOULDERS = [3607, 3615, 3666]
+MOUNTAIN_PEBBLES = [3649, 3655, 6375, 6378, 6380, 6384]      # the Whirl Islands caves' stones and rubble
+
+
+def mountain_border(wall):
+    """The mountain-top ground's edge against the rock (the boulders along a mountain cave's walls),
+    as the mapper laid it in the Whirl Islands: wall(dx, dy) says whether rock is there."""
+    n, s_, w, e = wall(0, -1), wall(0, 1), wall(-1, 0), wall(1, 0)
+    for ok, items in [(n and w, [4464, 4476]), (n and e, [4465, 4478]), (s_ and w, [4467, 4477]),
+                      (s_ and e, [4466, 4479]), (n, [4456, 4471]), (s_, [4458, 4469]), (w, [4459, 4472]),
+                      (e, [4457, 4468]), (wall(-1, -1), [4460, 4475]), (wall(1, -1), [4461, 4474]),
+                      (wall(-1, 1), [4463, 4473]), (wall(1, 1), [4462, 4470])]:
+        if ok:
+            return items
+    return []                              # a stone that blocks
 WAY_HALF = 3.2            # the way through: at least this far each side of its line (3 tiles walkable)
 BRANCH_HALF = 2.7         # side passages
 SPACING = 9               # rock at least this thick between two passages (tiles, from a passage's line)
@@ -397,8 +411,8 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
     # the mouths: stairs up set into the earth, the floor opening in front of them
     up = {}
     near_stairs = np.zeros((f.h, f.w), bool)
-    for ex, ey, facing in cave['mouths']:
-        up[(ex, ey)] = STAIRS_UP[facing]
+    for ex, ey, facing, *item in cave['mouths']:
+        up[(ex, ey)] = item[0] if item else STAIRS_UP[facing]
         near = abs(X - ex) <= 4
         if facing == 'south':          # players come at them from the north and go up and out south
             floor |= (abs(X - ex) <= 2) & (Y >= ey - 6) & (Y <= ey + 1)
@@ -424,7 +438,7 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
         """Floor no dirt wall stands on (the tiles beside the earth carry a wall) and nothing blocks."""
         return floor_ & ~J.dilate(~floor_, 3) & ~blocking
 
-    ex0, ey0, _fc = cave['mouths'][0]
+    ex0, ey0 = cave['mouths'][0][:2]
 
     def reach(ok):
         """What players get to from the first mouth's stairs."""
@@ -444,7 +458,7 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
             ok = J.erode(walkable(floor, blocking) & got, 5) & ~near_stairs
         if ok.any():
             far = np.full((f.h, f.w), np.inf)
-            for ex, ey, _f in cave['mouths']:
+            for ex, ey, *_f in cave['mouths']:
                 far = np.minimum(far, np.hypot(X - ex, Y - ey))
             iy, ix = np.unravel_index(np.argmax(np.where(ok, far, -1)), far.shape)
             hole = (ix + f.x0, iy + f.y0)
@@ -456,7 +470,7 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
     gn = f.noise(7)
     patch = J.erode(J.dilate(floor & (gn > np.quantile(gn[floor], 0.78)), 3), 3) & floor & ~near_stairs
     patch = J.dilate(J.erode(patch, 3), 3) & patch
-    for iy, ix in np.argwhere(patch):
+    for iy, ix in np.argwhere(patch & (cave.get('style') != 'mountain')):
         item = _gravel_item(patch, iy, ix)
         if item:
             deco.setdefault((ix + f.x0, iy + f.y0), []).append(item)
@@ -465,6 +479,14 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
     for iy, ix in np.argwhere(inner & clear):
         x, y = ix + f.x0, iy + f.y0
         r = rng.random()
+        if cave.get('style') == 'mountain':
+            # the Whirl Islands' own caves: bare grey floor, a stone or some rubble here and there
+            if rocky[iy, ix] and r < 0.08:
+                deco.setdefault((x, y), []).append(3666)
+                blocking[iy, ix] = True
+            elif r < 0.03:
+                deco.setdefault((x, y), []).append(int(rng.choice(MOUNTAIN_PEBBLES)))
+            continue
         if rocky[iy, ix] and r < 0.55:
             deco.setdefault((x, y), []).append(int(rng.choice(MUD_ROCKS if rng.random() < 0.75 else MUD_ROCKS_STONE)))
             blocking[iy, ix] = True
@@ -474,7 +496,8 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
         elif r < 0.05:
             deco.setdefault((x, y), []).append(int(rng.choice(PEBBLES)))
     # a big stone here and there in the open
-    for iy, ix in np.argwhere(J.erode(inner & clear & ~blocking, 5) & (rng.random((f.h, f.w)) < 0.004)):
+    for iy, ix in np.argwhere(J.erode(inner & clear & ~blocking, 5) & (rng.random((f.h, f.w)) < 0.004)
+                              & (cave.get('style') != 'mountain')):
         if blocking[iy:iy + 2, ix:ix + 2].any() or not (inner & clear)[iy:iy + 2, ix:ix + 2].all():
             continue
         for k, (dx, dy) in enumerate([(0, 0), (1, 0), (0, 1), (1, 1)]):
@@ -497,7 +520,11 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
 
     wall = J.erode(J.dilate(floor, WALL + 2), 3) & ~floor     # (closed: no one-tile slit of nothing between)
     assert not (occupied & (floor | wall)).any(), '%s overlaps existing tiles' % cave['name']
-    cave_b, earth = brushes['cave'], brushes['earth']
+    # a cave's style: Kanto's cave dirt walled with earth, or (style 'mountain') the grey mountain-top
+    # ground walled with mountain rock, as the Whirl Islands' own caves are
+    mountain = cave.get('style') == 'mountain'
+    cave_b, earth = (brushes['mountain top ground'], brushes['mountain']) if mountain else \
+        (brushes['cave'], brushes['earth'])
     cave_items = [(i, c) for i, c in cave_b.items if c > 0]
     earth_items = [(i, c) for i, c in earth.items if c > 0]
 
@@ -520,9 +547,21 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
         center = brush_at(x, y)
         ground = J.pick(rng, cave_items if center is cave_b else earth_items)
         border = []
-        if center is cave_b:
+        if center is cave_b and mountain:
+            border = mountain_border(lambda dx, dy: brush_at(x + dx, y + dy) is not cave_b)
+        elif center is cave_b:
             border = brushes.borders_for(center, [brush_at(x + dx, y + dy) for dx, dy in autoborder.NEIGHBOURS])
         items = [ground] + border + ([up[(x, y)]] if (x, y) in up else deco.get((x, y), []))
+        if mountain and center is earth:
+            # the rock's edge where the floor meets it, drawn on its north and west sides as on the
+            # mapper's own mountain caves
+            fl = lambda dx, dy: brush_at(x + dx, y + dy) is cave_b
+            if fl(0, 1):
+                items.append(874)
+            elif fl(1, 0):
+                items.append(873)
+            elif fl(1, 1):
+                items.append(877)
         if hole and (x, y) == hole:
             items = [HOLE]
         elif hole and (x - hole[0], y - hole[1]) in HOLE_RING:
