@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Brenna Acre" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="616" head="104" body="64" legs="2" feet="0" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey, |PLAYERNAME|! Trainers who meet on the road {battle}. Ready?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

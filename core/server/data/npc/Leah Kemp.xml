@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Leah Kemp" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="624" head="62" body="63" legs="54" feet="4" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Outskirts of Opelucid City. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

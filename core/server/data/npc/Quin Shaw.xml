@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Quin Shaw" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="611" head="37" body="95" legs="68" feet="10" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey, |PLAYERNAME|! Trainers who meet on the road {battle}. Ready?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Leah Shaw" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="614" head="124" body="49" legs="45" feet="41" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Outskirts of Sandgem Town. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

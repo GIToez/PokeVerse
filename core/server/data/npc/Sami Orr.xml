@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Sami Orr" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="614" head="105" body="116" legs="2" feet="46" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I've been training out here all day. Want to {battle}, |PLAYERNAME|?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

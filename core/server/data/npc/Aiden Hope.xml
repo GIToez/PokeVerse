@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Aiden Hope" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="633" head="129" body="127" legs="82" feet="76" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hold it, |PLAYERNAME|! Nobody passes without a {battle}!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

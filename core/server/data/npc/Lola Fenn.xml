@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Lola Fenn" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="630" head="55" body="98" legs="78" feet="21" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I've been training out here all day. Want to {battle}, |PLAYERNAME|?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

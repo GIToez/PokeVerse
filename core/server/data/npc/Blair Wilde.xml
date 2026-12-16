@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Blair Wilde" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="623" head="38" body="82" legs="113" feet="12" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Mortar Badlands. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

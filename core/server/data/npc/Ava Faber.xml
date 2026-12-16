@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Ava Faber" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="612" head="74" body="112" legs="102" feet="4" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Outskirts of Sandgem Town. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

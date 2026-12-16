@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Jago Lake" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="624" head="85" body="40" legs="121" feet="54" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Outskirts of Mistralton City. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

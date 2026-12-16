@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Alma Heath" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="629" head="9" body="107" legs="112" feet="54" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Route 48. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

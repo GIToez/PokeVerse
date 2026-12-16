@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Joy Carver" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="614" head="122" body="7" legs="107" feet="68" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="A trainer! Finally! Let's {battle}, |PLAYERNAME|!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

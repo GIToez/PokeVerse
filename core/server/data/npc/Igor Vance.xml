@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Igor Vance" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="83" body="30" legs="104" feet="43" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Dragonspiral Tower. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

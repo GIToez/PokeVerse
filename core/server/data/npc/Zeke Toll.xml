@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Zeke Toll" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="628" head="101" body="105" legs="77" feet="61" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Outskirts of Nimbasa City. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Otis Rhodes" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="631" head="74" body="16" legs="90" feet="39" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Petalburg Woods. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Oda Thorne" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="623" head="70" body="94" legs="127" feet="39" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hi, |PLAYERNAME|. Fancy a friendly {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

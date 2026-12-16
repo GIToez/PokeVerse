@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Zara West" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="85" body="89" legs="54" feet="73" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hold it, |PLAYERNAME|! Nobody passes without a {battle}!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

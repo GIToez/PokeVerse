@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Leif Toll" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="636" head="69" body="61" legs="75" feet="89" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I've been training out here all day. Want to {battle}, |PLAYERNAME|?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

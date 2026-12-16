@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Nora Hurst" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="632" head="74" body="44" legs="126" feet="60" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I've been training out here all day. Want to {battle}, |PLAYERNAME|?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

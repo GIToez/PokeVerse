@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Alma Kemp" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="22" body="21" legs="98" feet="22" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Safari Zone. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

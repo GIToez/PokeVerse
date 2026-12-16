@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Stella Reeve" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="620" head="62" body="73" legs="106" feet="90" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="You look strong, |PLAYERNAME|. Let's see in a {battle}!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

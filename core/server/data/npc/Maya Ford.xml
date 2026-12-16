@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Maya Ford" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="86" body="30" legs="81" feet="24" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Around Opelucid City. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

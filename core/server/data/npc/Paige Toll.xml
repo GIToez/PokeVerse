@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Paige Toll" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="89" body="86" legs="41" feet="57" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Route 216. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

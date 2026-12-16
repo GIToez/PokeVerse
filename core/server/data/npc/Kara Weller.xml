@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Kara Weller" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="636" head="90" body="15" legs="132" feet="26" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="A trainer! Finally! Let's {battle}, |PLAYERNAME|!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

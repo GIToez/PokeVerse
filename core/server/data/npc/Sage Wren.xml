@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Sage Wren" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="634" head="55" body="96" legs="113" feet="132" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Around Oldale. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>
