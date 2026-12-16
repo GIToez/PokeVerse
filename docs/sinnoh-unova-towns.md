@@ -313,10 +313,42 @@ own at levels 3-8, on the spots Kanto's culvert has them; Kanto's trainers in it
 | Ecruteak | Johto | Saffron | 4 | 103 |
 | Olivine | Johto | Viridian | 2 | 57 |
 | Blackthorn | Johto | Fuchsia | 3 | 76 |
+| Rustboro | Hoenn | Pewter | 2 | 75 |
+| Mauville | Hoenn | Celadon | 2 | 88 |
+| Lilycove | Hoenn | Viridian | 2 | 57 |
+| Eterna | Sinnoh | Pewter | 2 | 75 |
+| Hearthome | Sinnoh | Cerulean | 2 | 76 |
+| Veilstone | Sinnoh | Celadon | 2 | 88 |
+| Pastoria | Sinnoh | Saffron | 3 | 103 |
+| Canalave | Sinnoh | Viridian | 2 | 57 |
+| Snowpoint | Sinnoh | Vermilion | 2 | 87 |
+| Sunyshore | Sinnoh | Fuchsia | 2 | 76 |
+| Striaton | Unova | Pewter | 2 | 75 |
+| Nacrene | Unova | Viridian | 2 | 57 |
+| Castelia | Unova | Celadon | 2 | 88 |
+| Nimbasa | Unova | Viridian | 2 | 57 |
+| Driftveil | Unova | Viridian | 2 | 57 |
+| Mistralton | Unova | Vermilion | 2 | 87 |
+| Icirrus | Unova | Fuchsia | 4 | 76 |
+| Opelucid | Unova | Pewter | 3 | 75 |
+| Aspertia | Unova | Cerulean | 2 | 76 |
+| Virbank | Unova | Celadon | 1 | 88 |
+| Humilau | Unova | Saffron | 4 | 103 |
 
-Mahogany has none: the floors under it are taken (the Rocket Hideout), which is its underground
-in the games. Johto's sewer Pokemon: Rattata and Sentret, Zubat, now and then Abra above; Koffing,
-Spinarak, Grimer and Zubat below.
+No room, so no sewer: Mahogany (the Rocket Hideout takes its underground, as in the games) and
+Oreburgh (its mine); Petalburg, Lavaridge and Fortree, which stand on a raised floor too small to
+hide a culvert under (only the solid rock under a raised town's ground is used, never what is seen
+from its edge).
+
+The sewer Pokemon, by region (Kanto's culvert Pokemon, in their places):
+
+| Kanto | Johto | Hoenn | Sinnoh | Unova |
+|---|---|---|---|---|
+| Rattata | Rattata, Sentret | Zigzagoon, Poochyena | Bidoof, Glameow | Patrat, Purrloin |
+| Zubat | Zubat | Zubat, Whismur | Zubat | Woobat |
+| Abra | Abra | Ralts | Abra | Munna |
+| Ekans | Koffing, Spinarak | Gulpin, Koffing | Stunky, Croagunk | Venipede, Trubbish |
+| Grimer | Grimer | Grimer | Grimer | Trubbish |
 
 ## Work in progress
 

@@ -193,6 +193,8 @@ MIN_GRATES = 2
 # where a town has no road room under it
 ROADS = {'dirt', 'light dirt', 'cobblestone', 'dark cobblestone', 'ugly cobblestone',
          'grassy cobblestone', 'stone floor', 'white gravel', 'dry earth', 'gray stone tiles'}
+# streets laid in ground with no brush of their own: the modern towns' asphalt and pavement
+ROAD_IDS = set(range(11860, 11865))
 OPEN_GROUND = ROADS | {'grass', 'lawn', 'jungle grass', 'grass (alternate border)'}
 
 
@@ -212,6 +214,24 @@ def load_template(data, name, cache):
     t = (keep, wild)
     pickle.dump(t, open(path, 'wb'))
     return t
+
+
+def core_of(keep):
+    """The culvert proper (its floor, walls, water, and the blocks its walls close in), floor by
+    floor; the rest of `keep` is the earth round it, which gives way to anything already there."""
+    core = set()
+    for z in (8, 9):
+        ks = [k for k, t in keep.items() if k[2] == z and t.ground in CULVERT]
+        if not ks:
+            continue
+        x0, y0 = min(k[0] for k in ks), min(k[1] for k in ks)
+        m = np.zeros((max(k[1] for k in ks) - y0 + 3, max(k[0] for k in ks) - x0 + 3), bool)
+        for k in ks:
+            m[k[1] - y0 + 1, k[0] - x0 + 1] = True
+        m = ndimage.binary_fill_holes(ndimage.binary_dilation(m, structure=np.ones((3, 3))))
+        for iy, ix in zip(*np.nonzero(m)):
+            core.add((int(ix) + x0 - 1, int(iy) + y0 - 1, z))
+    return core
 
 
 def place(base, keep, centre, brushes, otb, z0=7, taken=()):
@@ -241,12 +261,18 @@ def place(base, keep, centre, brushes, otb, z0=7, taken=()):
     for x, y, z in taken:
         if z - (z0 - 7) in (8, 9) and 0 <= x - rx0 < W and 0 <= y - ry0 < H:
             occ[z - (z0 - 7)][y - ry0, x - rx0] = True
+    # a town on a higher floor stands on solid rock: what's under its ground can't be seen, and the
+    # culvert may take its place there
+    town = {(x, y) for (x, y, z) in base if z == z0}
     for (x, y, z), t in base.items():
         if not (0 <= x - rx0 < W and 0 <= y - ry0 < H):
             continue
         z -= z0 - 7            # (floors counted as if the town were on 7)
         if z in (8, 9):
-            occ[z][y - ry0, x - rx0] = True
+            hidden = z0 < 7 and (x - (z - 7), y - (z - 7)) in town and \
+                all(i in FILL or i in EDGES for i in johto_edit.ids_of(t))
+            if not hidden:
+                occ[z][y - ry0, x - rx0] = True
         elif z < 7:
             # a floor above is drawn up and left of where it is: it hides the tile (7 - z) down
             # and right of it, and the one under it
@@ -260,23 +286,41 @@ def place(base, keep, centre, brushes, otb, z0=7, taken=()):
             walk[y - ry0, x - rx0] = True
             b = brushes.by_item.get(ids[0])
             bare = len(ids) - 1 == sum(1 for i in ids[1:] if i in brushes.border_item_ids)
-            ok[y - ry0, x - rx0] = b is not None and b.name in OPEN_GROUND and bare
-            opened[y - ry0, x - rx0] = b is not None and b.name in OPEN_GROUND
-            road[y - ry0, x - rx0] = b is not None and b.name in ROADS and bare
+            street = ids[0] in ROAD_IDS or (b is not None and b.name in ROADS)
+            opened[y - ry0, x - rx0] = street or (b is not None and b.name in OPEN_GROUND)
+            ok[y - ry0, x - rx0] = opened[y - ry0, x - rx0] and bare
+            road[y - ry0, x - rx0] = street and bare
+    if z0 < 7:
+        # and only there: anywhere else the floors below are seen from the town's edge
+        for z in (8, 9):
+            cover = np.zeros((H, W), bool)
+            for x, y in town:
+                if 0 <= x + (z - 7) - rx0 < W and 0 <= y + (z - 7) - ry0 < H:
+                    cover[y + (z - 7) - ry0, x + (z - 7) - rx0] = True
+            occ[z] |= ~cover
     # (a tall wall or roof above reaches a tile or two further over the street)
     roof = ndimage.binary_dilation(roof, structure=np.ones((3, 3)), iterations=2)
     walk &= ~roof
     # a grate wants open ground with room all round it: street or grass on every side (no doorway,
     # no courtyard), nothing standing or overhead beside it
     room = ndimage.minimum_filter(walk & opened, size=3, mode='constant')
+    # nor a building just below and right of it, whose tall walls and roof are drawn over it
+    room &= ndimage.minimum_filter(walk & opened, size=3, mode='constant', origin=-1)
     ok &= room
     road &= room
+    # and one a trainer can walk to from the town (not a meadow across the water)
+    lab, _ = ndimage.label(walk)
+    near = lab[max(0, cy - ry0 - 6):cy - ry0 + 7, max(0, cx - rx0 - 6):cx - rx0 + 7]
+    if (near > 0).any():
+        reach = np.isin(lab, np.unique(near[near > 0]))
+        ok &= reach
+        road &= reach
     from scipy.signal import fftconvolve
     n = 2 * S + 1
     hit = np.zeros((n, n), bool)
     for z in (8, 9):
         mask = np.zeros((ky1 - ky0 + 1, kx1 - kx0 + 1))
-        for k in keep:
+        for k in core_of(keep):
             if k[2] == z:
                 mask[k[1] - ky0, k[0] - kx0] = 1
         c = fftconvolve(occ[z].astype(float), mask[::-1, ::-1], mode='valid')
@@ -346,9 +390,17 @@ def main():
             print('%-12s no room for a culvert' % city)
             continue
         (gx, gy), grates, ladders = at
+        core = core_of(keep)
         for (dx, dy, z), t in keep.items():
-            edit.copy((gx + dx, gy + dy, z + dz), t)
-            taken.add((gx + dx, gy + dy, z + dz))
+            k = (gx + dx, gy + dy, z + dz)
+            # the earth round it only where nothing is (or only the rock a raised town stands on)
+            if (dx, dy, z) not in core:
+                if z0 < 7 and (k[0] - (z - 7), k[1] - (z - 7), z0) not in edit.base:
+                    continue           # (seen from the raised town's edge: left as it is)
+                if edit.get(k) and not (z0 < 7 and all(i in FILL or i in EDGES for i in edit.get(k))):
+                    continue
+            edit.copy(k, t)
+            taken.add(k)
         # a grate in the street over each ladder up that comes out on open ground; the others go
         for lx, ly in ladders:
             k8 = (gx + lx, gy + ly, 8 + dz)
