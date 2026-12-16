@@ -129815,4 +129815,133 @@
     <npc name="Professor Juniper's Minccino" x="-2" y="-2" z="7" spawntime="60" level="0"/>
     <npc name="Professor Juniper's Lillipup" x="2" y="2" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="1233" centery="713" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="201" centery="753" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2403" centery="1005" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2753" centery="413" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="663" centery="3095" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="810" centery="800" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1209" centery="2887" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2587" centery="864" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1948" centery="650" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="501" centery="527" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2318" centery="453" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1042" centery="2843" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1474" centery="2787" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="828" centery="3047" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="287" centery="612" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2349" centery="782" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1311" centery="3133" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1282" centery="286" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="503" centery="271" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="776" centery="3163" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1090" centery="276" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1155" centery="510" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2590" centery="385" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="261" centery="386" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1758" centery="1468" centerz="6" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1078" centery="686" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="718" centery="526" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2133" centery="540" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="756" centery="279" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1070" centery="3156" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1347" centery="3296" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1656" centery="2842" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="795" centery="3293" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="712" centery="1753" centerz="6" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1135" centery="2528" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1366" centery="3009" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1184" centery="587" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1776" centery="3217" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1634" centery="2729" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1580" centery="3209" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1548" centery="2964" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2542" centery="614" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="392" centery="745" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>
