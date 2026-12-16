@@ -1,4 +1,4 @@
-local spotId = {384, 418, 8278, 8592}
+local spotId = {384, 418, 8278, 8592, 34867} -- (34867: the grey caves' rope spot)
 local holeId = {
 	294, 369, 370, 383, 392,
 	408, 409, 427, 428, 430,

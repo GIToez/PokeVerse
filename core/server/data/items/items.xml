@@ -51067,4 +51067,8 @@
 	<item fromid="34827" toid="34866" article="a" name="pokemon portrait">
 		<attribute key="slotType" value="legs" />
 	</item>
+	<!-- grey caves' rope spot (scripts/art/rope/grey-rope-spot.png): the rope spot of the grey mountain caves -->
+	<item id="34867" article="a" name="rope spot">
+		<attribute key="description" value="There is a hole in the ceiling." />
+	</item>
 </items>

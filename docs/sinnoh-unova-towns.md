@@ -363,7 +363,8 @@ The way down depends on who goes there: a floor for new trainers (its Pokemon's 
 30 on average) has stairs, Kanto's ringed hole with its earthen stairs under it; a floor for strong
 trainers has Kanto's hole in the cave dirt (8256) with a rope spot (384) under it, to climb back
 with a rope (sold at the Marts). In the grey mountain caves the same go in grey: Johto's hole (6130)
-with grey stone stairs (7924) under it, or Kanto's plain hole (383) with the rope spot.
+with grey stone stairs (7924) under it, or Johto's hole with the grey caves' own rope spot (34867,
+Kanto's rope spot drawn in the grey cave floor: scripts/art/rope/grey-rope-spot.png).
 
 | Cave | New floors | Way down | Walkable tiles | Pokemon |
 |---|---|---|---|---|
@@ -388,7 +389,56 @@ with grey stone stairs (7924) under it, or Kanto's plain hole (383) with the rop
 Seaside Cave (Unova) has no floor under it yet: the rock below it is taken by the floors already
 there.
 
-Victory Road, Turnback Cave and Stark Mountain come with the end-game areas (the region's 8 badges).
+### End-game caves
+
+The end-game caves get their game's deepest floors the same way, all for strong trainers (holes and
+rope spots). They are meant for trainers with their region's 8 badges, once its gyms exist.
+
+| Cave | New floors | Walkable tiles | Pokemon |
+|---|---|---|---|
+| Victory Road (Sinnoh, under Route 223) | 9, 10 (B1F, inside B1F) | 3,498, 2,410 | 118: Azumarill, Floatzel, Graveler, Golbat, Onix, Dewgong |
+| Turnback Cave (Sinnoh) | 10, 11, 12 (between and after the pillars) | 2,755, 1,809, 2,266 | 136: Haunter, Dusclops, Golbat, Chingling, Chimecho, Bronzor, Bronzong |
+| Giant Chasm (Unova) | 10, 11 (forest cave, main) | 2,164, 2,500 | 93: Piloswine, Clefairy, Ditto, Lunatone, Metang, Sneasel, Vanillish, Excadrill |
+| Mt. Silver Cave (Johto) | 9, 10 (2F, 3F) | 2,645, 3,138 | 116: Quagsire, Sneasel, Donphan, Golduck, Ursaring |
+| Stark Mountain (Sinnoh), new | 8 (entrance), 9, 10 (inside) | 3,109, 2,346, 2,414 | 157: Magcargo, Graveler, Weezing, Golbat, Rhydon |
+| Victory Road (Unova), new | 8, 9, 10 (7F) | 3,423, 1,606, 2,797 (stairs) | 156: Boldore, Excadrill |
+
+Stark Mountain and Unova's Victory Road had no cave: `scripts/mapper/build_endgame_caves.py` sets
+Kanto's cave entrance flush in a south-facing rock face (Stark Mountain at the top of the dirt path
+on its south foot, 1557,2644; Victory Road in the rock over the Pokemon League's ground, 850,133),
+clears the ground in front of it (only the rock edge's flat half, no boulders, trees or logs), puts
+Kanto's ramp under it and a grey cave on floor 8; build_story_caves.py adds the floors below.
+
+Giant Chasm's floor 9 is reached by its own way in from outside, so its anchor is on floor 9.
+Not built: Hoenn's Victory Road and Sky Pillar (Ever Grande is open sea on the map), Dragon's Den
+(water Pokemon only in the games; Dragon Holy Land stands for it), Spear Pillar (already on Mt.
+Coronet's top).
+
+### Legendaries
+
+Sinnoh's and Unova's legendaries live in their regions like the others (systems/078-wildLegendaries.lua),
+with these places as their homes:
+
+| Legendary | How it moves | Home |
+|---|---|---|
+| Uxie, Mesprit, Azelf (the lake guardians, a set) | Uxie and Azelf keep to their zone, Mesprit roams | Snowpoint, Twinleaf and Sandgem, Valor Lakefront |
+| Heatran | stays in its cave | Stark Mountain |
+| Regigigas (major) | asleep until woken | Snowpoint |
+| Cresselia, Darkrai (mythical) | flies; teleports | Canalave |
+| Giratina (major) | stays in its cave | Turnback Cave |
+| Dialga, Palkia (major) | keep to their zone | Spear Pillar, Celestic, Route 211 |
+| Shaymin (mythical) | in disguise | Floaroma, Eterna Forest |
+| Manaphy (mythical) | swims the coasts | Sunyshore, Pastoria |
+| Cobalion, Terrakion, Virizion (the Swords of Justice, a set) | roam | Mistralton, Opelucid, Pinwheel Forest |
+| Tornadus, Thundurus, Landorus (the Forces of Nature, a set) | the first two fly (more in storms), Landorus roams | Undella, Route 7 |
+| Reshiram, Zekrom (major) | fly | Dragonspiral Tower, Icirrus, Opelucid |
+| Kyurem (major) | stays in its cave | Giant Chasm |
+| Victini, Keldeo, Meloetta (mythical) | teleport; in disguise | Castelia, Moor of Icirrus, Nimbasa |
+
+Dialga with Palkia, Reshiram with Zekrom and Tornadus with Thundurus in the same or next zones change
+the weather there, as Groudon and Kyogre do. With twice the regions, up to 3 scheduled legendaries are
+out at once (was 2). make-legendary-anchors.py now knows Sinnoh's and Unova's boxes and area names
+(their points were counted as Hoenn's or Kanto's before).
 
 ## Work in progress
 

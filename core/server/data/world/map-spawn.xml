@@ -5834,7 +5834,7 @@
   <spawn centerx="2758" centery="2822" centerz="4" radius="1">
     <npc name="Hugh Morgan" x="1" y="0" z="4" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3032" centery="2903" centerz="4" radius="4">
+  <spawn centerx="3032" centery="2903" centerz="4" radius="1">
     <npc name="Professor Ivy" x="-1" y="-1" z="4" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="4137" centery="2906" centerz="4" radius="1">
@@ -12961,7 +12961,7 @@
   <spawn centerx="3794" centery="333" centerz="6" radius="1">
     <monster name="Ekans" x="0" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3924" centery="335" centerz="6" radius="4">
+  <spawn centerx="3924" centery="335" centerz="6" radius="1">
     <npc name="Professor Mark" x="1" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3641" centery="336" centerz="6" radius="1">
@@ -15299,7 +15299,7 @@
   <spawn centerx="4196" centery="809" centerz="6" radius="1">
     <monster name="Venonat" x="-1" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3337" centery="810" centerz="6" radius="4">
+  <spawn centerx="3337" centery="810" centerz="6" radius="1">
     <npc name="Professor Oak" x="0" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3259" centery="811" centerz="6" radius="1">
@@ -20582,7 +20582,7 @@
   <spawn centerx="4772" centery="279" centerz="7" radius="1">
     <npc name="Lake Dan" x="1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3260" centery="280" centerz="7" radius="4">
+  <spawn centerx="3260" centery="280" centerz="7" radius="1">
     <npc name="Professor Josh Rock" x="0" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3770" centery="280" centerz="7" radius="1">
@@ -24654,7 +24654,7 @@
   <spawn centerx="3321" centery="676" centerz="7" radius="1">
     <monster name="Butterfree" x="0" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="4712" centery="676" centerz="7" radius="4">
+  <spawn centerx="4712" centery="676" centerz="7" radius="1">
     <npc name="Professor Tommy" x="-1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3303" centery="677" centerz="7" radius="1">
@@ -25709,7 +25709,7 @@
   <spawn centerx="3934" centery="787" centerz="7" radius="1">
     <monster name="Caterpie" x="1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="5021" centery="787" centerz="7" radius="4">
+  <spawn centerx="5021" centery="787" centerz="7" radius="1">
     <npc name="Professor Oak" x="-1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3756" centery="788" centerz="7" radius="1">
@@ -27993,6 +27993,7 @@
     <monster name="Politoed" x="1" y="1" z="7" spawntime="60" level="94"/>
   </spawn>
   <spawn centerx="480" centery="1812" centerz="7" radius="1">
+    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2760" centery="1814" centerz="7" radius="1">
     <monster name="Bayleef" x="1" y="-1" z="7" spawntime="60" level="0"/>
@@ -72465,6 +72466,7 @@
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2704" centery="831" centerz="7" radius="1">
+    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3040" centery="831" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96769,6 +96771,7 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="878" centery="3287" centerz="7" radius="1">
+    <monster name="Shinx" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1457" centery="3287" centerz="7" radius="1">
     <monster name="Buizel" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96816,6 +96819,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="866" centery="3291" centerz="7" radius="1">
+    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="906" centery="3291" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96911,6 +96915,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="875" centery="3297" centerz="7" radius="1">
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="895" centery="3297" centerz="7" radius="1">
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114840,8 +114845,10 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1216" centery="877" centerz="7" radius="1">
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1227" centery="877" centerz="7" radius="1">
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1193" centery="880" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -127416,7 +127423,2335 @@
   <spawn centerx="2906" centery="625" centerz="9" radius="1">
     <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="2768" centery="832" centerz="7" radius="4">
+  <spawn centerx="1580" centery="2930" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1630" centery="2926" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1602" centery="2897" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1607" centery="2922" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1637" centery="2897" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1639" centery="2900" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1724" centery="2855" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1721" centery="2853" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1739" centery="2842" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1651" centery="2876" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1610" centery="2887" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1684" centery="2873" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1637" centery="2929" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1739" centery="2844" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1697" centery="2888" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1698" centery="2884" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1729" centery="2859" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1693" centery="2854" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1702" centery="2867" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1643" centery="2880" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1647" centery="2898" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1585" centery="2927" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1723" centery="2857" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1606" centery="2922" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1680" centery="2906" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1699" centery="2866" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2893" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1659" centery="2875" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1661" centery="2875" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1694" centery="2863" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1690" centery="2850" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1621" centery="2884" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="2924" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1648" centery="2895" centerz="9" radius="1">
+    <monster name="Onix" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1601" centery="2907" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1679" centery="2856" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1677" centery="2875" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1740" centery="2829" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1597" centery="2919" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1686" centery="2875" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1695" centery="2853" centerz="9" radius="1">
+    <monster name="Gabite" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1609" centery="2919" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1632" centery="2924" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1622" centery="2923" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1655" centery="2874" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1713" centery="2855" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1583" centery="2928" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1632" centery="2923" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1644" centery="2900" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1631" centery="2929" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1703" centery="2848" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1577" centery="2886" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1576" centery="2889" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1730" centery="2832" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1709" centery="2856" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1705" centery="2858" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1718" centery="2874" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1702" centery="2850" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1750" centery="2853" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1619" centery="2918" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1724" centery="2858" centerz="9" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1629" centery="2932" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1608" centery="2914" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1632" centery="2888" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1614" centery="2948" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1648" centery="2861" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1640" centery="2886" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1630" centery="2924" centerz="9" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1697" centery="2884" centerz="9" radius="1">
+    <monster name="Steelix" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1600" centery="2888" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1561" centery="2957" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1615" centery="2912" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1573" centery="2968" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1583" centery="2916" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1555" centery="2999" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="3002" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1588" centery="2934" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1574" centery="2969" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1594" centery="2901" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1596" centery="2929" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1627" centery="2920" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1552" centery="3002" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="2924" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1599" centery="3004" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1583" centery="3004" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1589" centery="2997" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="2919" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1585" centery="2973" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2976" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1584" centery="2974" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1631" centery="2922" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1602" centery="2984" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="2903" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2929" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1572" centery="2908" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2974" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1552" centery="3005" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1561" centery="3020" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1559" centery="3017" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1575" centery="2941" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1587" centery="2973" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1597" centery="2983" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1597" centery="2928" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1554" centery="3009" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="3004" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2994" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1634" centery="2924" centerz="10" radius="1">
+    <monster name="Dewgong" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1579" centery="3006" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1586" centery="2972" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1595" centery="2928" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1616" centery="2917" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1558" centery="3008" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1556" centery="3000" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1565" centery="3003" centerz="10" radius="1">
+    <monster name="Floatzel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1631" centery="2919" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1576" centery="2938" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1599" centery="2918" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1580" centery="2937" centerz="10" radius="1">
+    <monster name="Azumarill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1478" centery="2862" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1484" centery="2851" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1457" centery="2917" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1433" centery="2875" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1411" centery="2928" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1489" centery="2857" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1481" centery="2901" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1438" centery="2898" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1424" centery="2888" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1464" centery="2923" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1494" centery="2845" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1438" centery="2877" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1413" centery="2917" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1427" centery="2871" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1397" centery="2935" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1426" centery="2915" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1463" centery="2919" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1449" centery="2906" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1485" centery="2848" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1414" centery="2884" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1453" centery="2849" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1447" centery="2890" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1506" centery="2853" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1514" centery="2854" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1456" centery="2868" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1460" centery="2878" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1419" centery="2873" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1465" centery="2875" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1458" centery="2881" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1438" centery="2897" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1463" centery="2916" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1429" centery="2871" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1425" centery="2891" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1479" centery="2892" centerz="10" radius="1">
+    <monster name="Duskull" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1427" centery="2911" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1413" centery="2882" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1449" centery="2901" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1491" centery="2857" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1469" centery="2925" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1413" centery="2919" centerz="10" radius="1">
+    <monster name="Chingling" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1437" centery="2910" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1515" centery="2862" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1471" centery="2899" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1478" centery="2891" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1446" centery="2929" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1513" centery="2853" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1436" centery="2892" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1422" centery="2893" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1417" centery="2900" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1424" centery="2898" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1446" centery="2898" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1482" centery="2857" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1418" centery="2914" centerz="10" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1417" centery="2881" centerz="10" radius="1">
+    <monster name="Haunter" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1441" centery="2923" centerz="10" radius="1">
+    <monster name="Bronzor" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1497" centery="2857" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1498" centery="2959" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1475" centery="2913" centerz="11" radius="1">
+    <monster name="Golbat" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1488" centery="2893" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1466" centery="2946" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1475" centery="2946" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1455" centery="2923" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1482" centery="2942" centerz="11" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1470" centery="2885" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1504" centery="2856" centerz="11" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1483" centery="2928" centerz="11" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1476" centery="2904" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1463" centery="2892" centerz="11" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1451" centery="2923" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1505" centery="2953" centerz="11" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1474" centery="2903" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1475" centery="2911" centerz="11" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1495" centery="2954" centerz="11" radius="1">
+    <monster name="Golbat" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1502" centery="2857" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1453" centery="2923" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1482" centery="2910" centerz="11" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1481" centery="2945" centerz="11" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1469" centery="2900" centerz="11" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1484" centery="2946" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1478" centery="2950" centerz="11" radius="1">
+    <monster name="Golbat" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1461" centery="2935" centerz="11" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1472" centery="2898" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1488" centery="2865" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1474" centery="2897" centerz="11" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1471" centery="2901" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1485" centery="2908" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1482" centery="2864" centerz="11" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1470" centery="2878" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1466" centery="2943" centerz="11" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1484" centery="2865" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1477" centery="2905" centerz="11" radius="1">
+    <monster name="Haunter" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1406" centery="2947" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1502" centery="2952" centerz="12" radius="1">
+    <monster name="Solrock" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1507" centery="2949" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1398" centery="2931" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1421" centery="2985" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1434" centery="2960" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1462" centery="2931" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1428" centery="2973" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1443" centery="2943" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1405" centery="2945" centerz="12" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1435" centery="2961" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1455" centery="2949" centerz="12" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1470" centery="2917" centerz="12" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1420" centery="2939" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1432" centery="2991" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1495" centery="2942" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1462" centery="2932" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1408" centery="2952" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1471" centery="2947" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1463" centery="2949" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1472" centery="2937" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1479" centery="2937" centerz="12" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1427" centery="2990" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1512" centery="2939" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1479" centery="2917" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1454" centery="2933" centerz="12" radius="1">
+    <monster name="Chimecho" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1428" centery="2964" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1507" centery="2945" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1400" centery="2943" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1416" centery="2964" centerz="12" radius="1">
+    <monster name="Solrock" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1516" centery="2936" centerz="12" radius="1">
+    <monster name="Golbat" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1429" centery="2995" centerz="12" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1433" centery="2942" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1454" centery="2940" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1504" centery="2952" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1446" centery="2949" centerz="12" radius="1">
+    <monster name="Dusclops" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1488" centery="2938" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1442" centery="2950" centerz="12" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1477" centery="2925" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1464" centery="2951" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1509" centery="2926" centerz="12" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1458" centery="2946" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1433" centery="2993" centerz="12" radius="1">
+    <monster name="Bronzong" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1460" centery="2949" centerz="12" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1495" centery="2937" centerz="12" radius="1">
+    <monster name="Haunter" x="0" y="0" z="12" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1290" centery="199" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1336" centery="188" centerz="10" radius="1">
+    <monster name="Metang" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1306" centery="172" centerz="10" radius="1">
+    <monster name="Delibird" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1364" centery="187" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1312" centery="178" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1334" centery="176" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1306" centery="162" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1304" centery="168" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1313" centery="214" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1345" centery="165" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1312" centery="158" centerz="10" radius="1">
+    <monster name="Ditto" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1291" centery="179" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1334" centery="183" centerz="10" radius="1">
+    <monster name="Metang" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1303" centery="166" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1296" centery="202" centerz="10" radius="1">
+    <monster name="Solrock" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1343" centery="164" centerz="10" radius="1">
+    <monster name="Audino" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1295" centery="173" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1325" centery="186" centerz="10" radius="1">
+    <monster name="Ditto" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1319" centery="177" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1280" centery="179" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1302" centery="172" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1285" centery="179" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1320" centery="200" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1326" centery="177" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1302" centery="189" centerz="10" radius="1">
+    <monster name="Ditto" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1317" centery="217" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1319" centery="229" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1274" centery="165" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1275" centery="203" centerz="10" radius="1">
+    <monster name="Ditto" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1321" centery="176" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1333" centery="191" centerz="10" radius="1">
+    <monster name="Metang" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1293" centery="173" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1291" centery="166" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1343" centery="166" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1283" centery="169" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1270" centery="164" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1362" centery="171" centerz="10" radius="1">
+    <monster name="Metang" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1339" centery="178" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1323" centery="215" centerz="10" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1297" centery="204" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1298" centery="176" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1342" centery="202" centerz="10" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1320" centery="214" centerz="10" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1430" centery="171" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1367" centery="203" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1403" centery="183" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1417" centery="190" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1434" centery="167" centerz="11" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1333" centery="178" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1383" centery="197" centerz="11" radius="1">
+    <monster name="Solrock" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1350" centery="164" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1421" centery="190" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1353" centery="204" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1364" centery="181" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1370" centery="201" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1414" centery="193" centerz="11" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1352" centery="167" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1348" centery="165" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1416" centery="191" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1350" centery="172" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1347" centery="194" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1341" centery="203" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1375" centery="201" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1336" centery="180" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1429" centery="209" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1346" centery="204" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1345" centery="166" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1382" centery="162" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1339" centery="204" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1434" centery="214" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1346" centery="213" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1365" centery="206" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1376" centery="166" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1402" centery="184" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1353" centery="199" centerz="11" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1358" centery="170" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1431" centery="206" centerz="11" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1344" centery="204" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1342" centery="168" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1367" centery="208" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1345" centery="192" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1437" centery="216" centerz="11" radius="1">
+    <monster name="Delibird" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1393" centery="170" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1358" centery="204" centerz="11" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1432" centery="171" centerz="11" radius="1">
+    <monster name="Solrock" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1438" centery="205" centerz="11" radius="1">
+    <monster name="Clefairy" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1377" centery="219" centerz="11" radius="1">
+    <monster name="Solrock" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1382" centery="159" centerz="11" radius="1">
+    <monster name="Solrock" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1369" centery="204" centerz="11" radius="1">
+    <monster name="Lunatone" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1353" centery="171" centerz="11" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1437" centery="205" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1387" centery="196" centerz="11" radius="1">
+    <monster name="Vanillish" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1440" centery="209" centerz="11" radius="1">
+    <monster name="Piloswine" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2914" centery="455" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2901" centery="454" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2870" centery="473" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2871" centery="473" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2824" centery="452" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2937" centery="466" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2894" centery="425" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2883" centery="434" centerz="9" radius="1">
+    <monster name="Golduck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2928" centery="459" centerz="9" radius="1">
+    <monster name="Golduck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2916" centery="461" centerz="9" radius="1">
+    <monster name="Golduck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2831" centery="489" centerz="9" radius="1">
+    <monster name="Phanpy" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2866" centery="476" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2857" centery="495" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2881" centery="454" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2838" centery="492" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2825" centery="480" centerz="9" radius="1">
+    <monster name="Golduck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2877" centery="475" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2912" centery="461" centerz="9" radius="1">
+    <monster name="Teddiursa" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2841" centery="491" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2910" centery="428" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2896" centery="455" centerz="9" radius="1">
+    <monster name="Golduck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2917" centery="473" centerz="9" radius="1">
+    <monster name="Misdreavus" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2824" centery="483" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2936" centery="470" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2825" centery="483" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2827" centery="468" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2868" centery="467" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2885" centery="430" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2855" centery="487" centerz="9" radius="1">
+    <monster name="Teddiursa" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2915" centery="475" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2849" centery="489" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2865" centery="477" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2807" centery="456" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2933" centery="469" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2871" centery="466" centerz="9" radius="1">
+    <monster name="Teddiursa" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2902" centery="478" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2857" centery="483" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2833" centery="483" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2927" centery="459" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2831" centery="494" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2846" centery="491" centerz="9" radius="1">
+    <monster name="Teddiursa" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2873" centery="454" centerz="9" radius="1">
+    <monster name="Larvitar" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2903" centery="453" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2864" centery="491" centerz="9" radius="1">
+    <monster name="Teddiursa" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2823" centery="449" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2855" centery="490" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2857" centery="498" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2832" centery="494" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2823" centery="475" centerz="9" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2811" centery="464" centerz="9" radius="1">
+    <monster name="Larvitar" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2824" centery="486" centerz="9" radius="1">
+    <monster name="Donphan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2896" centery="480" centerz="9" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2873" centery="451" centerz="9" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2834" centery="529" centerz="10" radius="1">
+    <monster name="Larvitar" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2813" centery="453" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2839" centery="521" centerz="10" radius="1">
+    <monster name="Donphan" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2820" centery="444" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2821" centery="475" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2824" centery="447" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2836" centery="515" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2806" centery="452" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2824" centery="544" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2826" centery="496" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2810" centery="464" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2844" centery="542" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2805" centery="415" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2822" centery="490" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2825" centery="479" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2822" centery="525" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2792" centery="465" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2803" centery="449" centerz="10" radius="1">
+    <monster name="Misdreavus" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2848" centery="466" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2850" centery="565" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2804" centery="434" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2848" centery="541" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2799" centery="462" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2869" centery="511" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2808" centery="443" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2797" centery="443" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2832" centery="507" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2846" centery="562" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2822" centery="500" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2841" centery="494" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2812" centery="494" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2823" centery="489" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2838" centery="501" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2812" centery="427" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2844" centery="533" centerz="10" radius="1">
+    <monster name="Donphan" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2835" centery="492" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2786" centery="441" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2850" centery="564" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2795" centery="411" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2853" centery="563" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2843" centery="473" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2856" centery="557" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2817" centery="498" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2792" centery="424" centerz="10" radius="1">
+    <monster name="Donphan" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2818" centery="416" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2843" centery="466" centerz="10" radius="1">
+    <monster name="Donphan" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2842" centery="467" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2872" centery="503" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2798" centery="419" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2843" centery="489" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2861" centery="529" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2813" centery="515" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2849" centery="540" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2808" centery="465" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2823" centery="478" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2856" centery="558" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2821" centery="469" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2845" centery="528" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2796" centery="432" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2849" centery="543" centerz="10" radius="1">
+    <monster name="Sneasel" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2816" centery="513" centerz="10" radius="1">
+    <monster name="Ursaring" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2814" centery="521" centerz="10" radius="1">
+    <monster name="Quagsire" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2798" centery="436" centerz="10" radius="1">
+    <monster name="Golduck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1559" centery="2638" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1441" centery="2579" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1484" centery="2582" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1510" centery="2580" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1546" centery="2595" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1542" centery="2594" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1534" centery="2599" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1477" centery="2578" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1503" centery="2574" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1469" centery="2558" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1486" centery="2564" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1455" centery="2565" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1471" centery="2548" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1505" centery="2572" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1448" centery="2555" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1451" centery="2577" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1533" centery="2602" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1553" centery="2596" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1493" centery="2590" centerz="8" radius="1">
+    <monster name="Rhyhorn" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1520" centery="2625" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1479" centery="2572" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1515" centery="2597" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1552" centery="2613" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1489" centery="2557" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1555" centery="2598" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1529" centery="2580" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1514" centery="2563" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1463" centery="2567" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1452" centery="2543" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1491" centery="2587" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1503" centery="2596" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1521" centery="2617" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1539" centery="2590" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1559" centery="2603" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1533" centery="2594" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1534" centery="2579" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1536" centery="2601" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1558" centery="2597" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1553" centery="2600" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1560" centery="2608" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1490" centery="2581" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1525" centery="2586" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1464" centery="2592" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1475" centery="2585" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1496" centery="2557" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1505" centery="2580" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1482" centery="2551" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1462" centery="2570" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1520" centery="2554" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1522" centery="2579" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1558" centery="2634" centerz="8" radius="1">
+    <monster name="Graveler" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1489" centery="2558" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1508" centery="2574" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1489" centery="2556" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1536" centery="2612" centerz="8" radius="1">
+    <monster name="Weezing" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1559" centery="2637" centerz="8" radius="1">
+    <monster name="Golbat" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1552" centery="2624" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1470" centery="2558" centerz="8" radius="1">
+    <monster name="Rhyhorn" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1560" centery="2604" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1514" centery="2570" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1472" centery="2547" centerz="8" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1537" centery="2590" centerz="8" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="734" centery="102" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="821" centery="124" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="748" centery="171" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="798" centery="114" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="831" centery="108" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="728" centery="111" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="836" centery="135" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="825" centery="122" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="725" centery="132" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="769" centery="115" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="711" centery="142" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="739" centery="102" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="729" centery="159" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="727" centery="150" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="824" centery="153" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="834" centery="122" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="782" centery="131" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="793" centery="93" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="830" centery="123" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="736" centery="165" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="739" centery="114" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="760" centery="92" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="789" centery="128" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="733" centery="100" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="734" centery="101" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="724" centery="148" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="791" centery="116" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="755" centery="86" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="814" centery="109" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="735" centery="101" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="844" centery="134" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="791" centery="92" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="742" centery="103" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="744" centery="176" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="807" centery="106" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="724" centery="157" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="736" centery="102" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="823" centery="155" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="720" centery="165" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="760" centery="110" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="787" centery="126" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="745" centery="165" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="824" centery="119" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="812" centery="116" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="710" centery="130" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="845" centery="131" centerz="8" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="790" centery="94" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="803" centery="113" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="833" centery="102" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="769" centery="118" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="763" centery="167" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="728" centery="152" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="713" centery="142" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="743" centery="101" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="762" centery="162" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="773" centery="111" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="833" centery="117" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="827" centery="120" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="727" centery="132" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="831" centery="118" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="815" centery="108" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="738" centery="99" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="755" centery="166" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="820" centery="119" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="752" centery="88" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="779" centery="98" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="846" centery="130" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="764" centery="111" centerz="8" radius="1">
+    <monster name="Boldore" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1399" centery="2494" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1369" centery="2500" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1411" centery="2537" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1369" centery="2498" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1426" centery="2474" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1414" centery="2537" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1435" centery="2520" centerz="9" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1416" centery="2532" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1425" centery="2516" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1443" centery="2511" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1366" centery="2461" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1428" centery="2518" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1387" centery="2495" centerz="9" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1423" centery="2482" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1407" centery="2509" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1452" centery="2525" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1435" centery="2519" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1400" centery="2489" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1390" centery="2502" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1441" centery="2551" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1406" centery="2513" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1444" centery="2515" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1386" centery="2488" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1408" centery="2517" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1369" centery="2491" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1447" centery="2549" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1374" centery="2502" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1388" centery="2490" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1382" centery="2501" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1431" centery="2523" centerz="9" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1422" centery="2489" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1420" centery="2528" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1371" centery="2486" centerz="9" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1407" centery="2513" centerz="9" radius="1">
+    <monster name="Koffing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1437" centery="2519" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1381" centery="2501" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1369" centery="2467" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1423" centery="2516" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1424" centery="2506" centerz="9" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1419" centery="2533" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1384" centery="2506" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1419" centery="2497" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1367" centery="2462" centerz="9" radius="1">
+    <monster name="Weezing" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1446" centery="2511" centerz="9" radius="1">
+    <monster name="Slugma" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1416" centery="2513" centerz="9" radius="1">
+    <monster name="Golbat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1380" centery="2482" centerz="9" radius="1">
+    <monster name="Slugma" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1424" centery="2488" centerz="9" radius="1">
+    <monster name="Graveler" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1431" centery="2462" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1407" centery="2500" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1395" centery="2462" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1405" centery="2499" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1388" centery="2462" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1367" centery="2481" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1372" centery="2487" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1394" centery="2456" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1377" centery="2493" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1366" centery="2443" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1367" centery="2443" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1378" centery="2499" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1402" centery="2457" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1422" centery="2464" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1425" centery="2481" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1360" centery="2438" centerz="10" radius="1">
+    <monster name="Weezing" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1402" centery="2459" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1401" centery="2450" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1419" centery="2462" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1421" centery="2476" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1436" centery="2464" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1377" centery="2496" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1373" centery="2456" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1398" centery="2509" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1425" centery="2463" centerz="10" radius="1">
+    <monster name="Weezing" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1363" centery="2442" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1377" centery="2445" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1389" centery="2463" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1377" centery="2503" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1401" centery="2453" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1388" centery="2459" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1386" centery="2485" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1401" centery="2507" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1404" centery="2445" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1413" centery="2477" centerz="10" radius="1">
+    <monster name="Weezing" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1406" centery="2485" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1383" centery="2503" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1390" centery="2469" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1398" centery="2493" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1441" centery="2465" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1382" centery="2456" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1398" centery="2475" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1371" centery="2460" centerz="10" radius="1">
+    <monster name="Golbat" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1415" centery="2485" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1394" centery="2463" centerz="10" radius="1">
+    <monster name="Graveler" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1439" centery="2473" centerz="10" radius="1">
+    <monster name="Rhydon" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1401" centery="2510" centerz="10" radius="1">
+    <monster name="Magcargo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1413" centery="2470" centerz="10" radius="1">
+    <monster name="Slugma" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="669" centery="80" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="668" centery="78" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="708" centery="129" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="702" centery="120" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="670" centery="106" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="703" centery="117" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="703" centery="48" centerz="9" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="700" centery="46" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="704" centery="125" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="663" centery="93" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="670" centery="151" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="705" centery="38" centerz="9" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="663" centery="94" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="672" centery="131" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="683" centery="76" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="676" centery="76" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="654" centery="82" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="683" centery="110" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="668" centery="155" centerz="9" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="689" centery="75" centerz="9" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="688" centery="74" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="708" centery="127" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="673" centery="103" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="672" centery="145" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="670" centery="61" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="657" centery="84" centerz="9" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="664" centery="94" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="679" centery="112" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="703" centery="120" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="704" centery="61" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="666" centery="105" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="677" centery="74" centerz="9" radius="1">
+    <monster name="Boldore" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="664" centery="73" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="710" centery="119" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="716" centery="47" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="680" centery="52" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="661" centery="76" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="753" centery="31" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="702" centery="64" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="669" centery="91" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="745" centery="120" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="718" centery="146" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="678" centery="68" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="743" centery="28" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="664" centery="71" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="703" centery="58" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="702" centery="121" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="687" centery="113" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="726" centery="129" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="718" centery="49" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="659" centery="70" centerz="10" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="710" centery="130" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="716" centery="55" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="666" centery="79" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="673" centery="109" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="661" centery="72" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="708" centery="126" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="672" centery="86" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="715" centery="135" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="722" centery="139" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="712" centery="117" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="688" centery="118" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="690" centery="130" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="745" centery="114" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="710" centery="131" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="679" centery="113" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="662" centery="76" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="719" centery="51" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="717" centery="128" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="722" centery="132" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="740" centery="114" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="692" centery="59" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="740" centery="124" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="706" centery="105" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="672" centery="82" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="703" centery="39" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="670" centery="86" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="705" centery="60" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="682" centery="52" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="711" centery="135" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="701" centery="62" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="726" centery="61" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="722" centery="131" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="695" centery="55" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="673" centery="107" centerz="10" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="686" centery="118" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="715" centery="131" centerz="10" radius="1">
+    <monster name="Boldore" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="700" centery="119" centerz="10" radius="1">
+    <monster name="Excadrill" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2768" centery="832" centerz="7" radius="1">
     <npc name="Professor Elm" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2761" centery="830" centerz="7" radius="1">
@@ -127428,7 +129763,7 @@
   <spawn centerx="2755" centery="840" centerz="7" radius="1">
     <npc name="Assistant Corwin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="544" centery="1856" centerz="7" radius="4">
+  <spawn centerx="544" centery="1856" centerz="7" radius="1">
     <npc name="Professor Birch" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="537" centery="1854" centerz="7" radius="1">
@@ -127440,7 +129775,7 @@
   <spawn centerx="535" centery="1864" centerz="7" radius="1">
     <npc name="Assistant Tobin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="798" centery="3274" centerz="7" radius="4">
+  <spawn centerx="798" centery="3274" centerz="7" radius="1">
     <npc name="Professor Rowan" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="791" centery="3272" centerz="7" radius="1">
@@ -127452,7 +129787,7 @@
   <spawn centerx="789" centery="3282" centerz="7" radius="1">
     <npc name="Assistant Pell" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="1261" centery="817" centerz="7" radius="4">
+  <spawn centerx="1261" centery="817" centerz="7" radius="1">
     <npc name="Professor Juniper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1254" centery="815" centerz="7" radius="1">
