@@ -107,12 +107,13 @@ class Edit:
 
 def edit_spawns(src, drop, add):
     """map-spawn.xml text with the spawn blocks `drop(x, y, z, body)` picks taken out and `add`
-    (center (x, y, z), [(kind, name, dx, dy)]) put in before the end."""
+    (center (x, y, z), [(kind, name, dx, dy[, level])]) put in before the end. A member's level fixes
+    the level it spawns at; without one (0) it takes its species' range."""
     out = SPAWN_BLOCK.sub(lambda m: '' if drop(int(m[1]), int(m[2]), int(m[3]), m[4]) else m[0], src)
     blocks = []
     for (x, y, z), members in add:
-        lines = ''.join('    <%s name="%s" x="%d" y="%d" z="%d" spawntime="60" level="0"/>\n' % (kind, name, dx, dy, z)
-                        for kind, name, dx, dy in members)
+        lines = ''.join('    <%s name="%s" x="%d" y="%d" z="%d" spawntime="60" level="%d"/>\n'
+                        % (m[0], m[1], m[2], m[3], z, m[4] if len(m) > 4 else 0) for m in members)
         blocks.append('  <spawn centerx="%d" centery="%d" centerz="%d" radius="1">\n%s  </spawn>\n' % (x, y, z, lines))
     i = out.rindex('</spawns>')
     return out[:i] + ''.join(blocks) + out[i:]

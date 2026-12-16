@@ -293,6 +293,63 @@ their caves as in the games, joining up a floor further down at Lugia's chamber:
 A walk test reaches Lugia's chamber from the water (by the islet) and from the main island's path,
 and back out through both entrances.
 
+## 14. City sewers
+
+Every walkable gym city gets a sewer under it as Kanto's do (`scripts/mapper/build_city_sewers.py`):
+one of Kanto's seven culverts (Pewter, Cerulean, Celadon, Saffron, Viridian, Vermilion,
+Fuchsia) copied whole on the two floors below the town, the cities taking them in turn so
+neighbouring towns don't share a plan (where a town's turn doesn't fit, the smallest that does).
+Trainers get in as in Kanto, by a sewer grate in the street (430, used to climb down) over each of
+the culvert's ladders up that comes out on open road with room round it; the ladders under a
+building go. Only the culvert is copied: Kanto's neighbours (Pewter's metro station, Mt. Moon's
+rock) are left behind, with earth laid round the culvert afresh. Its wild Pokemon are the region's
+own at levels 3-8, on the spots Kanto's culvert has them; Kanto's trainers in it are left out.
+
+| City | Region | Culvert | Street grates | Pokemon |
+|---|---|---|---|---|
+| Violet | Johto | Pewter | 3 | 75 |
+| Azalea | Johto | Cerulean | 2 | 76 |
+| Goldenrod | Johto | Celadon | 3 | 88 |
+| Ecruteak | Johto | Saffron | 4 | 103 |
+| Olivine | Johto | Viridian | 2 | 57 |
+| Blackthorn | Johto | Fuchsia | 3 | 76 |
+| Rustboro | Hoenn | Pewter | 2 | 75 |
+| Mauville | Hoenn | Celadon | 2 | 88 |
+| Lilycove | Hoenn | Viridian | 2 | 57 |
+| Eterna | Sinnoh | Pewter | 2 | 75 |
+| Hearthome | Sinnoh | Cerulean | 2 | 76 |
+| Veilstone | Sinnoh | Celadon | 2 | 88 |
+| Pastoria | Sinnoh | Saffron | 3 | 103 |
+| Canalave | Sinnoh | Viridian | 2 | 57 |
+| Snowpoint | Sinnoh | Vermilion | 2 | 87 |
+| Sunyshore | Sinnoh | Fuchsia | 2 | 76 |
+| Striaton | Unova | Pewter | 2 | 75 |
+| Nacrene | Unova | Viridian | 2 | 57 |
+| Castelia | Unova | Celadon | 2 | 88 |
+| Nimbasa | Unova | Viridian | 2 | 57 |
+| Driftveil | Unova | Viridian | 2 | 57 |
+| Mistralton | Unova | Vermilion | 2 | 87 |
+| Icirrus | Unova | Fuchsia | 4 | 76 |
+| Opelucid | Unova | Pewter | 3 | 75 |
+| Aspertia | Unova | Cerulean | 2 | 76 |
+| Virbank | Unova | Celadon | 1 | 88 |
+| Humilau | Unova | Saffron | 4 | 103 |
+
+No room, so no sewer: Mahogany (the Rocket Hideout takes its underground, as in the games) and
+Oreburgh (its mine); Petalburg, Lavaridge and Fortree, which stand on a raised floor too small to
+hide a culvert under (only the solid rock under a raised town's ground is used, never what is seen
+from its edge).
+
+The sewer Pokemon, by region (Kanto's culvert Pokemon, in their places):
+
+| Kanto | Johto | Hoenn | Sinnoh | Unova |
+|---|---|---|---|---|
+| Rattata | Rattata, Sentret | Zigzagoon, Poochyena | Bidoof, Glameow | Patrat, Purrloin |
+| Zubat | Zubat | Zubat, Whismur | Zubat | Woobat |
+| Abra | Abra | Ralts | Abra | Munna |
+| Ekans | Koffing, Spinarak | Gulpin, Koffing | Stunky, Croagunk | Venipede, Trubbish |
+| Grimer | Grimer | Grimer | Grimer | Trubbish |
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
