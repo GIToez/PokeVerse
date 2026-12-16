@@ -132200,4 +132200,61 @@
   <spawn centerx="391" centery="765" centerz="7" radius="1">
     <npc name="Felix Mason" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2760" centery="839" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2563" centery="804" centerz="7" radius="1">
+    <npc name="Mr. Pokemon" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2553" centery="788" centerz="7" radius="1">
+    <npc name="Silver" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2408" centery="1080" centerz="7" radius="1">
+    <npc name="Brock Harrison" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2405" centery="1088" centerz="8" radius="1">
+    <npc name="Rocket Grunt Dex" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2420" centery="1094" centerz="8" radius="1">
+    <npc name="Rocket Grunt Lyle" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2428" centery="1089" centerz="8" radius="1">
+    <npc name="Executive Proton" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2326" centery="731" centerz="7" radius="1">
+    <npc name="Misty Waterflower" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2308" centery="731" centerz="7" radius="1">
+    <npc name="Shady Salesman" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2549" centery="230" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2558" centery="393" centerz="9" radius="1">
+    <npc name="Rocket Grunt Myra" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2563" centery="368" centerz="11" radius="1">
+    <npc name="Executive Petrel" x="0" y="0" z="11" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2357" centery="686" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2345" centery="677" centerz="6" radius="1">
+    <npc name="Rocket Grunt Vance" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2343" centery="677" centerz="5" radius="1">
+    <npc name="Executive Ariana" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2349" centery="671" centerz="4" radius="1">
+    <npc name="Executive Archer" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2344" centery="384" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2348" centery="363" centerz="7" radius="1">
+    <npc name="Eusine" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2308" centery="313" centerz="7" radius="1">
+    <npc name="Misty Waterflower" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

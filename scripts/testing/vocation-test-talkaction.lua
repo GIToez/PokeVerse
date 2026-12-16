@@ -933,6 +933,46 @@ local function testQuests(cid)
         end
         check("trainers: every new region has route trainers with real Pokemon and their own storages",
             trainerCount >= 400 and trainersOk, trainerCount .. " " .. trainerProblem)
+        -- the regions' main stories (config/storyQuests.lua): their trainers, places and spots
+        local storyOk, storyProblem, storySeen = true, "", {}
+        for name, t in pairs(StoryTrainers or {}) do
+            local ok = type(t.required) == "function" and t.level > 0 and not storySeen[t.storage] and #t.team > 0
+            storySeen[t.storage], storySeen[t.storage - 1] = true, true
+            for _, species in ipairs(t.team) do
+                ok = ok and getMonsterInfo(species) ~= nil
+            end
+            if (not ok) then
+                storyOk, storyProblem = false, name
+            end
+        end
+        for _, list in pairs(getAllNpcQuests()) do
+            for _, quest in ipairs(list) do
+                if (quest.storage >= 44000 and quest.storage <= 44099) then
+                    local ok = quest.startPosition ~= nil and quest.finishPosition ~= nil
+                    for _, step in ipairs(quest.steps or {}) do
+                        ok = ok and step.pos ~= nil and (step.storage or step.battle) ~= nil
+                    end
+                    if (not ok) then
+                        storyOk, storyProblem = false, "quest " .. quest.storage
+                    end
+                end
+            end
+        end
+        check("story: every main story trainer and step has its Pokemon, storages and place", storyOk and
+            StoryTrainers ~= nil and StoryTrainers["Executive Archer"] ~= nil, storyProblem)
+        local egg = Quests.getEntry(44000)
+        check("story: Johto's main story is in the quest log", egg and egg.name == "Johto Main #01 - The Mystery Egg"
+            and egg.step == "Part 1 of 2" and egg.category == "Main story", tostring(egg and egg.name))
+        local scaleBefore, questBefore = getCreatureStorage(cid, 44005), getCreatureStorage(cid, 44004)
+        local scalesBefore = getPlayerItemCount(cid, 34870)
+        doCreatureSetStorage(cid, 44004, QUEST_STATUS.STARTED)
+        doCreatureSetStorage(cid, 44005, QUEST_STATUS.UNSTARTED)
+        doPlayerStoryTile(cid, 44100, getCreaturePosition(cid))
+        check("story: a story spot finishes its step and hands over its item", getCreatureStorage(cid, 44005) == QUEST_STATUS.FINISHED
+            and getPlayerItemCount(cid, 34870) == scalesBefore + 1)
+        doPlayerRemoveItem(cid, 34870, getPlayerItemCount(cid, 34870) - scalesBefore)
+        doCreatureSetStorage(cid, 44005, scaleBefore)
+        doCreatureSetStorage(cid, 44004, questBefore)
         -- the client's Up and Down buttons while flying (EXTENDED_IDS.FLIGHT)
         local wasFlying = isFlying(cid)
         setFlyingStatus(cid, true)

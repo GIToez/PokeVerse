@@ -129,6 +129,22 @@ for k, v in pairs(REGION_QUESTS_CONFIG or {}) do
 end
 REGION_QUESTS_CONFIG = nil
 
+-- the regions' main stories (config/storyQuests.lua; where everyone stands is in storyPlaces.lua):
+-- new NPCs get theirs, and Ash Ketchum's are added after his Kanto ones (each kept to its place by
+-- startPosition)
+dofile(PS_LIB_CONFIG_DIR .. "storyPlaces.lua")
+dofile(PS_LIB_CONFIG_DIR .. "storyQuests.lua")
+for k, v in pairs(STORY_QUESTS_CONFIG or {}) do
+    if (QUESTS[k]) then
+        for _, quest in ipairs(v) do
+            table.insert(QUESTS[k], quest)
+        end
+    else
+        QUESTS[k] = v
+    end
+end
+STORY_QUESTS_CONFIG = nil
+
 -- Professor Oak's missions in every starting town (config/questAliases.lua): an alias NPC gives the
 -- Kanto NPC's quests, the same ones. Only looked up by name: pairs(QUESTS) still lists each quest once.
 setmetatable(QUESTS, { __index = function(t, npcName)

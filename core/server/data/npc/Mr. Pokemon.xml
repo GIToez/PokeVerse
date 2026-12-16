@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mr. Pokemon" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="562" head="0" body="95" legs="79" feet="95" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, hello! Welcome to my humble home. Are you from Professor Elm's lab?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

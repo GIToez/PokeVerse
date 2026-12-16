@@ -1341,6 +1341,11 @@ local ACTS = {
 }
 
 function onStepIn(cid, item, position, lastPosition, fromPosition, toPosition, actor)
+    -- the regions' main stories' spots (config/storyQuests.lua)
+    if (item.actionid >= 44100 and item.actionid <= 44199 and doPlayerStoryTile) then
+        return doPlayerStoryTile(cid, item.actionid, position)
+    end
+
     if (ACTS[item.actionid]) then
         return ACTS[item.actionid](cid, item, position, lastPosition, fromPosition, toPosition, actor)
     end
