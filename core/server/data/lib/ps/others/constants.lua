@@ -2368,7 +2368,9 @@ end
 
 --[[ Function overwrite ]]
 local origDoCreateMonster = doCreateMonster
-function doCreateMonster(name, pos, displayError, shinyChance)
+-- source: what Discord is told made it (DiscordBridge.onSpawn); "script" (quests, bosses, events)
+-- when left out, false to tell it nothing
+function doCreateMonster(name, pos, displayError, shinyChance, source)
     if (shinyChance) then
         local info = getMonsterInfo(name, false)
         if (info and info.shiny and getRandom(0, ShinyEvent.chance(getConfigValue('shinyAppearChance'))) == 0) then
@@ -2379,8 +2381,8 @@ function doCreateMonster(name, pos, displayError, shinyChance)
     local m = origDoCreateMonster(name, pos, displayError)
     if (isMonster(m)) then
         setMonsterSpecialAbility(m, getPokemonRandomSpecialAbility(getCreatureName(m)))
-        if (DiscordBridge) then
-            DiscordBridge.onSpawn(m, "script")
+        if (DiscordBridge and source ~= false) then
+            DiscordBridge.onSpawn(m, source or "script")
         end
     end
     return m

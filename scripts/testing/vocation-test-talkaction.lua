@@ -2340,8 +2340,25 @@ local function testRareSpawns()
         RareSpawns.inSeason(lapras, friday) and not RareSpawns.inSeason(lapras, friday + 86400)
         and RareSpawns.inSeason(gyarados, friday + 86400))
 
+    -- what Discord is told (DiscordBridge.onSpawn's source)
+    local told = {}
+    local onSpawn = DiscordBridge.onSpawn
+    DiscordBridge.onSpawn = function(c, source)
+        told[#told + 1] = getCreatureName(c) .. ":" .. tostring(source)
+        return onSpawn(c, source)
+    end
     RareSpawns.onThink(true)
     local cid = RareSpawns.get("redGyarados")
+    check("Rare spawns: Discord hears of the Red Gyarados as a rare spawn",
+        isInArray(told, "Shiny Gyarados:rare"), table.concat(told, ", "))
+    -- a restart while it's out: gone with the server, still marked out; it comes back quietly
+    RareSpawns.sendAway(gyarados)
+    told = {}
+    RareSpawns.onThink(true)
+    cid = RareSpawns.get("redGyarados")
+    check("Rare spawns: still out at a restart, the Red Gyarados comes back without telling Discord",
+        cid ~= nil and not isInArray(told, "Shiny Gyarados:rare"), table.concat(told, ", "))
+    DiscordBridge.onSpawn = onSpawn
     local pos = cid and getCreaturePosition(cid)
     check("Rare spawns: the Red Gyarados is a Shiny Gyarados at the Lake of Rage",
         cid and getCreatureName(cid) == "Shiny Gyarados" and pos.z == 7 and pos.x >= 2495 and pos.x <= 2610

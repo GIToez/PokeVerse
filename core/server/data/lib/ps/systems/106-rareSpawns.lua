@@ -7,6 +7,8 @@ end
 --   * a Lapras on Union Cave B2F on Fridays only (server time); back RESPAWN after it is caught or
 --     defeated, and it swims off when Friday ends
 -- When each is due again is kept in GLOBAL_STORAGES.RARE_SPAWNS, so a restart doesn't bring it back early.
+-- One still out when the server stops is marked there too ("out"): after the restart it is put back
+-- quietly, and Discord only hears of it when it truly comes back (source "rare").
 RareSpawns = {}
 
 RareSpawns.CHECK_INTERVAL = 60
@@ -43,8 +45,8 @@ local function loadDue()
     local due = {}
     local raw = getGlobalStorageValue(GLOBAL_STORAGES.RARE_SPAWNS)
     if (type(raw) == "string") then
-        for key, at in raw:gmatch("(%w+)=(%d+)") do
-            due[key] = tonumber(at)
+        for key, at in raw:gmatch("(%w+)=(%w+)") do
+            due[key] = tonumber(at) or at
         end
     end
     return due
@@ -81,17 +83,20 @@ function RareSpawns.dueAt(key)
     if (RareSpawns.get(key)) then
         return nil
     end
-    return loadDue()[key] or 0
+    local at = loadDue()[key]
+    return type(at) == "number" and at or 0
 end
 
 function RareSpawns.inSeason(entry, time)
     return entry.wday == nil or os.date("*t", time or os.time()).wday == entry.wday
 end
 
-function RareSpawns.spawn(entry)
+-- restored: it was out when the server stopped, so it is put back without telling Discord
+function RareSpawns.spawn(entry, restored)
     for _ = 1, 8 do
         local spot = entry.spots[getRandom(1, #entry.spots)]
-        local cid = doCreateMonster(entry.name, { x = spot[1], y = spot[2], z = entry.z }, false)
+        local cid = doCreateMonster(entry.name, { x = spot[1], y = spot[2], z = entry.z }, false, nil,
+            (not restored) and "rare" or false)
         if (isMonster(cid)) then
             doSendMagicEffect(getCreaturePosition(cid), EFFECT_TELEPORT_DOWN)
             active[entry.key] = cid
@@ -139,8 +144,15 @@ function RareSpawns.onThink(force)
             changed = true
         elseif (cid and not RareSpawns.inSeason(entry, now)) then
             RareSpawns.sendAway(entry)
-        elseif (not cid and RareSpawns.inSeason(entry, now) and now >= (due[entry.key] or 0)) then
-            RareSpawns.spawn(entry)
+            due[entry.key] = nil
+            changed = true
+        elseif (not cid and RareSpawns.inSeason(entry, now) and
+                (due[entry.key] == "out" or now >= (due[entry.key] or 0))) then
+            -- out (when the server stopped): put back quietly; otherwise it comes back for real
+            if (RareSpawns.spawn(entry, due[entry.key] == "out") and due[entry.key] ~= "out") then
+                due[entry.key] = "out"
+                changed = true
+            end
         end
     end
     if (changed) then
