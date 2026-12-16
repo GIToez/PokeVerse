@@ -782,7 +782,7 @@ WikiData = {
             { 'p', "After the Ancient Times quest (level 70), use your orb on the statue of Zapdos, Moltres or Articuno to enter its dungeon. You get one orb, from the first Ancient you defeat. You go in alone, only when nobody is inside, and can't log out. You can clear it once: the chest gives the bird's doll, a Deepsoul Stone and 5 of its feathers, then sends you to your temple." },
         } },
         { key = 'wildlegendaries', title = 'Wild legendaries', portrait = 144, body = {
-            { 'p', "The 21 legendaries live in Kanto, Johto, the Orange Islands and Hoenn, each in its own kind of place: Articuno in cold mountains, Moltres near volcanoes, Suicune by rivers and coasts, Lugia at sea. Never two of the same species are out, and at most one mythical (Mew, Celebi, Jirachi or Deoxys). Each one is announced with the area it is in, never the exact spot; mythicals not even the area. The Legendaries chat channel lists what is out and where it was last seen." },
+            { 'p', "The 45 legendaries live in Kanto, Johto, the Orange Islands, Hoenn, Sinnoh and Unova, each in its own kind of place: Articuno in cold mountains, Moltres near volcanoes, Suicune by rivers and coasts, Lugia at sea, Heatran in Stark Mountain, Giratina in Turnback Cave, Kyurem in the Giant Chasm. Never two of the same species are out, and at most one mythical (such as Mew, Celebi, Jirachi, Deoxys, Darkrai or Victini). Each one is announced with the area it is in, never the exact spot; mythicals not even the area. The Legendaries chat channel lists what is out and where it was last seen." },
             { 'h', "How they move" },
             { 'table', {
                 { "Who", "Moves" },

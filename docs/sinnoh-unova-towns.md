@@ -414,6 +414,32 @@ Not built: Hoenn's Victory Road and Sky Pillar (Ever Grande is open sea on the m
 (water Pokemon only in the games; Dragon Holy Land stands for it), Spear Pillar (already on Mt.
 Coronet's top).
 
+### Legendaries
+
+Sinnoh's and Unova's legendaries live in their regions like the others (systems/078-wildLegendaries.lua),
+with these places as their homes:
+
+| Legendary | How it moves | Home |
+|---|---|---|
+| Uxie, Mesprit, Azelf (the lake guardians, a set) | Uxie and Azelf keep to their zone, Mesprit roams | Snowpoint, Twinleaf and Sandgem, Valor Lakefront |
+| Heatran | stays in its cave | Stark Mountain |
+| Regigigas (major) | asleep until woken | Snowpoint |
+| Cresselia, Darkrai (mythical) | flies; teleports | Canalave |
+| Giratina (major) | stays in its cave | Turnback Cave |
+| Dialga, Palkia (major) | keep to their zone | Spear Pillar, Celestic, Route 211 |
+| Shaymin (mythical) | in disguise | Floaroma, Eterna Forest |
+| Manaphy (mythical) | swims the coasts | Sunyshore, Pastoria |
+| Cobalion, Terrakion, Virizion (the Swords of Justice, a set) | roam | Mistralton, Opelucid, Pinwheel Forest |
+| Tornadus, Thundurus, Landorus (the Forces of Nature, a set) | the first two fly (more in storms), Landorus roams | Undella, Route 7 |
+| Reshiram, Zekrom (major) | fly | Dragonspiral Tower, Icirrus, Opelucid |
+| Kyurem (major) | stays in its cave | Giant Chasm |
+| Victini, Keldeo, Meloetta (mythical) | teleport; in disguise | Castelia, Moor of Icirrus, Nimbasa |
+
+Dialga with Palkia, Reshiram with Zekrom and Tornadus with Thundurus in the same or next zones change
+the weather there, as Groudon and Kyogre do. With twice the regions, up to 3 scheduled legendaries are
+out at once (was 2). make-legendary-anchors.py now knows Sinnoh's and Unova's boxes and area names
+(their points were counted as Hoenn's or Kanto's before).
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
