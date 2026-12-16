@@ -128,7 +128,7 @@ detect restarts and de-duplicate deliveries.
 | `chat` | `onTalkChannel` on Game-Chat[EN-US] (channel 7) | `channelId`, `author`, `level`, `text` |
 | `staff_chat` | `onTalkChannel` on Counselor (4) or Staff (2) | `scope` (`admin`), `room` (`tutors`, `gamemasters`), `channelId`, `author`, `level`, `text` |
 | `catch` | `catchPokemon`, `catchPokemonWithSafariBall`, `catchPokemonWithSoulBall` after the ball was created | `trainer`, `species`, `baseSpecies`, `dexNumber`, `level`, `sex`, `shiny`, `legendary`, `extraPoints`, `ball`, `safari` |
-| `spawn` | shiny or legendary wild monsters only | `species`, `baseSpecies`, `dexNumber`, `level`, `shiny`, `legendary`, `source`, `startup`, `creatureId`, `position {x,y,z}`, `nearestTown` (optional) |
+| `spawn` | shiny or legendary wild monsters only (and staff `/m` ones, as `source` `staff`) | `species`, `baseSpecies`, `dexNumber`, `level`, `shiny`, `legendary`, `source`, `startup`, `creatureId`, `position {x,y,z}`, `nearestTown` (optional) |
 | `legendary` | wild legendaries (`078-wildLegendaries.lua`) | `event` (`spawn`, `sighting`, `flee`, `end`, `caught`, `set`, `sign`, `woke`, `revealed`, `clash`, `calm`, `reward`), `encounterId`, `species`, `dexNumber`, `text` (the in-game message, optional); spawn: `tier`, `area`, `position {x,y,z}`, `nearestTown`, `endsAt` (absent while asleep), `source` (`schedule`, `staff`, `test`), `health`, `level`, `asleep`; set: `setId`, `setName`, `level`, `asleep`, `source`, `members[] {encounterId, species, dexNumber, tier, area, position, endsAt}` (no member `spawn` events); sign (Mewtwo's disturbance, no encounter): `area`, `endsAt`; woke: `trainer`, `area`, `position`, `healthPercent`, `level`; revealed (Mew, who sent no `spawn`): `trainer`, `disguise`, `tier`, `area`, `level`, `endsAt`, `healthPercent`; clash and calm: `other`, `otherEncounterId`, `area`; reward (no encounter): `trainer`; sighting and flee: `area`, `position`, `nearestTown`, `healthPercent`; end: `reason` (`defeated`, `fled`, `staff`, `restart`, `vanished`), and for `defeated` also `area`, `trainers[]` (10% of the damage or more), `topTrainer`; caught: `trainer` |
 | `player_login` | `Player::onPlacedCreature`, after the login scripts accepted the player | `scope` (`admin`), `sessionId`, `character`, `level`, `accountId`, `loginTime`, `ip` (only with `discordBridgeSessionIps`), `clientOs`, `clientVersion`, `playersOnline` |
 | `player_logout` | `Game::removeCreature` for a player with an open session | `scope` (`admin`), `sessionId`, `character`, `level`, `accountId`, `loginTime`, `logoutTime`, `duration` (seconds), `reason` (optional), `playersOnline` |
@@ -160,9 +160,14 @@ Notes:
   minutes of its defeat. `trainers` is left out when nobody reached 10% (the server's JSON
   encoder would write an empty list as `{}`).
 - Spawn `source`: `spawn` (map spawn system and raids, `onMonsterSpawn`), `script`
-  (`doCreateMonster`: quests, bosses, events), `fishing`, `headbutt`. `startup` is `true`
-  for monsters placed while the server was starting. Script spawns of the same species are
-  reported at most once per 300 seconds (boss phases recreate the monster).
+  (`doCreateMonster`: quests, bosses, events), `rare` (`106-rareSpawns.lua`: the Red Gyarados
+  at the Lake of Rage, the Friday Lapras in Union Cave), `staff` (a staff member's `/m`),
+  `fishing`, `headbutt`. `startup` is `true` for monsters placed while the server was
+  starting. Spawns other than `spawn` of the same species are reported at most once per 300
+  seconds (boss phases recreate the monster). A rare spawn still out when the server stops is
+  put back after the restart without an event: `rare` is only sent when it truly comes back
+  (after being caught or defeated, or on a new Friday). The bot posts `staff` spawns to no
+  public channel.
 - Legendary: the game data has no legendary flag. The list in `056-discordBridge.lua`
   (`CONFIG.legendary`) is the audited set of legendary species and their boss/quest
   variants. `Shiny <name>` variants match automatically. Legendaries are not part of the

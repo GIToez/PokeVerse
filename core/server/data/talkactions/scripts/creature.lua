@@ -14,7 +14,12 @@ function onSay(cid, words, param, channel)
 		end
 	end
 
-	local ret = func(t[1], getCreaturePosition(pid), false)
+	local ret
+	if(func == doCreateMonster) then
+		ret = func(t[1], getCreaturePosition(pid), false, nil, "staff") -- Discord: a staff spawn, not a wild one
+	else
+		ret = func(t[1], getCreaturePosition(pid), false)
+	end
 	if(tonumber(ret) == nil) then
 		doPlayerSendDefaultCancel(cid, (ret == false and RETURNVALUE_NOTPOSSIBLE or RETURNVALUE_NOTENOUGHROOM))
 	end
