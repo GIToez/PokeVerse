@@ -1402,19 +1402,19 @@
 	
 	<quest id="72" name="Professor Oak" startstorageid="8498" startstoragevalue="0">
 		<mission name="A work for Oak" storageid="8498" startvalue="0" endvalue="1">
-			<missionstate id="0" description="I made an order with the Pallet PokeMart. Please take it for me, his name is Patton."/>
+			<missionstate id="0" description="I made an order with the PokeMart I marked on your map. Please pick it up for me."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Oak's order" storageid="8500" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Tell Patton at the Pallet PokeMart that you are Professor Oak's pupil and take the order."/>
+			<missionstate id="0" description="Tell the clerk at the PokeMart marked on your map that you are the professor's pupil and take the order."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Jofrey #1" storageid="8501" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Fish and defeat five (5) Magikarps."/>
+			<missionstate id="0" description="Fish with your rod and defeat five (5) of the Pokemon you hook first (Magikarp in Kanto and Johto)."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Jofrey #2" storageid="8502" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Use the Caterpie Headbutt until reach Headbutting skill five (5)."/>
+			<missionstate id="0" description="Use your Pokemon's Headbutt on a nest tree and defeat the Pokemon that drops out."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Doroty #1" storageid="8503" startvalue="0" endvalue="1">

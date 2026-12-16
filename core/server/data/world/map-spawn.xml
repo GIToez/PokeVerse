@@ -5834,7 +5834,7 @@
   <spawn centerx="2758" centery="2822" centerz="4" radius="1">
     <npc name="Hugh Morgan" x="1" y="0" z="4" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3032" centery="2903" centerz="4" radius="1">
+  <spawn centerx="3032" centery="2903" centerz="4" radius="4">
     <npc name="Professor Ivy" x="-1" y="-1" z="4" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="4137" centery="2906" centerz="4" radius="1">
@@ -12961,7 +12961,7 @@
   <spawn centerx="3794" centery="333" centerz="6" radius="1">
     <monster name="Ekans" x="0" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3924" centery="335" centerz="6" radius="1">
+  <spawn centerx="3924" centery="335" centerz="6" radius="4">
     <npc name="Professor Mark" x="1" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3641" centery="336" centerz="6" radius="1">
@@ -15299,7 +15299,7 @@
   <spawn centerx="4196" centery="809" centerz="6" radius="1">
     <monster name="Venonat" x="-1" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3337" centery="810" centerz="6" radius="1">
+  <spawn centerx="3337" centery="810" centerz="6" radius="4">
     <npc name="Professor Oak" x="0" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3259" centery="811" centerz="6" radius="1">
@@ -20582,7 +20582,7 @@
   <spawn centerx="4772" centery="279" centerz="7" radius="1">
     <npc name="Lake Dan" x="1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="3260" centery="280" centerz="7" radius="1">
+  <spawn centerx="3260" centery="280" centerz="7" radius="4">
     <npc name="Professor Josh Rock" x="0" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3770" centery="280" centerz="7" radius="1">
@@ -24654,7 +24654,7 @@
   <spawn centerx="3321" centery="676" centerz="7" radius="1">
     <monster name="Butterfree" x="0" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="4712" centery="676" centerz="7" radius="1">
+  <spawn centerx="4712" centery="676" centerz="7" radius="4">
     <npc name="Professor Tommy" x="-1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3303" centery="677" centerz="7" radius="1">
@@ -25709,7 +25709,7 @@
   <spawn centerx="3934" centery="787" centerz="7" radius="1">
     <monster name="Caterpie" x="1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="5021" centery="787" centerz="7" radius="1">
+  <spawn centerx="5021" centery="787" centerz="7" radius="4">
     <npc name="Professor Oak" x="-1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3756" centery="788" centerz="7" radius="1">
@@ -27993,7 +27993,6 @@
     <monster name="Politoed" x="1" y="1" z="7" spawntime="60" level="94"/>
   </spawn>
   <spawn centerx="480" centery="1812" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2760" centery="1814" centerz="7" radius="1">
     <monster name="Bayleef" x="1" y="-1" z="7" spawntime="60" level="0"/>
@@ -28110,7 +28109,6 @@
     <monster name="Bayleef" x="1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="546" centery="1855" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2804" centery="1856" centerz="7" radius="1">
     <monster name="Weepinbell" x="-1" y="-1" z="7" spawntime="60" level="0"/>
@@ -72453,7 +72451,6 @@
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2770" centery="829" centerz="7" radius="1">
-    <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2366" centery="830" centerz="7" radius="1">
     <monster name="Abra" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72468,7 +72465,6 @@
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2704" centery="831" centerz="7" radius="1">
-    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3040" centery="831" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72492,13 +72488,11 @@
     <monster name="Hoothoot" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2777" centery="837" centerz="7" radius="1">
-    <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2288" centery="838" centerz="7" radius="1">
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2768" centery="838" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2252" centery="839" centerz="7" radius="1">
     <monster name="Oddish" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80184,7 +80178,6 @@
     <monster name="Electrike" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="557" centery="1851" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="574" centery="1852" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80226,7 +80219,6 @@
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="559" centery="1862" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="459" centery="1864" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96777,7 +96769,6 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="878" centery="3287" centerz="7" radius="1">
-    <monster name="Shinx" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1457" centery="3287" centerz="7" radius="1">
     <monster name="Buizel" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96825,7 +96816,6 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="866" centery="3291" centerz="7" radius="1">
-    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="906" centery="3291" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -96921,7 +96911,6 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="875" centery="3297" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="895" centery="3297" centerz="7" radius="1">
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114567,10 +114556,8 @@
     <monster name="Pidove" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1260" centery="811" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1272" centery="811" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="122" centery="812" centerz="7" radius="1">
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114585,7 +114572,6 @@
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1249" centery="812" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="111" centery="814" centerz="7" radius="1">
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114597,7 +114583,6 @@
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1269" centery="814" centerz="7" radius="1">
-    <monster name="Pidove" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1295" centery="814" centerz="7" radius="1">
     <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114648,13 +114633,11 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1253" centery="821" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1117" centery="822" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1272" centery="822" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="860" centery="823" centerz="7" radius="1">
     <monster name="Darumaka" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114672,7 +114655,6 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1270" centery="824" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1292" centery="824" centerz="7" radius="1">
     <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114858,10 +114840,8 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1216" centery="877" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1227" centery="877" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1193" centery="880" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -127435,5 +127415,69 @@
   </spawn>
   <spawn centerx="2906" centery="625" centerz="9" radius="1">
     <monster name="Zubat" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2768" centery="832" centerz="7" radius="4">
+    <npc name="Professor Elm" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2761" centery="830" centerz="7" radius="1">
+    <npc name="Mabel" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2559" centery="826" centerz="7" radius="1">
+    <npc name="Clerk Hollis" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2755" centery="840" centerz="7" radius="1">
+    <npc name="Assistant Corwin" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="544" centery="1856" centerz="7" radius="4">
+    <npc name="Professor Birch" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="537" centery="1854" centerz="7" radius="1">
+    <npc name="Lucette" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="521" centery="1703" centerz="7" radius="1">
+    <npc name="Clerk Dara" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="535" centery="1864" centerz="7" radius="1">
+    <npc name="Assistant Tobin" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="798" centery="3274" centerz="7" radius="4">
+    <npc name="Professor Rowan" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="791" centery="3272" centerz="7" radius="1">
+    <npc name="Nadine" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="844" centery="3306" centerz="7" radius="1">
+    <npc name="Clerk Ostin" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="789" centery="3282" centerz="7" radius="1">
+    <npc name="Assistant Pell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1261" centery="817" centerz="7" radius="4">
+    <npc name="Professor Juniper" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1254" centery="815" centerz="7" radius="1">
+    <npc name="Coralie" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1227" centery="670" centerz="7" radius="1">
+    <npc name="Clerk Wilda" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1248" centery="825" centerz="7" radius="1">
+    <npc name="Assistant Fenn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2777" centery="832" centerz="7" radius="4">
+    <npc name="Professor Elm's Marill" x="-2" y="-2" z="7" spawntime="60" level="0"/>
+    <npc name="Professor Elm's Togepi" x="2" y="3" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="553" centery="1856" centerz="7" radius="4">
+    <npc name="Professor Birch's Zigzagoon" x="-2" y="-2" z="7" spawntime="60" level="0"/>
+    <npc name="Professor Birch's Wingull" x="2" y="3" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="807" centery="3274" centerz="7" radius="4">
+    <npc name="Professor Rowan's Starly" x="-2" y="-2" z="7" spawntime="60" level="0"/>
+    <npc name="Professor Rowan's Bidoof" x="2" y="3" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1270" centery="817" centerz="7" radius="4">
+    <npc name="Professor Juniper's Minccino" x="-2" y="-2" z="7" spawntime="60" level="0"/>
+    <npc name="Professor Juniper's Lillipup" x="2" y="2" z="7" spawntime="60" level="0"/>
   </spawn>
 </spawns>

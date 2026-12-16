@@ -118,6 +118,13 @@ end
 
 QUESTS_CONFIG = table.clear(QUESTS_CONFIG)
 
+-- Professor Oak's missions in every starting town (config/questAliases.lua): an alias NPC gives the
+-- Kanto NPC's quests, the same ones. Only looked up by name: pairs(QUESTS) still lists each quest once.
+setmetatable(QUESTS, { __index = function(t, npcName)
+    local alias = QUEST_ALIASES and QUEST_ALIASES[npcName]
+    return alias and rawget(t, alias.of) or nil
+end })
+
 --[[ This run on script load, automatic getting all the quests by type ]]
 local DEFEAT_POKEMON_QUESTS, CATCH_POKEMON_QUESTS = {}, {}
 for i, npcQuests in pairs(QUESTS) do
@@ -234,7 +241,12 @@ local function setPlayerQuestStatus(pid, quest, status)
     doCreatureSetStorage(pid, quest.storage, status)
 end
 
+local function currentNpcName()
+    return getNpcName and getNpcId and getNpcId() and getNpcName() or nil
+end
+
 local function say(msg, cid)
+    msg = QuestAliases.localize(msg, currentNpcName())
     if (isString(msg)) then
         return selfSay(msg, cid)
     end
@@ -331,13 +343,14 @@ function doPlayerStartQuest(pid, quest, npcName, questStorage)
     if (isString(story) or #story == 1) then
         say(isString(story) and story or story[1], pid)
         if (goal) then
-            selfSay(goal, pid)
+            selfSay(QuestAliases.localize(goal, currentNpcName()), pid)
         end
     else
         -- after the last part of a long text, which is said a few seconds apart
         story[#story + 1] = goal
         say(story, pid)
     end
+    QuestAliases.setHub(pid, currentNpcName())
     setPlayerQuestStatus(pid, quest, QUEST_STATUS.STARTED)
 
     if (quest.questStartItems) then
@@ -582,7 +595,8 @@ end
 
 function doQuestDefeat(cid, pokemonName)
     for i, quest in ipairs(DEFEAT_POKEMON_QUESTS) do
-        if (quest.questRequest[1] == pokemonName and getQuestStatus(cid, quest) == QUEST_STATUS.STARTED) then
+        if ((quest.questRequest[1] == pokemonName or (quest.questAlternatives and table.find(quest.questAlternatives, pokemonName)))
+                and getQuestStatus(cid, quest) == QUEST_STATUS.STARTED) then
             local count = getCreatureStorage(cid, quest.counterStorage)
             if (count < quest.questRequest[2]) then
                 doCreatureSetStorage(cid, quest.counterStorage, count + 1)

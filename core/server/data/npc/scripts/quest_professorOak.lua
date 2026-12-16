@@ -49,6 +49,13 @@ local function chosenRegion(cid)
     return getStartRegion(getPlayerStorageValue(cid, playersStorages.startRegion))
 end
 
+-- this script is every region's professor too (config/questAliases.lua): Elm, Birch, Rowan and Juniper
+-- offer their own region's starters without asking where the trainer is from
+local function ownRegion()
+    local alias = QUEST_ALIASES[getNpcName()]
+    return alias and getStartRegion(alias.hub) or nil
+end
+
 local function starterIn(region, msg)
     for _, name in ipairs(region.starters) do
         if (msgcontains(msg, name:lower())) then
@@ -111,7 +118,10 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
     end
 
     if (getCreatureStorage(cid, FIRST_POKEMON_STORAGE) ~= QUEST_STATUS.FINISHED and not getPlayerGotStarterPokemon(cid)) then
-        local region = chosenRegion(cid)
+        local region = ownRegion() or chosenRegion(cid)
+        if (ownRegion() and not chosenRegion(cid)) then
+            setPlayerStorageValue(cid, playersStorages.startRegion, region.name)
+        end
         local starter = region and starterIn(region, msg)
         if (npcHandler.talkState[cid] == TALKSTATE_REGION or not region) then
             local picked = getStartRegion(msg)
