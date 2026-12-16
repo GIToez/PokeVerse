@@ -1,5 +1,5 @@
--- Wild legendaries: the 21 legendaries and mythicals live in their own habitats across Kanto, Johto,
--- the Orange Islands and Hoenn, each with its own way of moving and its own signs, for group fights
+-- Wild legendaries: the 45 legendaries and mythicals live in their own habitats across Kanto, Johto,
+-- the Orange Islands, Hoenn, Sinnoh and Unova, each with its own way of moving and its own signs, for group fights
 -- (docs/upcoming-features.md, "Legendary spawning" and "Legendary revamp").
 --
 -- Talkactions, creature events and globalevents run in separate Lua states, so everything
@@ -113,6 +113,80 @@ WildLegendaries.SPECIES = {
     { name = "Deoxys", tier = 3, style = "meteor", regions = { "kanto", "johto", "orange", "hoenn" },
       places = { "outdoor" }, tags = { remote = 4 }, homes = { "Mt. Moon", "Fallarbor" }, impact = true,
       signs = { EFFECT_PURPLE_ELECTRIC_CLOUD }, arrive = { EFFECT_LEGENDARY_DEOXYS_IMPACT, EFFECT_EARTH_CRATER } },
+    -- Sinnoh
+    { name = "Uxie", tier = 1, set = "lakes", style = "territory", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { water = 4, cold = 4, peaceful = 1 }, homes = { "Snowpoint", "Outskirts of Snowpoint City" },
+      signs = { EFFECT_YELLOW_CIRCLE, EFFECT_YELLOW_CIRCLE, EFFECT_YELLOW_SOUND } },
+    { name = "Mesprit", tier = 1, set = "lakes", style = "roam", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { water = 4, peaceful = 2 }, homes = { "Twinleaf", "Sandgem" },
+      signs = { EFFECT_PINK_MINICLOUD, EFFECT_PINK_MINICLOUD, EFFECT_LOVE_HEARTS } },
+    { name = "Azelf", tier = 1, set = "lakes", style = "territory", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { water = 4, remote = 1 }, homes = { "Valor Lakefront", "Around Valor Lakefront", "Veilstone" },
+      signs = { EFFECT_BLUE_CIRCLE, EFFECT_BLUE_CIRCLE, EFFECT_BLUE_SOUND } },
+    { name = "Heatran", tier = 1, style = "cave", regions = { "sinnoh" }, places = { "outdoor", "cave" },
+      tags = { fire = 8, cave = 2, rock = 2 }, strict = true, homes = { "Stark Mountain" }, homeShare = 80,
+      signs = { EFFECT_FLAMES, EFFECT_FLAMES, EFFECT_FIRE_TWO } },
+    { name = "Regigigas", tier = 2, style = "sleep", regions = { "sinnoh" }, places = { "outdoor", "cave" },
+      tags = { cold = 6, cave = 2, mountain = 2 }, homes = { "Snowpoint", "Snowpoint Temple" },
+      signs = { EFFECT_BIG_ROCK_EMERGE, EFFECT_ICE_EMERGE } },
+    { name = "Cresselia", tier = 1, style = "fly", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { peaceful = 4, water = 2 }, homes = { "Canalave", "Outskirts of Canalave City" },
+      signs = { EFFECT_PINK_MINICLOUD, EFFECT_PINK_MINICLOUD, EFFECT_STAR_BUFF } },
+    { name = "Giratina", tier = 2, style = "cave", regions = { "sinnoh" }, places = { "outdoor", "cave" },
+      tags = { remote = 4, cave = 2, mystic = 2 }, homes = { "Turnback Cave" }, homeShare = 80,
+      signs = { EFFECT_SHADOW_CLOUD, EFFECT_SHADOW_CLOUD, EFFECT_PURGATORY } },
+    { name = "Dialga", tier = 2, style = "territory", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { high = 4, mountain = 4, steel = 2 }, homes = { "Spear Pillar", "Celestic", "Route 211" },
+      signs = { EFFECT_BLUE_CIRCLE, EFFECT_BLUE_CIRCLE, EFFECT_BLUE_BUFF } },
+    { name = "Palkia", tier = 2, style = "territory", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { high = 4, mountain = 2, water = 2 }, homes = { "Spear Pillar", "Celestic", "Route 211" },
+      signs = { EFFECT_PURPLE_CIRCLE_TWO, EFFECT_PURPLE_CIRCLE_TWO, EFFECT_WATER_PULSE } },
+    { name = "Darkrai", tier = 3, style = "teleport", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { remote = 4, mystic = 2 }, homes = { "Canalave" },
+      signs = { EFFECT_SHADOW_MINICLOUD, EFFECT_DARK_ENERGY } },
+    { name = "Shaymin", tier = 3, style = "disguise", regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { forest = 6, peaceful = 2 }, strict = true, homes = { "Floaroma", "Around Floaroma Town", "Eterna Forest" },
+      signs = { EFFECT_LEAFS, EFFECT_GREEN_SPARK } },
+    { name = "Manaphy", tier = 3, style = "sea", dive = true, regions = { "sinnoh" }, places = { "outdoor" },
+      tags = { water = 10 }, strict = true, homes = { "Sunyshore", "Pastoria" },
+      signs = { EFFECT_LEGENDARY_WATER_RIPPLE, EFFECT_OCEAN_BUBBLES }, arrive = { EFFECT_WATER_SPLASH } },
+    -- Unova
+    { name = "Cobalion", tier = 1, set = "swords", style = "roam", regions = { "unova" }, places = { "outdoor" },
+      tags = { steel = 4, mountain = 2 }, homes = { "Mistralton", "Outskirts of Mistralton City" },
+      signs = { EFFECT_METAL_CLAW, EFFECT_METAL_CLAW, EFFECT_SPARK } },
+    { name = "Terrakion", tier = 1, set = "swords", style = "roam", regions = { "unova" }, places = { "outdoor" },
+      tags = { rock = 6, mountain = 2 }, homes = { "Opelucid", "Outskirts of Opelucid City" },
+      signs = { EFFECT_FAILING_ROCKS, EFFECT_FAILING_ROCKS, EFFECT_ROCK_EMERGE } },
+    { name = "Virizion", tier = 1, set = "swords", style = "roam", regions = { "unova" }, places = { "outdoor" },
+      tags = { forest = 8 }, homes = { "Pinwheel Forest", "Nacrene" },
+      signs = { EFFECT_LEAFS, EFFECT_LEAFS, EFFECT_GREEN_SPARK } },
+    { name = "Tornadus", tier = 1, set = "forces", style = "fly", regions = { "unova" }, places = { "outdoor" },
+      tags = { high = 2, remote = 2 }, storm = 4, homes = { "Undella", "Route 7" },
+      signs = { EFFECT_WIND, EFFECT_WIND, EFFECT_GREEN_WIND } },
+    { name = "Thundurus", tier = 1, set = "forces", style = "fly", regions = { "unova" }, places = { "outdoor" },
+      tags = { electric = 6, high = 1 }, storm = 6, homes = { "Undella", "Route 7" },
+      signs = { EFFECT_THUNDER, EFFECT_THUNDER, EFFECT_ELECTRIC_CLOUD } },
+    { name = "Landorus", tier = 1, set = "forces", style = "roam", regions = { "unova" }, places = { "outdoor" },
+      tags = { rock = 4, mountain = 2 }, homes = { "Undella", "Around Undella Town" },
+      signs = { EFFECT_SAND_EXPLOSION, EFFECT_SAND_EXPLOSION, EFFECT_EARTH_CRATER } },
+    { name = "Reshiram", tier = 2, style = "fly", regions = { "unova" }, places = { "outdoor" },
+      tags = { fire = 4, high = 4 }, homes = { "Dragonspiral Tower", "Icirrus", "Opelucid" },
+      signs = { EFFECT_FLAMES, EFFECT_FLAMES, EFFECT_BURNING } },
+    { name = "Zekrom", tier = 2, style = "fly", regions = { "unova" }, places = { "outdoor" },
+      tags = { electric = 6, high = 2 }, storm = 8, homes = { "Dragonspiral Tower", "Icirrus", "Opelucid" },
+      signs = { EFFECT_ELECTRIC_BALL, EFFECT_ELECTRIC_BALL, EFFECT_THUNDER_CLOUD } },
+    { name = "Kyurem", tier = 2, style = "cave", regions = { "unova" }, places = { "outdoor", "cave" },
+      tags = { cold = 6, cave = 2 }, homes = { "Giant Chasm", "Lacunosa" }, homeShare = 80,
+      signs = { EFFECT_ICY_GUST, EFFECT_ICY_GUST, EFFECT_ICE } },
+    { name = "Victini", tier = 3, style = "teleport", regions = { "unova" }, places = { "outdoor" },
+      tags = { peaceful = 2, fire = 2 }, homes = { "Castelia", "Outskirts of Castelia City" },
+      signs = { EFFECT_FIREWORKS, EFFECT_YELLOW_FLAME } },
+    { name = "Keldeo", tier = 3, style = "teleport", regions = { "unova" }, places = { "outdoor" },
+      tags = { water = 6 }, homes = { "Moor of Icirrus", "Icirrus" },
+      signs = { EFFECT_WATER_SPLASH, EFFECT_BLUE_SOUND } },
+    { name = "Meloetta", tier = 3, style = "disguise", regions = { "unova" }, places = { "outdoor" },
+      tags = { peaceful = 4 }, homes = { "Castelia", "Nimbasa" },
+      signs = { EFFECT_GREEN_SOUND, EFFECT_PINK_MINICLOUD } },
 }
 
 WildLegendaries.SETS = {
@@ -120,6 +194,9 @@ WildLegendaries.SETS = {
     { id = "beasts", name = "The legendary beasts", members = { "Raikou", "Entei", "Suicune" } },
     { id = "regis", name = "The three Regis", members = { "Regirock", "Regice", "Registeel" } },
     { id = "eon", name = "Latias and Latios", members = { "Latias", "Latios" } },
+    { id = "lakes", name = "The lake guardians", members = { "Uxie", "Mesprit", "Azelf" } },
+    { id = "swords", name = "The Swords of Justice", members = { "Cobalion", "Terrakion", "Virizion" } },
+    { id = "forces", name = "The Forces of Nature", members = { "Tornadus", "Thundurus", "Landorus" } },
 }
 
 local BY_NAME, BY_INDEX, SET_BY_ID = {}, {}, {}
@@ -145,7 +222,7 @@ local STYLE_TEXT = {
 }
 
 WildLegendaries.CONFIG = {
-    maxAlive = 2,               -- scheduled ones out at once; set members don't count
+    maxAlive = 3,               -- scheduled ones out at once; set members don't count
     maxMajorAlive = 1,          -- of those, tier 2
     tierWeight = { 6, 2, 1 },
     setChance = 25,             -- percent: the schedule picks a set member and the whole set comes
@@ -235,6 +312,9 @@ WildLegendaries.CONFIG = {
         { "Articuno", "Zapdos", "hail", "a hailstorm breaks out" },
         { "Articuno", "Moltres", "fog", "the air fills with steam" },
         { "Groudon", "Kyogre", "thunderstorm", "a great storm breaks out", broadcast = true, calmedBy = "Rayquaza" },
+        { "Dialga", "Palkia", "fog", "time and space twist round each other", broadcast = true },
+        { "Reshiram", "Zekrom", "thunderstorm", "fire and lightning fill the sky", broadcast = true },
+        { "Tornadus", "Thundurus", "thunderstorm", "a howling storm breaks out" },
     },
 
     channelId = 14,             -- data/XML/channels.xml "Legendaries"

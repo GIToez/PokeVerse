@@ -786,7 +786,7 @@ local function testAdmin(cid)
         check("admin: God gets the world settings", state.world and #(state.world.kinds or {}) == 9
             and #(state.world.legendaries or {}) > 0 and #(state.world.holidays or {}) > 0)
         check("admin: the Legendaries section gets the species, the sets and the mode", state.world.legendary and
-            #(state.world.legendary.species or {}) == 21 and #(state.world.legendary.sets or {}) == 4 and
+            #(state.world.legendary.species or {}) == #WildLegendaries.SPECIES and #(state.world.legendary.sets or {}) == #WildLegendaries.SETS and
             type(state.world.legendary.manual) == "boolean")
         local god = level
         level = Admin.WORLD_ACCESS
@@ -795,7 +795,7 @@ local function testAdmin(cid)
         local gamemaster = ask({ action = "hello" })[1]
         level = god
         check("admin: a Community Manager gets the world settings and the Legendaries section", manager and manager.world
-            and #(manager.world.kinds or {}) == 9 and manager.world.legendary and #(manager.world.legendary.species or {}) == 21)
+            and #(manager.world.kinds or {}) == 9 and manager.world.legendary and #(manager.world.legendary.species or {}) == #WildLegendaries.SPECIES)
         check("admin: below that, no world settings", gamemaster and gamemaster.type == "state" and gamemaster.world == nil)
         ask({ action = "start", event = "shiny", multiplier = 7, minutes = 30 })
         check("admin: odd multipliers are refused", not ShinyEvent.get() and sent[1] and sent[1].ok == false)
@@ -5166,8 +5166,9 @@ local function testLegendaries(cid, friend, arena)
     end
     check("Legendary: at least 90% of the points are good ground", good >= #points * 0.9,
         good .. "/" .. #points .. " " .. table.concat(bad, "; "))
-    check("Legendary: points in all four regions", (regions.kanto or 0) > 500 and (regions.johto or 0) > 500 and
-        (regions.orange or 0) > 500 and (regions.hoenn or 0) > 500, JSON.encode(regions))
+    check("Legendary: points in all six regions", (regions.kanto or 0) > 500 and (regions.johto or 0) > 500 and
+        (regions.orange or 0) > 500 and (regions.hoenn or 0) > 500 and (regions.sinnoh or 0) > 500 and
+        (regions.unova or 0) > 500, JSON.encode(regions))
     local thin, tiers = {}, { 0, 0, 0 }
     for _, s in ipairs(W.SPECIES) do
         tiers[s.tier] = tiers[s.tier] + 1
@@ -5186,8 +5187,8 @@ local function testLegendaries(cid, friend, arena)
         end
     end
     check("Legendary: every species has a habitat in each of its regions, with its homes", #thin == 0, table.concat(thin, ", "))
-    check("Legendary: 21 species, 11 legendaries, 6 major, 4 mythicals", #W.SPECIES == 21 and tiers[1] == 11 and
-        tiers[2] == 6 and tiers[3] == 4, table.concat(tiers, "/"))
+    check("Legendary: 45 species, 22 legendaries, 13 major, 10 mythicals", #W.SPECIES == 45 and tiers[1] == 22 and
+        tiers[2] == 13 and tiers[3] == 10, table.concat(tiers, "/"))
 
     check("Legendary: population rows", W.getPopulation(0).gap[1] == 16 * 3600 and W.getPopulation(3).gap[2] == 8 * 3600 and
         W.getPopulation(20).cooldown[1] == 24 * 3600 and W.getPopulation(60).gap[1] == 2 * 3600)
@@ -5242,7 +5243,7 @@ local function testLegendaries(cid, friend, arena)
         local list = W.eligible()
         local hasArticuno = false
         for _, s in ipairs(list) do hasArticuno = hasArticuno or s.name == "Articuno" end
-        check("Legendary: the one out is not eligible", #list == 20 and not hasArticuno, #list)
+        check("Legendary: the one out is not eligible", #list == #W.SPECIES - 1 and not hasArticuno, #list)
 
         -- one mythical at a time, whoever starts it
         local celebi = W.spawn(W.getSpecies("Celebi"), nil, nil, "test")
@@ -5269,7 +5270,16 @@ local function testLegendaries(cid, friend, arena)
         -- north of the arena: the Catcher throws, running at the same time, use the tiles east and south
         arenaMewtwo = W.spawn(mewtwo, { x = arena.x, y = arena.y - 1, z = arena.z }, "the test arena", "test")
         check("Legendary: a staff spawn replaces the warning", isMonster(arenaMewtwo) and not W.getPending()["Mewtwo"])
-        check("Legendary: at most two alive", #W.eligible() == 0 and W.blocked(os.time()) ~= nil)
+        -- (Articuno and Mewtwo are out: more, up to the limit, somewhere in their own habitats)
+        local extra = {}
+        for _, name in ipairs({ "Heatran", "Cresselia", "Entei" }) do
+            if (2 + #extra >= W.CONFIG.maxAlive) then break end
+            local cid = W.spawn(W.getSpecies(name), nil, nil, "test")
+            if (isMonster(cid)) then extra[#extra + 1] = cid end
+        end
+        check("Legendary: at most CONFIG.maxAlive alive", 2 + #extra == W.CONFIG.maxAlive and #W.eligible() == 0 and
+            W.blocked(os.time()) ~= nil, #extra)
+        for _, cid in ipairs(extra) do W.finish(cid, "staff") end
         W.finish(a, "staff")
         check("Legendary: sent away by staff, no cooldown", not isMonster(a) and not W.getCooldowns()["Articuno"] and
             last():find("flew away") ~= nil, last())

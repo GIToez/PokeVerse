@@ -47,6 +47,9 @@ OUT = os.path.join(ROOT, "core/server/data/lib/ps/config/legendaryAnchors.lua")
 REGIONS = [
     ("johto", (1700, 20, 3048, 1270)),
     ("orange", (2641, 1311, 4647, 3486)),
+    # Unova's box takes in a strip of Hoenn's northern sea, so it comes first (as in Weather.REGIONS)
+    ("unova", (0, 0, 1750, 960)),
+    ("sinnoh", (100, 2250, 2300, 3742)),
     ("hoenn", (48, 773, 2224, 2304)),
 ]
 # Towns no legendary goes to (the tutorial and the starter island).
@@ -172,10 +175,11 @@ def area_index(areas, first_wins, bucket=64):
 
 def area_finder():
     """The area name the modern client shows at a spot (game_environment): its own areas first
-    (Johto, Hoenn; the first containing the spot wins), then the legacy ones (the smallest wins),
+    (Johto, Hoenn, Sinnoh, Unova; the first containing the spot wins), then the legacy ones (the smallest wins),
     then the seas and Johto's edges."""
     lookups = [
-        area_index(read_generated_areas("areas_johto.lua") + read_generated_areas("areas_hoenn.lua"), True),
+        area_index(read_generated_areas("areas_johto.lua") + read_generated_areas("areas_hoenn.lua")
+                   + read_generated_areas("areas_sinnoh.lua") + read_generated_areas("areas_unova.lua"), True),
         area_index(read_legacy_areas(), False),
         area_index(read_generated_areas("areas_world.lua"), True),
     ]

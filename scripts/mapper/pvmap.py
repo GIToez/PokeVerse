@@ -6,6 +6,7 @@ objects, so readers stream the file and only keep what is asked for, and the wri
 copies the original bytes and splices new nodes in.
 """
 import re
+import os
 import struct
 
 ESCAPE, START, END = 0xFD, 0xFE, 0xFF
@@ -306,7 +307,9 @@ def write_map(data, out_path, new_tiles, remove=(), towns=(), town_moves=None):
         raise ValueError('map has no town list')
     if town_moves:
         raise ValueError('no such towns: %s' % sorted(town_moves))
-    with open(out_path, 'wb') as f:
+    # (written to a file beside it and moved into place, so a failure leaves the map as it was)
+    tmp = out_path + '.tmp'
+    with open(tmp, 'wb') as f:
         i = 0
         for a, b in sorted(c for c in cuts if c[0] < towns_start):
             f.write(data[i:a])
@@ -321,6 +324,7 @@ def write_map(data, out_path, new_tiles, remove=(), towns=(), town_moves=None):
         for town in towns:
             f.write(encode_town(*town))
         f.write(data[towns_end:])
+    os.replace(tmp, out_path)
     return len(cuts) - len(moved)
 
 
