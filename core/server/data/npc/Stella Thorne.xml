@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Stella Thorne" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="620" head="63" body="124" legs="15" feet="22" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Route 212. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

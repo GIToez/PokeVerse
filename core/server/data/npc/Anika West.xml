@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Anika West" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="625" head="121" body="52" legs="8" feet="116" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Mt. Chimney. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

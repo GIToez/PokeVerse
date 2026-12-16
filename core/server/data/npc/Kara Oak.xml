@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Kara Oak" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="617" head="61" body="68" legs="65" feet="81" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="You look strong, |PLAYERNAME|. Let's see in a {battle}!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

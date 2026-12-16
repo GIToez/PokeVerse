@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Nico Pike" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="623" head="107" body="63" legs="37" feet="132" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Outskirts of Survival Area. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

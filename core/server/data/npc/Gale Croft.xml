@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Gale Croft" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="617" head="117" body="30" legs="7" feet="121" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Route 32. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

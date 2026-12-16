@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Ruby Bailey" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="636" head="6" body="108" legs="57" feet="84" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Route 205. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

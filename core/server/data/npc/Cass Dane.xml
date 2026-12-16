@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Cass Dane" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="618" head="18" body="2" legs="109" feet="94" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="You look strong, |PLAYERNAME|. Let's see in a {battle}!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

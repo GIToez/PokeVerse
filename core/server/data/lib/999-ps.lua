@@ -33,6 +33,7 @@ dofile(PS_LIB_CONFIG_DIR .. "megaItems.lua")
 dofile(PS_LIB_CONFIG_DIR .. "itemCategories.lua")
 dofile(PS_LIB_CONFIG_DIR .. "startRegions.lua")
 dofile(PS_LIB_CONFIG_DIR .. "questAliases.lua")
+dofile(PS_LIB_CONFIG_DIR .. "regionTrainers.lua")
 
 -- Functions
 	-- Balls

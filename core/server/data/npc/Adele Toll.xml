@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Adele Toll" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="628" head="71" body="130" legs="23" feet="127" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Outskirts of Nimbasa City. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

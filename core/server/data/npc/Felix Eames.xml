@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Felix Eames" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="613" head="92" body="60" legs="115" feet="13" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Route 116. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

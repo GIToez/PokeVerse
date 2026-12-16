@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Milo Rider" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="621" head="29" body="13" legs="64" feet="25" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I caught my whole team right here in Around Pacifidlog. Care to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

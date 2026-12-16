@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Lior Grove" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="624" head="131" body="88" legs="13" feet="103" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="A trainer! Finally! Let's {battle}, |PLAYERNAME|!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

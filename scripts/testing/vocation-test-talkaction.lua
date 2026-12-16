@@ -917,6 +917,22 @@ local function testQuests(cid)
                 == "Go talk to my assistant, Pell. He is just outside the lab." and
             QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Elm") == "I placed an order at the Cherrygrove PokeMart."
             and QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Oak") == "I placed an order at the Pallet PokeMart.")
+        -- the route and cave trainers of the new regions (config/regionTrainers.lua, npcbattle_region.lua)
+        local trainerCount, trainersOk, trainerProblem, storagesSeen = 0, true, "", {}
+        for name, trainer in pairs(RegionTrainers or {}) do
+            trainerCount = trainerCount + 1
+            local fine = trainer.storage >= 48000 and trainer.storage + 1 <= 49999 and not storagesSeen[trainer.storage]
+                and #trainer.team >= 2 and trainer.level >= 5 and trainer.level <= 100
+            storagesSeen[trainer.storage] = true
+            for _, species in ipairs(trainer.team) do
+                fine = fine and getMonsterInfo(species) ~= nil
+            end
+            if (not fine and trainersOk) then
+                trainersOk, trainerProblem = false, name
+            end
+        end
+        check("trainers: every new region has route trainers with real Pokemon and their own storages",
+            trainerCount >= 400 and trainersOk, trainerCount .. " " .. trainerProblem)
         -- the client's Up and Down buttons while flying (EXTENDED_IDS.FLIGHT)
         local wasFlying = isFlying(cid)
         setFlyingStatus(cid, true)

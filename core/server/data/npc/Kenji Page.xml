@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Kenji Page" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="627" head="129" body="5" legs="97" feet="14" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hi, |PLAYERNAME|. Fancy a friendly {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Zoe Elm" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="624" head="77" body="76" legs="52" feet="61" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey, |PLAYERNAME|! Trainers who meet on the road {battle}. Ready?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

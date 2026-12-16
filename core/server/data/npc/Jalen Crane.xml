@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Jalen Crane" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="618" head="54" body="7" legs="119" feet="85" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Route 28. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

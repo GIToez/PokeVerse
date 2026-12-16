@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Dana Cross" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="617" head="121" body="128" legs="71" feet="16" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Around Sunyshore City. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Anika Sands" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="633" head="126" body="104" legs="53" feet="26" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Around Lavaridge. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

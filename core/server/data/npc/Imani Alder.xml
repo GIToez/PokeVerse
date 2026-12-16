@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Imani Alder" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="630" head="106" body="14" legs="9" feet="62" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey, |PLAYERNAME|! Trainers who meet on the road {battle}. Ready?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

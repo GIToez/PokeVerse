@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Blair Banks" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="622" head="90" body="53" legs="111" feet="38" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="My Pokemon know every corner of Around Floccesy Town. Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

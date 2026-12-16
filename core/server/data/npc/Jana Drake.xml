@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Jana Drake" script="npcbattle_region.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="633" head="13" body="72" legs="5" feet="121" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="A trainer! Finally! Let's {battle}, |PLAYERNAME|!"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>
