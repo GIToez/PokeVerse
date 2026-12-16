@@ -77,12 +77,16 @@ def main():
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--preview')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--tidy', action='store_true',
+                    help="only clear round the booths already placed (build/ranger-shacks.json)")
     args = ap.parse_args()
     from spawn_audit import region_of
     otb = pvmap.Otb(os.path.join(DATA, 'items', 'items.otb'))
     data = open(args.map, 'rb').read()
     spawns = open(args.spawns, encoding='latin-1').read()
     towns = towns_of(data)
+    if args.tidy:
+        return tidy(args, data)
     rangers = [p for _, p in npcs(spawns, {NPC}) if region_of(p[0], p[1]) in REGIONS]
     joys = [p for _, p in npcs(spawns, {'Nurse Joy'})]
     houses_xml = open(os.path.join(ROOT, 'mapper', 'map', 'map-house.xml')).read()
@@ -149,6 +153,7 @@ def main():
         doors = [(e[1], e[2]) for e in entries if box[0] <= e[1] <= box[2] and box[1] <= e[2] <= box[3]]
         doors = [d for d in doors if d in reach or (d[0], d[1] + 1) in reach]
 
+        near_joys = [j for j in joys if j[2] == tz and box[0] <= j[0] <= box[2] and box[1] <= j[1] <= box[3]]
         town_doors = [(e[1], e[2]) for e in entries if e[0].startswith(town)] or doors or [(tx, ty)]
         mx = sum(d[0] for d in town_doors) / len(town_doors)
         my = sum(d[1] for d in town_doors) / len(town_doors)
@@ -195,6 +200,9 @@ def main():
                         continue
                     # clear of the Pokemon Center and of every door: not in front of anything
                     if any(max(abs(p[0] - q[0]), abs(p[1] - q[1])) < 5 for p in foot for q in pc | door_out):
+                        continue
+                    # and from the Nurse Joys themselves (a Center whose roof isn't a floor up shows none)
+                    if any(max(abs(p[0] - j[0]), abs(p[1] - j[1])) < 10 for p in foot for j in near_joys):
                         continue
                     if any(max(abs(p[0] - q[0]), abs(p[1] - q[1])) < 3 for p in foot for q in doors):
                         continue
@@ -251,14 +259,17 @@ def main():
                     edit.set(k, cur[:1] + [i for i in cur[1:] if not otb.blocks(i) and i in _borders()] + ids)
             else:
                 edit.set(k, ids)
-        # what stood on the tiles round its doorways (a sign, a flower) stays; nothing blocking is there
+        clear_around(edit, x0, y0, tz)
         ranger = (x0 + RANGER[0], y0 + RANGER[1], tz)
         report[town] = {'ranger': list(ranger), 'booth': [x0, y0, tz], 'pokemon_center': list(joy) if joy else None}
         add.append((ranger, [('npc', NPC, 0, 0)]))
         print('%-16s booth at (%d,%d,%d), %.0f tiles out (outer houses at %.0f)' % (
             town, x0, y0, tz, ((x0 + 1.5 - mx) ** 2 + (y0 + 1.5 - my) ** 2) ** 0.5, radius))
     os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
-    json.dump(report, open(os.path.join(ROOT, 'build', 'ranger-shacks.json'), 'w'), indent=1)
+    path = os.path.join(ROOT, 'build', 'ranger-shacks.json')
+    every = json.load(open(path)) if args.only and os.path.exists(path) else {}
+    every.update(report)
+    json.dump(every, open(path, 'w'), indent=1)
     if args.preview:
         preview(args.preview, report, whole, edit)
     if args.dry_run:
@@ -273,12 +284,91 @@ def main():
 _B = None
 
 
+def around(x0, y0, z):
+    """The ground round the booth that is kept clear: a tile all round it, two in front of its doorways."""
+    out = {(x0 + a, y0 + b, z) for a in range(-1, SIZE + 1) for b in range(-1, SIZE + 1)
+           if not (0 <= a < SIZE and 0 <= b < SIZE)}
+    for (ia, ib), (oa, ob) in DOORWAYS:
+        out.add((x0 + oa + (oa - ia), y0 + ob + (ob - ib), z))
+    return out
+
+
+_NAMES = {}
+
+
+def item_names():
+    if not _NAMES:
+        xml = open(os.path.join(DATA, 'items', 'items.xml'), encoding='latin-1').read()
+        for m in re.finditer(r'<item (?:id="(\d+)"|fromid="(\d+)" toid="(\d+)")[^>]*?name="([^"]*)"', xml):
+            a = int(m.group(1) or m.group(2))
+            b = int(m.group(1) or m.group(3))
+            for i in range(a, b + 1):
+                _NAMES[i] = m.group(4).lower()
+    return _NAMES
+
+
+LITTER = {'stone', 'stones', 'small stone', 'small stones', 'snowy stone', 'pebbles', 'debris', 'branches',
+          'mushrooms', 'brown mushroom', 'snow drift'}
+BOULDERS = {'rocks'}     # cleared too where they stand on grass (not on a cliff or a shore)
+
+
+def clear_around(edit, x0, y0, z):
+    """Nothing in front of its doorways or against its walls: no rocks, bushes, trees or tufts, only the
+    ground and its borders; and no rocks or litter within three tiles of it either."""
+    gone = []
+    names = item_names()
+    near = around(x0, y0, z)
+    for a in range(-3, SIZE + 3):
+        for b in range(-3, SIZE + 3):
+            k = (x0 + a, y0 + b, z)
+            cur = edit.get(k)
+            if k in near or not cur or (0 <= a < SIZE and 0 <= b < SIZE):
+                continue
+            ground = BRUSHES().by_item.get(cur[0])
+            on_grass = ground is not None and ground.name in GRASS
+            keep = cur[:1] + [i for i in cur[1:] if names.get(i, '') not in LITTER
+                              and not (on_grass and names.get(i, '') in BOULDERS)]
+            if keep != cur:
+                gone += [i for i in cur[1:] if i not in keep]
+                edit.set(k, keep)
+    for k in sorted(around(x0, y0, z)):
+        cur = edit.get(k)
+        if not cur:
+            continue
+        keep = cur[:1] + [i for i in cur[1:] if i in _borders()]
+        if keep != cur:
+            gone += [i for i in cur[1:] if i not in keep]
+            edit.set(k, keep)
+    return gone
+
+
 def _borders():
     global _B
     if _B is None:
         import autoborder
         _B = autoborder.Brushes().border_item_ids
     return _B
+
+
+def tidy(args, data):
+    report = json.load(open(os.path.join(ROOT, 'build', 'ranger-shacks.json')))
+    boxes = {t: (r['booth'][0] - 14, r['booth'][1] - 11, r['booth'][0] + SIZE + 13, r['booth'][1] + SIZE + 10)
+             for t, r in report.items()}
+    reads = johto_edit.read_boxes(data, boxes)
+    whole = {}
+    for r in reads.values():
+        whole.update(r)
+    edit = johto_edit.Edit(whole)
+    for town, r in sorted(report.items()):
+        gone = clear_around(edit, *r['booth'])
+        if gone:
+            print('%-16s cleared %s' % (town, ' '.join(map(str, gone))))
+    if args.preview:
+        preview(args.preview, report, whole, edit)
+    if not args.dry_run:
+        new, remove = edit.tiles()
+        pvmap.write_map(data, args.out or args.map, new, remove)
+        print('wrote', args.out or args.map)
 
 
 def preview(folder, report, whole, edit):

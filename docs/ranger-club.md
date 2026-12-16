@@ -24,7 +24,9 @@ Sinnoh and Unova that has none, except the starting towns:
 
 - on grass on the town's outskirts (about as far out as its outer houses), a few steps off a path;
 - never on a street or sidewalk, in the town's middle, by the Pokemon Center or in front of a door;
-- with room round it, and every house door and the booth's doorways still reached from the town.
+- with room round it, and every house door and the booth's doorways still reached from the town;
+- with nothing in front of its doorways or against its walls (rocks, bushes, trees, tufts), and no rocks
+  or litter within three tiles (`--tidy` reapplies this to the booths already placed).
 
 It writes `build/ranger-shacks.json` and adds a "Ranger Club" NPC in each booth.
 

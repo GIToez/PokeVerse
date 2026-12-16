@@ -129857,9 +129857,6 @@
   <spawn centerx="828" centery="3047" centerz="7" radius="1">
     <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="287" centery="612" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="2349" centery="782" centerz="7" radius="1">
     <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
@@ -129942,6 +129939,9 @@
     <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="392" centery="745" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="294" centery="650" centerz="7" radius="1">
     <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
 </spawns>
