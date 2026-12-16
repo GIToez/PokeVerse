@@ -30,3 +30,10 @@ PokegearSocket < UIButton
 
 PokegearOrderButton < PokegearSocket
   size: 38 38
+
+// Up and Down while flying or levitating (the /up and /down commands), beside the Order button
+PokegearFlyButton < PokegearSocket
+  size: 38 38
+  font: verdana-11px-rounded
+  color: #ffffff
+  text-offset: 0 1

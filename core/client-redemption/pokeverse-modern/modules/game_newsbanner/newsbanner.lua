@@ -478,9 +478,6 @@ end
 
 -- game_textmessage: true hides the red text in the middle of the screen (the console keeps it)
 function takeScreenText(mode, text)
-    if not enabled() then
-        return false
-    end
     local now = g_clock.millis()
     text = trim(text)
     for i = #expected, 1, -1 do
@@ -496,10 +493,17 @@ function takeScreenText(mode, text)
 end
 
 function show(category, title, text, full)
-    if not enabled() or not g_game.isOnline() then
+    if not g_game.isOnline() then
         return false
     end
     category = CATEGORIES[category] and category or 'news'
+    if not enabled() then
+        -- banner off: the news stays in the chat, off the screen; restarts and staff messages still show
+        if full and category ~= 'server' and category ~= 'staff' then
+            table.insert(expected, { text = trim(full), at = g_clock.millis() })
+        end
+        return false
+    end
     text = trim(text)
     if #text > MAX_TEXT then
         text = text:sub(1, MAX_TEXT - 3) .. '...'

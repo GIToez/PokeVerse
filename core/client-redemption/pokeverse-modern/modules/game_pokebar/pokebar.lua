@@ -417,6 +417,22 @@ local function recallPokemon()
     end
 end
 
+-- an item waiting for a tap (a potion, a berry...) goes to the Pokemon that's out when its portrait is
+-- tapped (game_interface onUseWith): no need to find it on the map or in Nearby
+local function useOnSlot(slot)
+    return function(item)
+        if slot == activeSlot then
+            for _, creature in ipairs(getCreaturesAroundPlayer()) do
+                if creature:isLocalPlayerSummon() then
+                    return creature
+                end
+            end
+        end
+        modules.game_textmessage.displayFailureMessage(tr('Call this Pokemon first, then use it on its portrait.'))
+        return nil
+    end
+end
+
 local function findSlot(number)
     return pokemonBar:getChildById('poke' .. number)
 end
@@ -451,8 +467,10 @@ function onPokemonBarAdd(itemId, number, textColor, text)
     slot:setId('poke' .. number)
     slot.number = number
     slot.portrait:setItemId(itemId)
+    slot.useWithCreature = useOnSlot(slot)
     slot.baseTooltip = getPokemonNameByIconItemId(itemId) .. '\n' .. tr('Click to call, Ctrl+click to call back, Shift+click for details') ..
-        '\n' .. tr('Drop a held item here to give it to this Pokemon')
+        '\n' .. tr('Drop a held item here to give it to this Pokemon') ..
+        '\n' .. tr('Use a potion or food, then click here to give it to the Pokemon that is out')
     showHeld(slot)
     slot:setDraggable(true)
     slot.onDragEnter = function(self, mousePos)

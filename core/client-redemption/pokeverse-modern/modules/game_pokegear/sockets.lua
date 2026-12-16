@@ -1,6 +1,7 @@
 -- The Inventory box's slots that Pokegear keeps (docs/concepts/side-panel, Equipment): the equipment
 -- socket left of the HUD (F: bikes, running shoes, the flashlight...), the Pokedex (X) and badge case
--- sockets right of it, and the Order button beside the Pokemon that's out on the swap bar (E). The
+-- sockets right of it, and the Order button beside the Pokemon that's out on the swap bar (E), with Up and
+-- Down beside it while flying or levitating (the server says when: ExtendedIds.Flight). The
 -- rest of the box goes: the belt and the backpack are the Bag, and balls and respect are on the
 -- Trainer card.
 local EQUIP_KEY = { 'Items', 'Use equipment' }
@@ -17,7 +18,8 @@ local HUD_MIDDLE = 56
 local HUD_GAP = 6
 local FOLLOW_MS = 200
 
-local equipSocket, dexSocket, badgeSocket, orderButton
+local equipSocket, dexSocket, badgeSocket, orderButton, upButton, downButton
+local flying = false -- the server says /up and /down work now (ExtendedIds.Flight)
 local shown = false
 local inventoryWasVisible -- the Inventory window when Pokegear put it away, for Classic
 local followEvent
@@ -215,6 +217,8 @@ local function follow()
     local item = slotItem(InventorySlotHead)
     if not slot or not slot:isVisible() or not item then
         orderButton:hide()
+        upButton:hide()
+        downButton:hide()
         return
     end
     local rect = slot:getRect()
@@ -228,6 +232,25 @@ local function follow()
     if not orderButton:isVisible() then
         orderButton:show()
         orderButton:raise()
+    end
+    -- Up and Down while flying: above and below the Order button on a standing bar, either side of it
+    -- on a lying one
+    local at = orderButton:getPosition()
+    local step = size + 4
+    if barRect.height > barRect.width then
+        upButton:setPosition({ x = at.x, y = at.y - step })
+        downButton:setPosition({ x = at.x, y = at.y + step })
+    else
+        upButton:setPosition({ x = at.x - step, y = at.y })
+        downButton:setPosition({ x = at.x + step, y = at.y })
+    end
+    for _, button in ipairs({ upButton, downButton }) do
+        if button:isVisible() ~= flying then
+            button:setVisible(flying)
+            if flying then
+                button:raise()
+            end
+        end
     end
 end
 
@@ -290,6 +313,22 @@ local function build()
     orderButton.chip:setMarginBottom(-4)
     setIcon(orderButton, ORDER_ICON)
     orderButton.onClick = function() modules.game_pokemoves.useOrder() end
+
+    upButton = g_ui.createWidget('PokegearFlyButton', root)
+    upButton:setId('pokegearFlyUp')
+    upButton:setText(tr('Up'))
+    upButton:setTooltip(tr('Fly up a floor'))
+    upButton.chip:hide()
+    upButton:hide()
+    upButton.onClick = function() g_game.talk('/up') end
+
+    downButton = g_ui.createWidget('PokegearFlyButton', root)
+    downButton:setId('pokegearFlyDown')
+    downButton:setText(tr('Down'))
+    downButton:setTooltip(tr('Fly down a floor'))
+    downButton.chip:hide()
+    downButton:hide()
+    downButton.onClick = function() g_game.talk('/down') end
 end
 
 local function onInventoryChange(player, slot)
@@ -350,7 +389,7 @@ local function hide()
     if hud then
         hud:setMarginRight(0)
     end
-    for _, widget in ipairs({ equipSocket, dexSocket, badgeSocket, orderButton }) do
+    for _, widget in ipairs({ equipSocket, dexSocket, badgeSocket, orderButton, upButton, downButton }) do
         if widget then
             widget:hide()
         end
@@ -367,19 +406,41 @@ function Sockets.apply(active)
     end
 end
 
+local function onFlight(protocol, opcode, buffer)
+    flying = buffer == '1'
+    if shown then
+        follow()
+    end
+end
+
+local function askFlight()
+    flying = false
+    local protocol = g_game.getProtocolGame()
+    if protocol and g_game.isOnline() then
+        protocol:sendExtendedOpcode(ExtendedIds.Flight, 'hello')
+    end
+end
+
 function Sockets.init()
     g_ui.importStyle('sockets')
+    ProtocolGame.registerExtendedOpcode(ExtendedIds.Flight, onFlight)
+    connect(g_game, { onGameStart = askFlight })
+    if g_game.isOnline() then
+        askFlight()
+    end
     Keybind.new(EQUIP_KEY[1], EQUIP_KEY[2], { [CHAT_MODE.ON] = '', [CHAT_MODE.OFF] = 'F' }, '')
     Keybind.bind(EQUIP_KEY[1], EQUIP_KEY[2], { { type = KEY_DOWN, callback = useEquipment } })
 end
 
 function Sockets.terminate()
     hide()
+    ProtocolGame.unregisterExtendedOpcode(ExtendedIds.Flight)
+    disconnect(g_game, { onGameStart = askFlight })
     Keybind.delete(EQUIP_KEY[1], EQUIP_KEY[2])
-    for _, widget in ipairs({ equipSocket, dexSocket, badgeSocket, orderButton }) do
+    for _, widget in ipairs({ equipSocket, dexSocket, badgeSocket, orderButton, upButton, downButton }) do
         if widget then
             widget:destroy()
         end
     end
-    equipSocket, dexSocket, badgeSocket, orderButton = nil, nil, nil, nil
+    equipSocket, dexSocket, badgeSocket, orderButton, upButton, downButton = nil, nil, nil, nil, nil, nil
 end

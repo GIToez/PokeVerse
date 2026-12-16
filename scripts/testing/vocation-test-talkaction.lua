@@ -917,6 +917,13 @@ local function testQuests(cid)
                 == "Go talk to my assistant, Pell. He is just outside the lab." and
             QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Elm") == "I placed an order at the Cherrygrove PokeMart."
             and QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Oak") == "I placed an order at the Pallet PokeMart.")
+        -- the client's Up and Down buttons while flying (EXTENDED_IDS.FLIGHT)
+        local wasFlying = isFlying(cid)
+        setFlyingStatus(cid, true)
+        local flyingNow = isFlying(cid)
+        setFlyingStatus(cid, wasFlying)
+        check("flight: the client hears when flying starts and stops", EXTENDED_IDS.FLIGHT == 60
+            and type(doPlayerSendFlight) == "function" and flyingNow and isFlying(cid) == wasFlying)
         local stolen, lessons, rock = Quests.getEntry(8659), Quests.getEntry(8753), Quests.getEntry(8019)
         check("quests: a line given by several NPCs takes the line's name", stolen and stolen.name == "The stolen Pokemon"
             and stolen.step == "Part 1 of 6", tostring(stolen and stolen.name) .. " / " .. tostring(stolen and stolen.step))
