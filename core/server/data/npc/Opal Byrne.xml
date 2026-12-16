@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Opal Byrne" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="129" head="60" body="34" legs="116" feet="66" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Valor Lakefront, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

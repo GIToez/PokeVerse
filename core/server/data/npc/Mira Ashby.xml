@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mira Ashby" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="139" head="79" body="72" legs="36" feet="100" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
+	</parameters>
+</npc>

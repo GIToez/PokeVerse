@@ -118,6 +118,17 @@ end
 
 QUESTS_CONFIG = table.clear(QUESTS_CONFIG)
 
+-- the townsfolk quests of Johto, Hoenn, Sinnoh and Unova (scripts/mapper/build_region_quests.py)
+dofile(PS_LIB_CONFIG_DIR .. "regionQuests.lua")
+for k, v in pairs(REGION_QUESTS_CONFIG or {}) do
+    if (QUESTS[k]) then
+        log(LOG_TYPES.ERROR, "Quests: region quest NPC already has quests", k)
+    else
+        QUESTS[k] = v
+    end
+end
+REGION_QUESTS_CONFIG = nil
+
 -- Professor Oak's missions in every starting town (config/questAliases.lua): an alias NPC gives the
 -- Kanto NPC's quests, the same ones. Only looked up by name: pairs(QUESTS) still lists each quest once.
 setmetatable(QUESTS, { __index = function(t, npcName)

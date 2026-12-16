@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Fern Sands" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="154" head="70" body="113" legs="108" feet="97" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Oreburgh, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

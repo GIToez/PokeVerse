@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Lana Storm" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="130" head="64" body="83" legs="12" feet="84" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
+	</parameters>
+</npc>

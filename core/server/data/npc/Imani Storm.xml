@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Imani Storm" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="141" head="69" body="71" legs="85" feet="8" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Valor Lakefront, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

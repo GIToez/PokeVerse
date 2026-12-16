@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Aaron Brandt" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="157" head="129" body="75" legs="19" feet="9" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
+	</parameters>
+</npc>

@@ -131591,4 +131591,613 @@
   <spawn centerx="1142" centery="613" centerz="7" radius="1">
     <npc name="Cody Pike" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="1211" centery="694" centerz="7" radius="1">
+    <npc name="Malik Fair" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1245" centery="686" centerz="7" radius="1">
+    <npc name="Remy Alder" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1212" centery="687" centerz="7" radius="1">
+    <npc name="Maya Marsh" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="242" centery="734" centerz="7" radius="1">
+    <npc name="Malik Combs" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="213" centery="761" centerz="7" radius="1">
+    <npc name="Oda Bowen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="196" centery="718" centerz="7" radius="1">
+    <npc name="Ruby Stone" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="263" centery="729" centerz="7" radius="1">
+    <npc name="Enid Cain" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="207" centery="746" centerz="7" radius="1">
+    <npc name="Elsa Slate" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2454" centery="1037" centerz="7" radius="1">
+    <npc name="Olin Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2358" centery="1076" centerz="7" radius="1">
+    <npc name="Mina Byrne" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2399" centery="1013" centerz="7" radius="1">
+    <npc name="Tamsin Frost" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1032" centery="538" centerz="7" radius="1">
+    <npc name="Silas Grove" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1014" centery="562" centerz="7" radius="1">
+    <npc name="Emery Cross" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1016" centery="492" centerz="7" radius="1">
+    <npc name="Mabel Toll" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2778" centery="377" centerz="7" radius="1">
+    <npc name="Iris Fair" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2743" centery="361" centerz="7" radius="1">
+    <npc name="Dax Combs" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2775" centery="396" centerz="7" radius="1">
+    <npc name="Cara Heath" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="634" centery="3143" centerz="7" radius="1">
+    <npc name="Pax Rand" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="700" centery="3145" centerz="7" radius="1">
+    <npc name="Yuri Cole" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="651" centery="3135" centerz="7" radius="1">
+    <npc name="Ava Fleming" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="687" centery="3165" centerz="7" radius="1">
+    <npc name="Sage Stone" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="735" centery="807" centerz="7" radius="1">
+    <npc name="Leif Fisk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="714" centery="755" centerz="7" radius="1">
+    <npc name="Malik Hayes" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="715" centery="784" centerz="7" radius="1">
+    <npc name="Toby Fisk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="695" centery="807" centerz="7" radius="1">
+    <npc name="Silas Snow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="776" centery="759" centerz="7" radius="1">
+    <npc name="Tilda Garner" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1234" centery="2893" centerz="7" radius="1">
+    <npc name="Dora Bolt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1244" centery="2908" centerz="7" radius="1">
+    <npc name="Sol Poole" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1269" centery="2890" centerz="7" radius="1">
+    <npc name="Aiden Park" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2503" centery="827" centerz="7" radius="1">
+    <npc name="Otis Combs" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2546" centery="845" centerz="7" radius="1">
+    <npc name="Blair North" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2500" centery="809" centerz="7" radius="1">
+    <npc name="Bianca Reed" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1960" centery="690" centerz="7" radius="1">
+    <npc name="Ari Shore" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1923" centery="684" centerz="7" radius="1">
+    <npc name="Enid Cross" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1902" centery="673" centerz="7" radius="1">
+    <npc name="Greta Bell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="433" centery="2009" centerz="7" radius="1">
+    <npc name="Sami Toll" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="443" centery="2014" centerz="7" radius="1">
+    <npc name="Arden Gray" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="437" centery="2022" centerz="7" radius="1">
+    <npc name="Maya Crane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="489" centery="613" centerz="7" radius="1">
+    <npc name="Jalen Ashby" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="480" centery="599" centerz="7" radius="1">
+    <npc name="Lyle Ford" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="469" centery="581" centerz="7" radius="1">
+    <npc name="Rufus Quill" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2368" centery="373" centerz="7" radius="1">
+    <npc name="Ezra Heath" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2288" centery="372" centerz="7" radius="1">
+    <npc name="Omar Vale" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2365" centery="398" centerz="7" radius="1">
+    <npc name="Gina Ashby" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2271" centery="407" centerz="7" radius="1">
+    <npc name="Tess Acre" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1065" centery="2880" centerz="7" radius="1">
+    <npc name="Ines Banks" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1051" centery="2877" centerz="7" radius="1">
+    <npc name="Noah Bowen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1013" centery="2902" centerz="7" radius="1">
+    <npc name="Abby Brook" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1045" centery="2886" centerz="7" radius="1">
+    <npc name="Calvin Birch" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="475" centery="1167" centerz="7" radius="1">
+    <npc name="Mara Kemp" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="405" centery="1157" centerz="7" radius="1">
+    <npc name="Toby Lane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="519" centery="1145" centerz="7" radius="1">
+    <npc name="Hugo Bell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="491" centery="1147" centerz="7" radius="1">
+    <npc name="Lila Ames" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1464" centery="2811" centerz="7" radius="1">
+    <npc name="Quin Thorne" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1429" centery="2820" centerz="7" radius="1">
+    <npc name="Calla Mason" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1480" centery="2825" centerz="7" radius="1">
+    <npc name="Zeke Rand" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="833" centery="3050" centerz="7" radius="1">
+    <npc name="Hana Beck" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="829" centery="3031" centerz="7" radius="1">
+    <npc name="Jace Dyer" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="873" centery="3045" centerz="7" radius="1">
+    <npc name="Gideon Avery" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="289" centery="638" centerz="7" radius="1">
+    <npc name="Olin Fenn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="278" centery="635" centerz="7" radius="1">
+    <npc name="Igor Reeve" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="286" centery="643" centerz="7" radius="1">
+    <npc name="Arden Finch" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1022" centery="1153" centerz="4" radius="1">
+    <npc name="Bram Garner" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1050" centery="1159" centerz="4" radius="1">
+    <npc name="Remy Slate" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1013" centery="1155" centerz="4" radius="1">
+    <npc name="Celia Reeve" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2307" centery="768" centerz="7" radius="1">
+    <npc name="Lena Glen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2368" centery="747" centerz="7" radius="1">
+    <npc name="Celia Quill" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2284" centery="686" centerz="7" radius="1">
+    <npc name="Imani Dalton" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2368" centery="713" centerz="7" radius="1">
+    <npc name="Lana Yates" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1296" centery="3102" centerz="7" radius="1">
+    <npc name="Bo Kerr" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1216" centery="3112" centerz="7" radius="1">
+    <npc name="Alma Clay" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1338" centery="3087" centerz="7" radius="1">
+    <npc name="Xena Bell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1295" centery="3077" centerz="7" radius="1">
+    <npc name="Aaron Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1331" centery="3054" centerz="7" radius="1">
+    <npc name="Flynn Ames" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1321" centery="309" centerz="7" radius="1">
+    <npc name="Fiona Bell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1304" centery="313" centerz="7" radius="1">
+    <npc name="Bea Yates" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1297" centery="314" centerz="7" radius="1">
+    <npc name="Mel Park" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="461" centery="252" centerz="7" radius="1">
+    <npc name="Kira Dale" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="496" centery="221" centerz="7" radius="1">
+    <npc name="Zoe Bailey" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="496" centery="263" centerz="7" radius="1">
+    <npc name="Leif Orr" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="799" centery="3127" centerz="7" radius="1">
+    <npc name="Lise Dalton" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="781" centery="3185" centerz="7" radius="1">
+    <npc name="Brenna Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="807" centery="3180" centerz="7" radius="1">
+    <npc name="Rhea Lowe" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="870" centery="3183" centerz="7" radius="1">
+    <npc name="Tamsin Eames" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="830" centery="3174" centerz="7" radius="1">
+    <npc name="Faye Dunn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1105" centery="313" centerz="7" radius="1">
+    <npc name="Wade Lake" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1085" centery="293" centerz="7" radius="1">
+    <npc name="Hilda Acre" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1124" centery="289" centerz="7" radius="1">
+    <npc name="Jasper Moss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="585" centery="1326" centerz="5" radius="1">
+    <npc name="Calvin Lyle" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="557" centery="1328" centerz="5" radius="1">
+    <npc name="Ivy Duke" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="551" centery="1326" centerz="5" radius="1">
+    <npc name="Jana Lake" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1117" centery="511" centerz="7" radius="1">
+    <npc name="Aiden Quill" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1131" centery="500" centerz="7" radius="1">
+    <npc name="Lila Sands" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1119" centery="496" centerz="7" radius="1">
+    <npc name="Cody Dunn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1408" centery="1300" centerz="5" radius="1">
+    <npc name="Dante Gale" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1381" centery="1323" centerz="6" radius="1">
+    <npc name="Gus Clay" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1415" centery="1310" centerz="5" radius="1">
+    <npc name="Zeke Kemp" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1361" centery="1343" centerz="6" radius="1">
+    <npc name="Cecil Bell" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1326" centery="1344" centerz="6" radius="1">
+    <npc name="Adele Page" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="525" centery="1816" centerz="7" radius="1">
+    <npc name="Bianca Snow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="497" centery="1837" centerz="7" radius="1">
+    <npc name="Maya Grove" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2560" centery="390" centerz="7" radius="1">
+    <npc name="Nadia Tide" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2585" centery="372" centerz="7" radius="1">
+    <npc name="Ellis Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2585" centery="409" centerz="7" radius="1">
+    <npc name="Wren Finch" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="773" centery="1462" centerz="7" radius="1">
+    <npc name="Reed Thorne" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="781" centery="1462" centerz="7" radius="1">
+    <npc name="Emery Reeve" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="777" centery="1467" centerz="7" radius="1">
+    <npc name="Mae Boyd" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="768" centery="1465" centerz="7" radius="1">
+    <npc name="Oda Fenn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="268" centery="425" centerz="7" radius="1">
+    <npc name="Enid Falk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="263" centery="411" centerz="7" radius="1">
+    <npc name="Dana Holt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="250" centery="390" centerz="7" radius="1">
+    <npc name="Lise Bowen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="237" centery="430" centerz="7" radius="1">
+    <npc name="Tess Slate" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1714" centery="1422" centerz="6" radius="1">
+    <npc name="Lana Dunn" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1744" centery="1413" centerz="6" radius="1">
+    <npc name="Cleo Vance" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1749" centery="1449" centerz="6" radius="1">
+    <npc name="Leif Barlow" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1066" centery="655" centerz="7" radius="1">
+    <npc name="Lise Hart" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1055" centery="653" centerz="7" radius="1">
+    <npc name="Fiona Snow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1066" centery="640" centerz="7" radius="1">
+    <npc name="Aaron Bowen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1036" centery="629" centerz="7" radius="1">
+    <npc name="Zoe Ellery" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1098" centery="642" centerz="7" radius="1">
+    <npc name="Sage Cobb" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2749" centery="798" centerz="7" radius="1">
+    <npc name="Iris Hope" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2733" centery="798" centerz="7" radius="1">
+    <npc name="Alma Stone" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="780" centery="577" centerz="7" radius="1">
+    <npc name="Emery Hill" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="749" centery="574" centerz="7" radius="1">
+    <npc name="Leah Vale" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="727" centery="560" centerz="7" radius="1">
+    <npc name="Selma Hayes" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="778" centery="539" centerz="7" radius="1">
+    <npc name="Tess Fisk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1238" centery="881" centerz="7" radius="1">
+    <npc name="Rosa Drake" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1256" centery="864" centerz="7" radius="1">
+    <npc name="Cass Tide" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="537" centery="1708" centerz="7" radius="1">
+    <npc name="Ava Gold" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="558" centery="1709" centerz="7" radius="1">
+    <npc name="Della Faber" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="526" centery="1688" centerz="7" radius="1">
+    <npc name="Fiona Wilde" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2098" centery="497" centerz="7" radius="1">
+    <npc name="Lyle Meade" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2161" centery="537" centerz="7" radius="1">
+    <npc name="Hank Burke" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2178" centery="497" centerz="7" radius="1">
+    <npc name="Adele Fenn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="697" centery="295" centerz="7" radius="1">
+    <npc name="Shea Keane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="717" centery="334" centerz="7" radius="1">
+    <npc name="Jalen Orr" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="699" centery="320" centerz="7" radius="1">
+    <npc name="Ines Knight" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1044" centery="3109" centerz="7" radius="1">
+    <npc name="Lana Tide" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1061" centery="3107" centerz="7" radius="1">
+    <npc name="Brenna Crane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1032" centery="3132" centerz="7" radius="1">
+    <npc name="Brenna Glen" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1027" centery="3116" centerz="7" radius="1">
+    <npc name="Cara Farrow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1067" centery="3114" centerz="7" radius="1">
+    <npc name="Fern Sands" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1312" centery="3258" centerz="7" radius="1">
+    <npc name="Rowan Park" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1362" centery="3223" centerz="7" radius="1">
+    <npc name="Tate Bell" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1299" centery="3260" centerz="7" radius="1">
+    <npc name="Greta Falk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1340" centery="3281" centerz="7" radius="1">
+    <npc name="Aiden Shore" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="400" centery="1722" centerz="6" radius="1">
+    <npc name="Selma Ellery" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="427" centery="1697" centerz="6" radius="1">
+    <npc name="Keely Ives" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="396" centery="1703" centerz="6" radius="1">
+    <npc name="Kenji Dyer" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1654" centery="2847" centerz="7" radius="1">
+    <npc name="Sol Hayes" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1647" centery="2853" centerz="7" radius="1">
+    <npc name="Malik Ives" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1639" centery="2849" centerz="7" radius="1">
+    <npc name="Dale Knight" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="303" centery="1498" centerz="7" radius="1">
+    <npc name="Ruby Shaw" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="248" centery="1520" centerz="7" radius="1">
+    <npc name="Nadia Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="289" centery="1515" centerz="7" radius="1">
+    <npc name="Rory Oak" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="260" centery="1530" centerz="7" radius="1">
+    <npc name="Dante Pace" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="818" centery="3316" centerz="7" radius="1">
+    <npc name="Lana Storm" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="839" centery="3322" centerz="7" radius="1">
+    <npc name="Elsa Ford" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="803" centery="3305" centerz="7" radius="1">
+    <npc name="Stella Rain" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="685" centery="1807" centerz="6" radius="1">
+    <npc name="Dina Dean" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="714" centery="1767" centerz="6" radius="1">
+    <npc name="Ivy Clay" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="757" centery="1776" centerz="6" radius="1">
+    <npc name="Gemma Park" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="782" centery="1784" centerz="6" radius="1">
+    <npc name="Shea Lake" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1124" centery="2602" centerz="7" radius="1">
+    <npc name="Gus Winter" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1153" centery="2552" centerz="7" radius="1">
+    <npc name="Enid Brook" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1123" centery="2585" centerz="7" radius="1">
+    <npc name="Dora Fair" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1394" centery="2983" centerz="7" radius="1">
+    <npc name="Tamsin Cobb" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1376" centery="3013" centerz="7" radius="1">
+    <npc name="Raya Jarvis" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1365" centery="2999" centerz="7" radius="1">
+    <npc name="Ezra Rowe" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1592" centery="1535" centerz="4" radius="1">
+    <npc name="Xena Lake" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1594" centery="1564" centerz="5" radius="1">
+    <npc name="Lark Ford" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1601" centery="1568" centerz="5" radius="1">
+    <npc name="Mira Sands" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1223" centery="618" centerz="7" radius="1">
+    <npc name="Selma Storm" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1248" centery="597" centerz="7" radius="1">
+    <npc name="Brody Harlow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1209" centery="568" centerz="7" radius="1">
+    <npc name="Lise Moss" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1854" centery="3222" centerz="7" radius="1">
+    <npc name="Basil Rain" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1775" centery="3183" centerz="7" radius="1">
+    <npc name="Cecil Rand" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1793" centery="3202" centerz="7" radius="1">
+    <npc name="Chase Baxter" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1781" centery="3208" centerz="7" radius="1">
+    <npc name="Asher Lane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1616" centery="2720" centerz="7" radius="1">
+    <npc name="Olin Cross" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1616" centery="2710" centerz="7" radius="1">
+    <npc name="Hana Fenn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1602" centery="2689" centerz="7" radius="1">
+    <npc name="Glenn Combs" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="717" centery="3373" centerz="7" radius="1">
+    <npc name="Zara Wolfe" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="725" centery="3407" centerz="7" radius="1">
+    <npc name="Leah Dane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1189" centery="463" centerz="7" radius="1">
+    <npc name="Hana Rowe" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1164" centery="443" centerz="7" radius="1">
+    <npc name="Lise Heath" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1190" centery="443" centerz="7" radius="1">
+    <npc name="Sami Brandt" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1560" centery="3252" centerz="7" radius="1">
+    <npc name="Nell Weller" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1553" centery="3232" centerz="7" radius="1">
+    <npc name="Imani Storm" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1571" centery="3241" centerz="7" radius="1">
+    <npc name="Opal Byrne" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1541" centery="2979" centerz="7" radius="1">
+    <npc name="Elise Keane" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1594" centery="3001" centerz="7" radius="1">
+    <npc name="Bram Baxter" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1613" centery="2953" centerz="7" radius="1">
+    <npc name="Dale Fisk" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1568" centery="3026" centerz="7" radius="1">
+    <npc name="Gemma Pike" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="540" centery="1541" centerz="7" radius="1">
+    <npc name="Mira Ashby" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="547" centery="1530" centerz="7" radius="1">
+    <npc name="Reed Vale" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="560" centery="1513" centerz="7" radius="1">
+    <npc name="Toby Duke" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2483" centery="598" centerz="7" radius="1">
+    <npc name="Silas Weller" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2521" centery="541" centerz="7" radius="1">
+    <npc name="Silas Ives" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2544" centery="542" centerz="7" radius="1">
+    <npc name="Brenna Ford" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="400" centery="740" centerz="7" radius="1">
+    <npc name="Hugo Lake" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="421" centery="759" centerz="7" radius="1">
+    <npc name="Fiona Poole" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="391" centery="765" centerz="7" radius="1">
+    <npc name="Felix Mason" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

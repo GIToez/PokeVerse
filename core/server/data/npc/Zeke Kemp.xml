@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Zeke Kemp" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="154" head="81" body="78" legs="2" feet="131" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Lilycove, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Emery Hill" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="143" head="98" body="106" legs="19" feet="64" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
+	</parameters>
+</npc>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Brenna Brandt" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="157" head="0" body="91" legs="83" feet="52" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Jubilife, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>
