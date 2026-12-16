@@ -43,12 +43,26 @@ CAVES = {
     'Iron Island': ('Sinnoh', 'Iron Island', (816, 2852), ['b1f-left', 'b2f-left', 'b3f'], 12),
     # Mt. Coronet: under Route 211's cave (the mountain's middle), its basement and its high halls
     'Mt. Coronet': ('Sinnoh', 'Mt Coronet', (1157, 2854), ['b1f', '5f', '6f'], 16),
+    'Twist Mountain': ('Unova', 'Twist Mountain', (307, 320), ['b1f-3f', 'b1f-3f'], 14),
+    'Chargestone Cave': ('Unova', 'Chargestone Cave', (337, 467), ['b2f'], 12),
+    'Seaside Cave': ('Unova', 'Seaside Cave', (1261, 376), ['b1f'], 10),
+    'Wellspring Cave': ('Unova', 'Wellspring Cave', (1131, 611), ['main'], 9),
+    'Mistralton Cave': ('Unova', 'Mistralton Cave', (400, 530), ['main', 'main'], 12),
+    'Granite Cave': ('Hoenn', 'Granite Cave', (284, 1973), ['B2F'], 12),
+    'Rusturf Tunnel': ('Hoenn', 'Rusturf Tunnel', (466, 1462), ['main'], 10),
+    'Shoal Cave': ('Hoenn', 'Shoal Cave', (1670, 1365), ['Ice room'], 10),
+    'Dark Cave': ('Johto', 'Dark Cave', (2637, 599), ['Route 45 side'], 12),
+    'Mt. Mortar': ('Johto', 'Mt. Mortar', (2457, 362), ['B1F', '2F'], 12),
+    'Ice Path': ('Johto', 'Ice Path', (2688, 358), ['B2F and B3F', 'B2F and B3F'], 10),
+    'Tohjo Falls': ('Johto', 'Tohjo Falls', (2906, 643), ['main'], 10),
 }
 # A floor whose Pokemon are this strong (their species' lowest level, on average) is reached by
 # Kanto's hole in the cave dirt with a rope spot under it (climb back with a rope); a floor below
 # that has stairs, for new trainers
 HIGH = 30
 HOLE_DOWN, ROPE_SPOT = 8256, 384
+HOLE_GREY = 383            # Kanto's plain hole, over its rope spots in grey caves too
+JOHTO_HOLE, GREY_STAIRS = 6130, 7924
 RATE = 20.0                # Pokemon per 1,000 tiles of open floor (Kanto's caves)
 SEARCH = 230               # the map read round a cave
 
@@ -110,7 +124,10 @@ def main():
     import build_region_spawns as BRS
     brushes = autoborder.Brushes()
     otb = pvmap.Otb(os.path.join(DATA, 'items', 'items.otb'))
-    cave_ground = {i for i, c in brushes['cave'].items}
+    cave_b, rock_b = brushes['cave'], brushes['mountain top ground']
+    cave_ground = {i for i, c in cave_b.items}
+    rock_ground = {i for i, c in rock_b.items}
+    from walkcheck import Walker
     data = open(args.map, 'rb').read()
     names = [c for c in CAVES if not args.only or c in args.only]
     boxes = {c: (CAVES[c][2][0] - SEARCH, CAVES[c][2][1] - SEARCH, CAVES[c][2][0] + SEARCH, CAVES[c][2][1] + SEARCH)
@@ -141,27 +158,43 @@ def main():
                  if box[0] <= k[0] <= box[2] and box[1] <= k[1] <= box[3]}
         tiles = {k: v for k, v in tiles.items() if v}
         # the way down: in the cave's floor-8 chamber farthest from where you come in
-        floor8 = walkable_floor(tiles, 8, otb, cave_ground)
-        start = min(floor8, key=lambda p: np.hypot(p[0] - anchor[0], p[1] - anchor[1]))
-        got = reach(start, floor8)
-        z = 8
-        # a cave with a floor below already (a big one's): down its holes to the deepest
-        while True:
-            down = [p for p in got | {(x + dx, y + dy) for x, y in got for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-                    if C.HOLE in tiles.get((p[0], p[1], z), [])]
-            if not down:
-                break
-            z += 1
-            fl = walkable_floor(tiles, z, otb, cave_ground)
-            hx, hy = down[0]
-            start = min(fl, key=lambda p: np.hypot(p[0] - hx, p[1] - hy))
-            got = reach(start, fl)
+        # the cave's style: Kanto's brown cave dirt, or the grey mountain-top ground of the mapper's
+        # own Johto and Hoenn caves
+        under = [k for k in tiles if k[2] == 8 and tiles[k] and brushes.by_item.get(tiles[k][0]) in (cave_b, rock_b)]
+        def open_at(k):
+            return k in tiles and not any(otb.blocks(i) for i in tiles[k])
+        under = [k for k in under if open_at(k) and sum(open_at((k[0] + dx, k[1] + dy, k[2]))
+                                                         for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))) >= 3]
+        first = min(under, key=lambda k: np.hypot(k[0] - anchor[0], k[1] - anchor[1]))
+        mountain = brushes.by_item.get(tiles[first][0]) is rock_b
+        floor_ids = rock_ground if mountain else cave_ground
+        # the cave as it is: everything a trainer reaches from there on floor 8 and below, by its
+        # own stairs, holes and ladders; new floors go under its deepest
+        walker = Walker(tiles, otb)        # (first: open floor, nothing on it blocks)
+        seen, order = {first}, [first]
+        todo = [first]
+        while todo:
+            x, y, zz = todo.pop()
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                q = walker.dest((x + dx, y + dy, zz))
+                if q not in seen and q[2] >= 8 and box[0] <= q[0] <= box[2] and box[1] <= q[1] <= box[3] \
+                        and walker.standable(q):
+                    seen.add(q)
+                    order.append(q)
+                    todo.append(q)
+        z = max(k[2] for k in seen)
+        start = next((k[0], k[1]) for k in order if k[2] == z)
+        got = {(k[0], k[1]) for k in seen if k[2] == z and tiles[k][0] in floor_ids}
         inner = {p for p in got if all((p[0] + dx, p[1] + dy) in got for dx in (-2, -1, 0, 1, 2)
                                        for dy in (-2, -1, 0, 1, 2))}
-        assert inner, '%s: no room in its floor %d for a way down' % (name, z)
+        if not inner:          # (a narrow cave: any floor with floor on every side)
+            inner = {p for p in got if all((p[0] + dx, p[1] + dy) in got for dx in (-1, 0, 1) for dy in (-1, 0, 1))}
+        if not inner:
+            print('  %s: no room in its floor %d for a way down' % (name, z))
+            continue
         hole = max(inner, key=lambda p: np.hypot(p[0] - start[0], p[1] - start[1]))
         made = []
-        for sub in subs:
+        for nth, sub in enumerate(subs):
             present = np.zeros((box[3] - box[1] + 1, box[2] - box[0] + 1), bool)
             for (x, y, zz) in tiles:
                 if zz == z + 1 and box[0] <= x <= box[2] and box[1] <= y <= box[3]:
@@ -176,6 +209,12 @@ def main():
                     return 0
                 return 1 - near[y - box[1], x - box[0]]
 
+            table = species.table(BRS.t(game, place, sub), 'land')
+            high = sum(w * levels.get(n, (0, 0))[0] for n, w in table.items()) / max(sum(table.values()), 1e-9) >= HIGH
+            # the stairs under the way down: right under it, or (the grey caves' stairs, Johto's own
+            # hole) a tile north of it
+            mouth = (hole[0], hole[1] - 1, 'south', GREY_STAIRS) if mountain and not high else \
+                (hole[0], hole[1], 'south')
             # (a few tries: a way that runs its earth into a cave already there is tried again)
             new = None
             for attempt in range(6):
@@ -183,7 +222,7 @@ def main():
                 if len(pts) < 4:
                     continue
                 xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-                cave = {'name': '%s (%s)' % (name, sub), 'mouths': [(hole[0], hole[1], 'south')], 'path': pts,
+                cave = {'name': '%s (%s)' % (name, sub), 'mouths': [mouth], 'path': pts, 'style': 'mountain' if mountain else None,
                         'rooms': C._rooms(pts, rng) + [(pts[-1][0], pts[-1][1], 8)], 'size': 'big',
                         'box': (max(min(xs) - 34, box[0] + 2), max(min(ys) - 34, box[1] + 2),
                                 min(max(xs) + 34, box[2] - 2), min(max(ys) + 34, box[3] - 2))}
@@ -197,18 +236,23 @@ def main():
                 print('  %s: no floor %d (%s)' % (name, z + 1, why if attempt is not None and 'why' in dir() else ''))
                 break
             hx, hy = hole
-            table = species.table(BRS.t(game, place, sub), 'land')
-            high = sum(w * levels.get(n, (0, 0))[0] for n, w in table.items()) / max(sum(table.values()), 1e-9) >= HIGH
             for k, t in new.items():
                 edit.copy(k, t)
                 tiles[k] = johto_edit.ids_of(t)
             if high:
-                # a floor for strong trainers: Kanto's hole in the cave dirt, and under it a hole in
-                # the roof (a rope spot) to climb back with a rope
+                # a floor for strong trainers: a hole (Kanto's in the cave dirt, or its plain one in a
+                # grey cave), and under it a hole in the roof (a rope spot) to climb back with a rope
                 ids = edit.get((hx, hy, z))
-                edit.set((hx, hy, z), ids[:1] + [i for i in ids[1:] if i in brushes.border_item_ids] + [HOLE_DOWN])
+                if mountain:
+                    edit.set((hx, hy, z), [HOLE_GREY])
+                else:
+                    edit.set((hx, hy, z), ids[:1] + [i for i in ids[1:] if i in brushes.border_item_ids] + [HOLE_DOWN])
                 edit.set((hx, hy, z + 1), [ROPE_SPOT])
                 tiles[(hx, hy, z + 1)] = [ROPE_SPOT]
+            elif mountain:
+                # a floor new trainers reach, in a grey cave: Johto's own hole, the grey stone stairs a
+                # tile north of it below (as the Whirl Islands' are)
+                edit.set((hx, hy, z), [JOHTO_HOLE])
             else:
                 # a floor new trainers reach: a way down with stairs, Kanto's ringed hole and its
                 # earthen stairs under it
@@ -218,7 +262,7 @@ def main():
                     edit.set((hx + dx, hy + dy, z), ids[:1] + [i for i in ids[1:] if i in brushes.border_item_ids] + [ring])
             # its Pokemon: the game's floor, at Kanto's cave rate
             mine = {(k[0], k[1]) for k in new}
-            open_ = sorted(p for p in walkable_floor(tiles, z + 1, otb, cave_ground)
+            open_ = sorted(p for p in walkable_floor(tiles, z + 1, otb, floor_ids)
                            if p in mine and abs(p[0] - hx) + abs(p[1] - hy) > 4)
             n = int(round(len(open_) * RATE / 1000))
             if table and open_:
@@ -232,8 +276,8 @@ def main():
                                                   max(k[0] for k in new), max(k[1] for k in new), hx, hy]
             # the next floor's way down: in this floor's last chamber
             z += 1
-            if sub != subs[-1]:
-                fl = walkable_floor(tiles, z, otb, cave_ground) & mine
+            if nth < len(subs) - 1:
+                fl = walkable_floor(tiles, z, otb, floor_ids) & mine
                 inner = {p for p in fl if all((p[0] + dx, p[1] + dy) in fl for dx in (-2, -1, 0, 1, 2)
                                               for dy in (-2, -1, 0, 1, 2)) and abs(p[0] - hx) + abs(p[1] - hy) > 20}
                 if not inner:
