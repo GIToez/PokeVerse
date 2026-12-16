@@ -5243,7 +5243,7 @@ local function testLegendaries(cid, friend, arena)
         local list = W.eligible()
         local hasArticuno = false
         for _, s in ipairs(list) do hasArticuno = hasArticuno or s.name == "Articuno" end
-        check("Legendary: the one out is not eligible", #list == 20 and not hasArticuno, #list)
+        check("Legendary: the one out is not eligible", #list == #W.SPECIES - 1 and not hasArticuno, #list)
 
         -- one mythical at a time, whoever starts it
         local celebi = W.spawn(W.getSpecies("Celebi"), nil, nil, "test")
@@ -5270,7 +5270,16 @@ local function testLegendaries(cid, friend, arena)
         -- north of the arena: the Catcher throws, running at the same time, use the tiles east and south
         arenaMewtwo = W.spawn(mewtwo, { x = arena.x, y = arena.y - 1, z = arena.z }, "the test arena", "test")
         check("Legendary: a staff spawn replaces the warning", isMonster(arenaMewtwo) and not W.getPending()["Mewtwo"])
-        check("Legendary: at most two alive", #W.eligible() == 0 and W.blocked(os.time()) ~= nil)
+        -- (Articuno and Mewtwo are out: more, up to the limit, somewhere in their own habitats)
+        local extra = {}
+        for _, name in ipairs({ "Heatran", "Cresselia", "Entei" }) do
+            if (2 + #extra >= W.CONFIG.maxAlive) then break end
+            local cid = W.spawn(W.getSpecies(name), nil, nil, "test")
+            if (isMonster(cid)) then extra[#extra + 1] = cid end
+        end
+        check("Legendary: at most CONFIG.maxAlive alive", 2 + #extra == W.CONFIG.maxAlive and #W.eligible() == 0 and
+            W.blocked(os.time()) ~= nil, #extra)
+        for _, cid in ipairs(extra) do W.finish(cid, "staff") end
         W.finish(a, "staff")
         check("Legendary: sent away by staff, no cooldown", not isMonster(a) and not W.getCooldowns()["Articuno"] and
             last():find("flew away") ~= nil, last())
