@@ -917,6 +917,13 @@ local function testQuests(cid)
                 == "Go talk to my assistant, Pell. He is just outside the lab." and
             QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Elm") == "I placed an order at the Cherrygrove PokeMart."
             and QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Oak") == "I placed an order at the Pallet PokeMart.")
+        -- the client's Up and Down buttons while flying (EXTENDED_IDS.FLIGHT)
+        local wasFlying = isFlying(cid)
+        setFlyingStatus(cid, true)
+        local flyingNow = isFlying(cid)
+        setFlyingStatus(cid, wasFlying)
+        check("flight: the client hears when flying starts and stops", EXTENDED_IDS.FLIGHT == 60
+            and type(doPlayerSendFlight) == "function" and flyingNow and isFlying(cid) == wasFlying)
         -- the Ranger Club in every region (config/002-rangerClubRegions.lua): one shared rank, each
         -- region's clubs give its own Pokemon's tasks
         local regionTasks, storagesOk, seenStorage = {}, true, {}

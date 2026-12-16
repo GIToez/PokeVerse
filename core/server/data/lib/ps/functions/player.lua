@@ -277,10 +277,19 @@ end
 
 function setFlyingStatus(cid, status)
     doCreatureSetStorage(cid, playersStorages.isFlying, (status and 1 or -1))
+    doPlayerSendFlight(cid)
 end
 
 function setLevitatingStatus(cid, status)
     doCreatureSetStorage(cid, playersStorages.isLevitating, (status and 1 or -1))
+    doPlayerSendFlight(cid)
+end
+
+-- tells the client whether /up and /down work now, for its Up and Down buttons (EXTENDED_IDS.FLIGHT)
+function doPlayerSendFlight(cid)
+    if (isPlayer(cid)) then
+        doSendPlayerExtendedOpcode(cid, EXTENDED_IDS.FLIGHT, (isFlying(cid) or isLevitating(cid)) and "1" or "0")
+    end
 end
 
 function setDivingStatus(cid, status)

@@ -102,6 +102,11 @@ local function addRow(key, itemId, count, text, warn)
     if not active or not feed then
         return
     end
+    -- "Show loot messages on screen" off: no loot rows, only the warning that the bags are full
+    local options = modules.client_options
+    if not warn and options and options.getOption('showLootMessagesOnScreen') == false then
+        return
+    end
     local row = rows[key]
     if row then
         g_effects.cancelFade(row.widget)

@@ -1147,6 +1147,17 @@ diff -ruN pristine/modules/client_options/styles/interface/HUD.otui modules/clie
  
    VerticalScrollBar
      id: hudScrollBar
+diff -ruN pristine/modules/client_options/styles/interface/console.otui modules/client_options/styles/interface/console.otui
+--- a/modules/client_options/styles/interface/console.otui
++++ b/modules/client_options/styles/interface/console.otui
+@@ -98,6 +98,7 @@
+     OptionCheckBox
+       id: showLootMessagesOnScreen
+       !text: tr('Show loot messages on screen')
++      !tooltip: tr('The loot list under the HUD and the "Loot of ..." text. Off: in the chat only.')
+ 
+   SmallReversedQtPanel
+     anchors.left: parent.left
 diff -ruN pristine/modules/client_options/styles/interface/interface.otui modules/client_options/styles/interface/interface.otui
 --- a/modules/client_options/styles/interface/interface.otui
 +++ b/modules/client_options/styles/interface/interface.otui
@@ -1236,7 +1247,7 @@ diff -ruN pristine/modules/client_options/styles/interface/interface.otui module
 +    OptionCheckBoxMarked
 +      id: showNewsBanner
 +      !text: tr('Show news banner')
-+      !tooltip: tr('Server-wide news (events, legendaries, restarts, staff broadcasts) in a banner at the top of the screen. Off: the red text in the middle of the screen.')
++      !tooltip: tr('Server-wide news (events, legendaries, restarts, staff broadcasts) in a banner at the top of the screen. Off: in the chat only (server restarts and staff messages still show on screen).')
 +
 +  SmallReversedQtPanel
 +    anchors.left: parent.left

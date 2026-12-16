@@ -1,0 +1,15 @@
+diff -ruN pristine/modules/game_lootlist/lootlist.lua modules/game_lootlist/lootlist.lua
+--- a/modules/game_lootlist/lootlist.lua
++++ b/modules/game_lootlist/lootlist.lua
+@@ -71,6 +71,11 @@
+ end
+ 
+ function onLootList(list)
++    -- PokeVerse: "Show loot messages on screen" (client_options) turns these icons off too
++    local options = modules.client_options
++    if options and options.getOption and options.getOption('showLootMessagesOnScreen') == false then
++        return
++    end
+     for itemId, itemCount in pairs(list) do
+         onLootAdd(itemId, itemCount)
+     end
