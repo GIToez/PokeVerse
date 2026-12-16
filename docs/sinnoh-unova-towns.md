@@ -350,6 +350,46 @@ The sewer Pokemon, by region (Kanto's culvert Pokemon, in their places):
 | Ekans | Koffing, Spinarak | Gulpin, Koffing | Stunky, Croagunk | Venipede, Trubbish |
 | Grimer | Grimer | Grimer | Grimer | Trubbish |
 
+## 15. Story caves, deeper
+
+Kanto's story caves run several floors deep; the new regions' were one floor under their mountain.
+`scripts/mapper/build_story_caves.py` gives each the floors its game has below: a way down in the
+far chamber of the cave's deepest floor, and under it a new floor (a way wandering off through the
+rock, with side passages and chambers, as region_caves.py makes them), then the next floor's way
+down in that floor's last chamber. Each new floor has the Pokemon of the game's floor it stands for
+(PokeAPI's tables), at Kanto's cave rate.
+
+The way down depends on who goes there: a floor for new trainers (its Pokemon's lowest level under
+30 on average) has stairs, Kanto's ringed hole with its earthen stairs under it; a floor for strong
+trainers has Kanto's hole in the cave dirt (8256) with a rope spot (384) under it, to climb back
+with a rope (sold at the Marts). In the grey mountain caves the same go in grey: Johto's hole (6130)
+with grey stone stairs (7924) under it, or Kanto's plain hole (383) with the rope spot.
+
+| Cave | New floors | Way down | Walkable tiles | Pokemon |
+|---|---|---|---|---|
+| Oreburgh Mine | 10 (B1F) | stairs | 2,667 | 53: Geodude, Zubat, Onix |
+| Oreburgh Gate | 9 (B1F) | stairs | 1,840 | 37: Zubat, Psyduck, Geodude, Golbat |
+| Ravaged Path | 9 | stairs | 1,547 | 31: Zubat, Psyduck |
+| Wayward Cave | 10 (B1F) | stairs | 3,364 | 67: Gible, Onix, Bronzor, Geodude, Zubat |
+| Iron Island | 10, 11, 12 (B1F-B3F) | rope | 2,640, 1,836, 2,467 | 139: Graveler, Golbat, Onix, Steelix, Mawile, Sableye |
+| Mt. Coronet | 10 (B1F), 11, 12 (5F, 6F) | stairs, then rope | 3,151, 2,610, 424 | 123: Graveler, Meditite, Medicham, Bronzor, Bronzong, Clefairy |
+| Twist Mountain (Unova) | 10, 11 (B1F-3F) | rope | 2,839, 2,776 | 113: Boldore, Gurdurr, Beartic, Heatmor, Cryogonal |
+| Chargestone Cave (Unova) | 10 (B2F) | stairs | 2,343 | 47: Joltik, Klink, Ferroseed, Drilbur, Nosepass |
+| Wellspring Cave (Unova) | 9 | stairs | 1,535 | 31: Boldore, Woobat, Excadrill |
+| Mistralton Cave (Unova) | 11, 12 | stairs | 2,586, 2,748 | 107: Boldore, Woobat, Aron, Axew, Drilbur |
+| Granite Cave (Hoenn) | 10 (B2F) | stairs | 2,454 | 49: Aron, Zubat, Sableye, Abra, Mawile |
+| Rusturf Tunnel (Hoenn) | 10 | stairs | 2,102 | 42: Whismur |
+| Shoal Cave (Hoenn) | 9 (ice room) | stairs | 1,750 | 35: Spheal, Zubat, Snorunt, Golbat |
+| Dark Cave (Johto) | 9 | stairs | 2,219 | 44: Geodude, Zubat, Graveler, Wobbuffet, Golbat |
+| Mt. Mortar (Johto) | 9 (B1F), 10 (2F) | stairs, then rope | 2,474, 3,142 | 112: Zubat, Rattata, Machop, Geodude, Graveler, Machoke |
+| Ice Path (Johto) | 9, 10 (B2F, B3F) | stairs | 2,011, 2,005 | 80: Swinub, Golbat, Zubat, Delibird, Jynx |
+| Tohjo Falls (Johto) | 9 | stairs | 2,181 | 44: Raticate, Zubat, Golbat, Slowpoke, Rattata |
+
+Seaside Cave (Unova) has no floor under it yet: the rock below it is taken by the floors already
+there.
+
+Victory Road, Turnback Cave and Stark Mountain come with the end-game areas (the region's 8 badges).
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it

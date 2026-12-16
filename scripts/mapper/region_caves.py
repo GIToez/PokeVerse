@@ -549,6 +549,8 @@ def build_cave(cave, brushes, present, rng, box, z=8, below=None):
         border = []
         if center is cave_b and mountain:
             border = mountain_border(lambda dx, dy: brush_at(x + dx, y + dy) is not cave_b)
+            if any((x + dx, y + dy) in up for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                border = border[:1]        # (the edge's flat half on and around the stairs: its boulders block and hide them)
         elif center is cave_b:
             border = brushes.borders_for(center, [brush_at(x + dx, y + dy) for dx, dy in autoborder.NEIGHBOURS])
         items = [ground] + border + ([up[(x, y)]] if (x, y) in up else deco.get((x, y), []))
