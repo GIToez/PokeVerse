@@ -6,6 +6,16 @@ RangerClub = {}
 
 -- Constants
 dofile(PS_LIB_CONFIG_DIR .. "001-rangerClub.lua")
+-- Johto's, Hoenn's, Sinnoh's and Unova's tasks and bosses (scripts/make-ranger-regions.py): one rank for
+-- every club, each club giving its own region's tasks
+dofile(PS_LIB_CONFIG_DIR .. "002-rangerClubRegions.lua")
+
+-- the region whose tasks a club gives: where it stands ("kanto" for Kanto and the Orange Islands)
+RangerClub.regionOf = function(pos)
+    local region = Weather and Weather.regionAt and Weather.regionAt(pos)
+    local id = region and region.id or "kanto"
+    return (id == "orange") and "kanto" or id
+end
 
 -- Methods
 RangerClub.getPlayerRank = function(cid)
@@ -45,7 +55,7 @@ RangerClub.setPlayerTaskDefeats = function(cid, taskId, defeats)
     doCreatureSetStorage(cid, RangerClub.TASKS[taskId].defeatsStorage, defeats)
 end
 
-RangerClub.getPlayerAvailableTasks = function(cid)
+RangerClub.getPlayerAvailableTasks = function(cid, region)
     local tasks = {}
     local playerRank = RangerClub.getPlayerRank(cid)
 
@@ -53,9 +63,11 @@ RangerClub.getPlayerAvailableTasks = function(cid)
         if (id <= playerRank) then
             if (rank.tasks) then
                 for _, task in pairs(rank.tasks) do
-                    tasks[#tasks + 1] = "{"
-                    tasks[#tasks + 1] = task.name
-                    tasks[#tasks + 1] = "}, "
+                    if (not region or (task.region or "kanto") == region) then
+                        tasks[#tasks + 1] = "{"
+                        tasks[#tasks + 1] = task.name
+                        tasks[#tasks + 1] = "}, "
+                    end
                 end
             end
         end
@@ -180,9 +192,9 @@ RangerClub.doPlayerChallengeBoss = function(cid, boss)
     end, 10000)
 end
 
-RangerClub.getTaskByName = function(name)
+RangerClub.getTaskByName = function(name, region)
     for _, task in pairs(RangerClub.TASKS) do
-        if (string.lower(task.name) == string.lower(name)) then
+        if (string.lower(task.name) == string.lower(name) and (not region or (task.region or "kanto") == region)) then
             return task
         end
     end
@@ -298,7 +310,9 @@ RangerClub.onPlayerDefeatBoss = function(cid, name)
 
     RangerClub.setPlayerBossAvailable(cid, boss.id, RangerClub.BOSS_STATUS.UNAVAILABLE)
     RangerClub.doPlayerAddRewards(cid, boss.rewards, true)
-    doTeleportThing(cid, TRADE_ROOM_POSITION)
+    -- back to the club the boss was challenged at (the arenas are in Kanto; every region has clubs)
+    local back = getPlayerBackPosition(cid)
+    doTeleportThing(cid, (back and back.x and back.x > 0) and back or TRADE_ROOM_POSITION)
     setPlayerBlockLogout(cid, false)
     doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, string.format(__L(cid, "Congratulations! You defeated %s boss challenge!"), name))
 

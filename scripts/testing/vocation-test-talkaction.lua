@@ -917,6 +917,31 @@ local function testQuests(cid)
                 == "Go talk to my assistant, Pell. He is just outside the lab." and
             QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Elm") == "I placed an order at the Cherrygrove PokeMart."
             and QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Oak") == "I placed an order at the Pallet PokeMart.")
+        -- the Ranger Club in every region (config/002-rangerClubRegions.lua): one shared rank, each
+        -- region's clubs give its own Pokemon's tasks
+        local regionTasks, storagesOk, seenStorage = {}, true, {}
+        for id, task in pairs(RangerClub.TASKS) do
+            local r = task.region or "kanto"
+            regionTasks[r] = (regionTasks[r] or 0) + 1
+            for _, key in ipairs({ "defeatsStorage" }) do
+                if (task[key]) then
+                    storagesOk = storagesOk and not seenStorage[task[key]]
+                    seenStorage[task[key]] = true
+                end
+            end
+        end
+        check("ranger club: every region has its own tasks", (regionTasks.kanto or 0) > 0 and (regionTasks.johto or 0) > 0
+            and (regionTasks.hoenn or 0) > 0 and (regionTasks.sinnoh or 0) > 0 and (regionTasks.unova or 0) > 0,
+            string.format("kanto %s johto %s hoenn %s sinnoh %s unova %s", tostring(regionTasks.kanto), tostring(regionTasks.johto),
+                tostring(regionTasks.hoenn), tostring(regionTasks.sinnoh), tostring(regionTasks.unova)))
+        check("ranger club: no two tasks share a storage", storagesOk)
+        local bossesOk = true
+        for id, boss in pairs(RangerClub.BOSSES) do
+            bossesOk = bossesOk and boss.monster ~= nil and getMonsterInfo(boss.monster) ~= nil
+        end
+        check("ranger club: every boss is a monster", bossesOk)
+        check("ranger club: a club gives its region's tasks", RangerClub.regionOf({ x = 2541, y = 614, z = 7 }) == "johto"
+            and RangerClub.regionOf({ x = 3941, y = 471, z = 7 }) == "kanto")
         local stolen, lessons, rock = Quests.getEntry(8659), Quests.getEntry(8753), Quests.getEntry(8019)
         check("quests: a line given by several NPCs takes the line's name", stolen and stolen.name == "The stolen Pokemon"
             and stolen.step == "Part 1 of 6", tostring(stolen and stolen.name) .. " / " .. tostring(stolen and stolen.step))

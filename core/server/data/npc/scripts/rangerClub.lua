@@ -86,7 +86,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
             return true
         end
 
-        npcHandler:sayStory(string.createStory(string.format(__L(cid, "In your current rank, you can choose one of these tasks: %s"), RangerClub.getPlayerAvailableTasks(cid))), cid)
+        npcHandler:sayStory(string.createStory(string.format(__L(cid, "In your current rank, you can choose one of these tasks: %s"), RangerClub.getPlayerAvailableTasks(cid, RangerClub.regionOf(getNpcPos())))), cid)
         npcHandler.talkState[talkUser] = TALKSTATE.TASK
 
     elseif (msgcontains(msg, 'promotion') or msgcontains(msg, 'promocao')) then
@@ -167,7 +167,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
         npcHandler.talkState[talkUser] = TALKSTATE.NONE
 
     elseif (npcHandler.talkState[talkUser] == TALKSTATE.TASK) then
-        local task = RangerClub.getTaskByName(msg)
+        local task = RangerClub.getTaskByName(msg, RangerClub.regionOf(getNpcPos()))
         if (task) then
             local result = RangerClub.canStartTask(cid, task)
             if (isString(result)) then
@@ -182,7 +182,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
             lastTask[cid] = task
 
         else
-            selfSay(string.format(__L(cid, "Sorry? In your current rank, you can choose one of these tasks: %s"), RangerClub.getPlayerAvailableTasks(cid)), cid)
+            selfSay(string.format(__L(cid, "Sorry? In your current rank, you can choose one of these tasks: %s"), RangerClub.getPlayerAvailableTasks(cid, RangerClub.regionOf(getNpcPos()))), cid)
         end
 
     elseif (npcHandler.talkState[talkUser] == TALKSTATE.BOSS) then
