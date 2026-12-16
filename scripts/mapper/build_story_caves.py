@@ -55,13 +55,21 @@ CAVES = {
     'Mt. Mortar': ('Johto', 'Mt. Mortar', (2457, 362), ['B1F', '2F'], 12),
     'Ice Path': ('Johto', 'Ice Path', (2688, 358), ['B2F and B3F', 'B2F and B3F'], 10),
     'Tohjo Falls': ('Johto', 'Tohjo Falls', (2906, 643), ['main'], 10),
+    # the end-game caves (the region's 8 badges): their game's deepest floors, all for strong trainers
+    'Victory Road (Sinnoh)': ('Sinnoh', 'Victory Road', (1744, 2843), ['b1f', 'inside-b1f'], 16),
+    'Turnback Cave': ('Sinnoh', 'Turnback Cave', (1450, 3042),
+                      ['between-pillars-1-and-2', 'between-pillars-2-and-3', 'after-pillar-3'], 12),
+    # (Giant Chasm's floor 9 is reached by its own way in from outside, not from floor 8)
+    'Giant Chasm': ('Unova', 'Giant Chasm', (1279, 238, 9), ['forest-cave', 'main'], 14),
+    'Mt. Silver Cave': ('Johto', 'Mt. Silver Cave', (2910, 461), ['2F', '3F'], 14),
 }
+END_GAME = {'Victory Road (Sinnoh)', 'Turnback Cave', 'Giant Chasm', 'Mt. Silver Cave'}
 # A floor whose Pokemon are this strong (their species' lowest level, on average) is reached by
 # Kanto's hole in the cave dirt with a rope spot under it (climb back with a rope); a floor below
 # that has stairs, for new trainers
 HIGH = 30
 HOLE_DOWN, ROPE_SPOT = 8256, 384
-HOLE_GREY = 383            # Kanto's plain hole, over its rope spots in grey caves too
+GREY_ROPE_SPOT = 34867     # the grey caves' rope spot (384 in grey), under Johto's grey hole
 JOHTO_HOLE, GREY_STAIRS = 6130, 7924
 RATE = 20.0                # Pokemon per 1,000 tiles of open floor (Kanto's caves)
 SEARCH = 230               # the map read round a cave
@@ -160,7 +168,8 @@ def main():
         # the way down: in the cave's floor-8 chamber farthest from where you come in
         # the cave's style: Kanto's brown cave dirt, or the grey mountain-top ground of the mapper's
         # own Johto and Hoenn caves
-        under = [k for k in tiles if k[2] == 8 and tiles[k] and brushes.by_item.get(tiles[k][0]) in (cave_b, rock_b)]
+        az = anchor[2] if len(anchor) > 2 else 8      # (a cave whose lower floor is reached from outside: its own floor)
+        under = [k for k in tiles if k[2] == az and tiles[k] and brushes.by_item.get(tiles[k][0]) in (cave_b, rock_b)]
         def open_at(k):
             return k in tiles and not any(otb.blocks(i) for i in tiles[k])
         under = [k for k in under if open_at(k) and sum(open_at((k[0] + dx, k[1] + dy, k[2]))
@@ -240,15 +249,16 @@ def main():
                 edit.copy(k, t)
                 tiles[k] = johto_edit.ids_of(t)
             if high:
-                # a floor for strong trainers: a hole (Kanto's in the cave dirt, or its plain one in a
-                # grey cave), and under it a hole in the roof (a rope spot) to climb back with a rope
+                # a floor for strong trainers: a hole (Kanto's in the cave dirt, or Johto's grey one in a
+                # grey cave), and under it a hole in the roof (a rope spot, grey in a grey cave) to climb back with a rope
                 ids = edit.get((hx, hy, z))
                 if mountain:
-                    edit.set((hx, hy, z), [HOLE_GREY])
+                    edit.set((hx, hy, z), [JOHTO_HOLE])
                 else:
                     edit.set((hx, hy, z), ids[:1] + [i for i in ids[1:] if i in brushes.border_item_ids] + [HOLE_DOWN])
-                edit.set((hx, hy, z + 1), [ROPE_SPOT])
-                tiles[(hx, hy, z + 1)] = [ROPE_SPOT]
+                spot = GREY_ROPE_SPOT if mountain else ROPE_SPOT
+                edit.set((hx, hy, z + 1), [spot])
+                tiles[(hx, hy, z + 1)] = [spot]
             elif mountain:
                 # a floor new trainers reach, in a grey cave: Johto's own hole, the grey stone stairs a
                 # tile north of it below (as the Whirl Islands' are)

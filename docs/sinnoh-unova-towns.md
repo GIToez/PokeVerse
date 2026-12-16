@@ -363,7 +363,8 @@ The way down depends on who goes there: a floor for new trainers (its Pokemon's 
 30 on average) has stairs, Kanto's ringed hole with its earthen stairs under it; a floor for strong
 trainers has Kanto's hole in the cave dirt (8256) with a rope spot (384) under it, to climb back
 with a rope (sold at the Marts). In the grey mountain caves the same go in grey: Johto's hole (6130)
-with grey stone stairs (7924) under it, or Kanto's plain hole (383) with the rope spot.
+with grey stone stairs (7924) under it, or Johto's hole with the grey caves' own rope spot (34867,
+Kanto's rope spot drawn in the grey cave floor: scripts/art/rope/grey-rope-spot.png).
 
 | Cave | New floors | Way down | Walkable tiles | Pokemon |
 |---|---|---|---|---|
@@ -388,7 +389,21 @@ with grey stone stairs (7924) under it, or Kanto's plain hole (383) with the rop
 Seaside Cave (Unova) has no floor under it yet: the rock below it is taken by the floors already
 there.
 
-Victory Road, Turnback Cave and Stark Mountain come with the end-game areas (the region's 8 badges).
+### End-game caves
+
+The end-game caves get their game's deepest floors the same way, all for strong trainers (holes and
+rope spots). They are meant for trainers with their region's 8 badges, once its gyms exist.
+
+| Cave | New floors | Walkable tiles | Pokemon |
+|---|---|---|---|
+| Victory Road (Sinnoh, under Route 223) | 9, 10 (B1F, inside B1F) | 3,498, 2,410 | 118: Azumarill, Floatzel, Graveler, Golbat, Onix, Dewgong |
+| Turnback Cave (Sinnoh) | 10, 11, 12 (between and after the pillars) | 2,755, 1,809, 2,266 | 136: Haunter, Dusclops, Golbat, Chingling, Chimecho, Bronzor, Bronzong |
+| Giant Chasm (Unova) | 10, 11 (forest cave, main) | 2,164, 2,500 | 93: Piloswine, Clefairy, Ditto, Lunatone, Metang, Sneasel, Vanillish, Excadrill |
+| Mt. Silver Cave (Johto) | 9, 10 (2F, 3F) | 2,645, 3,138 | 116: Quagsire, Sneasel, Donphan, Golduck, Ursaring |
+
+Giant Chasm's floor 9 is reached by its own way in from outside, so its anchor is on floor 9.
+Still to come: Stark Mountain's inside, Hoenn's and Unova's Victory Roads, Sky Pillar, Spear
+Pillar, Dragon's Den and the other end-game places that have no cave on the map yet.
 
 ## Work in progress
 
