@@ -281,13 +281,21 @@ class Finder:
                 if name not in self.npcs or not self.npcs[name]:
                     self.npcs.setdefault(name, [])
                     self.npcs[name].append((int(x), int(y), int(z)))
+        # NPCs that give another NPC's quests (Oak's missions in every starting town,
+        # config/questAliases.lua): a step to talk to that NPC can be done with any of them
+        self.npc_names = {}
+        aliases = read(os.path.join(DATA, "lib/ps/config/questAliases.lua"))
+        for alias, of in re.findall(r'\["([^"]+)"\]\s*=\s*\{\s*of\s*=\s*"([^"]+)"', aliases):
+            for p in self.npcs.get(alias, []):
+                self.npcs[of].append(p)
+                self.npc_names[p] = alias
         self.unresolved = []
 
     def name(self, item):
         return self.names.get(item) or "item %d" % item
 
     def npc_places(self, npc, label=None):
-        return [(p, label or "Talk to %s" % npc) for p in self.npcs.get(npc, [])]
+        return [(p, label or "Talk to %s" % self.npc_names.get(p, npc)) for p in self.npcs.get(npc, [])]
 
     def quest_place(self, storage):
         q = self.by_storage[storage]

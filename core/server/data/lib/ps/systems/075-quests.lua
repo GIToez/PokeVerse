@@ -537,13 +537,26 @@ Quests.questPlace = function(entry, state, cid)
             return step
         end
     end
-    return Quests.npcPlace(entry, state)
+    return Quests.npcPlace(entry, state, cid)
 end
 
--- the NPC's own spot for this quest: where it starts, or where it is handed in once under way
-Quests.npcPlace = function(entry, state)
+-- the NPC's own spot for this quest: where it starts, or where it is handed in once under way. An NPC
+-- whose quests other NPCs give too (Oak's missions in every starting town, config/questAliases.lua):
+-- the one nearest the trainer.
+Quests.npcPlace = function(entry, state, cid)
     local quest = entry.quest
     local npcPlace = Quests.placeOf(entry.npc)
+    local from = cid and isPlayer(cid) and getCreaturePosition(cid) or nil
+    if (from and QuestAliases) then
+        local best
+        for _, name in ipairs(QuestAliases.all(entry.npc)) do
+            local place = Quests.placeOf(name)
+            if (place and (not best or distance(place, from) < distance(best, from))) then
+                best = place
+            end
+        end
+        npcPlace = best or npcPlace
+    end
     local pos = (state == "active" and quest.finishPosition) or quest.startPosition or quest.finishPosition
     if (not pos) then
         return npcPlace
@@ -563,7 +576,7 @@ local function row(cid, entry, state)
     if (state ~= "done") then
         data.place = Quests.questPlace(entry, state, cid)
         -- "Given by Gary Oak, near Viridian" names the NPC's town even while Go there leads elsewhere
-        local npcPlace = Quests.npcPlace(entry, state)
+        local npcPlace = Quests.npcPlace(entry, state, cid)
         data.npcTown = npcPlace and npcPlace.town
     end
     return data
@@ -684,7 +697,7 @@ local function notice(cid, kind, quest, extra)
     -- under way, the quest log's Go there leads to the next step or where it is handed in
     if (entry and kind ~= "complete") then
         data.place = Quests.questPlace(entry, "active", cid)
-        local npcPlace = Quests.npcPlace(entry, "active")
+        local npcPlace = Quests.npcPlace(entry, "active", cid)
         data.npcTown = npcPlace and npcPlace.town
     end
     for key, value in pairs(extra or {}) do

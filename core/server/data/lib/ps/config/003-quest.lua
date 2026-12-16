@@ -225,13 +225,13 @@ QUESTS_CONFIG = {
                 return getPlayerLevel(cid) <= 20 and
                         (getCreatureStorage(cid, 8753) == QUEST_STATUS.FINISHED or not getPlayerGotStarterPokemon(cid))
             end,
+            -- (the marks are the region's: Oak's missions are given in every starting town, config/questAliases.lua)
             onStart = function(cid)
                 doCreatureSetStorage(cid, 8500, QUEST_STATUS.STARTED)
-                doPlayerAddMapMark(cid, { x = 3286, y = 804, z = 7 }, MAPMARK_EXCLAMATION, "Pallet PokeMart")
-                doPlayerAddMapMark(cid, { x = 3324, y = 822, z = 6 }, MAPMARK_EXCLAMATION, "Stairs to Pallet")
+                QuestAliases.marks(cid, "order")
             end,
             onEnd = function(cid)
-                doPlayerAddMapMark(cid, { x = 3349, y = 814, z = 6 }, MAPMARK_EXCLAMATION, "Assistant Jofrey")
+                QuestAliases.marks(cid, "assistant")
             end,
         },
         {
@@ -6959,6 +6959,8 @@ QUESTS_CONFIG = {
             requiredLevel = 0,
             questType = QUEST_TYPE.DEFEAT_POKEMON,
             questRequest = { "Magikarp", 5 },
+            -- what an Old Rod hooks first in the other regions (043-fishing.lua)
+            questAlternatives = { "Lotad", "Mantyke", "Tympole" },
             canStart = function(cid) return getCreatureStorage(cid, 8498) == QUEST_STATUS.FINISHED end,
             rewardItems = { { type = REWARD_TYPE.ITEM, id = 2687, count = 50 } }, -- cookie
             onStart = function(cid)
@@ -6968,11 +6970,8 @@ QUESTS_CONFIG = {
                     setBallFromNpc(ball, true)
                 end
 
-                doPlayerAddMapMark(cid, { x = 3358, y = 813, z = 6 }, MAPMARK_EXCLAMATION, "Nest Tree")
-                doPlayerAddMapMark(cid, { x = 3349, y = 807, z = 6 }, MAPMARK_EXCLAMATION, "Nest Tree")
-                doPlayerAddMapMark(cid, { x = 3345, y = 805, z = 6 }, MAPMARK_EXCLAMATION, "Nest Tree")
-                doPlayerAddMapMark(cid, { x = 3343, y = 800, z = 6 }, MAPMARK_EXCLAMATION, "Nest Tree")
-                doPlayerAddMapMark(cid, { x = 3364, y = 804, z = 6 }, MAPMARK_EXCLAMATION, "Nest Tree")
+                QuestAliases.marks(cid, "water")
+                QuestAliases.marks(cid, "nest")
             end,
             canFinish = function(cid)
                 if (isPokemonOnline(cid)) then -- Try to call Pokemon back
@@ -7011,6 +7010,8 @@ QUESTS_CONFIG = {
             requiredLevel = 0,
             questType = QUEST_TYPE.DEFEAT_POKEMON,
             questRequest = { "Caterpie", 1 },
+            -- what a nest tree drops first in Kanto and the other regions (036-headbutt.lua)
+            questAlternatives = { "Weedle", "Wurmple", "Starly", "Sewaddle", "Venipede" },
             canStart = function(cid) return getCreatureStorage(cid, 8501) == QUEST_STATUS.FINISHED end,
             rewardItems = { { type = REWARD_TYPE.ITEM, id = 12244, count = 10 } }, -- pokemon health potion
             onStart = function(cid)

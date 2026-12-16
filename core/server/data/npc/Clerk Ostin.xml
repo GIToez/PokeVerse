@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Clerk Ostin" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="503" head="50" body="50" legs="30" feet="200" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello |PLAYERNAME|! Are you running an errand for the professor? Just say {quest}."/>
+	</parameters>
+</npc>

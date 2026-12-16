@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<npc name="Professor Birch's Zigzagoon" floorchange="0" walkinterval="2500">
+	<health now="1500" max="1500"/>
+	<look type="1442" head="0" body="0" legs="0" feet="0"/>
+	<voices>
+		<voice text="Zig! Zigzagoon!" interval2="10" margin="60000"/>
+	</voices>
+</npc>

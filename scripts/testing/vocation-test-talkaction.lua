@@ -899,6 +899,24 @@ local function testQuests(cid)
             and sotashi and sotashi.category == "Events", tostring(pirate and pirate.category))
         check("quests: every new quest has its mission in quests.xml for the quest log", #unnamed == 0,
             table.concat(unnamed, ", "))
+        -- Oak's missions in every starting town (config/questAliases.lua): the same quests, the same storages
+        local sharedOk = true
+        for _, name in ipairs({ "Professor Elm", "Professor Birch", "Professor Rowan", "Professor Juniper" }) do
+            sharedOk = sharedOk and getNpcQuests(name) == getNpcQuests("Professor Oak")
+        end
+        sharedOk = sharedOk and getNpcQuests("Clerk Ostin") == getNpcQuests("Patton") and
+            getNpcQuests("Assistant Fenn") == getNpcQuests("Assistant Jofrey") and getNpcQuests("Mabel") == getNpcQuests("Doroty")
+        check("quests: every region's professor gives Oak's missions (and its clerk, assistant and seal teacher theirs)", sharedOk)
+        local listed = 0
+        for name in pairs(getAllNpcQuests()) do
+            if (name == "Professor Elm" or name == "Clerk Ostin") then listed = listed + 1 end
+        end
+        check("quests: the shared missions are listed once, under Oak's NPCs", listed == 0, listed)
+        check("quests: a region's NPC says its own places and people",
+            QuestAliases.localize("Go talk to my assistant, Jofrey. He is just outside the lab, by the pond to the east.", "Professor Rowan")
+                == "Go talk to my assistant, Pell. He is just outside the lab." and
+            QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Elm") == "I placed an order at the Cherrygrove PokeMart."
+            and QuestAliases.localize("I placed an order at the Pallet PokeMart.", "Professor Oak") == "I placed an order at the Pallet PokeMart.")
         local stolen, lessons, rock = Quests.getEntry(8659), Quests.getEntry(8753), Quests.getEntry(8019)
         check("quests: a line given by several NPCs takes the line's name", stolen and stolen.name == "The stolen Pokemon"
             and stolen.step == "Part 1 of 6", tostring(stolen and stolen.name) .. " / " .. tostring(stolen and stolen.step))
