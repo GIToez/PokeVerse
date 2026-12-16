@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Lena Glen" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="130" head="13" body="53" legs="61" feet="9" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
+	</parameters>
+</npc>

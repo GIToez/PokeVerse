@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mae Boyd" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="148" head="117" body="11" legs="86" feet="104" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
+	</parameters>
+</npc>

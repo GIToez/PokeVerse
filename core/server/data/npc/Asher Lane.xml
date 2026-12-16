@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Asher Lane" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="131" head="65" body="48" legs="36" feet="10" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Sunyshore, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

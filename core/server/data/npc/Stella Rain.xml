@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Stella Rain" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="149" head="68" body="2" legs="44" feet="51" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Sandgem, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

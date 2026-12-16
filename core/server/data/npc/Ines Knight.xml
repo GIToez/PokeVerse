@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Ines Knight" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="132" head="76" body="114" legs="52" feet="15" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Opelucid, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

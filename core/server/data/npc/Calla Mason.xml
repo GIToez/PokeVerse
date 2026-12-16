@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Calla Mason" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="144" head="32" body="95" legs="108" feet="121" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
+	</parameters>
+</npc>

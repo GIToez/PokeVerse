@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Hana Rowe" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="153" head="132" body="40" legs="45" feet="90" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
+	</parameters>
+</npc>

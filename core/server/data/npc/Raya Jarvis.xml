@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Raya Jarvis" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="143" head="79" body="14" legs="112" feet="73" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Solaceon, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

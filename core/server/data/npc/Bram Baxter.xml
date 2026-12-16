@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Bram Baxter" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="140" head="102" body="18" legs="53" feet="128" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
+	</parameters>
+</npc>

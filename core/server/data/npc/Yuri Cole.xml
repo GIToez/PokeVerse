@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Yuri Cole" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="132" head="91" body="80" legs="124" feet="3" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
+	</parameters>
+</npc>

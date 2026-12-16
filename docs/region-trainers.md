@@ -16,3 +16,5 @@ their caves (549 on the first run: Johto 107, Hoenn 135, Sinnoh 165, Unova 142).
 - **Storages:** 48000 + 2n (last battle) and 48001 + 2n (level), up to 49999.
 
 Run `scripts/mapper/publish.py` and `scripts/make-npc-roles.py` after a rerun.
+
+Once they're live, don't rerun with other settings: the storages would move with the trainers.

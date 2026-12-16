@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Emery Cross" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="133" head="3" body="109" legs="115" feet="119" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Black, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

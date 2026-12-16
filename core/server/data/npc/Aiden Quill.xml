@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Aiden Quill" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="151" head="88" body="45" legs="50" feet="120" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
+	</parameters>
+</npc>

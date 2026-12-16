@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Alma Clay" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="153" head="12" body="106" legs="68" feet="67" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to Hearthome, |PLAYERNAME|! Say, could you do me a favour?"/>
+	</parameters>
+</npc>

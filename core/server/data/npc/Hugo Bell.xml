@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Hugo Bell" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="154" head="9" body="81" legs="131" feet="1" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
+	</parameters>
+</npc>
