@@ -45,7 +45,7 @@ RULES = {
     'Quest Items': re.compile(r"\w's |\b(letter|diary|key|card|parchment|message|list|note|notebook|book|recipe|"
                               r"invitation|document|map|newspaper|laboratory|package|extraction|secret file|rune|"
                               r"gs ball|hanzo hasashi|ernest upper|articuno feather|zapdos feather|moltres feather|"
-                              r"old amber|register machine|miniature house|mystery egg|rocket orders|red scale|silver wing|rainbow wing)\b"),
+                              r"old amber|register machine|miniature house)\b"),
     'Poke Balls': re.compile(r'^empty .*\bballs?$|^(soul|coloured|heavy torn) ball$|master ball prototype'),
     'Seals': re.compile(r'\bseal( [a-g])?$|\bseal box\b|^(twinkle|liquid|burst) seal'),
     'Eggs & Fossils': re.compile(r'(?<!coloured )\begg$|fossil'),
