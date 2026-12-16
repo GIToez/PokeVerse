@@ -62,8 +62,12 @@ CAVES = {
     # (Giant Chasm's floor 9 is reached by its own way in from outside, not from floor 8)
     'Giant Chasm': ('Unova', 'Giant Chasm', (1279, 238, 9), ['forest-cave', 'main'], 14),
     'Mt. Silver Cave': ('Johto', 'Mt. Silver Cave', (2910, 461), ['2F', '3F'], 14),
+    # (their floor 8 and way in: build_endgame_caves.py)
+    'Stark Mountain': ('Sinnoh', 'Stark Mountain', (1557, 2641), ['inside', 'inside'], 14),
+    'Victory Road (Unova)': ('Unova', 'Victory Road', (850, 130), ['7f', '7f'], 14),
 }
-END_GAME = {'Victory Road (Sinnoh)', 'Turnback Cave', 'Giant Chasm', 'Mt. Silver Cave'}
+END_GAME = {'Victory Road (Sinnoh)', 'Turnback Cave', 'Giant Chasm', 'Mt. Silver Cave', 'Stark Mountain',
+            'Victory Road (Unova)'}
 # A floor whose Pokemon are this strong (their species' lowest level, on average) is reached by
 # Kanto's hole in the cave dirt with a rope spot under it (climb back with a rope); a floor below
 # that has stairs, for new trainers
@@ -138,7 +142,7 @@ def main():
     from walkcheck import Walker
     data = open(args.map, 'rb').read()
     names = [c for c in CAVES if not args.only or c in args.only]
-    boxes = {c: (CAVES[c][2][0] - SEARCH, CAVES[c][2][1] - SEARCH, CAVES[c][2][0] + SEARCH, CAVES[c][2][1] + SEARCH)
+    boxes = {c: (max(CAVES[c][2][0] - SEARCH, 2), max(CAVES[c][2][1] - SEARCH, 2), CAVES[c][2][0] + SEARCH, CAVES[c][2][1] + SEARCH)
              for c in names}
     # one read over them all (read_boxes gives a tile to one box only, and the boxes overlap)
     whole = johto_edit.read_boxes(data, {'all': (min(b[0] for b in boxes.values()), min(b[1] for b in boxes.values()),

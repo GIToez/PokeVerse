@@ -400,10 +400,19 @@ rope spots). They are meant for trainers with their region's 8 badges, once its 
 | Turnback Cave (Sinnoh) | 10, 11, 12 (between and after the pillars) | 2,755, 1,809, 2,266 | 136: Haunter, Dusclops, Golbat, Chingling, Chimecho, Bronzor, Bronzong |
 | Giant Chasm (Unova) | 10, 11 (forest cave, main) | 2,164, 2,500 | 93: Piloswine, Clefairy, Ditto, Lunatone, Metang, Sneasel, Vanillish, Excadrill |
 | Mt. Silver Cave (Johto) | 9, 10 (2F, 3F) | 2,645, 3,138 | 116: Quagsire, Sneasel, Donphan, Golduck, Ursaring |
+| Stark Mountain (Sinnoh), new | 8 (entrance), 9, 10 (inside) | 3,109, 2,346, 2,414 | 157: Magcargo, Graveler, Weezing, Golbat, Rhydon |
+| Victory Road (Unova), new | 8, 9, 10 (7F) | 3,423, 1,606, 2,797 (stairs) | 156: Boldore, Excadrill |
+
+Stark Mountain and Unova's Victory Road had no cave: `scripts/mapper/build_endgame_caves.py` sets
+Kanto's cave entrance flush in a south-facing rock face (Stark Mountain at the top of the dirt path
+on its south foot, 1557,2644; Victory Road in the rock over the Pokemon League's ground, 850,133),
+clears the ground in front of it (only the rock edge's flat half, no boulders, trees or logs), puts
+Kanto's ramp under it and a grey cave on floor 8; build_story_caves.py adds the floors below.
 
 Giant Chasm's floor 9 is reached by its own way in from outside, so its anchor is on floor 9.
-Still to come: Stark Mountain's inside, Hoenn's and Unova's Victory Roads, Sky Pillar, Spear
-Pillar, Dragon's Den and the other end-game places that have no cave on the map yet.
+Not built: Hoenn's Victory Road and Sky Pillar (Ever Grande is open sea on the map), Dragon's Den
+(water Pokemon only in the games; Dragon Holy Land stands for it), Spear Pillar (already on Mt.
+Coronet's top).
 
 ## Work in progress
 
