@@ -350,6 +350,31 @@ The sewer Pokemon, by region (Kanto's culvert Pokemon, in their places):
 | Ekans | Koffing, Spinarak | Gulpin, Koffing | Stunky, Croagunk | Venipede, Trubbish |
 | Grimer | Grimer | Grimer | Grimer | Trubbish |
 
+## 15. Story caves, deeper
+
+Kanto's story caves run several floors deep; the new regions' were one floor under their mountain.
+`scripts/mapper/build_story_caves.py` gives each the floors its game has below: a way down in the
+far chamber of the cave's deepest floor, and under it a new floor (a way wandering off through the
+rock, with side passages and chambers, as region_caves.py makes them), then the next floor's way
+down in that floor's last chamber. Each new floor has the Pokemon of the game's floor it stands for
+(PokeAPI's tables), at Kanto's cave rate.
+
+The way down depends on who goes there: a floor for new trainers (its Pokemon's lowest level under
+30 on average) has stairs, Kanto's ringed hole with its earthen stairs under it; a floor for strong
+trainers has Kanto's hole in the cave dirt (8256) with a rope spot (384) under it, to climb back
+with a rope (sold at the Marts).
+
+| Cave | New floors | Way down | Walkable tiles | Pokemon |
+|---|---|---|---|---|
+| Oreburgh Mine | 10 (B1F) | stairs | 2,667 | 53: Geodude, Zubat, Onix |
+| Oreburgh Gate | 9 (B1F) | stairs | 1,840 | 37: Zubat, Psyduck, Geodude, Golbat |
+| Ravaged Path | 9 | stairs | 1,547 | 31: Zubat, Psyduck |
+| Wayward Cave | 10 (B1F) | stairs | 3,364 | 67: Gible, Onix, Bronzor, Geodude, Zubat |
+| Iron Island | 10, 11, 12 (B1F-B3F) | rope | 2,640, 1,836, 2,467 | 139: Graveler, Golbat, Onix, Steelix, Mawile, Sableye |
+| Mt. Coronet | 10 (B1F), 11, 12 (5F, 6F) | stairs, then rope | 3,151, 2,610, 424 | 123: Graveler, Meditite, Medicham, Bronzor, Bronzong, Clefairy |
+
+Victory Road, Turnback Cave and Stark Mountain come with the end-game areas (the region's 8 badges).
+
 ## Work in progress
 
 - **Vista Lighthouse (Sunyshore): WIP, finish after the towns.** `landmarks.lighthouse()` builds it
