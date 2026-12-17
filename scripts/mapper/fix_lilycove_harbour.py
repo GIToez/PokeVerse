@@ -26,6 +26,8 @@ GAP = range(1357, 1366)      # where it was open, on floors 5 and 6
 WALL = 1111                  # white stone wall (east side)
 RUDDER = (4969, 4970)
 FOOT = [919, 1111]           # the wall's foot in the water, as along the south side
+TRIM = {(X, 1356, 6): (1590,),       # the railing's end, a white tick on the wall
+        (X - 1, 1365, 6): (4932,)}   # the ship's stern rail, poking out at the wall's foot
 ROOF_Z, ROOF_Y = 3, range(1351, 1369)
 ROOF = {1369: (9550, 9536, 9553), 1370: (9551, 9556, 9554)}   # (top edge, inside, bottom edge) per column
 
@@ -36,7 +38,7 @@ def main():
     ap.add_argument('--out')
     args = ap.parse_args()
     data = open(args.map, 'rb').read()
-    base = johto_edit.read_boxes(data, {'hall': (X, ROOF_Y[0], X + 2, ROOF_Y[-1])})['hall']
+    base = johto_edit.read_boxes(data, {'hall': (X - 1, ROOF_Y[0], X + 2, ROOF_Y[-1])})['hall']
     edit = johto_edit.Edit(base)
     for y in GAP:
         for z in (5, 6):
@@ -45,6 +47,11 @@ def main():
                 edit.set((X, y, z), [i for i in ids if i not in RUDDER] + [WALL] if ids else [WALL])
         edit.set((X, y, 7), FOOT)
     edit.set((X, GAP[-1] + 1, 7), FOOT)
+    edit.set((X, GAP[0] - 1, 7), FOOT)                 # where the old foot's corner stood
+    for k, drop in TRIM.items():                       # bits that showed through the wall
+        edit.set(k, [i for i in johto_edit.ids_of(base.get(k)) if i not in drop])
+    for z in (5, 6):                                   # the wall's last tile, a plain wall like the rest
+        edit.set((X, GAP[-1] + 1, z), [WALL])
     for x, (top, inside, bottom) in ROOF.items():
         for y in ROOF_Y:
             edit.set((x, y, ROOF_Z), [top if y == ROOF_Y[0] else bottom if y == ROOF_Y[-1] else inside])
