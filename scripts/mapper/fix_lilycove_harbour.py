@@ -7,7 +7,9 @@ The hall (the big dark-red roof on Lilycove's south shore, a ship docked inside)
 imported Hoenn map with a gap in its east wall on its two lower floors, for the ship's stern: from the
 town the hall looked unfinished, the ship's hull and rudder hanging out of its side under the roof's
 edge. The ship never sails, so the wall is closed (white stone wall, as the rest of that side) and
-the rudder, which stood outside it, goes.
+the rudder, which stood outside it, goes. The wall's foot in the water (floor 7) runs on down that
+side as it does along the south side, and the roof, which stopped a tile short of the walls on that
+side, goes on two columns further so its edge meets them.
 """
 import argparse
 import os
@@ -23,6 +25,9 @@ X = 1368                     # the hall's east wall
 GAP = range(1357, 1366)      # where it was open, on floors 5 and 6
 WALL = 1111                  # white stone wall (east side)
 RUDDER = (4969, 4970)
+FOOT = [919, 1111]           # the wall's foot in the water, as along the south side
+ROOF_Z, ROOF_Y = 3, range(1351, 1369)
+ROOF = {1369: (9550, 9536, 9553), 1370: (9551, 9556, 9554)}   # (top edge, inside, bottom edge) per column
 
 
 def main():
@@ -31,16 +36,18 @@ def main():
     ap.add_argument('--out')
     args = ap.parse_args()
     data = open(args.map, 'rb').read()
-    base = johto_edit.read_boxes(data, {'hall': (X, GAP[0], X, GAP[-1])})['hall']
+    base = johto_edit.read_boxes(data, {'hall': (X, ROOF_Y[0], X + 2, ROOF_Y[-1])})['hall']
     edit = johto_edit.Edit(base)
     for y in GAP:
         for z in (5, 6):
             ids = johto_edit.ids_of(base.get((X, y, z)))
             if WALL not in ids:
                 edit.set((X, y, z), [i for i in ids if i not in RUDDER] + [WALL] if ids else [WALL])
-        ids = johto_edit.ids_of(base.get((X, y, 7)))
-        if any(i in RUDDER for i in ids):
-            edit.set((X, y, 7), [i for i in ids if i not in RUDDER])
+        edit.set((X, y, 7), FOOT)
+    edit.set((X, GAP[-1] + 1, 7), FOOT)
+    for x, (top, inside, bottom) in ROOF.items():
+        for y in ROOF_Y:
+            edit.set((x, y, ROOF_Z), [top if y == ROOF_Y[0] else bottom if y == ROOF_Y[-1] else inside])
     new_tiles, remove = edit.tiles()
     out = args.out or args.map
     pvmap.write_map(data, out, new_tiles, remove)
