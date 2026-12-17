@@ -55,6 +55,32 @@ PLACES = {
     'misty_ecruteak': (2308, 313, 7),    # by the Bell Tower's path
     'tile_silver_wing': (2054, 666, 5),  # the I.S.S. Raspberry's captain's cabin
     'tile_bell_tower': (2300, 297, 6),   # the Bell Tower's top floor
+    # Hoenn Main #01: the Devon Goods
+    'may_rustboro': (270, 1512, 7),      # Rustboro's square, east of the Pokemon Center
+    'grunt_rusturf': (458, 1454, 8),     # Rusturf Tunnel
+    'stern': (742, 1830, 6),             # Slateport, the lawn above the harbour
+    # Hoenn Main #02: the meteorite
+    'max_fallarbor': (470, 1155, 7),     # Fallarbor, by the Pokemon Center
+    'grunt_meteor': (380, 1303, 4),      # Meteor Falls
+    'tabitha': (583, 1238, 0),           # Mt. Chimney's summit
+    # Hoenn Main #03: the weather research (Route 119; the map has no Weather Institute)
+    'brock_119': (960, 1149, 5),         # the route's south end, by Fortree
+    'grunt_119': (926, 1119, 5),
+    'shelly': (985, 1113, 5),
+    # Hoenn Main #04: Mt. Pyre's orbs
+    'may_pyre': (1242, 1458, 7),         # the foot of Mt. Pyre
+    'grunt_pyre_magma': (1254, 1425, 5), # the graves
+    'grunt_pyre_aqua': (1228, 1436, 3),  # the slope
+    'tile_pyre_orbs': (1246, 1421, 1),   # before the orbs' altar at the summit
+    # Hoenn Main #05: the hideouts (the map has none: their admins guard the ways)
+    'ash_lilycove': (1376, 1318, 6),     # Lilycove's main street
+    'courtney': (577, 1288, 3),          # Jagged Pass
+    'matt': (733, 1845, 6),              # Slateport, by the harbour
+    # Hoenn Main #06: the cave under Sootopolis
+    'ash_sootopolis': (1576, 1555, 5),   # Sootopolis, by the Pokemon Center
+    'maxie': (1566, 1558, 8),
+    'archie': (1640, 1552, 8),
+    'tile_cave_depths': (1651, 1543, 8), # the cave's far end
 }
 NPCS = [
     ('Ash Ketchum', 'ash_newbark'), ('Mr. Pokemon', 'mr_pokemon'), ('Silver', 'silver'),
@@ -65,8 +91,15 @@ NPCS = [
     ('Ash Ketchum', 'ash_radio'), ('Rocket Grunt Vance', 'grunt_radio'), ('Executive Ariana', 'ariana'),
     ('Executive Archer', 'archer'),
     ('Ash Ketchum', 'ash_ecruteak'), ('Eusine', 'eusine'), ('Misty Waterflower', 'misty_ecruteak'),
+    ('May Maple', 'may_rustboro'), ('Aqua Grunt Finn', 'grunt_rusturf'), ('Captain Stern', 'stern'),
+    ('Max Maple', 'max_fallarbor'), ('Magma Grunt Dirk', 'grunt_meteor'), ('Magma Admin Tabitha', 'tabitha'),
+    ('Brock Harrison', 'brock_119'), ('Aqua Grunt Coral', 'grunt_119'), ('Aqua Admin Shelly', 'shelly'),
+    ('May Maple', 'may_pyre'), ('Magma Grunt Blaze', 'grunt_pyre_magma'), ('Aqua Grunt Marina', 'grunt_pyre_aqua'),
+    ('Ash Ketchum', 'ash_lilycove'), ('Magma Admin Courtney', 'courtney'), ('Aqua Admin Matt', 'matt'),
+    ('Ash Ketchum', 'ash_sootopolis'), ('Magma Leader Maxie', 'maxie'), ('Aqua Leader Archie', 'archie'),
 ]
-TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower'}
+TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
+         44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths'}
 
 
 def write_places():

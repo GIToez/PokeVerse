@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Max Maple" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="612" head="79" body="88" legs="114" feet="79" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey! Do you know a lot about Pokemon? I do."/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

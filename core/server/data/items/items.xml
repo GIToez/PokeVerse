@@ -51087,4 +51087,10 @@
 	<item id="34872" article="a" name="rainbow wing">
 		<attribute key="description" value="A mystical feather of rainbow colors. A keepsake from the Bell Tower." />
 	</item>
+	<item id="34873" article="the" name="devon goods">
+		<attribute key="description" value="A Devon Corporation parcel, addressed to Captain Stern of Slateport." />
+	</item>
+	<item id="34874" article="a" name="meteorite">
+		<attribute key="description" value="A meteorite from Meteor Falls. Team Magma wanted it to make Mt. Chimney erupt." />
+	</item>
 </items>

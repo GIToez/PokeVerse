@@ -354,13 +354,325 @@ STORY_QUESTS_CONFIG = {
     },
 }
 
+-- Hoenn ----------------------------------------------------------------------------------------
+-- Team Magma and Team Aqua, with May, Max, Brock and Ash. (Hoenn's map has no hideouts, Weather
+-- Institute or Seafloor Cavern: the teams meet you at Jagged Pass and Slateport's harbour, on
+-- Route 119, and in the cave under Sootopolis.)
+local DEVON_GOODS, METEORITE = 34873, 34874
+local H = {
+    DEVON_GOODS = 44020, STERN = 44021, METEORITE = 44022, WEATHER = 44023, ORBS = 44024,
+    ORBS_SEEN = 44025, HIDEOUTS = 44026, CAVE = 44027, CAVE_CALM = 44028,
+}
+local HT = {
+    FINN = 44531, DIRK = 44533, TABITHA = 44535, CORAL = 44537, SHELLY = 44539, BLAZE = 44541,
+    MARINA = 44543, COURTNEY = 44545, MATT = 44547, MAXIE = 44549, ARCHIE = 44551,
+}
+STORY_STORAGES.hoenn, STORY_STORAGES.hoennTrainers = H, HT
+
+local function addTrainers(list)
+    for name, t in pairs(list) do
+        StoryTrainers[name] = t
+    end
+end
+local function addQuests(list)
+    for name, quests in pairs(list) do
+        STORY_QUESTS_CONFIG[name] = STORY_QUESTS_CONFIG[name] or {}
+        for _, quest in ipairs(quests) do
+            table.insert(STORY_QUESTS_CONFIG[name], quest)
+        end
+    end
+end
+
+addTrainers({
+    ["Aqua Grunt Finn"] = {
+        storage = HT.FINN, level = 14, team = { "Poochyena", "Carvanha" },
+        required = function(cid) return started(cid, H.DEVON_GOODS) end,
+        idle = "Nothing to see in this tunnel. Shoo!",
+        intro = "These Devon Goods are Team Aqua's now! Want them back? {Battle} me!",
+        after = "Fine, take the stupid parcel! Team Aqua will expand the sea anyway.",
+        onWin = function(cid)
+            if (getPlayerItemCount(cid, DEVON_GOODS) == 0) then
+                doPlayerAddItem(cid, DEVON_GOODS, 1)
+                doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, __L(cid, "You got the Devon Goods back."))
+            end
+        end,
+    },
+    ["Magma Grunt Dirk"] = {
+        storage = HT.DIRK, level = 24, team = { "Numel", "Poochyena", "Zubat" },
+        required = function(cid) return started(cid, H.METEORITE) end,
+        idle = "Team Magma is busy here. Move along.",
+        intro = "We came for the meteorite and we got it. You won't stop Team Magma! {Battle}!",
+        after = "Too late! Admin Tabitha took the meteorite up Mt. Chimney.",
+    },
+    ["Magma Admin Tabitha"] = {
+        storage = HT.TABITHA, level = 29, team = { "Numel", "Mightyena", "Zubat", "Camerupt" },
+        required = function(cid) return started(cid, H.METEORITE) and beat(cid, HT.DIRK) end,
+        requiredMessage = "Who are you? My grunt at Meteor Falls should have stopped people like you.",
+        idle = "The volcano sleeps. Not for long.",
+        intro = "With this meteorite in the machine, Mt. Chimney will erupt and the land will grow! {Battle}!",
+        after = "Hah... keep your meteorite. Our leader Maxie has other ways to wake the land.",
+        onWin = function(cid)
+            if (getPlayerItemCount(cid, METEORITE) == 0) then
+                doPlayerAddItem(cid, METEORITE, 1)
+                doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, __L(cid, "You took the meteorite out of Team Magma's machine."))
+            end
+        end,
+    },
+    ["Aqua Grunt Coral"] = {
+        storage = HT.CORAL, level = 30, team = { "Carvanha", "Mightyena", "Wailmer" },
+        required = function(cid) return started(cid, H.WEATHER) end,
+        idle = "Lovely weather. For now.",
+        intro = "We're taking the weather research. Rain forever, seas forever! {Battle}!",
+        after = "Admin Shelly has the research notes. Good luck getting them from her.",
+    },
+    ["Aqua Admin Shelly"] = {
+        storage = HT.SHELLY, level = 33, team = { "Carvanha", "Mightyena", "Sharpedo" },
+        required = function(cid) return started(cid, H.WEATHER) and beat(cid, HT.CORAL) end,
+        requiredMessage = "Ahahaha! Get past my grunt first, kid.",
+        idle = "Ahahaha! The sea always wins.",
+        intro = "With these weather readings we'll find the Pokemon that brings the rain. Ahahaha! {Battle}!",
+        after = "You're tough... Take your notes back. We already know where to look: Mt. Pyre.",
+    },
+    ["Magma Grunt Blaze"] = {
+        storage = HT.BLAZE, level = 37, team = { "Mightyena", "Golbat", "Camerupt" },
+        required = function(cid) return started(cid, H.ORBS) end,
+        idle = "This mountain's for the dead. Go home.",
+        intro = "The Blue Orb belongs to Team Magma! Out of my way! {Battle}!",
+        after = "Aqua's up there too. Ugh, those sea-loving fools.",
+    },
+    ["Aqua Grunt Marina"] = {
+        storage = HT.MARINA, level = 38, team = { "Mightyena", "Golbat", "Sharpedo" },
+        required = function(cid) return started(cid, H.ORBS) end,
+        idle = "Shh. This is a quiet place.",
+        intro = "The Red Orb is ours, not Magma's! {Battle}!",
+        after = "Whatever. By now our boss has the orb.",
+    },
+    ["Magma Admin Courtney"] = {
+        storage = HT.COURTNEY, level = 41, team = { "Camerupt", "Mightyena", "Swalot", "Golbat" },
+        required = function(cid) return started(cid, H.HIDEOUTS) end,
+        idle = "... Analyzing. You are... irrelevant.",
+        intro = "Our hideout is under this pass. You found it. That means... I erase you. {Battle}.",
+        after = "Maxie... took the Red Orb to Sootopolis. To wake... Groudon.",
+    },
+    ["Aqua Admin Matt"] = {
+        storage = HT.MATT, level = 42, team = { "Mightyena", "Golbat", "Sharpedo", "Swalot" },
+        required = function(cid) return started(cid, H.HIDEOUTS) end,
+        idle = "Hoo, hah! Strong sea breeze today!",
+        intro = "We took Captain Stern's submarine! Hoo, hah! Too late to stop us! {Battle}!",
+        after = "Hoo... Archie dove under Sootopolis with the Blue Orb. Kyogre's going to wake!",
+    },
+    ["Magma Leader Maxie"] = {
+        storage = HT.MAXIE, level = 54, team = { "Mightyena", "Crobat", "Camerupt", "Weezing" },
+        required = function(cid) return started(cid, H.CAVE) end,
+        idle = "The land must grow. Humanity needs it.",
+        intro = "Groudon will dry the seas and give us land! A child can't understand. {Battle}!",
+        after = "What have I done... Groudon won't obey anyone. Stop Archie before it's too late!",
+    },
+    ["Aqua Leader Archie"] = {
+        storage = HT.ARCHIE, level = 55, team = { "Mightyena", "Crobat", "Sharpedo", "Muk" },
+        required = function(cid) return started(cid, H.CAVE) end,
+        idle = "All life came from the sea.",
+        intro = "Kyogre will flood the world and every Pokemon will have a home! Get out of my way! {Battle}!",
+        after = "The rain won't stop... This isn't what I wanted. Go to the depths and calm them!",
+    },
+})
+
+StoryTiles[44110] = {
+    quest = H.ORBS, storage = H.ORBS_SEEN,
+    needs = function(cid) return beat(cid, HT.BLAZE) and beat(cid, HT.MARINA) end,
+    notYet = "Team Magma and Team Aqua are still on the mountain. Get past them first.",
+    text = "The altar is empty: both orbs are gone. An old couple tells you the teams took them, one each.",
+}
+StoryTiles[44111] = {
+    quest = H.CAVE, storage = H.CAVE_CALM,
+    needs = function(cid) return beat(cid, HT.MAXIE) and beat(cid, HT.ARCHIE) end,
+    notYet = "The ground shakes and the water churns. Maxie and Archie are still down here.",
+    text = "Deep in the cave, the rumbling fades. Groudon and Kyogre sink back to sleep, and the sky over Sootopolis clears.",
+}
+
+addQuests({
+    ["May Maple"] = {
+        -- Hoenn Main #01: The Devon Goods (Rustboro)
+        {
+            storage = H.DEVON_GOODS,
+            talk_questStarting = "Hi! I'm May, from Petalburg. A Team Aqua guy just stole a parcel from the Devon Corporation and ran into Rusturf Tunnel! It's for Captain Stern in Slateport. Can you get it back?",
+            talk_questStarted = "Rusturf Tunnel is east of Rustboro. Beat that grunt, then take the Devon Goods to Captain Stern by Slateport's harbour.",
+            talk_questFinishing = "Did Captain Stern get his parcel?",
+            talk_questFinished = "That's great! My brother Max is in Fallarbor; he said Team Magma is snooping around Meteor Falls. Will you check on him?",
+            talk_questFinishFail = "Not yet? The grunt is in Rusturf Tunnel, and the captain is by Slateport's harbour.",
+            talk_questDone = "I'm going to be a great Coordinator one day, you'll see!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, H.STERN) end,
+            requiredLevel = 12,
+            rewardExp = 6000,
+            rewardItems = { money(12), item(GREAT_POTION, 5) },
+            onStart = function(cid) doCreatureSetStorage(cid, H.STERN, QUEST_STATUS.STARTED) end,
+            steps = {
+                { battle = HT.FINN, pos = P.grunt_rusturf, label = "Battle the Aqua grunt in Rusturf Tunnel" },
+                { storage = H.STERN, pos = P.stern, label = "Bring the Devon Goods to Captain Stern" },
+            },
+            startPosition = P.may_rustboro,
+            finishPosition = P.may_rustboro,
+        },
+        -- Hoenn Main #04: Mt. Pyre's orbs
+        {
+            storage = H.ORBS,
+            talk_questStarting = "Both teams went up Mt. Pyre! An old couple there guards two orbs, a red one and a blue one. Let's protect them!",
+            talk_questStarted = "Climb the mountain past both teams and check the orbs at the summit's altar.",
+            talk_questFinishing = "Are the orbs safe?",
+            talk_questFinished = "Gone? Both of them?! The orbs can control Groudon and Kyogre... Ash is in Lilycove. We need his help. Go!",
+            talk_questFinishFail = "The altar is at the very top of Mt. Pyre.",
+            talk_questDone = "I hope the old couple is okay.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, H.ORBS_SEEN) end,
+            requiredLevel = 36,
+            canStart = function(cid) return finished(cid, H.WEATHER) end,
+            rewardExp = 52000,
+            rewardItems = { money(30), item(ENERGY_POTION, 15) },
+            steps = {
+                { battle = HT.BLAZE, pos = P.grunt_pyre_magma, label = "Battle the Magma grunt" },
+                { battle = HT.MARINA, pos = P.grunt_pyre_aqua, label = "Battle the Aqua grunt" },
+                { storage = H.ORBS_SEEN, pos = P.tile_pyre_orbs, label = "Check the orbs at the summit" },
+            },
+            startPosition = P.may_pyre,
+            finishPosition = P.may_pyre,
+        },
+    },
+
+    ["Captain Stern"] = {
+        {
+            -- started by May (Hoenn Main #01)
+            storage = H.STERN,
+            talk_questStarting = "",
+            talk_questStarted = "",
+            talk_questFinishing = "Ahoy! Is that a Devon parcel you're carrying?",
+            talk_questFinished = "The parts for my submarine! Now I can explore the seafloor. Thank you, young trainer!",
+            talk_questFinishFail = "Hmm, no parcel? Team Aqua grabbed it in Rusturf Tunnel, you say? Bring it to me when you have it.",
+            talk_questDone = "My submarine will go deeper than anyone has gone before!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return getPlayerItemCount(cid, DEVON_GOODS) > 0 end,
+            rewardExp = 0,
+            rewardItems = {},
+            onEnd = function(cid) doPlayerRemoveItem(cid, DEVON_GOODS, getPlayerItemCount(cid, DEVON_GOODS)) end,
+            blockStart = true,
+            startPosition = P.stern,
+            finishPosition = P.stern,
+        },
+    },
+
+    ["Max Maple"] = {
+        -- Hoenn Main #02: The meteorite (Fallarbor)
+        {
+            storage = H.METEORITE,
+            talk_questStarting = "I'm Max! I know everything about Pokemon. Team Magma took a meteorite from Meteor Falls, and Professor Cozmo says they want to use it to make Mt. Chimney erupt! You have to stop them!",
+            talk_questStarted = "First Meteor Falls, west of here, then the top of Mt. Chimney. Bring the meteorite back!",
+            talk_questFinishing = "Did you get the meteorite?",
+            talk_questFinished = "You did it! Professor Cozmo will be so happy. My dad is a Gym Leader, you know, and Brock says Team Aqua is on Route 119 now. He could use you!",
+            talk_questFinishFail = "Team Magma still has it! Admin Tabitha went up Mt. Chimney.",
+            talk_questDone = "When I'm old enough, I'll get a Ralts!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, HT.TABITHA) end,
+            requiredLevel = 23,
+            canStart = function(cid) return finished(cid, H.DEVON_GOODS) end,
+            rewardExp = 24000,
+            rewardItems = { money(20), item(GREAT_POTION, 10) },
+            onEnd = function(cid) doPlayerRemoveItem(cid, METEORITE, getPlayerItemCount(cid, METEORITE)) end,
+            steps = {
+                { battle = HT.DIRK, pos = P.grunt_meteor, label = "Battle the Magma grunt in Meteor Falls" },
+                { battle = HT.TABITHA, pos = P.tabitha, label = "Battle Admin Tabitha on Mt. Chimney" },
+            },
+            startPosition = P.max_fallarbor,
+            finishPosition = P.max_fallarbor,
+        },
+    },
+
+    ["Brock Harrison"] = {
+        -- Hoenn Main #03: The weather research (Route 119)
+        {
+            storage = H.WEATHER,
+            talk_questStarting = "Hey, it's Brock! Team Aqua stole the weather research from the scientists studying Castform here on Route 119. Why would they want weather data? Help me find out.",
+            talk_questStarted = "They're on this route, further west. Beat the grunt and their admin, Shelly.",
+            talk_questFinishing = "Did you get the research back?",
+            talk_questFinished = "So they're looking for the Pokemon that brings the rain... and Team Magma wants the one that brings the sun. May went to Mt. Pyre to see what's going on. Go!",
+            talk_questFinishFail = "Shelly is still around. Further west on this route!",
+            talk_questDone = "Castform changes with the weather. Isn't that amazing?",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, HT.SHELLY) end,
+            requiredLevel = 28,
+            canStart = function(cid) return finished(cid, H.METEORITE) end,
+            rewardExp = 36000,
+            rewardItems = { money(25), item(GREAT_POTION, 10) },
+            steps = {
+                { battle = HT.CORAL, pos = P.grunt_119, label = "Battle the Aqua grunt on Route 119" },
+                { battle = HT.SHELLY, pos = P.shelly, label = "Battle Admin Shelly" },
+            },
+            startPosition = P.brock_119,
+            finishPosition = P.brock_119,
+        },
+    },
+
+    ["Ash Ketchum"] = {
+        -- Hoenn Main #05: The hideouts (Lilycove)
+        {
+            storage = H.HIDEOUTS,
+            talk_questStarting = "May told me everything. Magma's hideout is under Jagged Pass, and Aqua just stole Captain Stern's submarine in Slateport! We have to find out where they're going. You take both, okay?",
+            talk_questStarted = "Admin Courtney guards Jagged Pass, and Admin Matt is at Slateport's harbour. Make them talk!",
+            talk_questFinishing = "Where are they headed?",
+            talk_questFinished = "Sootopolis! The legends say Groudon and Kyogre sleep under it. Pikachu and I are going right now. Meet us there!",
+            talk_questFinishFail = "We still don't know where they went. Courtney is on Jagged Pass and Matt in Slateport.",
+            talk_questDone = "",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, HT.COURTNEY) and beat(cid, HT.MATT) end,
+            requiredLevel = 40,
+            canStart = function(cid) return finished(cid, H.ORBS) end,
+            rewardExp = 70000,
+            rewardItems = { money(40), item(GREAT_POTION, 15), item(ENERGY_POTION, 15) },
+            steps = {
+                { battle = HT.COURTNEY, pos = P.courtney, label = "Battle Admin Courtney on Jagged Pass" },
+                { battle = HT.MATT, pos = P.matt, label = "Battle Admin Matt at Slateport's harbour" },
+            },
+            startPosition = P.ash_lilycove,
+            finishPosition = P.ash_lilycove,
+        },
+        -- Hoenn Main #06: Under Sootopolis
+        {
+            storage = H.CAVE,
+            talk_questStarting = "Look at the sky! Burning sun on one side, pouring rain on the other. Groudon and Kyogre are waking up in the cave under Sootopolis. Are you ready?",
+            talk_questStarted = "Maxie and Archie are both in the cave. Beat them, then go to the deepest part and calm the legends!",
+            talk_questFinishing = "Is it over?",
+            talk_questFinished = "The sky is clear again! You saved all of Hoenn. May, Max and Brock say thanks... and so do I. You're one of the best trainers I've ever met!",
+            talk_questFinishFail = "The ground is still shaking! Get to the deepest part of the cave.",
+            talk_questDone = "Someday I want to battle Groudon or Kyogre. In a fair fight!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, H.CAVE_CALM) end,
+            requiredLevel = 50,
+            canStart = function(cid) return finished(cid, H.HIDEOUTS) end,
+            rewardExp = 120000,
+            rewardItems = { money(60), item(GREAT_POTION, 20), item(ENERGY_POTION, 20) },
+            steps = {
+                { battle = HT.MAXIE, pos = P.maxie, label = "Battle Maxie" },
+                { battle = HT.ARCHIE, pos = P.archie, label = "Battle Archie" },
+                { storage = H.CAVE_CALM, pos = P.tile_cave_depths, label = "Reach the cave's depths" },
+            },
+            startPosition = P.ash_sootopolis,
+            finishPosition = P.ash_sootopolis,
+        },
+    },
+})
+
 -- A story tile was stepped on (activationTile.lua, action ids 44100-44199).
 function doPlayerStoryTile(cid, actionId, position)
     local tile = StoryTiles[actionId]
     if (not tile or not isPlayer(cid) or not started(cid, tile.quest)) then
         return true
     end
-    if (tile.needs and not finished(cid, tile.needs)) then
+    local ready = true
+    if (type(tile.needs) == "function") then
+        ready = tile.needs(cid)
+    elseif (tile.needs) then
+        ready = finished(cid, tile.needs)
+    end
+    if (not ready) then
         doPlayerSendCancel(cid, __L(cid, tile.notYet or "Nothing happens."))
         return true
     end

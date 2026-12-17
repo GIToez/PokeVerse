@@ -31,7 +31,7 @@ KEY_ITEMS = [12292, 12293, 12294, 10223,  # fishing rods
              30175, 30176]  # empty Mega Ring, Key Stone
 # items made with scripts/otb-add-item.py that draw another item's sprite: the Bag goes by the
 # sprite, so each sits wherever the item it copies is (the regions' story items, storyQuests.lua)
-SAME_AS = {34868: 17749, 34869: 23955, 34870: 18090, 34871: 12142, 34872: 14472}
+SAME_AS = {34868: 17749, 34869: 23955, 34870: 18090, 34871: 12142, 34872: 14472, 34873: 23950, 34874: 18084}
 EVENT_TOKENS = [14461, 27935, 14632, 25270, 24549, 29132, 14438, 14439, 14440, 14441, 14442]
 # the interface's own pictures, not things a trainer holds
 NOT_ITEMS = re.compile(r'portrait|unregistered pokemon|^next page$|^previous page$|\bicon\b|empty pokemon slot|'

@@ -20,7 +20,8 @@ Their quest log entries are in `data/XML/quests.xml`, between the story quests m
 - Every quest lists its `steps` (a battle or a storage, with its place), so the quest log's Go there
   leads the way and shows the progress.
 
-Storages: quests 44000-44099, spot action ids 44100-44199, trainers 44500-44999 (two each).
+Storages: quests 44000-44099 (Johto 44000+, Hoenn 44020+, Sinnoh 44040+, Unova 44060+), spot action ids
+44100-44199 (by tens the same way), trainers 44500-44999 (two each).
 Items (drawn with existing sprites): mystery egg 34868, rocket orders 34869, red scale 34870,
 silver wing 34871, rainbow wing 34872.
 
@@ -35,4 +36,22 @@ silver wing 34871, rainbow wing 34872.
 | #05 The Radio Tower | Ash Ketchum, Goldenrod | 40 | Climb the tower: a grunt, Executive Ariana, Executive Archer at the top |
 | #06 The Legendary Bird | Ash Ketchum, then Misty Waterflower, Ecruteak | 48, 50 | Beat Eusine in the Burned Tower; find the Silver Wing in the I.S.S. Raspberry's cabin and ring the Bell Tower's bells |
 
-Each part needs the one before. Hoenn, Sinnoh and Unova follow the same way.
+Each part needs the one before.
+
+## Hoenn
+
+Team Magma and Team Aqua, with May, Max, Brock and Ash. Hoenn's map has no Magma or Aqua hideout,
+Weather Institute or Seafloor Cavern yet, so the teams are met where those would be: on Route 119,
+at Jagged Pass (Magma's hideout is under it) and Slateport's harbour (the stolen submarine), and in
+the cave under Sootopolis.
+
+| Part | Giver, where | Level | What to do |
+| --- | --- | --- | --- |
+| #01 The Devon Goods | May Maple, Rustboro | 12 | Beat the Aqua grunt in Rusturf Tunnel; take the Devon Goods to Captain Stern in Slateport |
+| #02 The Meteorite | Max Maple, Fallarbor | 23 | Beat the Magma grunt in Meteor Falls and Admin Tabitha on Mt. Chimney's summit |
+| #03 The Weather Research | Brock Harrison, Route 119 | 28 | Beat an Aqua grunt and Admin Shelly on the route |
+| #04 Mt. Pyre's Orbs | May Maple, Mt. Pyre | 36 | Past a Magma and an Aqua grunt to the summit's altar: the orbs are gone |
+| #05 The Hideouts | Ash Ketchum, Lilycove | 40 | Beat Admin Courtney on Jagged Pass and Admin Matt at Slateport's harbour |
+| #06 Under Sootopolis | Ash Ketchum, Sootopolis | 50 | Beat Maxie and Archie in the cave and reach its far end |
+
+Items: devon goods 34873, meteorite 34874.
