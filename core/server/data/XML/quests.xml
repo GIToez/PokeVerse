@@ -3946,7 +3946,7 @@
 	</quest>
 	<quest id="1213" name="Hoenn Main #05 - The Hideouts" startstorageid="44026" startstoragevalue="0">
 		<mission name="Ash Ketchum" storageid="44026" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Make the teams talk: beat Admin Courtney on Jagged Pass and Admin Matt at Slateport's harbour, then tell Ash in Lilycove."/>
+			<missionstate id="0" description="Make the teams talk: beat Admin Courtney at the bottom of the Magma Hideout (a cave in the cliff east of Jagged Pass) and Admin Matt at the bottom of the Aqua Hideout (a cave in Lilycove's east sea cliff, reached by Surf), then tell Ash in Lilycove."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
@@ -3976,7 +3976,7 @@
 	</quest>
 	<quest id="1218" name="Sinnoh Main #04 - The Prisoners" startstorageid="44045" startstoragevalue="0">
 		<mission name="Looker" storageid="44045" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Beat the grunt and Charon south of Veilstone to free the lake Pokemon, then report to Looker in Veilstone."/>
+			<missionstate id="0" description="Take the warp in the house on Veilstone's north side down to the Galactic HQ, beat the grunt and Charon on its lower floors to free the lake Pokemon, then report to Looker in Veilstone."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>

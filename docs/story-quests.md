@@ -40,10 +40,11 @@ Each part needs the one before.
 
 ## Hoenn
 
-Team Magma and Team Aqua, with May, Max, Brock and Ash. Hoenn's map has no Magma or Aqua hideout,
-Weather Institute or Seafloor Cavern yet, so the teams are met where those would be: on Route 119,
-at Jagged Pass (Magma's hideout is under it) and Slateport's harbour (the stolen submarine), and in
-the cave under Sootopolis.
+Team Magma and Team Aqua, with May, Max, Brock and Ash. The hideouts are built by
+`scripts/mapper/build_story_buildings.py` from Kanto's Rocket Hideout (four floors): Magma's through a
+cave in the cliff east of Jagged Pass, Aqua's through a cave in Lilycove's east sea cliff (Surf). The
+map has no Weather Institute or Seafloor Cavern yet, so those parts are on Route 119 and in the cave
+under Sootopolis.
 
 | Part | Giver, where | Level | What to do |
 | --- | --- | --- | --- |
@@ -51,15 +52,16 @@ the cave under Sootopolis.
 | #02 The Meteorite | Max Maple, Fallarbor | 23 | Beat the Magma grunt in Meteor Falls and Admin Tabitha on Mt. Chimney's summit |
 | #03 The Weather Research | Brock Harrison, Route 119 | 28 | Beat an Aqua grunt and Admin Shelly on the route |
 | #04 Mt. Pyre's Orbs | May Maple, Mt. Pyre | 36 | Past a Magma and an Aqua grunt to the summit's altar: the orbs are gone |
-| #05 The Hideouts | Ash Ketchum, Lilycove | 40 | Beat Admin Courtney on Jagged Pass and Admin Matt at Slateport's harbour |
+| #05 The Hideouts | Ash Ketchum, Lilycove | 40 | Beat Admin Courtney and Admin Matt on their hideouts' bottom floors |
 | #06 Under Sootopolis | Ash Ketchum, Sootopolis | 50 | Beat Maxie and Archie in the cave and reach its far end |
 
 Items: devon goods 34873, meteorite 34874.
 
 ## Sinnoh
 
-Team Galactic, with Dawn, Brock, Looker, Ash and Cynthia. The map has no Galactic Building or HQ,
-so Jupiter is met in Eterna Forest and Charon south of Veilstone; the lakes are the shores west of
+Team Galactic, with Dawn, Brock, Looker, Ash and Cynthia. The Galactic HQ (also from Kanto's Rocket
+Hideout) is under Veilstone, reached by a warp in the house on the city's north side. The map has no
+Galactic Building, so Jupiter is met in Eterna Forest; the lakes are the shores west of
 Twinleaf (Verity), north of Valor Lakefront (Valor) and by Snowpoint (Acuity).
 
 | Part | Giver, where | Level | What to do |
@@ -67,7 +69,7 @@ Twinleaf (Verity), north of Valor Lakefront (Valor) and by Snowpoint (Acuity).
 | #01 The Valley Windworks | Dawn Berlitz, Floaroma | 12 | Beat a grunt and Commander Mars at the windworks |
 | #02 The Moon's Clefairy | Brock Harrison, Eterna | 18 | Beat a grunt and Commander Jupiter in Eterna Forest |
 | #03 The Three Lakes | Dawn Berlitz, Sandgem | 36 | Check Lake Verity and Lake Acuity, beat Commander Saturn at Lake Valor |
-| #04 The Prisoners | Looker, Veilstone | 44 | Beat a grunt and Charon south of Veilstone |
+| #04 The Prisoners | Looker, Veilstone | 44 | Beat a grunt and Charon in the Galactic HQ under Veilstone |
 | #05 Spear Pillar | Ash Ketchum, Celestic | 50 | Beat a grunt on Mt. Coronet and Cyrus at Spear Pillar |
 | #06 The Torn World | Cynthia, Turnback Cave | 70 | Reach the bottom floor of Turnback Cave |
 
