@@ -73,16 +73,16 @@ PLACES = {
     'grunt_pyre_magma': (1254, 1425, 5), # the graves
     'grunt_pyre_aqua': (1228, 1436, 3),  # the slope
     'tile_pyre_orbs': (1246, 1421, 1),   # before the orbs' altar at the summit
-    # Hoenn Main #05: the hideouts (the map has none: their admins guard the ways)
+    # Hoenn Main #05: the hideouts (build_story_buildings.py), each admin on its bottom floor
     'ash_lilycove': (1376, 1318, 6),     # Lilycove's main street
-    'courtney': (577, 1288, 3),          # Jagged Pass
-    'matt': (733, 1845, 6),              # Slateport, by the harbour
+    'courtney': (657, 1277, 11),         # Magma Hideout B4F (cave in the cliff east of Jagged Pass)
+    'matt': (1421, 1384, 11),            # Aqua Hideout B4F (cave in Lilycove's east sea cliff)
     # Hoenn Main #06: the cave under Sootopolis
     'ash_sootopolis': (1576, 1555, 5),   # Sootopolis, by the Pokemon Center
     'maxie': (1566, 1558, 8),
     'archie': (1640, 1552, 8),
     'tile_cave_depths': (1651, 1543, 8), # the cave's far end
-    # Sinnoh: Team Galactic (no Galactic Building or HQ on the map: met in Eterna Forest and south of Veilstone)
+    # Sinnoh: Team Galactic (no Galactic Building on the map: met in Eterna Forest; HQ under Veilstone)
     'dawn_floaroma': (874, 3048, 7), # Floaroma, south of the flower shop
     'grunt_windworks': (905, 3008, 7), # the Valley Windworks
     'mars': (912, 3023, 7),        # the windworks, further in
@@ -94,8 +94,8 @@ PLACES = {
     'saturn': (1575, 3204, 7),     # Lake Valor, north of the Lakefront
     'tile_acuity': (1166, 2549, 7), # Lake Acuity's shore, by Snowpoint
     'looker': (1590, 2985, 7),     # Veilstone, west street
-    'grunt_veilstone': (1593, 3036, 7), # south of Veilstone
-    'charon': (1575, 3047, 7),     # south of Veilstone, by the cliffs
+    'grunt_veilstone': (1579, 2998, 12), # Galactic HQ, second floor down
+    'charon': (1584, 2973, 14),    # Galactic HQ, the bottom floor
     'ash_celestic': (1253, 2912, 7), # Celestic, by the shrine path
     'grunt_coronet': (1188, 2882, 7), # Mt. Coronet, the way to Spear Pillar
     'cyrus': (1101, 2885, 7),      # Spear Pillar's door

@@ -355,9 +355,9 @@ STORY_QUESTS_CONFIG = {
 }
 
 -- Hoenn ----------------------------------------------------------------------------------------
--- Team Magma and Team Aqua, with May, Max, Brock and Ash. (Hoenn's map has no hideouts, Weather
--- Institute or Seafloor Cavern: the teams meet you at Jagged Pass and Slateport's harbour, on
--- Route 119, and in the cave under Sootopolis.)
+-- Team Magma and Team Aqua, with May, Max, Brock and Ash. (Hoenn's map has no Weather Institute or
+-- Seafloor Cavern: the teams meet you on Route 119 and in the cave under Sootopolis. Their hideouts
+-- are caves east of Jagged Pass and in Lilycove's east sea cliff.)
 local DEVON_GOODS, METEORITE = 34873, 34874
 local H = {
     DEVON_GOODS = 44020, STERN = 44021, METEORITE = 44022, WEATHER = 44023, ORBS = 44024,
@@ -451,14 +451,14 @@ addTrainers({
         storage = HT.COURTNEY, level = 41, team = { "Camerupt", "Mightyena", "Swalot", "Golbat" },
         required = function(cid) return started(cid, H.HIDEOUTS) end,
         idle = "... Analyzing. You are... irrelevant.",
-        intro = "Our hideout is under this pass. You found it. That means... I erase you. {Battle}.",
+        intro = "You came all the way down here. Our hideout. Found. That means... I erase you. {Battle}.",
         after = "Maxie... took the Red Orb to Sootopolis. To wake... Groudon.",
     },
     ["Aqua Admin Matt"] = {
         storage = HT.MATT, level = 42, team = { "Mightyena", "Golbat", "Sharpedo", "Swalot" },
         required = function(cid) return started(cid, H.HIDEOUTS) end,
-        idle = "Hoo, hah! Strong sea breeze today!",
-        intro = "We took Captain Stern's submarine! Hoo, hah! Too late to stop us! {Battle}!",
+        idle = "Hoo, hah! Nothing like the sound of the sea in a cave!",
+        intro = "You found our hideout? Hoo, hah! Too late, we took Captain Stern's submarine! {Battle}!",
         after = "Hoo... Archie dove under Sootopolis with the Blue Orb. Kyogre's going to wake!",
     },
     ["Magma Leader Maxie"] = {
@@ -615,11 +615,11 @@ addQuests({
         -- Hoenn Main #05: The hideouts (Lilycove)
         {
             storage = H.HIDEOUTS,
-            talk_questStarting = "May told me everything. Magma's hideout is under Jagged Pass, and Aqua just stole Captain Stern's submarine in Slateport! We have to find out where they're going. You take both, okay?",
-            talk_questStarted = "Admin Courtney guards Jagged Pass, and Admin Matt is at Slateport's harbour. Make them talk!",
+            talk_questStarting = "May told me everything. Magma has a hideout in the cliff east of Jagged Pass, by Mt. Chimney, and Aqua's is a cave in the sea cliff on Lilycove's east shore. They stole Captain Stern's submarine! We have to find out where they're going. You take both, okay?",
+            talk_questStarted = "Admin Courtney is at the bottom of Magma's hideout, east of Jagged Pass. Admin Matt is at the bottom of Aqua's, in the sea cliff east of here: you'll have to Surf. Make them talk!",
             talk_questFinishing = "Where are they headed?",
             talk_questFinished = "Sootopolis! The legends say Groudon and Kyogre sleep under it. Pikachu and I are going right now. Meet us there!",
-            talk_questFinishFail = "We still don't know where they went. Courtney is on Jagged Pass and Matt in Slateport.",
+            talk_questFinishFail = "We still don't know where they went. Courtney is deep in Magma's hideout east of Jagged Pass, Matt deep in Aqua's, in Lilycove's east sea cliff.",
             talk_questDone = "",
             questType = QUEST_TYPE.CUSTOM,
             questRequest = function(cid) return beat(cid, HT.COURTNEY) and beat(cid, HT.MATT) end,
@@ -628,8 +628,8 @@ addQuests({
             rewardExp = 70000,
             rewardItems = { money(40), item(GREAT_POTION, 15), item(ENERGY_POTION, 15) },
             steps = {
-                { battle = HT.COURTNEY, pos = P.courtney, label = "Battle Admin Courtney on Jagged Pass" },
-                { battle = HT.MATT, pos = P.matt, label = "Battle Admin Matt at Slateport's harbour" },
+                { battle = HT.COURTNEY, pos = P.courtney, label = "Battle Admin Courtney in the Magma Hideout" },
+                { battle = HT.MATT, pos = P.matt, label = "Battle Admin Matt in the Aqua Hideout" },
             },
             startPosition = P.ash_lilycove,
             finishPosition = P.ash_lilycove,
@@ -829,11 +829,11 @@ addQuests({
         -- Sinnoh Main #04: Team Galactic's prisoners (Veilstone)
         {
             storage = S.HQ,
-            talk_questStarting = "Psst. I am Looker, of the International Police. Team Galactic holds the lake Pokemon near Veilstone. Their scientist, Charon, has the key. Will you assist me in this mission?",
-            talk_questStarted = "Charon is south of the city, guarded by a grunt. Defeat them both. I will be... looking.",
+            talk_questStarting = "Psst. I am Looker, of the International Police. Team Galactic holds the lake Pokemon in their headquarters under Veilstone. Their scientist, Charon, has the key. Will you assist me in this mission?",
+            talk_questStarted = "The way in is a warp inside the house on the north side of the city. Charon is on the bottom floor, guarded by a grunt. Defeat them both. I will be... looking.",
             talk_questFinishing = "Well? The key?",
             talk_questFinished = "Excellent! The lake Pokemon are free. But Cyrus has gone to Spear Pillar, at the top of Mt. Coronet. Your friend Ash waits in Celestic Town. Go!",
-            talk_questFinishFail = "Charon is south of the city. Be careful.",
+            talk_questFinishFail = "Charon is at the bottom of the headquarters. The warp is in the house on the city's north side. Be careful.",
             talk_questDone = "Looker is not my real name, you know. It is a code name.",
             questType = QUEST_TYPE.CUSTOM,
             questRequest = function(cid) return beat(cid, ST.CHARON) end,
@@ -842,8 +842,8 @@ addQuests({
             rewardExp = 75000,
             rewardItems = { money(40), item(GREAT_POTION, 15), item(ENERGY_POTION, 15) },
             steps = {
-                { battle = ST.ORION, pos = P.grunt_veilstone, label = "Battle the grunt south of Veilstone" },
-                { battle = ST.CHARON, pos = P.charon, label = "Battle Charon" },
+                { battle = ST.ORION, pos = P.grunt_veilstone, label = "Battle the grunt in the Galactic HQ" },
+                { battle = ST.CHARON, pos = P.charon, label = "Battle Charon in the Galactic HQ" },
             },
             startPosition = P.looker,
             finishPosition = P.looker,
