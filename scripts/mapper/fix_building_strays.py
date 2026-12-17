@@ -56,7 +56,7 @@ NUB = 12                            # a short run of red roof edge, bent round a
 TILED_ROOF = set(range(925, 945))   # Kanto's red roof (a shed's roof, of another set, keeps its edge)
 SHED = [(0, 0, 10328), (0, 1, 10330), (0, 2, 10326), (1, 1, 10329)]
 SHED_UP = [(0, 0, 0), (0, 1, 0), (0, 2, 0), (1, 1, 0), (1, 2, 0), (1, 3, 0),
-           (1, 3, 1), (2, 3, 1), (1, 4, 1), (2, 4, 1), (1, 5, 1)]
+           (1, 3, -1), (2, 3, -1), (1, 4, -1), (2, 4, -1), (1, 5, -1)]
 SHED_GROUND = {5773, 6885, 6857, 12068}   # its fittings, archway, wall and lamp
 RAILINGS = set(range(1582, 1594))         # a flat roof's railing, which stays
 GRASS = 4526                               # under its stone doorstep, as all round it
