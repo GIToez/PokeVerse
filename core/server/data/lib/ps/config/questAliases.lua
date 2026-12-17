@@ -28,6 +28,13 @@ QUEST_ALIASES = {
     ["Clerk Wilda"] = { of = "Patton", hub = "unova" },
     ["Assistant Fenn"] = { of = "Assistant Jofrey", hub = "unova" },
     ["Coralie"] = { of = "Doroty", hub = "unova" },
+
+    -- Kanto's outfit addon givers have a stand-in in each region (Goldenrod, Lilycove, Hearthome,
+    -- Castelia): the same quests, so the addons carry over (no hub: they teach no lessons)
+    ["Sachiko"] = { of = "Stiller" }, ["Marisol"] = { of = "Stiller" }, ["Odette"] = { of = "Stiller" }, ["Vivienne"] = { of = "Stiller" },
+    ["Kenji"] = { of = "Roman" }, ["Dario"] = { of = "Roman" }, ["Viggo"] = { of = "Roman" }, ["Rex"] = { of = "Roman" },
+    ["Haru"] = { of = "Julia" }, ["Talia"] = { of = "Julia" }, ["Linnea"] = { of = "Julia" }, ["Marlowe"] = { of = "Julia" },
+    ["Aiko"] = { of = "Abi" }, ["Nerissa"] = { of = "Abi" }, ["Ingrid"] = { of = "Abi" }, ["Zara"] = { of = "Abi" },
 }
 
 -- the Kanto NPCs themselves start a trainer's lessons in Kanto

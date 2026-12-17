@@ -973,6 +973,19 @@ local function testQuests(cid)
         doPlayerRemoveItem(cid, 34870, getPlayerItemCount(cid, 34870) - scalesBefore)
         doCreatureSetStorage(cid, 44005, scaleBefore)
         doCreatureSetStorage(cid, 44004, questBefore)
+        -- Kanto's outfit addon givers have a stand-in in every region giving the same quests
+        local outfitOk = true
+        for _, of in ipairs({ "Stiller", "Roman", "Julia", "Abi" }) do
+            local count = 0
+            for name, alias in pairs(QUEST_ALIASES) do
+                if (alias.of == of) then
+                    count = count + 1
+                    outfitOk = outfitOk and getAllNpcQuests()[name] == getAllNpcQuests()[of]
+                end
+            end
+            outfitOk = outfitOk and count == 4
+        end
+        check("quests: the outfit addon quests are given in every region, the same quests", outfitOk)
         -- the client's Up and Down buttons while flying (EXTENDED_IDS.FLIGHT)
         local wasFlying = isFlying(cid)
         setFlyingStatus(cid, true)

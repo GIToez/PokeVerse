@@ -86,3 +86,12 @@ leaders can keep their own names.
 | #04 The Plasma Frigate | Connoisseur Cilan, north of Driftveil | 38 | Beat a grunt and Sage Zinzolin on the cliffs west of Driftveil |
 | #05 Opelucid Frozen | Iris, Opelucid | 48 | Beat a grunt and Colress |
 | #06 The Giant Chasm | Ash Ketchum, Humilau | 60 | Beat Ghetsis at the chasm and reach Kyurem's lair on its deepest floor |
+
+## Outfit addons in every region
+
+Kanto's four outfit addon givers (Stiller, Roman, Julia, Abi) each have a stand-in in a big city of
+every region, giving the very same quests (`QUEST_ALIASES` in `config/questAliases.lua`, like Oak's
+missions in every starting town): an addon half done in Kanto can be finished in Unova. They stand
+together: Goldenrod (Sachiko, Kenji, Haru, Aiko), Lilycove (Marisol, Dario, Talia, Nerissa),
+Hearthome (Odette, Viggo, Linnea, Ingrid) and Castelia (Vivienne, Rex, Marlowe, Zara). The quest
+log's Go there leads to the nearest one.

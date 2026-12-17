@@ -6,6 +6,7 @@
 - PLACES is where everyone stands and where each story spot is. Each was picked on the map by hand
   and checked: a tile a player can stand on and walk to from the town or the entrance, no floor
   change, nothing in the way, and an NPC there doesn't cut off any of the place.
+- OUTFIT_GIVERS: the stand-ins of Kanto's outfit addon givers, placed the same way.
 - Writes lib/ps/config/storyPlaces.lua (STORY_PLACES: the quests' start and finish positions and
   the quest log's Go there), a spawn for each NPC in map-spawn.xml (NPCS), and an activation tile
   (item 23563, activationTile.lua) with the spot's action id on each story spot (TILES).
@@ -148,6 +149,28 @@ NPCS = [
     ('Iris', 'iris_opelucid'), ('Plasma Grunt Quill', 'grunt_opelucid'), ('Plasma Scientist Colress', 'colress'),
     ('Ash Ketchum', 'ash_humilau'), ('Plasma Lord Ghetsis', 'ghetsis'),
 ]
+# Kanto's outfit addon givers' stand-ins (config/questAliases.lua: the same quests in every region),
+# four together in a big city of each region
+OUTFIT_GIVERS = {
+    'Sachiko': (2291, 759, 7),  # Goldenrod, west of the fountain (Stiller)
+    'Kenji': (2296, 760, 7),  # (Roman)
+    'Haru': (2290, 768, 7),  # (Julia)
+    'Aiko': (2296, 768, 7),  # (Abi)
+    'Marisol': (1376, 1328, 6),  # Lilycove, the main street
+    'Dario': (1382, 1328, 6),
+    'Talia': (1376, 1336, 6),
+    'Nerissa': (1381, 1336, 6),
+    'Odette': (1279, 3080, 7),  # Hearthome, by the square
+    'Viggo': (1286, 3086, 7),
+    'Linnea': (1280, 3088, 7),
+    'Ingrid': (1286, 3090, 7),
+    'Vivienne': (713, 735, 7),  # Castelia, the lawn west of the Mart
+    'Rex': (718, 737, 7),
+    'Marlowe': (713, 741, 7),
+    'Zara': (719, 742, 7),
+}
+NPCS += [(name, 'outfit_' + name.lower()) for name in OUTFIT_GIVERS]
+PLACES.update({'outfit_' + name.lower(): pos for name, pos in OUTFIT_GIVERS.items()})
 TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
          44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths',
          44120: 'tile_verity', 44121: 'tile_acuity', 44122: 'tile_turnback',
