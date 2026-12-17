@@ -4028,5 +4028,93 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
+	<quest id="1227" name="Johto Pokedex" startstorageid="44080" startstoragevalue="0">
+		<mission name="Aide Nora" storageid="44080" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 20 different Pokemon from Johto in your Pokedex, then talk to Aide Nora (New Bark, in Professor Elm's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Nora" storageid="44081" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 40 different Pokemon from Johto in your Pokedex, then talk to Aide Nora (New Bark, in Professor Elm's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Nora" storageid="44082" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 60 different Pokemon from Johto in your Pokedex, then talk to Aide Nora (New Bark, in Professor Elm's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Nora" storageid="44083" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 75 different Pokemon from Johto in your Pokedex, then talk to Aide Nora (New Bark, in Professor Elm's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Nora" storageid="44084" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 90 different Pokemon from Johto in your Pokedex, then talk to Aide Nora (New Bark, in Professor Elm's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1228" name="Hoenn Pokedex" startstorageid="44085" startstoragevalue="0">
+		<mission name="Aide Wesley" storageid="44085" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 25 different Pokemon from Hoenn in your Pokedex, then talk to Aide Wesley (Littleroot, in Professor Birch's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Wesley" storageid="44086" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 50 different Pokemon from Hoenn in your Pokedex, then talk to Aide Wesley (Littleroot, in Professor Birch's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Wesley" storageid="44087" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 80 different Pokemon from Hoenn in your Pokedex, then talk to Aide Wesley (Littleroot, in Professor Birch's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Wesley" storageid="44088" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 105 different Pokemon from Hoenn in your Pokedex, then talk to Aide Wesley (Littleroot, in Professor Birch's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Wesley" storageid="44089" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 120 different Pokemon from Hoenn in your Pokedex, then talk to Aide Wesley (Littleroot, in Professor Birch's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1229" name="Sinnoh Pokedex" startstorageid="44090" startstoragevalue="0">
+		<mission name="Aide Penny" storageid="44090" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 20 different Pokemon from Sinnoh in your Pokedex, then talk to Aide Penny (Sandgem, in Professor Rowan's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Penny" storageid="44091" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 40 different Pokemon from Sinnoh in your Pokedex, then talk to Aide Penny (Sandgem, in Professor Rowan's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Penny" storageid="44092" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 60 different Pokemon from Sinnoh in your Pokedex, then talk to Aide Penny (Sandgem, in Professor Rowan's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Penny" storageid="44093" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 80 different Pokemon from Sinnoh in your Pokedex, then talk to Aide Penny (Sandgem, in Professor Rowan's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Penny" storageid="44094" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 95 different Pokemon from Sinnoh in your Pokedex, then talk to Aide Penny (Sandgem, in Professor Rowan's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1230" name="Unova Pokedex" startstorageid="44095" startstoragevalue="0">
+		<mission name="Aide Kemal" storageid="44095" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 30 different Pokemon from Unova in your Pokedex, then talk to Aide Kemal (Nuvema, in Professor Juniper's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Kemal" storageid="44096" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 60 different Pokemon from Unova in your Pokedex, then talk to Aide Kemal (Nuvema, in Professor Juniper's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Kemal" storageid="44097" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 90 different Pokemon from Unova in your Pokedex, then talk to Aide Kemal (Nuvema, in Professor Juniper's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Kemal" storageid="44098" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 115 different Pokemon from Unova in your Pokedex, then talk to Aide Kemal (Nuvema, in Professor Juniper's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Aide Kemal" storageid="44099" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Register 140 different Pokemon from Unova in your Pokedex, then talk to Aide Kemal (Nuvema, in Professor Juniper's lab)."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
 	<!-- end of story quests -->
 </quests>

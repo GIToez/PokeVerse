@@ -132452,4 +132452,16 @@
   <spawn centerx="719" centery="742" centerz="7" radius="1">
     <npc name="Zara" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2769" centery="835" centerz="7" radius="1">
+    <npc name="Aide Nora" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="545" centery="1859" centerz="7" radius="1">
+    <npc name="Aide Wesley" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="799" centery="3277" centerz="7" radius="1">
+    <npc name="Aide Penny" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1262" centery="820" centerz="7" radius="1">
+    <npc name="Aide Kemal" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

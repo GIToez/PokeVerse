@@ -95,3 +95,11 @@ missions in every starting town): an addon half done in Kanto can be finished in
 together: Goldenrod (Sachiko, Kenji, Haru, Aiko), Lilycove (Marisol, Dario, Talia, Nerissa),
 Hearthome (Odette, Viggo, Linnea, Ingrid) and Castelia (Vivienne, Rex, Marlowe, Zara). The quest
 log's Go there leads to the nearest one.
+
+## Regional Pokédex
+
+Each region's professor has an aide by them in the lab (Aide Nora with Elm, Aide Wesley with Birch,
+Aide Penny with Rowan, Aide Kemal with Juniper) asking for that region's own Pokemon in the Pokedex,
+by national number (`getPlayerRegionDexed`): five steps each, up to most of the region (Johto 90 of
+100, Hoenn 120 of 135, Sinnoh 95 of 107, Unova 140 of 156), with experience, Ultra Balls and
+potions. Storages 44080-44099.
