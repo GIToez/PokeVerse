@@ -29,6 +29,9 @@ NOT_KEY_ITEMS = {10502, 10510}  # wedding rings
 KEY_ITEMS = [12292, 12293, 12294, 10223,  # fishing rods
              12280, 18623, 23956, 23463,  # badge cases, coin case, doll case
              30175, 30176]  # empty Mega Ring, Key Stone
+# items made with scripts/otb-add-item.py that draw another item's sprite: the Bag goes by the
+# sprite, so each sits wherever the item it copies is (the regions' story items, storyQuests.lua)
+SAME_AS = {34868: 17749, 34869: 23955, 34870: 18090, 34871: 12142, 34872: 14472}
 EVENT_TOKENS = [14461, 27935, 14632, 25270, 24549, 29132, 14438, 14439, 14440, 14441, 14442]
 # the interface's own pictures, not things a trainer holds
 NOT_ITEMS = re.compile(r'portrait|unregistered pokemon|^next page$|^previous page$|\bicon\b|empty pokemon slot|'
@@ -216,7 +219,7 @@ def main():
     taken = hand_made_ids()
     candidates = sorted(i for i, (name, _) in items.items()
                         if name and i in carried and i not in taken and not NOT_ITEMS.search(name)
-                        and (i > FIRST_POKEVERSE_ID or i in obtainable or i in KEY_ITEMS))
+                        and (i > FIRST_POKEVERSE_ID or i in obtainable or i in KEY_ITEMS) and i not in SAME_AS)
 
     def name(i):
         return items[i][0]
@@ -249,6 +252,11 @@ def main():
             ids = [i for i in free if RULES[category].search(name(i))]
         lists.setdefault(category, []).extend(ids)
         taken.update(ids)
+    for i, model in SAME_AS.items():
+        for category, ids in lists.items():
+            if model in ids:
+                ids.append(i)
+                taken.add(i)
 
     if '--audit' in sys.argv:
         left = [i for i in candidates if i not in taken]
