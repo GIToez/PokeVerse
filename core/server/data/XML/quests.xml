@@ -4116,5 +4116,83 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
+	<quest id="1231" name="Johto Exploration - The depths of Mt. Mortar" startstorageid="44200" startstoragevalue="0">
+		<mission name="Karate Student Koji" storageid="44200" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Mt. Mortar is west of Mahogany. Go all the way down and find Master Kiyo! Then talk to Karate Student Koji. Beat the trainer waiting there too."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1232" name="Johto Exploration - The bottom of the Ice Path" startstorageid="44202" startstoragevalue="0">
+		<mission name="Guide Yuki" storageid="44202" startvalue="0" endvalue="1">
+			<missionstate id="0" description="The Ice Path is northwest of Blackthorn. Slide carefully and go down to the lowest floor! Then talk to Guide Yuki."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1233" name="Johto Exploration - The far end of Dark Cave" startstorageid="44204" startstoragevalue="0">
+		<mission name="Hiker Dunn" storageid="44204" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Dark Cave's way in is east of Violet. Go to the far end, past the Route 45 side. Then talk to Hiker Dunn."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1234" name="Johto Exploration - The heart of Mt. Silver" startstorageid="44206" startstoragevalue="0">
+		<mission name="Ranger Sora" storageid="44206" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Go deep into Mt. Silver Cave. The trainer is waiting at its heart. Then talk to Ranger Sora. Beat the trainer waiting there too."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1235" name="Hoenn Exploration - The deepest floor of Granite Cave" startstorageid="44208" startstoragevalue="0">
+		<mission name="Hiker Rocco" storageid="44208" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Granite Cave is northwest of Dewford. He'll be on the deepest floor. Then talk to Hiker Rocco. Beat the trainer waiting there too."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1236" name="Hoenn Exploration - The ice room of Shoal Cave" startstorageid="44210" startstoragevalue="0">
+		<mission name="Shell Bell Maker" storageid="44210" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Shoal Cave is northwest of Mossdeep. Go down to its ice room. Then talk to Shell Bell Maker."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1237" name="Hoenn Exploration - The depths of Rusturf Tunnel" startstorageid="44212" startstoragevalue="0">
+		<mission name="Hiker Mike" storageid="44212" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Rusturf Tunnel is north of Verdanturf. Go down to its lowest passage. Then talk to Hiker Mike."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1238" name="Sinnoh Exploration - The magma chamber of Stark Mountain" startstorageid="44214" startstoragevalue="0">
+		<mission name="Survival Guide Ona" storageid="44214" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Stark Mountain is northwest of the Survival Area. Go to its deepest chamber. Then talk to Survival Guide Ona. Beat the trainer waiting there too."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1239" name="Sinnoh Exploration - The depths of Victory Road" startstorageid="44216" startstoragevalue="0">
+		<mission name="Ace Trainer Hal" storageid="44216" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Victory Road is south of here. Go down past its main tunnels to the deepest floor. Then talk to Ace Trainer Hal."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1240" name="Unova Exploration - The depths of Chargestone Cave" startstorageid="44218" startstoragevalue="0">
+		<mission name="Cedric Juniper" storageid="44218" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Chargestone Cave is east of Mistralton. Go down to its lowest floor. Then talk to Cedric Juniper."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1241" name="Unova Exploration - The bottom of Twist Mountain" startstorageid="44220" startstoragevalue="0">
+		<mission name="Hiker Brann" storageid="44220" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Twist Mountain is far west of Icirrus. Go all the way down. Then talk to Hiker Brann."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1242" name="Unova Exploration - The depths of Mistralton Cave" startstorageid="44222" startstoragevalue="0">
+		<mission name="Ranger Fae" storageid="44222" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Mistralton Cave is east of town, past Chargestone Cave. Go down to its deepest floor. Then talk to Ranger Fae."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1243" name="Unova Exploration - The depths of Wellspring Cave" startstorageid="44224" startstoragevalue="0">
+		<mission name="Hiker Tod" storageid="44224" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Wellspring Cave is north of Nacrene. Go down to the spring. Then talk to Hiker Tod."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
 	<!-- end of story quests -->
 </quests>

@@ -132464,4 +132464,55 @@
   <spawn centerx="1262" centery="820" centerz="7" radius="1">
     <npc name="Aide Kemal" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="2544" centery="393" centerz="7" radius="1">
+    <npc name="Karate Student Koji" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2310" centery="283" centerz="10" radius="1">
+    <npc name="Karate King Kiyo" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2740" centery="388" centerz="7" radius="1">
+    <npc name="Guide Yuki" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2531" centery="566" centerz="7" radius="1">
+    <npc name="Hiker Dunn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2931" centery="532" centerz="7" radius="1">
+    <npc name="Ranger Sora" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="2825" centery="452" centerz="10" radius="1">
+    <npc name="Pokemon Trainer Red" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="420" centery="2013" centerz="7" radius="1">
+    <npc name="Hiker Rocco" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="280" centery="1964" centerz="10" radius="1">
+    <npc name="Steven Stone" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1744" centery="1437" centerz="6" radius="1">
+    <npc name="Shell Bell Maker" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="556" centery="1518" centerz="7" radius="1">
+    <npc name="Hiker Mike" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1615" centery="2713" centerz="7" radius="1">
+    <npc name="Survival Guide Ona" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1373" centery="2463" centerz="10" radius="1">
+    <npc name="Buck" x="0" y="0" z="10" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1608" centery="2711" centerz="7" radius="1">
+    <npc name="Ace Trainer Hal" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="247" centery="419" centerz="7" radius="1">
+    <npc name="Cedric Juniper" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="502" centery="248" centerz="7" radius="1">
+    <npc name="Hiker Brann" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="223" centery="417" centerz="7" radius="1">
+    <npc name="Ranger Fae" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1089" centery="636" centerz="7" radius="1">
+    <npc name="Hiker Tod" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

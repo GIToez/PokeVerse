@@ -1193,6 +1193,130 @@ dexChain("hoenn", "Aide Wesley", "Professor Birch", 44085, { 25, 50, 80, 105, 12
 dexChain("sinnoh", "Aide Penny", "Professor Rowan", 44090, { 20, 40, 60, 80, 95 }, P.dex_sinnoh)
 dexChain("unova", "Aide Kemal", "Professor Juniper", 44095, { 30, 60, 90, 115, 140 }, P.dex_unova)
 
+-- Exploration -----------------------------------------------------------------------------------
+-- A cave's depths, from the town by its way in: reach the spot on its deepest floor (and beat the
+-- trainer waiting there, if any). Storages 44200-44299 (the quest, then its spot), spots 44140-44199,
+-- trainers 44700-44799.
+local function explore(e)
+    local quest, spot = e.storage, e.storage + 1
+    StoryTiles[e.aid] = { quest = quest, storage = spot, text = e.found }
+    local steps = { { storage = spot, pos = P[e.key .. "_tile"], label = e.label } }
+    local request = function(cid) return finished(cid, spot) end
+    if (e.trainer) then
+        local t = e.trainer
+        StoryTrainers[t.name] = {
+            storage = t.storage, level = t.level, team = t.team,
+            required = function(cid) return started(cid, quest) end,
+            idle = t.idle, intro = t.intro, after = t.after,
+        }
+        steps[2] = { battle = t.storage, pos = P[e.key .. "_battle"], label = "Battle " .. t.name }
+        request = function(cid) return finished(cid, spot) and beat(cid, t.storage) end
+    end
+    addQuests({ [e.giver] = { {
+        storage = quest,
+        talk_questStarting = e.start,
+        talk_questStarted = e.started,
+        talk_questFinishing = "You're back! Did you make it to the bottom?",
+        talk_questFinished = e.done,
+        talk_questFinishFail = "Not yet? " .. e.started,
+        talk_questDone = e.after or "Thanks again. Not many trainers make it that far.",
+        questType = QUEST_TYPE.CUSTOM,
+        questRequest = request,
+        requiredLevel = e.level,
+        rewardExp = 60 * e.level * e.level,
+        rewardItems = { money(math.max(5, math.floor(e.level / 2))), item(GREAT_POTION, 10), item(12165, 10) },
+        steps = steps,
+        startPosition = P[e.key .. "_giver"],
+        finishPosition = P[e.key .. "_giver"],
+    } } })
+end
+
+local EXPLORATIONS = {
+    -- Johto
+    { key = "mortar", giver = "Karate Student Koji", storage = 44200, aid = 44140, level = 40, label = "Reach the depths of Mt. Mortar",
+      start = "Osu! My master Kiyo went into Mt. Mortar to train and never came back. He must be in the deepest cave. Will you find him?",
+      started = "Mt. Mortar is west of Mahogany. Go all the way down and find Master Kiyo!",
+      found = "Deep in Mt. Mortar, the sound of punches echoes from the rock: someone is training down here.",
+      done = "You found him, and you even beat him?! Master Kiyo will be proud... and sore. Osu!",
+      trainer = { name = "Karate King Kiyo", storage = 44701, level = 42, team = { "Hitmonlee", "Hitmonchan", "Hitmontop", "Primeape", "Machoke" },
+                  idle = "Hah! Hah! I train alone, in silence.", intro = "You came all the way down here? Then show me your strength! {Battle}!",
+                  after = "Osu... my training isn't over yet. Tell Koji I'll be home soon." } },
+    { key = "icepath", giver = "Guide Yuki", storage = 44202, aid = 44141, level = 35, label = "Reach the bottom of the Ice Path",
+      start = "The Ice Path goes deeper than anyone has mapped. Want to be the first to reach the bottom?",
+      started = "The Ice Path is northwest of Blackthorn. Slide carefully and go down to the lowest floor!",
+      found = "The lowest floor of the Ice Path: frozen waterfalls and a silence like nothing else.",
+      done = "The bottom of the Ice Path! I'll add it to my map. You're braver than you look." },
+    { key = "darkcave", giver = "Hiker Dunn", storage = 44204, aid = 44142, level = 18, label = "Reach the far end of Dark Cave",
+      start = "Dark Cave is pitch black, and I dropped my lucky lamp somewhere at the far end. Could you go look?",
+      started = "Dark Cave's way in is east of Violet. Go to the far end, past the Route 45 side.",
+      found = "At the far end of Dark Cave you find a dented old lamp, still half full of oil.",
+      done = "My lamp! Wait, you didn't bring it? Ha, as long as it's still there, it's fine. Thanks, kid!" },
+    { key = "silver", giver = "Ranger Sora", storage = 44206, aid = 44143, level = 70, label = "Reach the heart of Mt. Silver",
+      start = "They say a silent trainer waits deep inside Mt. Silver, stronger than any Champion. Only the best should look for him.",
+      started = "Go deep into Mt. Silver Cave. The trainer is waiting at its heart.",
+      found = "The heart of Mt. Silver. Snow drifts in from somewhere far above.",
+      done = "You beat him?! Then you're the strongest trainer in Johto and Kanto. Unbelievable.",
+      trainer = { name = "Pokemon Trainer Red", storage = 44703, level = 80, team = { "Pikachu", "Espeon", "Snorlax", "Venusaur", "Charizard", "Blastoise" },
+                  idle = "...", intro = "... {Battle}.", after = "..." } },
+    -- Hoenn
+    { key = "granite", giver = "Hiker Rocco", storage = 44208, aid = 44144, level = 20, label = "Reach the deepest floor of Granite Cave",
+      start = "A man in a fancy suit went into Granite Cave looking for rare stones. Steven, he said. He hasn't come out. Could you check on him?",
+      started = "Granite Cave is northwest of Dewford. He'll be on the deepest floor.",
+      found = "Granite Cave's deepest floor: the walls glitter with tiny crystals.",
+      done = "Steven's fine? He battled you? Ha! That man loves rocks and battles more than anything.",
+      trainer = { name = "Steven Stone", storage = 44705, level = 24, team = { "Aron", "Skarmory", "Lairon" },
+                  idle = "Rare stones are my passion.", intro = "You came all this way? Let's see how strong you are. {Battle}!",
+                  after = "Impressive. I think we'll meet again, at the top of Hoenn." } },
+    { key = "shoal", giver = "Shell Bell Maker", storage = 44210, aid = 44145, level = 40, label = "Reach the ice room of Shoal Cave",
+      start = "I make Shell Bells from the shells of Shoal Cave. The best ones are in its icy depths. Would you go down for me?",
+      started = "Shoal Cave is northwest of Mossdeep. Go down to its ice room.",
+      found = "In Shoal Cave's ice room, shells glitter frozen in the floor.",
+      done = "The ice room! Then the shells are still there. Thank you, I'll make bells for years!" },
+    { key = "rusturf", giver = "Hiker Mike", storage = 44212, aid = 44146, level = 15, label = "Reach the depths of Rusturf Tunnel",
+      start = "They dug Rusturf Tunnel deeper than anyone thought. Want to see how far it goes?",
+      started = "Rusturf Tunnel is north of Verdanturf. Go down to its lowest passage.",
+      found = "The lowest passage of Rusturf Tunnel. Old digging tools lie forgotten in the dirt.",
+      done = "That far down? You've got the heart of a hiker!" },
+    -- Sinnoh
+    { key = "stark", giver = "Survival Guide Ona", storage = 44214, aid = 44147, level = 70, label = "Reach the magma chamber of Stark Mountain",
+      start = "Buck, a strong young trainer, went into Stark Mountain after a legend that sleeps in its magma. Can you follow him?",
+      started = "Stark Mountain is northwest of the Survival Area. Go to its deepest chamber.",
+      found = "Stark Mountain's magma chamber. The heat is unbearable, and something huge sleeps nearby.",
+      done = "You found Buck and beat him? He'll be furious... and thrilled. Thank you!",
+      trainer = { name = "Buck", storage = 44707, level = 72, team = { "Claydol", "Skuntank", "Toxicroak", "Weavile", "Magmortar" },
+                  idle = "Hot, hot, hot!", intro = "Hey, you followed me all the way here? Let's battle, then! {Battle}!",
+                  after = "Wow, you're strong! I'm going to keep training here." } },
+    { key = "victory_s", giver = "Ace Trainer Hal", storage = 44216, aid = 44148, level = 65, label = "Reach the depths of Victory Road",
+      start = "Sinnoh's Victory Road hides a whole second cave under it. Only the toughest trainers go there. Interested?",
+      started = "Victory Road is south of here. Go down past its main tunnels to the deepest floor.",
+      found = "The deepest floor of Victory Road. Strong Pokemon watch you from the dark.",
+      done = "You made it down there and back? You're ready for anything now." },
+    -- Unova
+    { key = "chargestone", giver = "Cedric Juniper", storage = 44218, aid = 44149, level = 30, label = "Reach the depths of Chargestone Cave",
+      start = "I'm Cedric, Professor Juniper's father. The floating stones of Chargestone Cave fascinate me. Will you go to its lowest floor for me?",
+      started = "Chargestone Cave is east of Mistralton. Go down to its lowest floor.",
+      found = "Chargestone Cave's lowest floor. The stones hum and crackle as they float.",
+      done = "Wonderful! My daughter will want to hear all about it." },
+    { key = "twist", giver = "Hiker Brann", storage = 44220, aid = 44150, level = 40, label = "Reach the bottom of Twist Mountain",
+      start = "Twist Mountain's tunnels wind down forever. I lost my way last winter. Do you dare to go to the bottom?",
+      started = "Twist Mountain is far west of Icirrus. Go all the way down.",
+      found = "The bottom of Twist Mountain. Ice crystals grow from the walls.",
+      done = "You found the bottom! Next winter, I'll go with a map. Your map!" },
+    { key = "mistralton", giver = "Ranger Fae", storage = 44222, aid = 44151, level = 45, label = "Reach the depths of Mistralton Cave",
+      start = "People say a legendary Pokemon guards the deepest part of Mistralton Cave. I've never been brave enough. Will you go?",
+      started = "Mistralton Cave is east of town, past Chargestone Cave. Go down to its deepest floor.",
+      found = "Mistralton Cave's deepest floor. A hoofprint, larger than any horse's, is pressed into the rock.",
+      done = "A hoofprint? Then Cobalion really was there... Thank you!" },
+    { key = "wellspring", giver = "Hiker Tod", storage = 44224, aid = 44152, level = 15, label = "Reach the depths of Wellspring Cave",
+      start = "Wellspring Cave has a spring at its bottom, so clear it glows. Go see it for yourself!",
+      started = "Wellspring Cave is north of Nacrene. Go down to the spring.",
+      found = "The spring at the bottom of Wellspring Cave glows a faint blue.",
+      done = "Beautiful, isn't it? Few people ever see it." },
+}
+for _, e in ipairs(EXPLORATIONS) do
+    explore(e)
+end
+
 -- A story tile was stepped on (activationTile.lua, action ids 44100-44199).
 function doPlayerStoryTile(cid, actionId, position)
     local tile = StoryTiles[actionId]
