@@ -963,6 +963,8 @@ local function testQuests(cid)
         local egg = Quests.getEntry(44000)
         check("story: Johto's main story is in the quest log", egg and egg.name == "Johto Main #01 - The Mystery Egg"
             and egg.step == "Part 1 of 2" and egg.category == "Main story", tostring(egg and egg.name))
+        local have, need = Quests.progress(cid, Quests.getEntry(44006).quest)
+        check("story: the quest log counts beaten story trainers", need == 2 and have == ((getPlayerDefeatedNPC(cid, 44511) and 1 or 0) + (getPlayerDefeatedNPC(cid, 44513) and 1 or 0)))
         local scaleBefore, questBefore = getCreatureStorage(cid, 44005), getCreatureStorage(cid, 44004)
         local scalesBefore = getPlayerItemCount(cid, 34870)
         doCreatureSetStorage(cid, 44004, QUEST_STATUS.STARTED)

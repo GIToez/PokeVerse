@@ -263,8 +263,16 @@ Quests.progress = function(cid, quest)
     elseif (quest.steps) then -- the quest's own steps (not the found ones: those only lead the way)
         local done = 0
         for _, step in ipairs(quest.steps) do
-            local value = tonumber(getCreatureStorage(cid, step.storage)) or -1
-            if ((step.atLeast and value >= step.atLeast) or (not step.atLeast and value == QUEST_STATUS.FINISHED)) then
+            local ok
+            if (step.battle) then -- a story trainer beaten (getPlayerDefeatedNPC)
+                ok = (tonumber(getCreatureStorage(cid, step.battle)) or -1) > 1
+            elseif (step.item and not step.storage) then
+                ok = getPlayerItemCount(cid, step.item) >= (step.count or 1)
+            else
+                local value = tonumber(getCreatureStorage(cid, step.storage)) or -1
+                ok = (step.atLeast and value >= step.atLeast) or (not step.atLeast and value == QUEST_STATUS.FINISHED)
+            end
+            if (ok) then
                 done = done + 1
             end
         end
