@@ -55,3 +55,18 @@ the cave under Sootopolis.
 | #06 Under Sootopolis | Ash Ketchum, Sootopolis | 50 | Beat Maxie and Archie in the cave and reach its far end |
 
 Items: devon goods 34873, meteorite 34874.
+
+## Sinnoh
+
+Team Galactic, with Dawn, Brock, Looker, Ash and Cynthia. The map has no Galactic Building or HQ,
+so Jupiter is met in Eterna Forest and Charon south of Veilstone; the lakes are the shores west of
+Twinleaf (Verity), north of Valor Lakefront (Valor) and by Snowpoint (Acuity).
+
+| Part | Giver, where | Level | What to do |
+| --- | --- | --- | --- |
+| #01 The Valley Windworks | Dawn Berlitz, Floaroma | 12 | Beat a grunt and Commander Mars at the windworks |
+| #02 The Moon's Clefairy | Brock Harrison, Eterna | 18 | Beat a grunt and Commander Jupiter in Eterna Forest |
+| #03 The Three Lakes | Dawn Berlitz, Sandgem | 36 | Check Lake Verity and Lake Acuity, beat Commander Saturn at Lake Valor |
+| #04 The Prisoners | Looker, Veilstone | 44 | Beat a grunt and Charon south of Veilstone |
+| #05 Spear Pillar | Ash Ketchum, Celestic | 50 | Beat a grunt on Mt. Coronet and Cyrus at Spear Pillar |
+| #06 The Torn World | Cynthia, Turnback Cave | 70 | Reach the bottom floor of Turnback Cave |

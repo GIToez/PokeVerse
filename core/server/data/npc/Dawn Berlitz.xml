@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Dawn Berlitz" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="622" head="0" body="114" legs="94" feet="94" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hi, |PLAYERNAME|! I'm Dawn."/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

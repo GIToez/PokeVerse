@@ -3956,5 +3956,41 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
+	<quest id="1215" name="Sinnoh Main #01 - The Valley Windworks" startstorageid="44040" startstoragevalue="0">
+		<mission name="Dawn Berlitz" storageid="44040" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Galactic took over the Valley Windworks east of Floaroma. Beat the grunt and Commander Mars, then talk to Dawn in Floaroma."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1216" name="Sinnoh Main #02 - The Moon's Clefairy" startstorageid="44041" startstoragevalue="0">
+		<mission name="Brock Harrison" storageid="44041" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Galactic caught Clefairy in Eterna Forest. Beat the grunt and Commander Jupiter, then tell Brock in Eterna."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1217" name="Sinnoh Main #03 - The Three Lakes" startstorageid="44042" startstoragevalue="0">
+		<mission name="Dawn Berlitz" storageid="44042" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Check Lake Verity west of Twinleaf and Lake Acuity by Snowpoint, and beat Commander Saturn at Lake Valor north of Valor Lakefront. Then talk to Dawn in Sandgem."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1218" name="Sinnoh Main #04 - The Prisoners" startstorageid="44045" startstoragevalue="0">
+		<mission name="Looker" storageid="44045" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Beat the grunt and Charon south of Veilstone to free the lake Pokemon, then report to Looker in Veilstone."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1219" name="Sinnoh Main #05 - Spear Pillar" startstorageid="44046" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44046" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Cyrus is at Spear Pillar on Mt. Coronet, west of Celestic. Beat the grunt on the way and Cyrus, then talk to Ash in Celestic."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1220" name="Sinnoh Main #06 - The Torn World" startstorageid="44047" startstoragevalue="0">
+		<mission name="Cynthia" storageid="44047" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Go down to the bottom floor of Turnback Cave, then tell Cynthia at the cave's way in."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
 	<!-- end of story quests -->
 </quests>

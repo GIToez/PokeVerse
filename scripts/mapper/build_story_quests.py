@@ -81,6 +81,25 @@ PLACES = {
     'maxie': (1566, 1558, 8),
     'archie': (1640, 1552, 8),
     'tile_cave_depths': (1651, 1543, 8), # the cave's far end
+    # Sinnoh: Team Galactic (no Galactic Building or HQ on the map: met in Eterna Forest and south of Veilstone)
+    'dawn_floaroma': (874, 3048, 7), # Floaroma, south of the flower shop
+    'grunt_windworks': (905, 3008, 7), # the Valley Windworks
+    'mars': (912, 3023, 7),        # the windworks, further in
+    'brock_eterna': (1010, 2924, 7), # Eterna, its southwest corner
+    'grunt_forest': (905, 2928, 7), # Eterna Forest
+    'jupiter': (867, 2889, 7),     # Eterna Forest, by the cliffs
+    'dawn_sandgem': (835, 3301, 7), # Sandgem, by Professor Rowan's lab
+    'tile_verity': (702, 3300, 7), # Lake Verity's shore, west of Twinleaf
+    'saturn': (1575, 3204, 7),     # Lake Valor, north of the Lakefront
+    'tile_acuity': (1166, 2549, 7), # Lake Acuity's shore, by Snowpoint
+    'looker': (1590, 2985, 7),     # Veilstone, west street
+    'grunt_veilstone': (1593, 3036, 7), # south of Veilstone
+    'charon': (1575, 3047, 7),     # south of Veilstone, by the cliffs
+    'ash_celestic': (1253, 2912, 7), # Celestic, by the shrine path
+    'grunt_coronet': (1188, 2882, 7), # Mt. Coronet, the way to Spear Pillar
+    'cyrus': (1101, 2885, 7),      # Spear Pillar's door
+    'cynthia': (1450, 3074, 7),    # Turnback Cave's way in
+    'tile_turnback': (1493, 2971, 12), # Turnback Cave, the bottom floor
 }
 NPCS = [
     ('Ash Ketchum', 'ash_newbark'), ('Mr. Pokemon', 'mr_pokemon'), ('Silver', 'silver'),
@@ -97,9 +116,16 @@ NPCS = [
     ('May Maple', 'may_pyre'), ('Magma Grunt Blaze', 'grunt_pyre_magma'), ('Aqua Grunt Marina', 'grunt_pyre_aqua'),
     ('Ash Ketchum', 'ash_lilycove'), ('Magma Admin Courtney', 'courtney'), ('Aqua Admin Matt', 'matt'),
     ('Ash Ketchum', 'ash_sootopolis'), ('Magma Leader Maxie', 'maxie'), ('Aqua Leader Archie', 'archie'),
+    ('Dawn Berlitz', 'dawn_floaroma'), ('Galactic Grunt Pax', 'grunt_windworks'), ('Commander Mars', 'mars'),
+    ('Brock Harrison', 'brock_eterna'), ('Galactic Grunt Rhea', 'grunt_forest'), ('Commander Jupiter', 'jupiter'),
+    ('Dawn Berlitz', 'dawn_sandgem'), ('Commander Saturn', 'saturn'),
+    ('Looker', 'looker'), ('Galactic Grunt Orion', 'grunt_veilstone'), ('Galactic Scientist Charon', 'charon'),
+    ('Ash Ketchum', 'ash_celestic'), ('Galactic Grunt Vega', 'grunt_coronet'), ('Galactic Boss Cyrus', 'cyrus'),
+    ('Cynthia', 'cynthia'),
 ]
 TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
-         44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths'}
+         44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths',
+         44120: 'tile_verity', 44121: 'tile_acuity', 44122: 'tile_turnback'}
 
 
 def write_places():
