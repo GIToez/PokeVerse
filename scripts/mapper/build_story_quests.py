@@ -177,10 +177,37 @@ DEX_AIDES = {'Aide Nora': ('dex_johto', (2769, 835, 7)), 'Aide Wesley': ('dex_ho
 NPCS += [(name, key) for name, (key, _) in DEX_AIDES.items()]
 PLACES.update({key: pos for key, pos in DEX_AIDES.values()})
 PLACES.update({'outfit_' + name.lower(): pos for name, pos in OUTFIT_GIVERS.items()})
+# exploration quests (config/storyQuests.lua EXPLORATIONS): the giver in the town by the cave, the
+# spot on the cave's deepest floor (its far chamber, build/story-caves*.json) and the trainer there
+EXPLORATIONS = {
+    # key: (giver, its place, the spot, the trainer, its place)
+    'mortar': ('Karate Student Koji', (2544, 393, 7), (2308, 286, 10), 'Karate King Kiyo', (2310, 283, 10)),
+    'icepath': ('Guide Yuki', (2740, 388, 7), (2585, 336, 10), None, None),
+    'darkcave': ('Hiker Dunn', (2531, 566, 7), (2678, 591, 9), None, None),
+    'silver': ('Ranger Sora', (2931, 532, 7), (2824, 455, 10), 'Pokemon Trainer Red', (2825, 452, 10)),
+    'granite': ('Hiker Rocco', (420, 2013, 7), (279, 1967, 10), 'Steven Stone', (280, 1964, 10)),
+    'shoal': ('Shell Bell Maker', (1744, 1437, 6), (1659, 1362, 9), None, None),
+    'rusturf': ('Hiker Mike', (556, 1518, 7), (473, 1461, 10), None, None),
+    'stark': ('Survival Guide Ona', (1615, 2713, 7), (1370, 2464, 10), 'Buck', (1373, 2463, 10)),
+    'victory_s': ('Ace Trainer Hal', (1608, 2711, 7), (1632, 2928, 10), None, None),
+    'chargestone': ('Cedric Juniper', (247, 419, 7), (298, 461, 10), None, None),
+    'twist': ('Hiker Brann', (502, 248, 7), (200, 245, 11), None, None),
+    'mistralton': ('Ranger Fae', (223, 417, 7), (436, 416, 12), None, None),
+    'wellspring': ('Hiker Tod', (1089, 636, 7), (1128, 594, 9), None, None),
+}
+for key, (giver, gpos, spot, trainer, bpos) in EXPLORATIONS.items():
+    PLACES[key + '_giver'], PLACES[key + '_tile'] = gpos, spot
+    NPCS.append((giver, key + '_giver'))
+    if trainer:
+        PLACES[key + '_battle'] = bpos
+        NPCS.append((trainer, key + '_battle'))
+EXPLORATION_TILES = {44140: 'mortar_tile', 44141: 'icepath_tile', 44142: 'darkcave_tile', 44143: 'silver_tile', 44144: 'granite_tile', 44145: 'shoal_tile', 44146: 'rusturf_tile', 44147: 'stark_tile', 44148: 'victory_s_tile', 44149: 'chargestone_tile', 44150: 'twist_tile', 44151: 'mistralton_tile', 44152: 'wellspring_tile'}
+
 TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
          44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths',
          44120: 'tile_verity', 44121: 'tile_acuity', 44122: 'tile_turnback',
          44130: 'tile_relic', 44131: 'tile_kyurem'}
+TILES.update(EXPLORATION_TILES)
 
 
 def write_places():

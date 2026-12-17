@@ -103,3 +103,26 @@ Aide Penny with Rowan, Aide Kemal with Juniper) asking for that region's own Pok
 by national number (`getPlayerRegionDexed`): five steps each, up to most of the region (Johto 90 of
 100, Hoenn 120 of 135, Sinnoh 95 of 107, Unova 140 of 156), with experience, Ultra Balls and
 potions. Storages 44080-44099.
+
+## Exploration
+
+Each region's story caves, deepened by `build_story_caves.py`, get a quest: someone in the town by
+the cave asks you to reach the spot in the far chamber of its deepest floor (`EXPLORATIONS` in
+`storyQuests.lua`, places in `build_story_quests.py`), and in four of them a trainer waits there.
+Storages 44200-44299 (the quest, then its spot), spots 44140-44199, trainers 44700-44799.
+
+| Region | Cave | Giver, town | Level | Trainer |
+| --- | --- | --- | --- | --- |
+| Johto | Mt. Mortar | Karate Student Koji, Mahogany | 40 | Karate King Kiyo |
+| Johto | Ice Path | Guide Yuki, Blackthorn | 35 | |
+| Johto | Dark Cave | Hiker Dunn, Violet | 18 | |
+| Johto | Mt. Silver Cave | Ranger Sora, Mt. Silver | 70 | Pokemon Trainer Red |
+| Hoenn | Granite Cave | Hiker Rocco, Dewford | 20 | Steven Stone |
+| Hoenn | Shoal Cave | Shell Bell Maker, Mossdeep | 40 | |
+| Hoenn | Rusturf Tunnel | Hiker Mike, Verdanturf | 15 | |
+| Sinnoh | Stark Mountain | Survival Guide Ona, Survival Area | 70 | Buck |
+| Sinnoh | Victory Road | Ace Trainer Hal, Survival Area | 65 | |
+| Unova | Chargestone Cave | Cedric Juniper, Mistralton | 30 | |
+| Unova | Twist Mountain | Hiker Brann, Icirrus | 40 | |
+| Unova | Mistralton Cave | Ranger Fae, Mistralton | 45 | |
+| Unova | Wellspring Cave | Hiker Tod, Nacrene | 15 | |
