@@ -900,6 +900,248 @@ addQuests({
     },
 })
 
+-- Unova -----------------------------------------------------------------------------------------
+-- Team Plasma's return (Black 2 and White 2), with Iris, Cilan and Ash. (The map has no Castelia
+-- sewers or Plasma Frigate: the grunts are met in Castelia's streets and on the cliffs west of
+-- Driftveil, where the frigate lies at anchor.)
+local U = { SISTER = 44060, CASTELIA = 44061, RELIC = 44062, RELIC_DUG = 44063, FRIGATE = 44064,
+    OPELUCID = 44065, CHASM = 44066, KYUREM = 44067 }
+local UT = { TOBIN = 44581, LARK = 44583, DACE = 44585, SHADOW = 44587, SABLE = 44589, WREN = 44591,
+    ZINZOLIN = 44593, QUILL = 44595, COLRESS = 44597, GHETSIS = 44599 }
+STORY_STORAGES.unova, STORY_STORAGES.unovaTrainers = U, UT
+
+addTrainers({
+    ["Plasma Grunt Tobin"] = {
+        storage = UT.TOBIN, level = 10, team = { "Patrat", "Purrloin" },
+        required = function(cid) return started(cid, U.SISTER) end,
+        idle = "Team Plasma liberates Pokemon. Want to donate yours?",
+        intro = "That Purrloin is liberated now! You want it back? {Battle}!",
+        after = "Ugh. My partner ran off to Virbank with it. You'll never catch him!",
+    },
+    ["Plasma Grunt Lark"] = {
+        storage = UT.LARK, level = 14, team = { "Purrloin", "Trubbish", "Patrat" },
+        required = function(cid) return started(cid, U.SISTER) and beat(cid, UT.TOBIN) end,
+        requiredMessage = "Huh? Nobody's following me. Go away.",
+        idle = "Virbank's noisy. I like it.",
+        intro = "You chased me all the way from Floccesy?! Fine. {Battle}!",
+        after = "Take the stupid Purrloin! Team Plasma doesn't need it anyway.",
+    },
+    ["Plasma Grunt Dace"] = {
+        storage = UT.DACE, level = 25, team = { "Watchog", "Trubbish", "Scraggy" },
+        required = function(cid) return started(cid, U.CASTELIA) end,
+        idle = "Just enjoying the city. Nothing suspicious.",
+        intro = "You found our meeting point! Team Plasma won't be stopped! {Battle}!",
+        after = "The Shadow Triad watches the piers. You won't like them.",
+    },
+    ["Plasma Shadow"] = {
+        storage = UT.SHADOW, level = 28, team = { "Pawniard", "Liepard", "Scraggy" },
+        required = function(cid) return started(cid, U.CASTELIA) and beat(cid, UT.DACE) end,
+        requiredMessage = "...",
+        idle = "...",
+        intro = "Lord Ghetsis does not tolerate meddlers. {Battle}.",
+        after = "...We withdraw. For now.",
+    },
+    ["Plasma Grunt Sable"] = {
+        storage = UT.SABLE, level = 31, team = { "Sandile", "Krokorok", "Liepard" },
+        required = function(cid) return started(cid, U.RELIC) end,
+        idle = "Hot out here, huh? Move along.",
+        intro = "We're digging for something old and powerful in the castle. Nobody interrupts! {Battle}!",
+        after = "Go on, look inside. We already found what we needed.",
+    },
+    ["Plasma Grunt Wren"] = {
+        storage = UT.WREN, level = 40, team = { "Golbat", "Liepard", "Krokorok", "Garbodor" },
+        required = function(cid) return started(cid, U.FRIGATE) end,
+        idle = "Pretty view of the sea, isn't it?",
+        intro = "The frigate leaves soon, and you're not getting near it! {Battle}!",
+        after = "Sage Zinzolin is right there. He'll freeze you solid.",
+    },
+    ["Plasma Sage Zinzolin"] = {
+        storage = UT.ZINZOLIN, level = 43, team = { "Cryogonal", "Weavile", "Sneasel", "Froslass" },
+        required = function(cid) return started(cid, U.FRIGATE) and beat(cid, UT.WREN) end,
+        requiredMessage = "Brr... my grunt deals with children. Not me.",
+        idle = "Ahh, the cold. Wonderful, isn't it?",
+        intro = "With the frigate's cannon and Kyurem's power we'll freeze all of Unova! {Battle}!",
+        after = "Too late! The frigate sails for Opelucid. Let them have their Dragon Skull... we'll take it!",
+    },
+    ["Plasma Grunt Quill"] = {
+        storage = UT.QUILL, level = 50, team = { "Golbat", "Liepard", "Garbodor", "Krookodile" },
+        required = function(cid) return started(cid, U.OPELUCID) end,
+        idle = "Cold today, huh? Heh heh.",
+        intro = "Opelucid is frozen and the Dragon Skull is ours! {Battle}!",
+        after = "Colress has the skull. Good luck with him.",
+    },
+    ["Plasma Scientist Colress"] = {
+        storage = UT.COLRESS, level = 53, team = { "Magneton", "Klinklang", "Metang", "Beheeyem", "Magnezone" },
+        required = function(cid) return started(cid, U.OPELUCID) and beat(cid, UT.QUILL) end,
+        requiredMessage = "I'm in the middle of an experiment. Beat my grunt first, if you want to be data.",
+        idle = "What brings out a Pokemon's full power? That's all I want to know.",
+        intro = "I'm only here to study strength. Let's see how strong you are! {Battle}!",
+        after = "Fascinating! Take the Dragon Skull. Ghetsis is waiting at the Giant Chasm, by the way. Kyurem is there.",
+    },
+    ["Plasma Lord Ghetsis"] = {
+        storage = UT.GHETSIS, level = 62, team = { "Cofagrigus", "Bouffalant", "Seismitoad", "Bisharp", "Eelektross", "Hydreigon" },
+        required = function(cid) return started(cid, U.CHASM) end,
+        idle = "Unova will bow to me.",
+        intro = "Kyurem's ice will make Unova mine! A mere child stands in my way? {Battle}!",
+        after = "Impossible! How could I lose to a child... Kyurem... will not obey...",
+    },
+})
+
+StoryTiles[44130] = {
+    quest = U.RELIC, storage = U.RELIC_DUG,
+    needs = function(cid) return beat(cid, UT.SABLE) end,
+    notYet = "A Team Plasma grunt is guarding the way in.",
+    text = "Fresh digging marks in the sand... Team Plasma took a cold, glowing stone from here: a piece of the ice that holds Kyurem.",
+}
+StoryTiles[44131] = {
+    quest = U.CHASM, storage = U.KYUREM,
+    needs = function(cid) return beat(cid, UT.GHETSIS) end,
+    notYet = "A freezing wind blows you back. Ghetsis is still at the chasm's way in.",
+    text = "Deep in the chasm, a huge frozen dragon stirs, then sinks back into the ice. Kyurem sleeps, and the cold over Opelucid lifts.",
+}
+
+addQuests({
+    ["Iris"] = {
+        -- Unova Main #01: The stolen Purrloin (Aspertia)
+        {
+            storage = U.SISTER,
+            talk_questStarting = "Hey, you! I'm Iris. Team Plasma stole a little girl's Purrloin and ran toward Floccesy! You're such a kid if you don't help... I mean, will you help?",
+            talk_questStarted = "One grunt went to Floccesy, the other on to Virbank. Catch them!",
+            talk_questFinishing = "Did you get the Purrloin back?",
+            talk_questFinished = "Yay! She's so happy. Cilan is in Castelia; he said Team Plasma is gathering there. Go see him!",
+            talk_questFinishFail = "They're still running! Floccesy first, then Virbank.",
+            talk_questDone = "Dragon types are the best. Axew and I are going to be Dragon Masters!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, UT.LARK) end,
+            requiredLevel = 10,
+            rewardExp = 5000,
+            rewardItems = { money(10), item(GREAT_POTION, 5) },
+            steps = {
+                { battle = UT.TOBIN, pos = P.grunt_floccesy, label = "Battle the grunt in Floccesy" },
+                { battle = UT.LARK, pos = P.grunt_virbank, label = "Battle the grunt in Virbank" },
+            },
+            startPosition = P.iris_aspertia,
+            finishPosition = P.iris_aspertia,
+        },
+        -- Unova Main #05: Opelucid frozen
+        {
+            storage = U.OPELUCID,
+            talk_questStarting = "My grandpa Drayden's city... frozen! The frigate's cannon did this, and Team Plasma took the Dragon Skull from the gym. We have to get it back!",
+            talk_questStarted = "A grunt and their scientist, Colress, are still in town. Beat them!",
+            talk_questFinishing = "Did you get the Dragon Skull?",
+            talk_questFinished = "You got it! The town is thawing already. Ash is in Humilau; the frigate went to the Giant Chasm. Kyurem is there. Go!",
+            talk_questFinishFail = "Colress still has the skull. He's somewhere in town!",
+            talk_questDone = "Opelucid is warm again. Thank you!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, UT.COLRESS) end,
+            requiredLevel = 48,
+            canStart = function(cid) return finished(cid, U.FRIGATE) end,
+            rewardExp = 95000,
+            rewardItems = { money(50), item(GREAT_POTION, 20), item(ENERGY_POTION, 20) },
+            steps = {
+                { battle = UT.QUILL, pos = P.grunt_opelucid, label = "Battle the grunt in Opelucid" },
+                { battle = UT.COLRESS, pos = P.colress, label = "Battle Colress" },
+            },
+            startPosition = P.iris_opelucid,
+            finishPosition = P.iris_opelucid,
+        },
+    },
+
+    ["Connoisseur Cilan"] = {
+        -- Unova Main #02: Castelia
+        {
+            storage = U.CASTELIA,
+            talk_questStarting = "Ah, a trainer with fine flavor! I'm Cilan, a Pokemon Connoisseur. Team Plasma is gathering in Castelia, and something about it tastes wrong. Shall we investigate?",
+            talk_questStarted = "A grunt is meeting someone in the streets west of here, and something lurks by the piers. Beat them!",
+            talk_questFinishing = "What did you uncover?",
+            talk_questFinished = "The Shadow Triad! Ghetsis's own agents. A dark recipe indeed. Ash went to Driftveil; Plasma is digging in the desert, he says.",
+            talk_questFinishFail = "Team Plasma is still in the city. West streets, then the piers!",
+            talk_questDone = "It's evaluation time! You get full marks.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, UT.SHADOW) end,
+            requiredLevel = 22,
+            canStart = function(cid) return finished(cid, U.SISTER) end,
+            rewardExp = 22000,
+            rewardItems = { money(20), item(GREAT_POTION, 10) },
+            steps = {
+                { battle = UT.DACE, pos = P.grunt_castelia, label = "Battle the grunt in Castelia" },
+                { battle = UT.SHADOW, pos = P.shadow, label = "Battle the Shadow Triad's agent by the piers" },
+            },
+            startPosition = P.cilan_castelia,
+            finishPosition = P.cilan_castelia,
+        },
+        -- Unova Main #04: The Plasma Frigate (north of Driftveil)
+        {
+            storage = U.FRIGATE,
+            talk_questStarting = "The Plasma Frigate is anchored off the cliffs west of Driftveil! If it sails, who knows what it will do with that ice. Let's stop it.",
+            talk_questStarted = "A grunt guards the cliffs, and Sage Zinzolin is with him. Beat them both!",
+            talk_questFinishing = "Did the frigate stay?",
+            talk_questFinished = "It sailed?! Toward Opelucid... Iris's hometown! Hurry there, she'll need you.",
+            talk_questFinishFail = "Zinzolin is still on the cliffs west of town.",
+            talk_questDone = "",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, UT.ZINZOLIN) end,
+            requiredLevel = 38,
+            canStart = function(cid) return finished(cid, U.RELIC) end,
+            rewardExp = 65000,
+            rewardItems = { money(40), item(GREAT_POTION, 15), item(ENERGY_POTION, 15) },
+            steps = {
+                { battle = UT.WREN, pos = P.grunt_harbour, label = "Battle the grunt on the cliffs" },
+                { battle = UT.ZINZOLIN, pos = P.zinzolin, label = "Battle Sage Zinzolin" },
+            },
+            startPosition = P.cilan_driftveil,
+            finishPosition = P.cilan_driftveil,
+        },
+    },
+
+    ["Ash Ketchum"] = {
+        -- Unova Main #03: The Relic Castle (Driftveil)
+        {
+            storage = U.RELIC,
+            talk_questStarting = "Hey! Team Plasma is digging in the Relic Castle, in the Desert Resort east of here. Pikachu doesn't like it. Want to see what they're after?",
+            talk_questStarted = "A grunt guards the castle. Get past him and look deep inside!",
+            talk_questFinishing = "What were they digging for?",
+            talk_questFinished = "A piece of Kyurem's ice?! They want the legendary dragon... Cilan is north of town; he's spotted their ship. Go tell him!",
+            talk_questFinishFail = "Look deep inside the Relic Castle!",
+            talk_questDone = "",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, U.RELIC_DUG) end,
+            requiredLevel = 28,
+            canStart = function(cid) return finished(cid, U.CASTELIA) end,
+            rewardExp = 32000,
+            rewardItems = { money(25), item(GREAT_POTION, 10) },
+            steps = {
+                { battle = UT.SABLE, pos = P.grunt_relic, label = "Battle the grunt at the Relic Castle" },
+                { storage = U.RELIC_DUG, pos = P.tile_relic, label = "Search the Relic Castle" },
+            },
+            startPosition = P.ash_driftveil,
+            finishPosition = P.ash_driftveil,
+        },
+        -- Unova Main #06: Giant Chasm (Humilau)
+        {
+            storage = U.CHASM,
+            talk_questStarting = "This is it! Ghetsis took the frigate to the Giant Chasm, west of Humilau, to wake Kyurem. Pikachu and I are with you. Let's end this!",
+            talk_questStarted = "Ghetsis is at the chasm's way in. Beat him, then go deep inside, to Kyurem's lair!",
+            talk_questFinishing = "Is Kyurem calm?",
+            talk_questFinished = "You did it! Team Plasma is finished for good. Iris and Cilan say thanks... you're a true Pokemon Master in the making!",
+            talk_questFinishFail = "Kyurem is still stirring! Reach the deepest part of the Giant Chasm.",
+            talk_questDone = "Every region has been an adventure. I wonder where we'll go next!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, U.KYUREM) end,
+            requiredLevel = 60,
+            canStart = function(cid) return finished(cid, U.OPELUCID) end,
+            rewardExp = 180000,
+            rewardItems = { money(80), item(GREAT_POTION, 25), item(ENERGY_POTION, 25) },
+            steps = {
+                { battle = UT.GHETSIS, pos = P.ghetsis, label = "Battle Ghetsis at the Giant Chasm" },
+                { storage = U.KYUREM, pos = P.tile_kyurem, label = "Reach Kyurem's lair" },
+            },
+            startPosition = P.ash_humilau,
+            finishPosition = P.ash_humilau,
+        },
+    },
+})
+
 -- A story tile was stepped on (activationTile.lua, action ids 44100-44199).
 function doPlayerStoryTile(cid, actionId, position)
     local tile = StoryTiles[actionId]

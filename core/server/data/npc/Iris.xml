@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Iris" script="quest_default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="622" head="114" body="52" legs="52" feet="79" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hey, |PLAYERNAME|! I'm Iris."/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

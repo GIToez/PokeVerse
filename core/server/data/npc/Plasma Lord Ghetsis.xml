@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Plasma Lord Ghetsis" script="npcbattle_story.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="562" head="82" body="86" legs="86" feet="94" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="..."/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

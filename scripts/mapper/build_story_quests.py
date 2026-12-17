@@ -100,6 +100,25 @@ PLACES = {
     'cyrus': (1101, 2885, 7),      # Spear Pillar's door
     'cynthia': (1450, 3074, 7),    # Turnback Cave's way in
     'tile_turnback': (1493, 2971, 12), # Turnback Cave, the bottom floor
+    # Unova: Team Plasma (no Castelia sewers or Plasma Frigate on the map)
+    'iris_aspertia': (245, 735, 7),  # Aspertia, by the lookout road
+    'grunt_floccesy': (300, 640, 7),  # Floccesy
+    'grunt_virbank': (400, 765, 7),  # Virbank, by the Pokemon Center
+    'cilan_castelia': (750, 770, 7),  # Castelia, the central street
+    'grunt_castelia': (701, 801, 7),  # Castelia, the west streets
+    'shadow': (797, 816, 7),  # Castelia, by the piers
+    'ash_driftveil': (485, 575, 7),  # Driftveil, the main square
+    'grunt_relic': (705, 645, 7),  # the Relic Castle's way in
+    'tile_relic': (692, 605, 8),  # inside the Relic Castle
+    'cilan_driftveil': (475, 526, 7),  # north of Driftveil
+    'grunt_harbour': (457, 599, 7),  # the cliffs west of Driftveil
+    'zinzolin': (453, 591, 7),  # the cliffs west of Driftveil
+    'iris_opelucid': (720, 300, 7),  # Opelucid
+    'grunt_opelucid': (700, 270, 7),  # Opelucid, north
+    'colress': (745, 317, 7),  # Opelucid, east
+    'ash_humilau': (1300, 315, 7),  # Humilau
+    'ghetsis': (1215, 270, 7),  # the Giant Chasm's way in
+    'tile_kyurem': (1400, 200, 11),  # the Giant Chasm, its deepest floor
 }
 NPCS = [
     ('Ash Ketchum', 'ash_newbark'), ('Mr. Pokemon', 'mr_pokemon'), ('Silver', 'silver'),
@@ -122,10 +141,17 @@ NPCS = [
     ('Looker', 'looker'), ('Galactic Grunt Orion', 'grunt_veilstone'), ('Galactic Scientist Charon', 'charon'),
     ('Ash Ketchum', 'ash_celestic'), ('Galactic Grunt Vega', 'grunt_coronet'), ('Galactic Boss Cyrus', 'cyrus'),
     ('Cynthia', 'cynthia'),
+    ('Iris', 'iris_aspertia'), ('Plasma Grunt Tobin', 'grunt_floccesy'), ('Plasma Grunt Lark', 'grunt_virbank'),
+    ('Connoisseur Cilan', 'cilan_castelia'), ('Plasma Grunt Dace', 'grunt_castelia'), ('Plasma Shadow', 'shadow'),
+    ('Ash Ketchum', 'ash_driftveil'), ('Plasma Grunt Sable', 'grunt_relic'),
+    ('Connoisseur Cilan', 'cilan_driftveil'), ('Plasma Grunt Wren', 'grunt_harbour'), ('Plasma Sage Zinzolin', 'zinzolin'),
+    ('Iris', 'iris_opelucid'), ('Plasma Grunt Quill', 'grunt_opelucid'), ('Plasma Scientist Colress', 'colress'),
+    ('Ash Ketchum', 'ash_humilau'), ('Plasma Lord Ghetsis', 'ghetsis'),
 ]
 TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
          44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths',
-         44120: 'tile_verity', 44121: 'tile_acuity', 44122: 'tile_turnback'}
+         44120: 'tile_verity', 44121: 'tile_acuity', 44122: 'tile_turnback',
+         44130: 'tile_relic', 44131: 'tile_kyurem'}
 
 
 def write_places():
