@@ -20,6 +20,8 @@ by touch (8 ways, on their floor). These go:
     above it (a shed's roof over the grass, and its edge, stay);
   - the shed Celadon's corner house (in Eterna and Hearthome) took along from its Kanto neighbour,
     standing on the house's top-right corner;
+  - in the Kanto copies, a lone wall piece (one with at most three tiles round it on its floor) over
+    open ground: a stub of wall left off a building's corner;
   - then, in the Kanto copies, any upper-floor tile (a bit of floor) left alone on its floor over open
     ground once those are gone: it showed as a white square where the roof over it was;
   - a little cluster (up to 6 tiles on its floor, any items) with nothing indoors under it, down to the
@@ -51,12 +53,13 @@ LEAVE = [(1700, 20, 3047, 1270),   # Johto
          (1020, 1157, 1030, 1167)]  # Fortree's treetop deck: its stairs and railings stand on its own floor
 SMALL = 6
 NUB = 12                            # a short run of red roof edge, bent round a corner
-TILED_ROOF = set(range(925, 945))
+TILED_ROOF = set(range(925, 945))   # Kanto's red roof (a shed's roof, of another set, keeps its edge)
 SHED = [(0, 0, 10328), (0, 1, 10330), (0, 2, 10326), (1, 1, 10329)]
 SHED_UP = [(0, 0, 0), (0, 1, 0), (0, 2, 0), (1, 1, 0), (1, 2, 0), (1, 3, 0),
            (1, 3, 1), (2, 3, 1), (1, 4, 1), (2, 4, 1), (1, 5, 1)]
 SHED_GROUND = {5773, 6885, 6857, 12068}   # its fittings, archway, wall and lamp
-GRASS = 4526                               # under its stone doorstep, as all round it   # Kanto's red roof (a shed's roof, of another set, keeps its edge)
+RAILINGS = set(range(1582, 1594))         # a flat roof's railing, which stays
+GRASS = 4526                               # under its stone doorstep, as all round it
 # Hoenn's towns came from an imported map, its roofs several floors up with their eaves over the
 # street: only the floating groups go there, the little clusters are Kanto-copy leftovers (Sinnoh, Unova)
 KANTO_COPIES = [(100, 2250, 2299, 3741), (0, 0, 1750, 999)]
@@ -181,6 +184,18 @@ def strays(tiles, house, names, brushes):
                 k = (x, y + dy, z + 1)
                 if k in tiles and any(i in SHED_GROUND for i in tiles[k]):
                     walls[k] = [GRASS] if dy == 0 else [i for i in tiles[k] if i not in SHED_GROUND]
+    # wall stubs: a lone wall piece (not a roof's railing) off a building's corner, over open ground
+    for k in sorted(upper - gone):
+        x, y, z = k
+        ids = tiles[k]
+        if not all(STRUCT.search(nm(i)) for i in ids) or any(i in RAILINGS for i in ids):
+            continue
+        if sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and tiles.get((x + dx, y + dy, z))
+               and (x + dx, y + dy, z) not in gone) > 3:
+            continue
+        g = below(x, y, z)
+        if g is not None and outdoors(x, y, g) and not (g == z + 1 and wall(x, y, g)):
+            gone.add(k)
     for k in sorted(upper - gone):
         x, y, z = k
         g = below(x, y, z)
