@@ -3867,4 +3867,54 @@
 		</mission>
 	</quest>
 	<!-- end of region quests -->
+	<!-- story quests: lib/ps/config/storyQuests.lua (docs/story-quests.md) -->
+	<quest id="1203" name="Johto Main #01 - The Mystery Egg" startstorageid="44000" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44000" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Professor Elm's friend Mr. Pokemon found something strange. Visit his house just north of Cherrygrove City, where Route 30 starts, then report back to Ash in New Bark Town."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Mr. Pokemon" storageid="44001" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Mr. Pokemon gave you a mysterious egg for Professor Elm. A red-haired boy is waiting on the road in Cherrygrove: beat him, then bring the news to Ash in New Bark Town."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1204" name="Johto Main #02 - Slowpoke Well" startstorageid="44002" startstoragevalue="0">
+		<mission name="Brock Harrison" storageid="44002" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Rocket is cutting the tails off Azalea's Slowpoke. Climb down the trapdoor by the well in Azalea Town, beat the grunts and Executive Proton, then tell Brock."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1205" name="Johto Main #03 - Tails for Sale" startstorageid="44003" startstoragevalue="0">
+		<mission name="Misty Waterflower" storageid="44003" startvalue="0" endvalue="1">
+			<missionstate id="0" description="A shady salesman west of Goldenrod's fountain is selling Slowpoke Tails. Beat him and report to Misty by the fountain."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1206" name="Johto Main #04 - The Red Gyarados" startstorageid="44004" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44004" startvalue="0" endvalue="1">
+			<missionstate id="0" description="The Magikarp of the Lake of Rage are evolving all at once. Search the lake's west shore for a sign of the Red Gyarados, then talk to Ash on the south shore."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Ash Ketchum" storageid="44006" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Rocket's signal comes from a hideout under the Mahogany souvenir shop. Beat the grunt and Executive Petrel on the deepest floor, then return to Ash at the Lake of Rage."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1207" name="Johto Main #05 - The Radio Tower" startstorageid="44007" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44007" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Rocket has taken over Goldenrod's Radio Tower. Climb it, beat the grunt, Executive Ariana and Executive Archer at the top, then tell Ash outside."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1208" name="Johto Main #06 - The Legendary Bird" startstorageid="44008" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44008" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Find Eusine inside Ecruteak's Burned Tower, below the fallen pillar, and win his battle. Then talk to Ash south of the tower."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Misty Waterflower" storageid="44009" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Find the Silver Wing in the captain's cabin of the I.S.S. Raspberry, the wreck south of the Whirl Islands. Take it to the top floor of Ecruteak's Bell Tower to ring the bells, then tell Misty by the tower."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<!-- end of story quests -->
 </quests>

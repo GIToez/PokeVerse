@@ -51071,4 +51071,20 @@
 	<item id="34867" article="a" name="rope spot">
 		<attribute key="description" value="There is a hole in the ceiling." />
 	</item>
+	<!-- Johto's main story (lib/ps/config/storyQuests.lua), drawn with existing sprites (scripts/otb-add-item.py) -->
+	<item id="34868" article="a" name="mystery egg">
+		<attribute key="description" value="Mr. Pokemon found it. Professor Elm wants to study it." />
+	</item>
+	<item id="34869" article="a" name="rocket orders">
+		<attribute key="description" value="Team Rocket's orders: 'Gather at the Lake of Rage. Test the signal on the Magikarp.'" />
+	</item>
+	<item id="34870" article="a" name="red scale">
+		<attribute key="description" value="A shiny red scale shed by the Red Gyarados of the Lake of Rage." />
+	</item>
+	<item id="34871" article="a" name="silver wing">
+		<attribute key="description" value="A strange, silver-colored feather. It sparkles in the light." />
+	</item>
+	<item id="34872" article="a" name="rainbow wing">
+		<attribute key="description" value="A mystical feather of rainbow colors. A keepsake from the Bell Tower." />
+	</item>
 </items>
