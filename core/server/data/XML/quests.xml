@@ -3916,5 +3916,45 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
+	<quest id="1209" name="Hoenn Main #01 - The Devon Goods" startstorageid="44020" startstoragevalue="0">
+		<mission name="May Maple" storageid="44020" startvalue="0" endvalue="1">
+			<missionstate id="0" description="A Team Aqua grunt stole the Devon Goods and ran into Rusturf Tunnel, east of Rustboro. Beat him, then talk to May in Rustboro."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+		<mission name="Captain Stern" storageid="44021" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Bring the Devon Goods to Captain Stern, on the lawn above Slateport's harbour."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1210" name="Hoenn Main #02 - The Meteorite" startstorageid="44022" startstoragevalue="0">
+		<mission name="Max Maple" storageid="44022" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Magma took the meteorite from Meteor Falls. Beat the grunt in Meteor Falls and Admin Tabitha on Mt. Chimney's summit, then tell Max in Fallarbor."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1211" name="Hoenn Main #03 - The Weather Research" startstorageid="44023" startstoragevalue="0">
+		<mission name="Brock Harrison" storageid="44023" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Aqua stole the weather research on Route 119. Beat the grunt and Admin Shelly on the route, then talk to Brock at its south end, by Fortree."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1212" name="Hoenn Main #04 - Mt. Pyre's Orbs" startstorageid="44024" startstoragevalue="0">
+		<mission name="May Maple" storageid="44024" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Both teams are climbing Mt. Pyre. Beat the Magma and Aqua grunts, check the orbs' altar at the summit, then talk to May at the foot of the mountain."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1213" name="Hoenn Main #05 - The Hideouts" startstorageid="44026" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44026" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Make the teams talk: beat Admin Courtney on Jagged Pass and Admin Matt at Slateport's harbour, then tell Ash in Lilycove."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1214" name="Hoenn Main #06 - Under Sootopolis" startstorageid="44027" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44027" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Groudon and Kyogre are waking in the cave under Sootopolis. Beat Maxie and Archie, reach the cave's far end, then talk to Ash by Sootopolis's Pokemon Center."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
 	<!-- end of story quests -->
 </quests>

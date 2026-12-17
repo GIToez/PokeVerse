@@ -132257,4 +132257,58 @@
   <spawn centerx="2308" centery="313" centerz="7" radius="1">
     <npc name="Misty Waterflower" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="270" centery="1512" centerz="7" radius="1">
+    <npc name="May Maple" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="458" centery="1454" centerz="8" radius="1">
+    <npc name="Aqua Grunt Finn" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="742" centery="1830" centerz="6" radius="1">
+    <npc name="Captain Stern" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="470" centery="1155" centerz="7" radius="1">
+    <npc name="Max Maple" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="380" centery="1303" centerz="4" radius="1">
+    <npc name="Magma Grunt Dirk" x="0" y="0" z="4" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="583" centery="1238" centerz="0" radius="1">
+    <npc name="Magma Admin Tabitha" x="0" y="0" z="0" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="960" centery="1149" centerz="5" radius="1">
+    <npc name="Brock Harrison" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="926" centery="1119" centerz="5" radius="1">
+    <npc name="Aqua Grunt Coral" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="985" centery="1113" centerz="5" radius="1">
+    <npc name="Aqua Admin Shelly" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1242" centery="1458" centerz="7" radius="1">
+    <npc name="May Maple" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1254" centery="1425" centerz="5" radius="1">
+    <npc name="Magma Grunt Blaze" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1228" centery="1436" centerz="3" radius="1">
+    <npc name="Aqua Grunt Marina" x="0" y="0" z="3" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1376" centery="1318" centerz="6" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="577" centery="1288" centerz="3" radius="1">
+    <npc name="Magma Admin Courtney" x="0" y="0" z="3" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="733" centery="1845" centerz="6" radius="1">
+    <npc name="Aqua Admin Matt" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1576" centery="1555" centerz="5" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1566" centery="1558" centerz="8" radius="1">
+    <npc name="Magma Leader Maxie" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1640" centery="1552" centerz="8" radius="1">
+    <npc name="Aqua Leader Archie" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
 </spawns>
