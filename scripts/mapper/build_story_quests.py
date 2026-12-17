@@ -170,6 +170,12 @@ OUTFIT_GIVERS = {
     'Zara': (719, 742, 7),
 }
 NPCS += [(name, 'outfit_' + name.lower()) for name in OUTFIT_GIVERS]
+
+# the professors' aides who ask for each region's Pokedex (by the professor, in the lab)
+DEX_AIDES = {'Aide Nora': ('dex_johto', (2769, 835, 7)), 'Aide Wesley': ('dex_hoenn', (545, 1859, 7)),
+             'Aide Penny': ('dex_sinnoh', (799, 3277, 7)), 'Aide Kemal': ('dex_unova', (1262, 820, 7))}
+NPCS += [(name, key) for name, (key, _) in DEX_AIDES.items()]
+PLACES.update({key: pos for key, pos in DEX_AIDES.values()})
 PLACES.update({'outfit_' + name.lower(): pos for name, pos in OUTFIT_GIVERS.items()})
 TILES = {44100: 'tile_red_scale', 44101: 'tile_silver_wing', 44102: 'tile_bell_tower',
          44110: 'tile_pyre_orbs', 44111: 'tile_cave_depths',

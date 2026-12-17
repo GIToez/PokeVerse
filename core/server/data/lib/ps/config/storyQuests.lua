@@ -1142,6 +1142,57 @@ addQuests({
     },
 })
 
+-- Regional Pokedex ------------------------------------------------------------------------------
+-- Each region's professor has an aide who asks for that region's own Pokemon in the Pokedex (their
+-- national numbers): five steps each, storages 44080-44099.
+local DEX_RANGES = { johto = { 152, 251 }, hoenn = { 252, 386 }, sinnoh = { 387, 493 }, unova = { 494, 649 } }
+
+function getPlayerRegionDexed(cid, region)
+    local range = DEX_RANGES[region]
+    local count = 0
+    for number = range[1], range[2] do
+        local name = getPokemonNameByNumber(number)
+        if (name and hasPlayerDexedPokemon(cid, name)) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+local ULTRA_BALL = 12165 -- empty, as the Marts sell them
+local function dexChain(region, aide, professor, first, steps, place)
+    local quests = {}
+    for i, need in ipairs(steps) do
+        local storage = first + i - 1
+        quests[i] = {
+            storage = storage,
+            talk_questStarting = i == 1 and string.format("Hello! I help %s study the Pokemon of this region. Will you register them in your Pokedex for us?", professor)
+                    or "Your Pokedex data is wonderful. Can you register even more of this region's Pokemon?",
+            talk_questStarted = string.format("Register %d different Pokemon from this region in your Pokedex, then come back.", need),
+            talk_questFinishing = "Let's see your Pokedex...",
+            talk_questFinished = i == #steps and string.format("Amazing! You've seen almost every Pokemon in this region. %s will be thrilled. Please take this!", professor)
+                    or "Thank you! This helps our research a lot. Here's your reward.",
+            talk_questFinishFail = string.format("Not yet... I need %d of this region's Pokemon in your Pokedex.", need),
+            talk_questDone = "Thanks to you our research is going great!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return getPlayerRegionDexed(cid, region) >= need end,
+            progress = function(cid) return math.min(getPlayerRegionDexed(cid, region), need), need end,
+            requiredLevel = 10 * i,
+            canStart = i > 1 and function(cid) return finished(cid, storage - 1) end or nil,
+            rewardExp = need * 250 * i,
+            rewardItems = { money(5 * i), item(ULTRA_BALL, 5 * i), item(GREAT_POTION, 5 * i) },
+            startPosition = place,
+            finishPosition = place,
+        }
+    end
+    addQuests({ [aide] = quests })
+end
+
+dexChain("johto", "Aide Nora", "Professor Elm", 44080, { 20, 40, 60, 75, 90 }, P.dex_johto)
+dexChain("hoenn", "Aide Wesley", "Professor Birch", 44085, { 25, 50, 80, 105, 120 }, P.dex_hoenn)
+dexChain("sinnoh", "Aide Penny", "Professor Rowan", 44090, { 20, 40, 60, 80, 95 }, P.dex_sinnoh)
+dexChain("unova", "Aide Kemal", "Professor Juniper", 44095, { 30, 60, 90, 115, 140 }, P.dex_unova)
+
 -- A story tile was stepped on (activationTile.lua, action ids 44100-44199).
 function doPlayerStoryTile(cid, actionId, position)
     local tile = StoryTiles[actionId]

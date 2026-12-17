@@ -975,6 +975,11 @@ local function testQuests(cid)
         doPlayerRemoveItem(cid, 34870, getPlayerItemCount(cid, 34870) - scalesBefore)
         doCreatureSetStorage(cid, 44005, scaleBefore)
         doCreatureSetStorage(cid, 44004, questBefore)
+        -- each region's Pokedex chain counts that region's Pokemon only
+        local dexOk = getPlayerRegionDexed(cid, "johto") <= 100 and getPlayerRegionDexed(cid, "unova") <= 156
+        local nora = Quests.getEntry(44080)
+        check("quests: each region's professor's aide asks for that region's Pokedex", dexOk and nora ~= nil
+            and nora.name == "Johto Pokedex" and select(2, Quests.progress(cid, nora.quest)) == 20, tostring(nora and nora.name))
         -- Kanto's outfit addon givers have a stand-in in every region giving the same quests
         local outfitOk = true
         for _, of in ipairs({ "Stiller", "Roman", "Julia", "Abi" }) do
