@@ -70,3 +70,19 @@ Twinleaf (Verity), north of Valor Lakefront (Valor) and by Snowpoint (Acuity).
 | #04 The Prisoners | Looker, Veilstone | 44 | Beat a grunt and Charon south of Veilstone |
 | #05 Spear Pillar | Ash Ketchum, Celestic | 50 | Beat a grunt on Mt. Coronet and Cyrus at Spear Pillar |
 | #06 The Torn World | Cynthia, Turnback Cave | 70 | Reach the bottom floor of Turnback Cave |
+
+## Unova
+
+Team Plasma's return (Black 2 and White 2), with Iris, Cilan and Ash. The map has no Castelia sewers
+or Plasma Frigate, so the grunts are met in Castelia's streets and on the cliffs west of Driftveil,
+where the frigate lies at anchor. Cilan is "Connoisseur Cilan" and Iris is "Iris", so the gym
+leaders can keep their own names.
+
+| Part | Giver, where | Level | What to do |
+| --- | --- | --- | --- |
+| #01 The Stolen Purrloin | Iris, Aspertia | 10 | Beat the grunts in Floccesy and Virbank |
+| #02 Plasma in Castelia | Connoisseur Cilan, Castelia | 22 | Beat a grunt and the Shadow Triad's agent by the piers |
+| #03 The Relic Castle | Ash Ketchum, Driftveil | 28 | Beat the grunt at the Relic Castle and search inside |
+| #04 The Plasma Frigate | Connoisseur Cilan, north of Driftveil | 38 | Beat a grunt and Sage Zinzolin on the cliffs west of Driftveil |
+| #05 Opelucid Frozen | Iris, Opelucid | 48 | Beat a grunt and Colress |
+| #06 The Giant Chasm | Ash Ketchum, Humilau | 60 | Beat Ghetsis at the chasm and reach Kyurem's lair on its deepest floor |

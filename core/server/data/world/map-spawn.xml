@@ -132356,4 +132356,52 @@
   <spawn centerx="1450" centery="3074" centerz="7" radius="1">
     <npc name="Cynthia" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="245" centery="735" centerz="7" radius="1">
+    <npc name="Iris" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="300" centery="640" centerz="7" radius="1">
+    <npc name="Plasma Grunt Tobin" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="400" centery="765" centerz="7" radius="1">
+    <npc name="Plasma Grunt Lark" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="750" centery="770" centerz="7" radius="1">
+    <npc name="Connoisseur Cilan" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="701" centery="801" centerz="7" radius="1">
+    <npc name="Plasma Grunt Dace" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="797" centery="816" centerz="7" radius="1">
+    <npc name="Plasma Shadow" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="485" centery="575" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="705" centery="645" centerz="7" radius="1">
+    <npc name="Plasma Grunt Sable" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="475" centery="526" centerz="7" radius="1">
+    <npc name="Connoisseur Cilan" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="457" centery="599" centerz="7" radius="1">
+    <npc name="Plasma Grunt Wren" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="453" centery="591" centerz="7" radius="1">
+    <npc name="Plasma Sage Zinzolin" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="720" centery="300" centerz="7" radius="1">
+    <npc name="Iris" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="700" centery="270" centerz="7" radius="1">
+    <npc name="Plasma Grunt Quill" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="745" centery="317" centerz="7" radius="1">
+    <npc name="Plasma Scientist Colress" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1300" centery="315" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1215" centery="270" centerz="7" radius="1">
+    <npc name="Plasma Lord Ghetsis" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

@@ -3992,5 +3992,41 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>
+	<quest id="1221" name="Unova Main #01 - The Stolen Purrloin" startstorageid="44060" startstoragevalue="0">
+		<mission name="Iris" storageid="44060" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Plasma stole a girl's Purrloin. Beat the grunt in Floccesy and the one who ran on to Virbank, then talk to Iris in Aspertia."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1222" name="Unova Main #02 - Plasma in Castelia" startstorageid="44061" startstoragevalue="0">
+		<mission name="Connoisseur Cilan" storageid="44061" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Beat the Team Plasma grunt in Castelia's west streets and the Shadow Triad's agent by the piers, then talk to Cilan in Castelia."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1223" name="Unova Main #03 - The Relic Castle" startstorageid="44062" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44062" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Plasma is digging in the Relic Castle in the Desert Resort. Beat the grunt at its way in, search inside, then tell Ash in Driftveil."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1224" name="Unova Main #04 - The Plasma Frigate" startstorageid="44064" startstoragevalue="0">
+		<mission name="Connoisseur Cilan" storageid="44064" startvalue="0" endvalue="1">
+			<missionstate id="0" description="The Plasma Frigate is anchored off the cliffs west of Driftveil. Beat the grunt and Sage Zinzolin there, then talk to Cilan north of Driftveil."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1225" name="Unova Main #05 - Opelucid Frozen" startstorageid="44065" startstoragevalue="0">
+		<mission name="Iris" storageid="44065" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Team Plasma froze Opelucid and took the Dragon Skull. Beat the grunt and Colress in town, then talk to Iris."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
+	<quest id="1226" name="Unova Main #06 - The Giant Chasm" startstorageid="44066" startstoragevalue="0">
+		<mission name="Ash Ketchum" storageid="44066" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Beat Ghetsis at the Giant Chasm's way in, reach Kyurem's lair on its deepest floor, then talk to Ash in Humilau."/>
+			<missionstate id="1" description="This mission is done."/>
+		</mission>
+	</quest>
 	<!-- end of story quests -->
 </quests>
