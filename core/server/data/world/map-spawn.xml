@@ -132311,4 +132311,49 @@
   <spawn centerx="1640" centery="1552" centerz="8" radius="1">
     <npc name="Aqua Leader Archie" x="0" y="0" z="8" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="874" centery="3048" centerz="7" radius="1">
+    <npc name="Dawn Berlitz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="905" centery="3008" centerz="7" radius="1">
+    <npc name="Galactic Grunt Pax" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="912" centery="3023" centerz="7" radius="1">
+    <npc name="Commander Mars" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1010" centery="2924" centerz="7" radius="1">
+    <npc name="Brock Harrison" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="905" centery="2928" centerz="7" radius="1">
+    <npc name="Galactic Grunt Rhea" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="867" centery="2889" centerz="7" radius="1">
+    <npc name="Commander Jupiter" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="835" centery="3301" centerz="7" radius="1">
+    <npc name="Dawn Berlitz" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1575" centery="3204" centerz="7" radius="1">
+    <npc name="Commander Saturn" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1590" centery="2985" centerz="7" radius="1">
+    <npc name="Looker" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1593" centery="3036" centerz="7" radius="1">
+    <npc name="Galactic Grunt Orion" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1575" centery="3047" centerz="7" radius="1">
+    <npc name="Galactic Scientist Charon" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1253" centery="2912" centerz="7" radius="1">
+    <npc name="Ash Ketchum" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1188" centery="2882" centerz="7" radius="1">
+    <npc name="Galactic Grunt Vega" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1101" centery="2885" centerz="7" radius="1">
+    <npc name="Galactic Boss Cyrus" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1450" centery="3074" centerz="7" radius="1">
+    <npc name="Cynthia" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
 </spawns>

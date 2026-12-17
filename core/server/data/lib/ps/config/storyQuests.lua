@@ -660,6 +660,246 @@ addQuests({
     },
 })
 
+-- Sinnoh ---------------------------------------------------------------------------------------
+-- Team Galactic, with Dawn, Brock, Looker, Ash and Cynthia. (The map has no Galactic Building or
+-- HQ: their commanders are met in Eterna Forest and on Veilstone's outskirts.)
+local S = { WINDWORKS = 44040, CLEFAIRY = 44041, LAKES = 44042, VERITY = 44043, ACUITY = 44044, HQ = 44045,
+    PILLAR = 44046, TORN = 44047, GIRATINA = 44048 }
+local ST = { PAX = 44561, MARS = 44563, RHEA = 44565, JUPITER = 44567, SATURN = 44569, ORION = 44571,
+    CHARON = 44573, VEGA = 44575, CYRUS = 44577 }
+STORY_STORAGES.sinnoh, STORY_STORAGES.sinnohTrainers = S, ST
+
+addTrainers({
+    ["Galactic Grunt Pax"] = {
+        storage = ST.PAX, level = 13, team = { "Glameow", "Zubat" },
+        required = function(cid) return started(cid, S.WINDWORKS) end,
+        idle = "The Valley Windworks is closed. Team Galactic's orders.",
+        intro = "We need the energy of this place for Team Galactic! Go away... or {battle}!",
+        after = "Commander Mars is further in. She'll blow you away.",
+    },
+    ["Commander Mars"] = {
+        storage = ST.MARS, level = 16, team = { "Zubat", "Purugly" },
+        required = function(cid) return started(cid, S.WINDWORKS) and beat(cid, ST.PAX) end,
+        requiredMessage = "A kid? My grunt should have sent you home.",
+        idle = "Team Galactic will make a new world. Isn't that wonderful?",
+        intro = "We're collecting energy, and the Drifloon here have so much of it. You want the plant back? {Battle} me!",
+        after = "Fine, take the windworks back. We have all the data we need anyway.",
+    },
+    ["Galactic Grunt Rhea"] = {
+        storage = ST.RHEA, level = 21, team = { "Glameow", "Stunky", "Zubat" },
+        required = function(cid) return started(cid, S.CLEFAIRY) end,
+        idle = "Lost in the forest? Not my problem.",
+        intro = "The Clefairy are coming with us! Want them? {Battle}!",
+        after = "Commander Jupiter has the rest of them. Good luck.",
+    },
+    ["Commander Jupiter"] = {
+        storage = ST.JUPITER, level = 24, team = { "Zubat", "Skuntank", "Golbat" },
+        required = function(cid) return started(cid, S.CLEFAIRY) and beat(cid, ST.RHEA) end,
+        requiredMessage = "Hmph. Deal with my grunt first.",
+        idle = "Our boss will make a world without spirit.",
+        intro = "These Clefairy came from the moon... we wanted to know why. You'll pay for interfering. {Battle}!",
+        after = "Take your Clefairy. We have bigger things to find: the three lakes.",
+    },
+    ["Commander Saturn"] = {
+        storage = ST.SATURN, level = 40, team = { "Kadabra", "Bronzor", "Toxicroak" },
+        required = function(cid) return started(cid, S.LAKES) end,
+        idle = "Lake Valor. Calm, isn't it? For now.",
+        intro = "We set off a bomb at the lake and caught Azelf. The other lakes are next. {Battle}!",
+        after = "You're too late. Our boss Cyrus has what he needs.",
+    },
+    ["Galactic Grunt Orion"] = {
+        storage = ST.ORION, level = 44, team = { "Golbat", "Skuntank", "Purugly" },
+        required = function(cid) return started(cid, S.HQ) end,
+        idle = "Keep walking. Nothing to see.",
+        intro = "Looker? That pest! Nobody gets near Charon! {Battle}!",
+        after = "Charon's just past here. He holds the key to the lake Pokemon's cages.",
+    },
+    ["Galactic Scientist Charon"] = {
+        storage = ST.CHARON, level = 47, team = { "Bronzong", "Rotom", "Toxicroak", "Golbat" },
+        required = function(cid) return started(cid, S.HQ) and beat(cid, ST.ORION) end,
+        requiredMessage = "Hm? My guard is still standing, so you aren't my concern yet.",
+        idle = "Science doesn't care about feelings. Heh heh.",
+        intro = "Uxie, Mesprit and Azelf's power, in my machine! Wonderful! Oh, you want to stop me? {Battle} then.",
+        after = "Bah. Take the key, free your little lake Pokemon. Cyrus has already gone to Spear Pillar.",
+    },
+    ["Galactic Grunt Vega"] = {
+        storage = ST.VEGA, level = 52, team = { "Golbat", "Skuntank", "Houndoom", "Purugly" },
+        required = function(cid) return started(cid, S.PILLAR) end,
+        idle = "The mountain is closed.",
+        intro = "Boss Cyrus is making a new world up there. Nobody passes! {Battle}!",
+        after = "It's too late... the red chain is already working.",
+    },
+    ["Galactic Boss Cyrus"] = {
+        storage = ST.CYRUS, level = 58, team = { "Honchkrow", "Crobat", "Gyarados", "Houndoom", "Weavile" },
+        required = function(cid) return started(cid, S.PILLAR) and beat(cid, ST.VEGA) end,
+        requiredMessage = "My subordinate guards the way. You are not yet worth my attention.",
+        idle = "Spirit is the source of all strife. I will make a world without it.",
+        intro = "With the red chain, Dialga and Palkia will obey me and I will remake the universe. You cannot stop it. {Battle}.",
+        after = "So this world keeps its spirit... For now. There is another world. I will find it.",
+    },
+})
+
+StoryTiles[44120] = {
+    quest = S.LAKES, storage = S.VERITY,
+    text = "The lake shore is torn up by an explosion. Mesprit is gone: Team Galactic got here first.",
+}
+StoryTiles[44121] = {
+    quest = S.LAKES, storage = S.ACUITY,
+    text = "Footprints in the snow lead away from the lake. Uxie was taken too.",
+}
+StoryTiles[44122] = {
+    quest = S.TORN, storage = S.GIRATINA,
+    text = "The air twists. For a moment a huge shadow coils through the rock, and you hear Giratina's cry from the Distortion World.",
+}
+
+addQuests({
+    ["Dawn Berlitz"] = {
+        -- Sinnoh Main #01: The Valley Windworks (Floaroma)
+        {
+            storage = S.WINDWORKS,
+            talk_questStarting = "Hi! I'm Dawn, from Twinleaf. Team Galactic took over the Valley Windworks east of here, and a little girl's dad is trapped inside! No need to worry... I mean, can you help?",
+            talk_questStarted = "The windworks is just east of Floaroma. Beat the grunt and whoever is in charge!",
+            talk_questFinishing = "Is her dad okay?",
+            talk_questFinished = "He's free! And the Drifloon too. Brock went to Eterna; he wrote that Team Galactic is up to something in the forest there.",
+            talk_questFinishFail = "Team Galactic is still at the windworks, east of town.",
+            talk_questDone = "My Piplup and I are going to be Top Coordinators!",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, ST.MARS) end,
+            requiredLevel = 12,
+            rewardExp = 6000,
+            rewardItems = { money(12), item(GREAT_POTION, 5) },
+            steps = {
+                { battle = ST.PAX, pos = P.grunt_windworks, label = "Battle the grunt at the Valley Windworks" },
+                { battle = ST.MARS, pos = P.mars, label = "Battle Commander Mars" },
+            },
+            startPosition = P.dawn_floaroma,
+            finishPosition = P.dawn_floaroma,
+        },
+        -- Sinnoh Main #03: The three lakes (Sandgem)
+        {
+            storage = S.LAKES,
+            talk_questStarting = "Professor Rowan says Team Galactic is after the Pokemon of the three lakes: Uxie, Mesprit and Azelf! We have to warn them. Will you go?",
+            talk_questStarted = "Lake Verity is west of Twinleaf, Lake Acuity by Snowpoint, and Lake Valor north of Valor Lakefront. Hurry!",
+            talk_questFinishing = "What did you find?",
+            talk_questFinished = "All three, taken... Looker the detective is in Veilstone; he says they're held near Team Galactic's base. Go help him!",
+            talk_questFinishFail = "Not all the lakes yet! Verity by Twinleaf, Acuity by Snowpoint, Valor by the Lakefront.",
+            talk_questDone = "No need to worry! We'll get them back.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, S.VERITY) and finished(cid, S.ACUITY) and beat(cid, ST.SATURN) end,
+            requiredLevel = 36,
+            canStart = function(cid) return finished(cid, S.CLEFAIRY) end,
+            rewardExp = 52000,
+            rewardItems = { money(30), item(ENERGY_POTION, 15) },
+            steps = {
+                { storage = S.VERITY, pos = P.tile_verity, label = "Check Lake Verity" },
+                { battle = ST.SATURN, pos = P.saturn, label = "Battle Commander Saturn at Lake Valor" },
+                { storage = S.ACUITY, pos = P.tile_acuity, label = "Check Lake Acuity" },
+            },
+            startPosition = P.dawn_sandgem,
+            finishPosition = P.dawn_sandgem,
+        },
+    },
+
+    ["Brock Harrison"] = {
+        -- Sinnoh Main #02: The Clefairy (Eterna)
+        {
+            storage = S.CLEFAIRY,
+            talk_questStarting = "Brock here! Team Galactic caught a group of Clefairy in Eterna Forest. Clefairy are so cute... I mean, so rare! Let's save them.",
+            talk_questStarted = "They're in Eterna Forest, west of town. Beat the grunt and Commander Jupiter.",
+            talk_questFinishing = "Are the Clefairy safe?",
+            talk_questFinished = "They're free! And Team Galactic wants the lakes next? Dawn is in Sandgem with Professor Rowan. Tell her!",
+            talk_questFinishFail = "The Clefairy are still caught. Eterna Forest, west of town!",
+            talk_questDone = "Taking care of Pokemon is my dream, you know.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, ST.JUPITER) end,
+            requiredLevel = 18,
+            canStart = function(cid) return finished(cid, S.WINDWORKS) end,
+            rewardExp = 18000,
+            rewardItems = { money(18), item(GREAT_POTION, 10) },
+            steps = {
+                { battle = ST.RHEA, pos = P.grunt_forest, label = "Battle the grunt in Eterna Forest" },
+                { battle = ST.JUPITER, pos = P.jupiter, label = "Battle Commander Jupiter" },
+            },
+            startPosition = P.brock_eterna,
+            finishPosition = P.brock_eterna,
+        },
+    },
+
+    ["Looker"] = {
+        -- Sinnoh Main #04: Team Galactic's prisoners (Veilstone)
+        {
+            storage = S.HQ,
+            talk_questStarting = "Psst. I am Looker, of the International Police. Team Galactic holds the lake Pokemon near Veilstone. Their scientist, Charon, has the key. Will you assist me in this mission?",
+            talk_questStarted = "Charon is south of the city, guarded by a grunt. Defeat them both. I will be... looking.",
+            talk_questFinishing = "Well? The key?",
+            talk_questFinished = "Excellent! The lake Pokemon are free. But Cyrus has gone to Spear Pillar, at the top of Mt. Coronet. Your friend Ash waits in Celestic Town. Go!",
+            talk_questFinishFail = "Charon is south of the city. Be careful.",
+            talk_questDone = "Looker is not my real name, you know. It is a code name.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, ST.CHARON) end,
+            requiredLevel = 44,
+            canStart = function(cid) return finished(cid, S.LAKES) end,
+            rewardExp = 75000,
+            rewardItems = { money(40), item(GREAT_POTION, 15), item(ENERGY_POTION, 15) },
+            steps = {
+                { battle = ST.ORION, pos = P.grunt_veilstone, label = "Battle the grunt south of Veilstone" },
+                { battle = ST.CHARON, pos = P.charon, label = "Battle Charon" },
+            },
+            startPosition = P.looker,
+            finishPosition = P.looker,
+        },
+    },
+
+    ["Ash Ketchum"] = {
+        -- Sinnoh Main #05: Spear Pillar (Celestic)
+        {
+            storage = S.PILLAR,
+            talk_questStarting = "The elder showed me the shrine. The legends say Dialga rules time and Palkia rules space, and Cyrus wants both! He's at Spear Pillar, west of here on Mt. Coronet. Let's go!",
+            talk_questStarted = "Spear Pillar is west of Celestic. A grunt guards the way. Stop Cyrus!",
+            talk_questFinishing = "Did you stop him?",
+            talk_questFinished = "You beat Cyrus! Time and space are safe. But he said something about another world... Cynthia is waiting at Turnback Cave, south of here. She knows more.",
+            talk_questFinishFail = "Cyrus is still at Spear Pillar. Hurry!",
+            talk_questDone = "",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return beat(cid, ST.CYRUS) end,
+            requiredLevel = 50,
+            canStart = function(cid) return finished(cid, S.HQ) end,
+            rewardExp = 110000,
+            rewardItems = { money(60), item(GREAT_POTION, 20), item(ENERGY_POTION, 20) },
+            steps = {
+                { battle = ST.VEGA, pos = P.grunt_coronet, label = "Battle the grunt on the way" },
+                { battle = ST.CYRUS, pos = P.cyrus, label = "Battle Cyrus at Spear Pillar" },
+            },
+            startPosition = P.ash_celestic,
+            finishPosition = P.ash_celestic,
+        },
+    },
+
+    ["Cynthia"] = {
+        -- Sinnoh Main #06: The torn world (Turnback Cave)
+        {
+            storage = S.TORN,
+            talk_questStarting = "I'm Cynthia. Cyrus fled into a world behind ours, the Distortion World, where Giratina lives. Its door is said to lie at the bottom of Turnback Cave. Strong trainers only... are you one?",
+            talk_questStarted = "Go down through every floor of Turnback Cave to the very bottom. Tell me what you find.",
+            talk_questFinishing = "You came back. What was down there?",
+            talk_questFinished = "Giratina... so the stories are true. Cyrus may never come back from that world. You've seen more of Sinnoh's legends than anyone. I'm proud to have met you.",
+            talk_questFinishFail = "Not yet? The way goes through the cave's deepest floor.",
+            talk_questDone = "When you're ready, come challenge me at the Pokemon League.",
+            questType = QUEST_TYPE.CUSTOM,
+            questRequest = function(cid) return finished(cid, S.GIRATINA) end,
+            requiredLevel = 70,
+            canStart = function(cid) return finished(cid, S.PILLAR) end,
+            rewardExp = 250000,
+            rewardItems = { money(100), item(GREAT_POTION, 30), item(ENERGY_POTION, 30) },
+            steps = {
+                { storage = S.GIRATINA, pos = P.tile_turnback, label = "Reach the bottom of Turnback Cave" },
+            },
+            startPosition = P.cynthia,
+            finishPosition = P.cynthia,
+        },
+    },
+})
+
 -- A story tile was stepped on (activationTile.lua, action ids 44100-44199).
 function doPlayerStoryTile(cid, actionId, position)
     local tile = StoryTiles[actionId]
