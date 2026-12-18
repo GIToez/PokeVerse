@@ -216,7 +216,10 @@ local function checkWalkable(pos, ignoreId)
         local thing = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = stackpos })
         local ignored = type(ignoreId) == "table" and ignoreId[thing and thing.itemid or 0] or (thing and thing.itemid == ignoreId)
         if (thing and thing.itemid and thing.itemid > 0 and not ignored and not isCreature(thing.uid)) then
-            if (hasItemProperty(thing.uid, CONST_PROP_BLOCKSOLID) or changesFloor(thing.itemid)) then
+            -- the item's own flag: hasItemProperty on a ground answers for the whole tile, so a
+            -- blocking prop on it would count even when it's the one being ignored
+            local info = getItemInfo(thing.itemid)
+            if ((info and info.blockSolid) or changesFloor(thing.itemid)) then
                 return false
             end
         end
