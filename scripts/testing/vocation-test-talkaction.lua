@@ -3073,19 +3073,21 @@ local function testDecorationItems(cid)
     check("Decorations: and isn't offered any more", not found)
     doSetStorage(GLOBAL_STORAGES.DECORATIONS_ITEMS, saved)
 
-    local fits, total = 0, 0
-    for _, spot in ipairs(Decorations.DEFAULT_SPOTS.halloween) do
-        total = total + 1
-        local pos = { x = spot[1], y = spot[2], z = spot[3] }
-        local saved = false
-        for _, row in ipairs(Decorations.getSpots()) do
-            saved = saved or (row.set == "halloween" and row.pos.x == pos.x and row.pos.y == pos.y and row.pos.z == pos.z)
+    for _, setId in ipairs({ "halloween", "christmas" }) do
+        local fits, total = 0, 0
+        for _, spot in ipairs(Decorations.DEFAULT_SPOTS[setId]) do
+            total = total + 1
+            local pos = { x = spot[1], y = spot[2], z = spot[3] }
+            local saved = false
+            for _, row in ipairs(Decorations.getSpots()) do
+                saved = saved or (row.set == setId and row.pos.x == pos.x and row.pos.y == pos.y and row.pos.z == pos.z)
+            end
+            if (saved and (Decorations.checkSpot(pos, spot[4]) or isItem(getTileItemById(pos, spot[4])))) then
+                fits = fits + 1
+            end
         end
-        if (saved and (Decorations.checkSpot(pos, spot[4]) or isItem(getTileItemById(pos, spot[4])))) then
-            fits = fits + 1
-        end
+        check("Decorations: the Union Room's " .. setId .. " props are saved and fit", fits == total, fits .. "/" .. total)
     end
-    check("Decorations: the Union Room's Halloween props are saved and fit", fits == total, fits .. "/" .. total)
 end
 
 local function testSeasons(cid)

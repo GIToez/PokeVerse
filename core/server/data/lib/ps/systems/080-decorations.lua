@@ -594,8 +594,16 @@ end
 -- Hand-placed props that come with the game: saved into decoration_spots once (a higher version
 -- saves the list again), so staff move or remove them like their own. A tile staff already used
 -- for the set keeps their prop.
-Decorations.DEFAULT_SPOTS_VERSION = 1
+Decorations.DEFAULT_SPOTS_VERSION = 2
 Decorations.DEFAULT_SPOTS = {
+    -- The Union Room hall: a decorated tree in each corner round the emblem, presents under them,
+    -- snowmen by the side benches and wreaths over the doorways
+    christmas = {
+        { 4715, 134, 7, 12080 }, { 4728, 134, 7, 12080 }, { 4715, 141, 7, 12080 }, { 4728, 141, 7, 12080 }, -- trees
+        { 4716, 135, 7, 1990 }, { 4729, 135, 7, 2331 }, { 4716, 142, 7, 2331 }, { 4728, 142, 7, 1990 }, -- presents
+        { 4713, 138, 7, 25226 }, { 4729, 138, 7, 25226 }, -- snowmen
+        { 4716, 131, 7, 6502 }, { 4726, 131, 7, 6502 }, { 4719, 128, 7, 6502 }, { 4724, 128, 7, 6502 }, -- wreaths
+    },
     -- The Union Room hall, as the Halloween copy of it on the map (4653-4669, 100-115) has it
     halloween = {
         { 4719, 135, 7, 25093 }, { 4723, 135, 7, 25093 }, { 4718, 136, 7, 25093 }, { 4724, 136, 7, 25093 }, -- pumpkinheads
