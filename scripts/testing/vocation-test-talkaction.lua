@@ -493,7 +493,9 @@ end
 
 -- A real kill and throw; fresh trainers always miss (fewer than 25% of the needed tries)
 local function throwAt(cid, pos, pokemon, after)
+    ChristmasEvent.noSwap = true -- at Christmas, one wild Pokemon in ten turns into its Christmas self
     local m = doCreateMonster(pokemon, pos, false)
+    ChristmasEvent.noSwap = false
     if (not isMonster(m)) then
         check("catch test: monster", false, pokemon)
         return
