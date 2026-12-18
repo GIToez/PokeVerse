@@ -2633,7 +2633,7 @@ local function testHalloween(cid)
         date(halloween.endsAt) == "2026-11-02 06:00", halloween and date(halloween.startsAt) .. " - " .. date(halloween.endsAt))
 
     local raids = read("data/raids/raids.xml") or ""
-    -- the raids that come to the Kanto towns (the others have their own arenas)
+    -- the raids that come to the towns (the others have their own arenas)
     local townRaids = { ["Halloween"] = true, ["christmasStolenPresent"] = true, ["christmasRocketBots"] = true,
                         ["christmasRunawayStantler"] = true }
     local names = {}
@@ -2648,30 +2648,48 @@ local function testHalloween(cid)
         check("Holiday raids: " .. name .. " doesn't block the others", line and line:find('reftype="single"') ~= nil, line)
         local text = line and read("data/raids/" .. line:match('file="([^"]+)"'))
         check("Holiday raids: " .. name .. " has its file", text ~= nil, line)
+        -- one check a raid file: with every town of every region they hold hundreds of areas
+        local areas, cramped, far = 0, {}, {}
         for cx, cy, cz, r, body in (text or ""):gmatch('<areaspawn[^>]-centerx="(%d+)" centery="(%d+)" centerz="(%d+)" radius="(%d+)">(.-)</areaspawn>') do
             local center, radius, amount = { x = tonumber(cx), y = tonumber(cy), z = tonumber(cz) }, tonumber(r), 0
             for count in body:gmatch('amount="(%d+)"') do amount = amount + tonumber(count) end
-            local free = 0
-            for dx = -radius, radius do
-                for dy = -radius, radius do
-                    local pos = { x = center.x + dx, y = center.y + dy, z = center.z }
-                    local ground = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = 0 })
-                    local info = getTileInfo(pos)
-                    if (ground and ground.itemid ~= 0 and info and not info.protection and not info.house and
-                            doTileQueryAdd(cid, pos) == RETURNVALUE_NOERROR) then
-                        free = free + 1
+            local need, free = math.min(amount, (2 * radius + 1) ^ 2), 0
+            areas = areas + 1
+            -- nearest tiles first, and no further than it takes (a script call slows down with every tile it reads)
+            for ring = 0, radius do
+                for dx = -ring, ring do
+                    for dy = -ring, ring do
+                        if (free < need and math.max(math.abs(dx), math.abs(dy)) == ring) then
+                            local pos = { x = center.x + dx, y = center.y + dy, z = center.z }
+                            local ground = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = 0 })
+                            local info = getTileInfo(pos)
+                            if (ground and ground.itemid ~= 0 and info and not info.protection and not info.house and
+                                    doTileQueryAdd(cid, pos) == RETURNVALUE_NOERROR) then
+                                free = free + 1
+                            end
+                        end
                     end
                 end
             end
             local where = string.format("%d,%d,%d", center.x, center.y, center.z)
-            check("Holiday raids: " .. name .. " spawn " .. where .. " has room for its " .. amount, free >= math.min(amount, (2 * radius + 1) ^ 2),
-                free .. " free")
+            if (free < need) then
+                cramped[#cramped + 1] = where .. " (" .. free .. "/" .. need .. ")"
+            end
             if (townRaids[name]) then
                 local zone = Weather.zoneAt(center)
                 local distance = zone and math.max(math.abs(zone.pos.x - center.x), math.abs(zone.pos.y - center.y))
-                check("Holiday raids: " .. name .. " spawn " .. where .. " is by a Kanto town", zone and zone.region.id == "kanto" and distance <= 150,
-                    zone and (zone.name .. " " .. distance))
+                if (not zone or distance > 150) then
+                    far[#far + 1] = where
+                end
             end
+        end
+        if (areas > 0) then
+            check("Holiday raids: every spawn area of " .. name .. " has room for its monsters", #cramped == 0,
+                areas .. " areas; " .. table.concat(cramped, ", ", 1, math.min(#cramped, 8)))
+        end
+        if (areas > 0 and townRaids[name]) then
+            check("Holiday raids: every spawn area of " .. name .. " is by a town", #far == 0,
+                table.concat(far, ", ", 1, math.min(#far, 8)))
         end
         local items, grounded = 0, 0
         for x, y, z in (text or ""):gmatch('<itemspawn[^>]-x="(%d+)" y="(%d+)" z="(%d+)"') do
@@ -3073,19 +3091,21 @@ local function testDecorationItems(cid)
     check("Decorations: and isn't offered any more", not found)
     doSetStorage(GLOBAL_STORAGES.DECORATIONS_ITEMS, saved)
 
-    local fits, total = 0, 0
-    for _, spot in ipairs(Decorations.DEFAULT_SPOTS.halloween) do
-        total = total + 1
-        local pos = { x = spot[1], y = spot[2], z = spot[3] }
-        local saved = false
-        for _, row in ipairs(Decorations.getSpots()) do
-            saved = saved or (row.set == "halloween" and row.pos.x == pos.x and row.pos.y == pos.y and row.pos.z == pos.z)
+    for _, setId in ipairs({ "halloween", "christmas" }) do
+        local fits, total = 0, 0
+        for _, spot in ipairs(Decorations.DEFAULT_SPOTS[setId]) do
+            total = total + 1
+            local pos = { x = spot[1], y = spot[2], z = spot[3] }
+            local saved = false
+            for _, row in ipairs(Decorations.getSpots()) do
+                saved = saved or (row.set == setId and row.pos.x == pos.x and row.pos.y == pos.y and row.pos.z == pos.z)
+            end
+            if (saved and (Decorations.checkSpot(pos, spot[4]) or isItem(getTileItemById(pos, spot[4])))) then
+                fits = fits + 1
+            end
         end
-        if (saved and (Decorations.checkSpot(pos, spot[4]) or isItem(getTileItemById(pos, spot[4])))) then
-            fits = fits + 1
-        end
+        check("Decorations: the Union Room's " .. setId .. " props are saved and fit", fits == total, fits .. "/" .. total)
     end
-    check("Decorations: the Union Room's Halloween props are saved and fit", fits == total, fits .. "/" .. total)
 end
 
 local function testSeasons(cid)
@@ -3309,22 +3329,72 @@ local function testDecorations(cid)
         local ids = {}
         for _, id in ipairs(set.items) do ids[id] = true end
         if (set.first) then ids[set.first] = true end
-        local r = D.CONFIG.maxDistance
-        for x = viridian.pos.x - r, viridian.pos.x + r do
-            for y = viridian.pos.y - r, viridian.pos.y + r do
-                local pos = { x = x, y = y, z = viridian.pos.z }
-                local ground = getTileThingByPos({ x = x, y = y, z = pos.z, stackpos = 0 })
-                for id in pairs((ground and ground.itemid and ground.itemid > 0) and ids or {}) do
-                    local item = getTileItemById(pos, id)
-                    if (item and item.uid and item.uid > 0 and getItemAttribute(item.uid, "scriptprotected") == true) then
-                        props[#props + 1] = pos
-                    end
+        for _, roles in ipairs({ set.roles or {}, set.noSnowRoles or {} }) do
+            for _, id in pairs({ roles.center or 0, roles.door or 0, roles.wall or 0, roles.facade or 0, roles.house or 0 }) do ids[id] = true end
+            for _, id in ipairs(roles.ring or {}) do ids[id] = true end
+        end
+        -- Viridian's layout spots, or the tiles round its temple for the automatic ones (reading every
+        -- tile 24 out in one call is slow: a call slows down with every tile it has read)
+        local spots = {}
+        local layout = D.getLayout(viridian)
+        if (layout) then
+            for _, prop in ipairs(D.layoutProps(layout, { center = 1, ring = { 1 }, door = 1, wall = 1, facade = 1, house = 1 })) do
+                spots[#spots + 1] = prop.pos
+            end
+        else
+            local r = D.CONFIG.maxDistance
+            for x = viridian.pos.x - r, viridian.pos.x + r do
+                for y = viridian.pos.y - r, viridian.pos.y + r do
+                    spots[#spots + 1] = { x = x, y = y, z = viridian.pos.z }
+                end
+            end
+        end
+        for _, pos in ipairs(spots) do
+            for id in pairs(ids) do
+                local item = getTileItemById(pos, id)
+                if (item and item.uid and item.uid > 0 and getItemAttribute(item.uid, "scriptprotected") == true) then
+                    props[#props + 1] = pos
                 end
             end
         end
         check("Decorations: the set is up in Viridian, script protected so players can't move it", #props >= 3, #props)
         check("Decorations: a tile with a prop is no longer a spot", props[1] and not D.isSpot(props[1]))
     end
+    -- the towns' layouts (lib/ps/config/decorationLayouts.lua): every prop still fits the map
+    local towns, misfits = 0, {}
+    local roles = set and set.roles or { center = 2105, ring = { 2105 }, door = 2105, wall = 6502 }
+    for _, zone in ipairs(Weather.getZones()) do
+        local layout = D.getLayout(zone)
+        if (layout) then
+            towns = towns + 1
+            local zoneRoles = (set and set.noSnowRoles and (zone.climate == "tropical" or zone.climate == "desert"))
+                and set.noSnowRoles or roles
+            for _, prop in ipairs(D.layoutProps(layout, zoneRoles)) do
+                local fits, why = true, nil
+                if (prop.wall) then
+                    fits, why = D.hasHook(prop.pos), "no hook"
+                else
+                    -- whatever set is up (a preview, a season changing over) doesn't count against it
+                    fits, why = D.layoutSpotFits(prop.pos), "blocked"
+                end
+                if (not fits) then
+                    local ids = {}
+                    local info = getTileInfo(prop.pos)
+                    for stackpos = 0, (info and info.things or 1) - 1 do
+                        local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
+                        ids[#ids + 1] = tostring(thing and thing.itemid or "?")
+                    end
+                    misfits[#misfits + 1] = string.format("%s %d,%d,%d: %s [%s]%s", zone.name, prop.pos.x, prop.pos.y, prop.pos.z,
+                        tostring(why), table.concat(ids, " "), info and info.house and " house" or "")
+                end
+            end
+        end
+    end
+    check("Decorations: most towns have a layout", towns >= 80, towns)
+    check("Decorations: every layout prop fits (a wall with a hook, or a clear tile)", #misfits == 0,
+        table.concat(misfits, "; ", 1, math.min(#misfits, 8)))
+    local santa = viridian and ChristmasEvent.getSantaSpot(viridian)
+    check("Christmas: Santa has a spot in Viridian, off the decorations", santa ~= nil)
 end
 
 local function testHandDecorations(cid)

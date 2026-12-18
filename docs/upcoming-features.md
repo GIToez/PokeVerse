@@ -1705,12 +1705,27 @@ play data. Pokémon energy balance (see [energy](#pokémon-energy)) is still to 
       - Moves bar: a move the weather changes gets a small weather icon on its slot (green
         border for stronger, red for weaker) with "Rain: 20% stronger" in the tooltip. The
         shift-click move card lists the weather in its power breakdown.
-    - **Decorations** (`lib/ps/systems/080-decorations.lua`): up to 6 props around each live
-      town's temple, put down at startup and swapped within a minute or two when the season
-      or a holiday changes. Spots are picked by script: open sky, nothing on the tile, and
-      every tile within 2 walkable, so a prop never closes a path or stands at a door; props
-      stand 3 tiles apart. They're script protected (players can't move or pick them up, and
-      `/clean` leaves them), and nothing is saved, so a restart starts from a clean map.
+    - **Decorations** (`lib/ps/systems/080-decorations.lua`): props in each live town, put
+      down at startup and swapped within a minute or two when the season or a holiday
+      changes. They're script protected (players can't move or pick them up, and `/clean`
+      leaves them), and nothing is saved, so a restart starts from a clean map.
+      - **Town layouts** (`lib/ps/config/decorationLayouts.lua`, written from the map by
+        `scripts/build_holidays.py`; run it again after a town changes): every town but four
+        tiny islands has one. The town's square (the most open ground near the temple) gets a
+        centrepiece with a prop on each corner around it; the Pokemon Center's and the Mart's
+        doorways are framed: a prop each side on the street, a wall prop (a wreath, a
+        tapestry) on the wall each side and more along the rest of the front; and every
+        house's front door gets a prop beside it on the street (a small Christmas tree, a
+        jack-o'-lantern). The doorways and the steps in front stay clear.
+        Each set fills the roles with its own props (`roles` in `Decorations.SETS`): Christmas
+        is a big decorated tree with snowmen and presents around it, snowmen at the doors,
+        wreaths along the fronts and small trees by the houses (presents instead of snowmen in
+        the tropics and the desert);
+        Halloween a pumpkin tree, jack-o'-lanterns and skull candles, skull tapestries; Lunar
+        New Year a dragon statue and red lanterns; Anniversary the big cake; Winter a fir tree.
+      - A town with no layout gets up to 6 automatic props around the temple: open sky,
+        nothing on the tile, and every tile within 2 walkable (1 when a town is too cramped
+        for 6), so a prop never closes a path or stands at a door; props stand 3 tiles apart.
       - Christmas: a Christmas tree on the spot nearest the temple, a wreath, snowmen and
         heaps of snow (no snow in tropical and desert towns). Halloween: jack-o'-lanterns
         and skull candles. Winter: snowmen, snowy dead trees and heaps of snow (not in the
@@ -3182,8 +3197,16 @@ trade NPCs that are placed. These parts were never put on this map, so they don'
   Rabbit Shadow the quest asks for is never spawned. Ralp no longer takes colored eggs.
 - **Summer Festival:** Walter John, who trades the Fragments of The Chosen One from the
   hunting chests, isn't placed.
-- **Christmas:** Santa Claus, Rundolph and Aldabonero aren't placed, so Santa's delivery quest
-  can't start. Aldabonero's North Pole teleport (3221,1306,7) is marked "TODO POS FIX".
+- **Done:** Santa Claus (`npc/Santa Claus.xml`) stands in every town, on a clear tile by the
+  temple off the decorations, only while Christmas runs (`ChristmasEvent.syncNpcs`). He trades
+  both Christmas Tokens (the raids' Rocket Bots, Stantler and Team Rocket) and Token Boxes
+  (presents, the Grinch invasion) for gifts: say "tokens" or "boxes" to pick.
+- **Done:** the Christmas and Halloween raids that cover every city (stolen presents, Rocket
+  Bots, runaway Stantler, haunted Gastly, treat pots) reach every town of Johto, Hoenn, Sinnoh
+  and Unova too (`scripts/build_holidays.py` writes those sections). Before the next raid of a
+  holiday, and when it ends, `EventCalendar.sweepRaids` takes away what the last one left: a
+  raid doesn't start again while anything it put down is still there.
+- **Christmas:** Rundolph and Aldabonero aren't placed, so Santa's delivery quest can't start. Aldabonero's North Pole teleport (3221,1306,7) is marked "TODO POS FIX".
   Officer Jenny's Christmas quests (radar, cloak, saw) are commented out, but Santa's quest
   needs the radar, and no Officer Jenny stands at the Christmas village (5423,383,7).
   `npc/Santa Claus.xml` and `npc/Santa Claus Old.xml` both use the name "Santa Claus".

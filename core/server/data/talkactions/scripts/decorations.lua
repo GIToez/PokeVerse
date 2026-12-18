@@ -7,7 +7,7 @@
 -- /deco remove [set]                 delete the prop saved on the tile you face (no set: the set up now)
 -- /deco list                         the props saved near you
 -- /deco preview <set> [minutes]      put a set up for a while, to see it; /deco preview off ends it
--- /deco auto <on|off>                this town's automatic props around the temple
+-- /deco auto <on|off>                this town's automatic props (its layout, or the spots around the temple)
 -- Wall props (wreaths, garlands, tapestries) hang on the wall you face. See Decorations in
 -- lib/ps/systems/080-decorations.lua.
 local USAGE = "Usage: /deco | sets | items <set> [add|remove <id>] | add <set> <prop> | remove [set] | list | preview <set> [minutes] | preview off | auto <on|off>."

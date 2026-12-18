@@ -2,13 +2,19 @@ if (Decorations) then
     return
 end
 
--- Seasonal and holiday decorations (docs/upcoming-features.md, "Seasons and weather"): a few props
--- around each live town's temple, put down at startup and swapped when the season or a decorated
--- holiday starts or ends. The map itself never changes.
+-- Seasonal and holiday decorations (docs/upcoming-features.md, "Seasons and weather"): props in each
+-- live town, put down at startup and swapped when the season or a decorated holiday starts or ends.
+-- The map itself never changes.
 --
--- Spots are picked by script: open sky, a clear walkable tile with nothing on it, and every tile
--- within 2 of it walkable, so a prop never closes a path or stands at a door; props stand at least
--- 3 tiles apart.
+-- Each town has a layout (lib/ps/config/decorationLayouts.lua, written from the map by
+-- scripts/build_holidays.py): a centrepiece in the town's square with a prop on each corner around
+-- it; the Pokemon Center's and the Mart's doorways framed, a prop each side on the street, a wall prop
+-- (a wreath) on the wall each side and more (garlands) along the front; and a prop beside every
+-- house's front door. Each set says which props fill those roles (roles).
+--
+-- A town without a layout (too cramped for a square or a framed door) gets automatic spots, picked
+-- by script: open sky, a clear walkable tile with nothing on it, and every tile within 2 of it
+-- walkable, so a prop never closes a path or stands at a door; props stand at least 3 tiles apart.
 -- They are script protected: players can't move or pick them up, and the map clean leaves them.
 -- Nothing on the map is saved: a restart starts from a clean map and puts the current set down again.
 --
@@ -32,23 +38,43 @@ Decorations.CONFIG = {
     zoneDelay = 100, -- ms between towns while a set goes down
 }
 
--- climates: the climates a set is for (nil: all); first: a centrepiece on the spot nearest the temple
+-- climates: the climates a set is for (nil: all); first: a centrepiece on the spot nearest the temple;
+-- items: the automatic spots' props (towns without a layout); roles: what goes where in a town's
+-- layout (DecorationLayouts, written by scripts/build_holidays.py): center, the square's centrepiece;
+-- ring, the four corners around it; door, each side of a public building's doorway; wall, a wall
+-- prop beside the doorway; facade, wall props along the rest of its front; house, beside each house's
+-- front door (nil: none). noSnowRoles: the roles in tropical and desert towns.
 Decorations.SETS = {
     christmas = { name = "Christmas", first = 2105, items = { 6502, 7171, 7173, 486 },
-                  noSnow = { 2105, 6502 } }, -- for tropical and desert towns
-    halloween = { name = "Halloween", items = { 2097, 2096, 5812, 2097 } },
-    newyear = { name = "New Year", first = 6280, items = { 6280, 12256, 2746, 2112 } },
-    lunarnewyear = { name = "Lunar New Year", items = { 11200, 1435, 11200, 2744 } },
-    valentines = { name = "Valentine's", items = { 1685, 2744, 2112, 2762 } },
-    pokemonday = { name = "Pokemon Day", first = 12256, items = { 12271, 12270, 12263, 12272, 12258 } },
-    easter = { name = "Easter", items = { 12154, 2749, 2750, 12154, 2751 } },
-    summerfestival = { name = "Summer Festival", items = { 2753, 5417, 12258, 12257 } },
-    harvestmoon = { name = "Harvest Moon", items = { 2096, 2739, 3848, 2740 } },
-    clefairy = { name = "Clefairy Night", items = { 12268, 12270, 2740, 4152 } },
-    anniversary = { name = "Anniversary", first = 6280, items = { 12254, 12256, 2744, 12271 } },
-    winter = { name = "Winter", items = { 7171, 7173, 2697, 486 }, climates = { temperate = true, warm = true } },
-    spring = { name = "Spring", items = { 2749, 2750, 2751, 2753, 6226, 6230 } },
-    autumn = { name = "Autumn", items = { 2096, 2739, 3848, 4183, 2737 } },
+                  noSnow = { 2105, 6502 }, -- for tropical and desert towns
+                  roles = { center = 12080, ring = { 25226, 1990, 2331, 25226 }, facade = 6502, house = 2105, door = 25226, wall = 6502 },
+                  noSnowRoles = { center = 12080, ring = { 1990, 2331, 8110, 1990 }, facade = 6502, house = 1990, door = 1990, wall = 6502 } },
+    halloween = { name = "Halloween", items = { 2097, 2096, 5812, 2097 },
+                  roles = { center = 25130, ring = { 25093, 5812, 5812, 25094 }, facade = 5616, house = 2097, door = 25093, wall = 5616 } },
+    newyear = { name = "New Year", first = 6280, items = { 6280, 12256, 2746, 2112 },
+                roles = { center = 6280, ring = { 12256, 2112, 2112, 12256 }, house = 2112, door = 2746 } },
+    lunarnewyear = { name = "Lunar New Year", items = { 11200, 1435, 11200, 2744 },
+                     roles = { center = 11123, ring = { 11200, 11200, 11200, 11200 }, facade = 11258, house = 11200, door = 11200, wall = 11258 } },
+    valentines = { name = "Valentine's", items = { 1685, 2744, 2112, 2762 },
+                   roles = { center = 2762, ring = { 1685, 2744, 2744, 1685 }, facade = 1869, house = 1685, door = 2744, wall = 1869 } },
+    pokemonday = { name = "Pokemon Day", first = 12256, items = { 12271, 12270, 12263, 12272, 12258 },
+                   roles = { center = 12256, ring = { 12271, 12270, 12263, 12272 }, house = 12271, door = 12258 } },
+    easter = { name = "Easter", items = { 12154, 2749, 2750, 12154, 2751 },
+               roles = { center = 12154, ring = { 2749, 2750, 2751, 2749 }, house = 12154, door = 12154 } },
+    summerfestival = { name = "Summer Festival", items = { 2753, 5417, 12258, 12257 },
+                       roles = { center = 2753, ring = { 5417, 12258, 12257, 5417 }, house = 2753, door = 2753 } },
+    harvestmoon = { name = "Harvest Moon", items = { 2096, 2739, 3848, 2740 },
+                    roles = { center = 13491, ring = { 2739, 3848, 3848, 2739 }, house = 2096, door = 2096 } },
+    clefairy = { name = "Clefairy Night", items = { 12268, 12270, 2740, 4152 },
+                 roles = { center = 12268, ring = { 2740, 4152, 4152, 2740 }, house = 2740, door = 12270 } },
+    anniversary = { name = "Anniversary", first = 6280, items = { 12254, 12256, 2744, 12271 },
+                    roles = { center = 24707, ring = { 12254, 12256, 12271, 12254 }, facade = 24676, house = 6280, door = 6280, wall = 24676 } },
+    winter = { name = "Winter", items = { 7171, 7173, 2697, 486 }, climates = { temperate = true, warm = true },
+               roles = { center = 18308, ring = { 7172, 486, 486, 7172 }, facade = 24674, house = 7172, door = 7172, wall = 24674 } },
+    spring = { name = "Spring", items = { 2749, 2750, 2751, 2753, 6226, 6230 },
+               roles = { center = 2762, ring = { 2749, 2750, 2751, 2749 }, house = 2750, door = 6226 } },
+    autumn = { name = "Autumn", items = { 2096, 2739, 3848, 4183, 2737 },
+               roles = { center = 3848, ring = { 4183, 2737, 2737, 4183 }, house = 2739, door = 2096 } },
 }
 
 -- Every calendar holiday and its set, first match wins when two overlap; a holiday's set comes
@@ -188,8 +214,12 @@ local function checkWalkable(pos, ignoreId)
     end
     for stackpos = 0, info.things - 1 do
         local thing = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = stackpos })
-        if (thing and thing.itemid and thing.itemid > 0 and thing.itemid ~= ignoreId and not isCreature(thing.uid)) then
-            if (hasItemProperty(thing.uid, CONST_PROP_BLOCKSOLID) or changesFloor(thing.itemid)) then
+        local ignored = type(ignoreId) == "table" and ignoreId[thing and thing.itemid or 0] or (thing and thing.itemid == ignoreId)
+        if (thing and thing.itemid and thing.itemid > 0 and not ignored and not isCreature(thing.uid)) then
+            -- the item's own flag: hasItemProperty on a ground answers for the whole tile, so a
+            -- blocking prop on it would count even when it's the one being ignored
+            local info = getItemInfo(thing.itemid)
+            if ((info and info.blockSolid) or changesFloor(thing.itemid)) then
                 return false
             end
         end
@@ -210,7 +240,7 @@ local function walkable(pos)
     return value
 end
 
-function Decorations.isSpot(pos)
+function Decorations.isSpot(pos, clearance)
     local info, ground = tileInfo(pos)
     if (not info or info.downItems ~= 0 or info.creatures ~= 0 or (ground.actionid or 0) ~= 0) then
         return false
@@ -218,7 +248,7 @@ function Decorations.isSpot(pos)
     if (not walkable(pos) or not Weather.isOutdoors(pos)) then
         return false
     end
-    local clearance = Decorations.CONFIG.clearance
+    clearance = clearance or Decorations.CONFIG.clearance
     for dx = -clearance, clearance do
         for dy = -clearance, clearance do
             if ((dx ~= 0 or dy ~= 0) and not walkable({ x = pos.x + dx, y = pos.y + dy, z = pos.z })) then
@@ -250,19 +280,23 @@ function Decorations.spotsFor(zone)
     table.sort(candidates, function(a, b) return a.order < b.order end)
     walkableCache = {}
     local spots = {}
-    for _, pos in ipairs(candidates) do
-        if (#spots >= config.perTown) then
-            break
-        end
-        local apart = true
-        for _, spot in ipairs(spots) do
-            if (math.max(math.abs(spot.x - pos.x), math.abs(spot.y - pos.y)) < config.spacing) then
-                apart = false
+    -- small towns (an island village, a boardwalk) seldom have open ground 2 tiles all round: the
+    -- spots still missing then go where every tile next to them is walkable
+    for clearance = config.clearance, 1, -1 do
+        for _, pos in ipairs(candidates) do
+            if (#spots >= config.perTown) then
                 break
             end
-        end
-        if (apart and Decorations.isSpot(pos)) then
-            spots[#spots + 1] = { x = pos.x, y = pos.y, z = pos.z }
+            local apart = true
+            for _, spot in ipairs(spots) do
+                if (math.max(math.abs(spot.x - pos.x), math.abs(spot.y - pos.y)) < config.spacing) then
+                    apart = false
+                    break
+                end
+            end
+            if (apart and Decorations.isSpot(pos, clearance)) then
+                spots[#spots + 1] = { x = pos.x, y = pos.y, z = pos.z }
+            end
         end
     end
     walkableCache = nil
@@ -564,8 +598,16 @@ end
 -- Hand-placed props that come with the game: saved into decoration_spots once (a higher version
 -- saves the list again), so staff move or remove them like their own. A tile staff already used
 -- for the set keeps their prop.
-Decorations.DEFAULT_SPOTS_VERSION = 1
+Decorations.DEFAULT_SPOTS_VERSION = 2
 Decorations.DEFAULT_SPOTS = {
+    -- The Union Room hall: a decorated tree in each corner round the emblem, presents under them,
+    -- snowmen by the side benches and wreaths over the doorways
+    christmas = {
+        { 4715, 134, 7, 12080 }, { 4728, 134, 7, 12080 }, { 4715, 141, 7, 12080 }, { 4728, 141, 7, 12080 }, -- trees
+        { 4716, 135, 7, 1990 }, { 4729, 135, 7, 2331 }, { 4716, 142, 7, 2331 }, { 4728, 142, 7, 1990 }, -- presents
+        { 4713, 138, 7, 25226 }, { 4729, 138, 7, 25226 }, -- snowmen
+        { 4716, 131, 7, 6502 }, { 4726, 131, 7, 6502 }, { 4719, 128, 7, 6502 }, { 4724, 128, 7, 6502 }, -- wreaths
+    },
     -- The Union Room hall, as the Halloween copy of it on the map (4653-4669, 100-115) has it
     halloween = {
         { 4719, 135, 7, 25093 }, { 4723, 135, 7, 25093 }, { 4718, 136, 7, 25093 }, { 4724, 136, 7, 25093 }, -- pumpkinheads
@@ -629,12 +671,124 @@ function Decorations.clear()
     current = nil
 end
 
--- Put a set's props down in one town; how many went down
+---------------------------------------------------------------------------------------------------
+-- Town layouts (lib/ps/config/decorationLayouts.lua): where each role's props go in a town
+---------------------------------------------------------------------------------------------------
+
+function Decorations.getLayout(zone)
+    return DecorationLayouts and DecorationLayouts[zone.key] or nil
+end
+
+-- A layout's floor props for a set: { { pos, itemid } } (wall props have wall = true)
+function Decorations.layoutProps(layout, roles)
+    local props = {}
+    local function add(pos, itemid, wall)
+        if (pos and itemid) then
+            props[#props + 1] = { pos = pos, itemid = itemid, wall = wall }
+        end
+    end
+    add(layout.center, roles.center)
+    for index, pos in ipairs(layout.ring or {}) do
+        add(pos, roles.ring and roles.ring[(index - 1) % #roles.ring + 1])
+    end
+    for _, door in ipairs(layout.doors or {}) do
+        for _, pos in ipairs(door.floor or {}) do
+            add(pos, roles.door)
+        end
+        for _, pos in ipairs(door.walls or {}) do
+            add(pos, roles.wall, true)
+        end
+        for _, pos in ipairs(door.facade or {}) do
+            add(pos, roles.facade, true)
+        end
+    end
+    for _, pos in ipairs(layout.houses or {}) do
+        add(pos, roles.house)
+    end
+    return props
+end
+
+-- Every tile a town's decorations use or keep clear (Santa and the raids keep off them)
+function Decorations.busyTiles(zone)
+    local layout = Decorations.getLayout(zone)
+    if (not layout) then
+        return Decorations.spotsFor(zone)
+    end
+    local tiles = {}
+    for _, prop in ipairs(Decorations.layoutProps(layout, { center = 1, ring = { 1 }, door = 1, house = 1 })) do
+        tiles[#tiles + 1] = prop.pos
+    end
+    for _, pos in ipairs(layout.clear or {}) do
+        tiles[#tiles + 1] = pos
+    end
+    return tiles
+end
+
+-- Every item a set puts down (its own props and its layout roles)
+local decorationIds = nil
+function Decorations.allPropIds()
+    if (not decorationIds) then
+        decorationIds = {}
+        for _, set in pairs(Decorations.SETS) do
+            for _, list in ipairs({ set.items or {}, set.noSnow or {}, { set.first } }) do
+                for _, id in pairs(list) do
+                    decorationIds[id] = true
+                end
+            end
+            for _, roles in ipairs({ set.roles or {}, set.noSnowRoles or {} }) do
+                for key, value in pairs(roles) do
+                    if (type(value) == "table") then
+                        for _, id in ipairs(value) do
+                            decorationIds[id] = true
+                        end
+                    else
+                        decorationIds[value] = true
+                    end
+                end
+            end
+        end
+    end
+    return decorationIds
+end
+
+-- A layout's floor spot still fits the map: a creature could stand there but for the decorations
+function Decorations.layoutSpotFits(pos)
+    local info = tileInfo(pos)
+    return info ~= nil and not info.house and not info.depot and checkWalkable(pos, Decorations.allPropIds())
+end
+
+local function placeLayout(set, zone, layout)
+    local roles = set.roles
+    if (set.noSnowRoles and (zone.climate == "tropical" or zone.climate == "desert")) then
+        roles = set.noSnowRoles
+    end
+    local count = 0
+    for _, prop in ipairs(Decorations.layoutProps(layout, roles)) do
+        local info = tileInfo(prop.pos)
+        local fits = info and info.creatures == 0 and (prop.wall and Decorations.hasHook(prop.pos) or
+            (not prop.wall and info.downItems == 0 and walkable(prop.pos)))
+        if (fits) then
+            local uid = doCreateItem(prop.itemid, 1, prop.pos)
+            if (uid and uid > 0) then
+                doItemSetAttribute(uid, "scriptprotected", true)
+                placed[#placed + 1] = { pos = prop.pos, itemid = prop.itemid }
+                count = count + 1
+            end
+        end
+    end
+    return count
+end
+
+-- Put a set's props down in one town (its layout, or the automatic spots); how many went down
 function Decorations.placeZone(theme, zone)
     local set = theme and Decorations.SETS[theme]
     local items, first = nil, nil
     if (set and not zone.none and Weather.isRegionOn(zone.region) and not Decorations.getNoAuto()[zone.id]) then
         items, first = itemsFor(set, zone)
+        local layout = Decorations.getLayout(zone)
+        if (items and layout and set.roles) then
+            return placeLayout(set, zone, layout)
+        end
     end
     local count = 0
     for index, pos in ipairs(items and Decorations.spotsFor(zone) or {}) do
