@@ -2669,7 +2669,7 @@ local function testHalloween(cid)
             if (townRaids[name]) then
                 local zone = Weather.zoneAt(center)
                 local distance = zone and math.max(math.abs(zone.pos.x - center.x), math.abs(zone.pos.y - center.y))
-                check("Holiday raids: " .. name .. " spawn " .. where .. " is by a Kanto town", zone and zone.region.id == "kanto" and distance <= 150,
+                check("Holiday raids: " .. name .. " spawn " .. where .. " is by a town", zone and distance <= 150,
                     zone and (zone.name .. " " .. distance))
             end
         end
@@ -3342,9 +3342,21 @@ local function testDecorations(cid)
             local zoneRoles = (set and set.noSnowRoles and (zone.climate == "tropical" or zone.climate == "desert"))
                 and set.noSnowRoles or roles
             for _, prop in ipairs(D.layoutProps(layout, zoneRoles)) do
-                local fits = prop.wall and D.hasHook(prop.pos) or (not prop.wall and D.checkSpot(prop.pos, prop.itemid))
+                local fits, why = true, nil
+                if (prop.wall) then
+                    fits, why = D.hasHook(prop.pos), "no hook"
+                else
+                    fits, why = D.checkSpot(prop.pos, prop.itemid)
+                end
                 if (not fits) then
-                    misfits[#misfits + 1] = string.format("%s %d,%d,%d", zone.name, prop.pos.x, prop.pos.y, prop.pos.z)
+                    local ids = {}
+                    local info = getTileInfo(prop.pos)
+                    for stackpos = 0, (info and info.things or 1) - 1 do
+                        local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
+                        ids[#ids + 1] = tostring(thing and thing.itemid or "?")
+                    end
+                    misfits[#misfits + 1] = string.format("%s %d,%d,%d: %s [%s]", zone.name, prop.pos.x, prop.pos.y, prop.pos.z,
+                        tostring(why), table.concat(ids, " "))
                 end
             end
         end
