@@ -3315,16 +3315,27 @@ local function testDecorations(cid)
             for _, id in pairs({ roles.center or 0, roles.door or 0, roles.wall or 0, roles.facade or 0, roles.house or 0 }) do ids[id] = true end
             for _, id in ipairs(roles.ring or {}) do ids[id] = true end
         end
-        local r = math.max(D.CONFIG.maxDistance, 24) -- a layout reaches 24 tiles from the temple
-        for x = viridian.pos.x - r, viridian.pos.x + r do
-            for y = viridian.pos.y - r, viridian.pos.y + r do
-                local pos = { x = x, y = y, z = viridian.pos.z }
-                local ground = getTileThingByPos({ x = x, y = y, z = pos.z, stackpos = 0 })
-                for id in pairs((ground and ground.itemid and ground.itemid > 0) and ids or {}) do
-                    local item = getTileItemById(pos, id)
-                    if (item and item.uid and item.uid > 0 and getItemAttribute(item.uid, "scriptprotected") == true) then
-                        props[#props + 1] = pos
-                    end
+        -- Viridian's layout spots, or the tiles round its temple for the automatic ones (reading every
+        -- tile 24 out in one call is slow: a call slows down with every tile it has read)
+        local spots = {}
+        local layout = D.getLayout(viridian)
+        if (layout) then
+            for _, prop in ipairs(D.layoutProps(layout, { center = 1, ring = { 1 }, door = 1, wall = 1, facade = 1, house = 1 })) do
+                spots[#spots + 1] = prop.pos
+            end
+        else
+            local r = D.CONFIG.maxDistance
+            for x = viridian.pos.x - r, viridian.pos.x + r do
+                for y = viridian.pos.y - r, viridian.pos.y + r do
+                    spots[#spots + 1] = { x = x, y = y, z = viridian.pos.z }
+                end
+            end
+        end
+        for _, pos in ipairs(spots) do
+            for id in pairs(ids) do
+                local item = getTileItemById(pos, id)
+                if (item and item.uid and item.uid > 0 and getItemAttribute(item.uid, "scriptprotected") == true) then
+                    props[#props + 1] = pos
                 end
             end
         end

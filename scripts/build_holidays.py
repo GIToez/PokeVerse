@@ -283,7 +283,8 @@ def write_layouts(layouts):
              '-- center: the square\'s centrepiece; ring: the corners around it; doors: a public building\'s',
              '-- doorway, a wall prop each side (walls), a prop each side on the street (floor) and wall props',
              '-- along the rest of its front (facade); houses: beside each house\'s front door, on the street;',
-             '-- clear: the doorways and the tiles in front of them, which nothing is put on.',
+             '-- clear: the doorways and the tiles in front of them, which nothing is put on;',
+             '-- santa: where Santa Claus stands while Christmas runs (ChristmasEvent.getSantaSpot).',
              'DecorationLayouts = {']
     for key, (name, lay) in sorted(layouts.items(), key=lambda kv: kv[1][0]):
         lines.append('    [%r] = { -- %s' % (key, name))
@@ -299,6 +300,8 @@ def write_layouts(layouts):
         lines.append('        },')
         lines.append('        houses = { %s },' % ', '.join(lua_pos(p) for p in lay['houses']))
         lines.append('        clear = { %s },' % ', '.join(lua_pos(p) for p in lay['clear']))
+        if lay.get('santa'):
+            lines.append('        santa = %s,' % lua_pos(lay['santa']))
         lines.append('    },')
     lines.append('}')
     open(LAYOUTS, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
@@ -401,9 +404,12 @@ def main():
             name, region_of(*pos[:2]), len(lay['doors']) if lay else 0,
             sum(1 for d in lay['doors'] if d['floor']) if lay else 0,
             'yes' if lay and lay['center'] else 'no ', len(lay['houses']) if lay else 0, len(busy)))
+        santa = santa_spot(s, pos, busy, clear)
+        if lay:
+            lay['santa'] = santa[0] if santa else None
         if region_of(*pos[:2]) not in NEW:
             continue
-        busy = busy + santa_spot(s, pos, busy, clear)
+        busy = busy + santa
         avoid = busy + clear
         areas = s.pick(pos, 3, 6, 18, 2, 8, avoid=avoid)
         if len(areas) < 3:   # a boardwalk village: the monsters' areas where the tiles next to them are clear

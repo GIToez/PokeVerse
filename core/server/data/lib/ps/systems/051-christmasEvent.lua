@@ -99,6 +99,13 @@ function ChristmasEvent.getSantaSpot(zone)
     if (santaSpots[zone.id] ~= nil) then
         return santaSpots[zone.id] or nil
     end
+    -- worked out from the map with the town's layout (scripts/build_holidays.py): searching here reads
+    -- hundreds of tiles in one call, and a script call slows down with every tile it has read
+    local layout = Decorations.getLayout(zone)
+    if (layout and layout.santa) then
+        santaSpots[zone.id] = layout.santa
+        return layout.santa
+    end
     local deco = Decorations.busyTiles(zone)
     local center, best = zone.pos, nil
     for distance = ChristmasEvent.NPC_NEAR, ChristmasEvent.NPC_FAR do
