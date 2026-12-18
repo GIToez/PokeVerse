@@ -2,6 +2,13 @@ local LOOTS = {
     ["Rocket Bot"] = {
         {itemid = 14632, countmax = 3, unique = true}, -- Christmas Token
     },
+    ["Mini Rocket Bot"] = { -- the early cities' bots
+        {itemid = 14632, countmax = 2, unique = true}, -- Christmas Token
+    },
+    ["Stray Stantler"] = { -- the early cities' Stantler
+        {itemid = 14632, countmax = 3, unique = true}, -- Christmas Token
+        {itemid = 14640, countmax = 1, unique = false, chance = 8000}, -- Santa Claus Present #2
+    },
     ["Runaway Stantler"] = {
         {itemid = 14632, countmax = 5, unique = true}, -- Christmas Token
         {itemid = 14633, countmax = 1, unique = true, chance = 10000,
@@ -29,6 +36,8 @@ end
 ON_DEATH["Rocket Bot"] = function(killer, pos)
     doSendMagicEffect(pos, EFFECT_EXPLOSION_TWO)
 end
+
+ON_DEATH["Mini Rocket Bot"] = ON_DEATH["Rocket Bot"]
 
 ON_DEATH["Evil Rocket Bot"] = function(killer, pos)
     for i = 0, 10 do

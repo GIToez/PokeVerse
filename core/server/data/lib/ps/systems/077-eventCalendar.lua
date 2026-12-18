@@ -950,6 +950,7 @@ EventCalendar.RAIDS = {
 }
 local RAID_FIRST_DELAY = 5 * 60
 local RAID_SWEEP_DELAY = 5 -- seconds between clearing a holiday's last raid and starting the next
+local RAID_LEFTOVERS = 15 * 60 -- seconds a raid's monsters and items stay before they're cleared
 
 -- What a raid file puts down (data/raids/events/<file>.xml): its monster areas and loose items
 local raidLeftovers = {}
@@ -998,7 +999,9 @@ function EventCalendar.sweepRaids(id)
         for _, area in ipairs(left.areas) do
             local reach = area.radius + 8 -- they wander and chase a little
             for _, cid in ipairs(getSpectators(area.pos, reach, reach, false) or {}) do
-                if (isMonster(cid) and not isSummon(cid) and left.monsters[getCreatureName(cid)]) then
+                -- a raid's monster is listed by its nickname when it has one (Runaway Stantler)
+                if (isMonster(cid) and not isSummon(cid) and
+                        (left.monsters[getCreatureName(cid)] or left.monsters[getCreatureNickname(cid) or ""])) then
                     doRemoveCreature(cid)
                     removed = removed + 1
                 end
@@ -1102,6 +1105,9 @@ function EventCalendar.onThink()
             EventCalendar.sweepRaids(id)
             local name = raid.names[getRandom(1, #raid.names)]
             addEvent(doExecuteRaid, RAID_SWEEP_DELAY * 1000, name)
+            -- what nobody fought goes after a quarter of an hour, not left by the Pokemon Centers until
+            -- the next raid
+            addEvent(EventCalendar.sweepRaids, (RAID_SWEEP_DELAY + RAID_LEFTOVERS) * 1000, id)
         end
     end
 

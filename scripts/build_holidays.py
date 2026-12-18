@@ -21,7 +21,9 @@ Towns too cramped for either (an island hut, a boardwalk) keep the automatic spo
 Raids (data/raids/events): the Christmas and Halloween raids that cover "every city" (the stolen
 presents, the Rocket Bots, the runaway Stantler, the haunted Gastly and the treat pots) were
 written for Kanto's nine cities. This adds a section for each town of Johto, Hoenn, Sinnoh and
-Unova between the markers below, rewritten when run again; Kanto's sections stay as they are.
+Unova between the markers below, rewritten when run again; Kanto's sections stay where they are.
+Every town's section is then made as hard as its place on a trainer's journey (EARLY, LATE): no
+monsters in the starting towns, the weaker Christmas monsters in the middle ones.
 Monster areas and loose items keep off the decorations, the doorways and Santa's tile
 (ChristmasEvent.getSantaSpot).
 
@@ -356,6 +358,36 @@ FILES = {'christmasStolenPresent.xml': 'presents', 'christmasRocketBots.xml': 'r
          'christmasRunawayStantler.xml': 'stantler', 'halloween.xml': 'ghosts', 'halloweenPot.xml': 'pots'}
 
 
+# How hard a town's raids are, by where it comes on a trainer's journey: the starting towns and the
+# first gyms' get no monsters at all (only the presents and pots to pick up), the middle ones the
+# weaker Christmas monsters (Mini Rocket Bots, Stray Stantler, no Team Rocket or Evil Rocket Bot),
+# the later ones the lot. A town not listed counts as a middle one.
+EARLY = {'Viridian', 'Pewter', 'Littleroot', 'Oldale', 'Petalburg', 'Rustboro', 'Dewford', 'New Bark',
+         'Cherrygrove', 'Violet', 'Twinleaf', 'Sandgem', 'Jubilife', 'Oreburgh', 'Nuvema', 'Accumula',
+         'Striaton', 'Aspertia', 'Floccesy'}
+LATE = {'Saffron', 'Fuchsia', 'Cinnabar', 'Fortree', 'Lilycove', 'Mossdeep', 'Sootopolis', 'Pacifidlog',
+        'Olivine', 'Cianwood', 'Mahogany', 'Blackthorn', 'Canalave', 'Celestic', 'Snowpoint', 'Sunyshore',
+        'Valor Lakefront', 'Fight Area', 'Survival Area', 'Resort Area', 'Mistralton', 'Icirrus', 'Opelucid',
+        'Lacunosa', 'Undella', 'Black', 'Humilau', 'Lentimas'}
+AREASPAWN = re.compile(r'\t\t<areaspawn[^>]*>.*?</areaspawn>\n', re.S)
+
+
+def by_tier(name, body):
+    if name in EARLY:
+        return AREASPAWN.sub('', body)
+    if name in LATE:
+        return body
+    body = AREASPAWN.sub(lambda m: '' if re.search(r'Evil Rocket Bot|Team Rocket', m.group(0)) else m.group(0), body)
+    body = re.sub(r'(?<!Mini )(?<!Evil )Rocket Bot"', 'Mini Rocket Bot"', body)
+    return body.replace('Runaway Stantler"', 'Stray Stantler"')
+
+
+def tiered(text):
+    """every town's section of a raid file, as hard as its town's place on the journey"""
+    return re.sub(r'(\t<!-- ([^>]*?) -->\n)(.*?)(?=\t<!-- |</raid>)',
+                  lambda m: m.group(1) + by_tier(m.group(2), m.group(3)), text, flags=re.S)
+
+
 def write_raid(fname, body):
     path = os.path.join(RAIDS, fname)
     text = open(path, encoding='utf-8').read()
@@ -363,7 +395,7 @@ def write_raid(fname, body):
                   r'.*?\t<!-- end of the part scripts/build_holiday\w*\.py writes -->\n', '', text, flags=re.S)
     text = text.replace('every Kanto city', 'every city')
     i = text.rindex('</raid>')
-    text = text[:i] + BEGIN + body + END + text[i:]
+    text = tiered(text[:i] + BEGIN + body + END + text[i:])
     open(path, 'w', encoding='utf-8').write(text)
 
 

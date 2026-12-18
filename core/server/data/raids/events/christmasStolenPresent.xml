@@ -7,27 +7,18 @@
 		<itemspawn ref="yes" id="18747" x="3314" y="557" z="7" />
 		<itemspawn ref="yes" id="18747" x="3303" y="580" z="7" />
 		<itemspawn ref="yes" id="18747" x="3321" y="578" z="7" />
-		<areaspawn ref="yes" centerx="3295" centery="605" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Cerulean -->
 		<itemspawn ref="yes" id="18747" x="3871" y="262" z="7" />
 		<itemspawn ref="yes" id="18747" x="3887" y="257" z="7" />
 		<itemspawn ref="yes" id="18747" x="3914" y="272" z="7" />
 		<itemspawn ref="yes" id="18747" x="3925" y="292" z="7" />
 		<itemspawn ref="yes" id="18747" x="3904" y="293" z="7" />
-		<areaspawn ref="yes" centerx="3875" centery="278" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Celadon -->
 		<itemspawn ref="yes" id="18747" x="3691" y="415" z="7" />
 		<itemspawn ref="yes" id="18747" x="3693" y="443" z="7" />
 		<itemspawn ref="yes" id="18747" x="3708" y="419" z="7" />
 		<itemspawn ref="yes" id="18747" x="3737" y="434" z="7" />
 		<itemspawn ref="yes" id="18747" x="3720" y="447" z="7" />
-		<areaspawn ref="yes" centerx="3662" centery="420" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Cinnabar -->
 		<itemspawn ref="yes" id="18747" x="3367" y="1015" z="7" />
 		<itemspawn ref="yes" id="18747" x="3393" y="1023" z="7" />
@@ -58,9 +49,6 @@
 		<itemspawn ref="yes" id="18747" x="3318" y="286" z="7" />
 		<itemspawn ref="yes" id="18747" x="3341" y="285" z="7" />
 		<itemspawn ref="yes" id="18747" x="3332" y="307" z="7" />
-		<areaspawn ref="yes" centerx="3298" centery="332" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Saffron -->
 		<itemspawn ref="yes" id="18747" x="3916" y="453" z="7" />
 		<itemspawn ref="yes" id="18747" x="3960" y="455" z="7" />
@@ -76,9 +64,6 @@
 		<itemspawn ref="yes" id="18747" x="3947" y="607" z="7" />
 		<itemspawn ref="yes" id="18747" x="3969" y="611" z="7" />
 		<itemspawn ref="yes" id="18747" x="3974" y="621" z="7" />
-		<areaspawn ref="yes" centerx="3937" centery="599" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- every town of Johto, Hoenn, Sinnoh and Unova: scripts/build_holidays.py writes this part -->
 	<!-- Littleroot -->
 		<itemspawn ref="yes" id="18747" x="516" y="1838" z="7" />
@@ -86,90 +71,60 @@
 		<itemspawn ref="yes" id="18747" x="520" y="1839" z="7" />
 		<itemspawn ref="yes" id="18747" x="508" y="1840" z="7" />
 		<itemspawn ref="yes" id="18747" x="517" y="1841" z="7" />
-		<areaspawn ref="yes" centerx="518" centery="1839" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Oldale -->
 		<itemspawn ref="yes" id="18747" x="520" y="1716" z="7" />
 		<itemspawn ref="yes" id="18747" x="514" y="1716" z="7" />
 		<itemspawn ref="yes" id="18747" x="525" y="1717" z="7" />
 		<itemspawn ref="yes" id="18747" x="527" y="1702" z="7" />
 		<itemspawn ref="yes" id="18747" x="527" y="1707" z="7" />
-		<areaspawn ref="yes" centerx="516" centery="1715" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Petalburg -->
 		<itemspawn ref="yes" id="18747" x="399" y="1695" z="6" />
 		<itemspawn ref="yes" id="18747" x="402" y="1694" z="6" />
 		<itemspawn ref="yes" id="18747" x="396" y="1696" z="6" />
 		<itemspawn ref="yes" id="18747" x="391" y="1696" z="6" />
 		<itemspawn ref="yes" id="18747" x="404" y="1681" z="6" />
-		<areaspawn ref="yes" centerx="393" centery="1695" centerz="6" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Rustboro -->
 		<itemspawn ref="yes" id="18747" x="258" y="1512" z="7" />
 		<itemspawn ref="yes" id="18747" x="262" y="1511" z="7" />
 		<itemspawn ref="yes" id="18747" x="255" y="1513" z="7" />
 		<itemspawn ref="yes" id="18747" x="262" y="1514" z="7" />
 		<itemspawn ref="yes" id="18747" x="264" y="1501" z="7" />
-		<areaspawn ref="yes" centerx="260" centery="1512" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Dewford -->
 		<itemspawn ref="yes" id="18747" x="414" y="2010" z="7" />
 		<itemspawn ref="yes" id="18747" x="411" y="2012" z="7" />
 		<itemspawn ref="yes" id="18747" x="407" y="2012" z="7" />
 		<itemspawn ref="yes" id="18747" x="414" y="2013" z="7" />
 		<itemspawn ref="yes" id="18747" x="404" y="2013" z="7" />
-		<areaspawn ref="yes" centerx="409" centery="2012" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Slateport -->
 		<itemspawn ref="yes" id="18747" x="731" y="1794" z="6" />
 		<itemspawn ref="yes" id="18747" x="723" y="1794" z="6" />
 		<itemspawn ref="yes" id="18747" x="734" y="1795" z="6" />
 		<itemspawn ref="yes" id="18747" x="726" y="1795" z="6" />
 		<itemspawn ref="yes" id="18747" x="736" y="1791" z="6" />
-		<areaspawn ref="yes" centerx="728" centery="1794" centerz="6" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Mauville -->
 		<itemspawn ref="yes" id="18747" x="774" y="1457" z="7" />
 		<itemspawn ref="yes" id="18747" x="782" y="1458" z="7" />
 		<itemspawn ref="yes" id="18747" x="778" y="1458" z="7" />
 		<itemspawn ref="yes" id="18747" x="785" y="1453" z="7" />
 		<itemspawn ref="yes" id="18747" x="769" y="1456" z="7" />
-		<areaspawn ref="yes" centerx="780" centery="1457" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Verdanturf -->
 		<itemspawn ref="yes" id="18747" x="539" y="1517" z="7" />
 		<itemspawn ref="yes" id="18747" x="550" y="1518" z="7" />
 		<itemspawn ref="yes" id="18747" x="552" y="1510" z="7" />
 		<itemspawn ref="yes" id="18747" x="552" y="1513" z="7" />
 		<itemspawn ref="yes" id="18747" x="547" y="1519" z="7" />
-		<areaspawn ref="yes" centerx="544" centery="1517" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Fallarbor -->
 		<itemspawn ref="yes" id="18747" x="475" y="1150" z="7" />
 		<itemspawn ref="yes" id="18747" x="482" y="1150" z="7" />
 		<itemspawn ref="yes" id="18747" x="479" y="1151" z="7" />
 		<itemspawn ref="yes" id="18747" x="472" y="1151" z="7" />
 		<itemspawn ref="yes" id="18747" x="483" y="1146" z="7" />
-		<areaspawn ref="yes" centerx="477" centery="1149" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Lavaridge -->
 		<itemspawn ref="yes" id="18747" x="577" y="1331" z="5" />
 		<itemspawn ref="yes" id="18747" x="569" y="1332" z="5" />
 		<itemspawn ref="yes" id="18747" x="574" y="1333" z="5" />
 		<itemspawn ref="yes" id="18747" x="566" y="1333" z="5" />
 		<itemspawn ref="yes" id="18747" x="580" y="1318" z="5" />
-		<areaspawn ref="yes" centerx="572" centery="1333" centerz="5" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Fortree -->
 		<itemspawn ref="yes" id="18747" x="998" y="1158" z="5" />
 		<itemspawn ref="yes" id="18747" x="995" y="1158" z="5" />
@@ -221,54 +176,36 @@
 		<itemspawn ref="yes" id="18747" x="2712" y="805" z="7" />
 		<itemspawn ref="yes" id="18747" x="2722" y="796" z="7" />
 		<itemspawn ref="yes" id="18747" x="2718" y="793" z="7" />
-		<areaspawn ref="yes" centerx="2714" centery="805" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Cherrygrove -->
 		<itemspawn ref="yes" id="18747" x="2538" y="833" z="7" />
 		<itemspawn ref="yes" id="18747" x="2535" y="824" z="7" />
 		<itemspawn ref="yes" id="18747" x="2535" y="830" z="7" />
 		<itemspawn ref="yes" id="18747" x="2547" y="823" z="7" />
 		<itemspawn ref="yes" id="18747" x="2544" y="822" z="7" />
-		<areaspawn ref="yes" centerx="2545" centery="834" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Violet -->
 		<itemspawn ref="yes" id="18747" x="2521" y="565" z="7" />
 		<itemspawn ref="yes" id="18747" x="2525" y="564" z="7" />
 		<itemspawn ref="yes" id="18747" x="2518" y="566" z="7" />
 		<itemspawn ref="yes" id="18747" x="2513" y="566" z="7" />
 		<itemspawn ref="yes" id="18747" x="2524" y="567" z="7" />
-		<areaspawn ref="yes" centerx="2523" centery="565" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Azalea -->
 		<itemspawn ref="yes" id="18747" x="2385" y="1026" z="7" />
 		<itemspawn ref="yes" id="18747" x="2384" y="1031" z="7" />
 		<itemspawn ref="yes" id="18747" x="2396" y="1026" z="7" />
 		<itemspawn ref="yes" id="18747" x="2384" y="1034" z="7" />
 		<itemspawn ref="yes" id="18747" x="2396" y="1029" z="7" />
-		<areaspawn ref="yes" centerx="2388" centery="1038" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Goldenrod -->
 		<itemspawn ref="yes" id="18747" x="2291" y="728" z="7" />
 		<itemspawn ref="yes" id="18747" x="2284" y="728" z="7" />
 		<itemspawn ref="yes" id="18747" x="2287" y="729" z="7" />
 		<itemspawn ref="yes" id="18747" x="2279" y="729" z="7" />
 		<itemspawn ref="yes" id="18747" x="2294" y="727" z="7" />
-		<areaspawn ref="yes" centerx="2289" centery="728" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Ecruteak -->
 		<itemspawn ref="yes" id="18747" x="2297" y="409" z="7" />
 		<itemspawn ref="yes" id="18747" x="2301" y="408" z="7" />
 		<itemspawn ref="yes" id="18747" x="2294" y="410" z="7" />
 		<itemspawn ref="yes" id="18747" x="2289" y="410" z="7" />
 		<itemspawn ref="yes" id="18747" x="2286" y="409" z="7" />
-		<areaspawn ref="yes" centerx="2299" centery="409" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Olivine -->
 		<itemspawn ref="yes" id="18747" x="2116" y="499" z="7" />
 		<itemspawn ref="yes" id="18747" x="2120" y="498" z="7" />
@@ -311,27 +248,18 @@
 		<itemspawn ref="yes" id="18747" x="731" y="3368" z="7" />
 		<itemspawn ref="yes" id="18747" x="731" y="3371" z="7" />
 		<itemspawn ref="yes" id="18747" x="743" y="3366" z="7" />
-		<areaspawn ref="yes" centerx="741" centery="3377" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Sandgem -->
 		<itemspawn ref="yes" id="18747" x="822" y="3305" z="7" />
 		<itemspawn ref="yes" id="18747" x="827" y="3294" z="7" />
 		<itemspawn ref="yes" id="18747" x="831" y="3303" z="7" />
 		<itemspawn ref="yes" id="18747" x="824" y="3294" z="7" />
 		<itemspawn ref="yes" id="18747" x="827" y="3307" z="7" />
-		<areaspawn ref="yes" centerx="829" centery="3306" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Jubilife -->
 		<itemspawn ref="yes" id="18747" x="822" y="3155" z="7" />
 		<itemspawn ref="yes" id="18747" x="831" y="3157" z="7" />
 		<itemspawn ref="yes" id="18747" x="828" y="3157" z="7" />
 		<itemspawn ref="yes" id="18747" x="818" y="3155" z="7" />
 		<itemspawn ref="yes" id="18747" x="835" y="3140" z="7" />
-		<areaspawn ref="yes" centerx="824" centery="3156" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Canalave -->
 		<itemspawn ref="yes" id="18747" x="671" y="3120" z="7" />
 		<itemspawn ref="yes" id="18747" x="680" y="3122" z="7" />
@@ -347,63 +275,42 @@
 		<itemspawn ref="yes" id="18747" x="1043" y="3116" z="7" />
 		<itemspawn ref="yes" id="18747" x="1061" y="3118" z="7" />
 		<itemspawn ref="yes" id="18747" x="1043" y="3119" z="7" />
-		<areaspawn ref="yes" centerx="1045" centery="3132" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Floaroma -->
 		<itemspawn ref="yes" id="18747" x="857" y="3022" z="7" />
 		<itemspawn ref="yes" id="18747" x="860" y="3034" z="7" />
 		<itemspawn ref="yes" id="18747" x="868" y="3023" z="7" />
 		<itemspawn ref="yes" id="18747" x="865" y="3022" z="7" />
 		<itemspawn ref="yes" id="18747" x="868" y="3026" z="7" />
-		<areaspawn ref="yes" centerx="866" centery="3034" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Eterna -->
 		<itemspawn ref="yes" id="18747" x="1040" y="2873" z="7" />
 		<itemspawn ref="yes" id="18747" x="1036" y="2875" z="7" />
 		<itemspawn ref="yes" id="18747" x="1030" y="2875" z="7" />
 		<itemspawn ref="yes" id="18747" x="1027" y="2875" z="7" />
 		<itemspawn ref="yes" id="18747" x="1040" y="2876" z="7" />
-		<areaspawn ref="yes" centerx="1032" centery="2874" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Hearthome -->
 		<itemspawn ref="yes" id="18747" x="1277" y="3072" z="7" />
 		<itemspawn ref="yes" id="18747" x="1281" y="3071" z="7" />
 		<itemspawn ref="yes" id="18747" x="1274" y="3073" z="7" />
 		<itemspawn ref="yes" id="18747" x="1271" y="3073" z="7" />
 		<itemspawn ref="yes" id="18747" x="1265" y="3057" z="7" />
-		<areaspawn ref="yes" centerx="1279" centery="3072" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Solaceon -->
 		<itemspawn ref="yes" id="18747" x="1375" y="2985" z="7" />
 		<itemspawn ref="yes" id="18747" x="1373" y="2974" z="7" />
 		<itemspawn ref="yes" id="18747" x="1372" y="2977" z="7" />
 		<itemspawn ref="yes" id="18747" x="1372" y="2980" z="7" />
 		<itemspawn ref="yes" id="18747" x="1384" y="2976" z="7" />
-		<areaspawn ref="yes" centerx="1382" centery="2986" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Veilstone -->
 		<itemspawn ref="yes" id="18747" x="1576" y="2975" z="7" />
 		<itemspawn ref="yes" id="18747" x="1585" y="2977" z="7" />
 		<itemspawn ref="yes" id="18747" x="1582" y="2977" z="7" />
 		<itemspawn ref="yes" id="18747" x="1572" y="2975" z="7" />
 		<itemspawn ref="yes" id="18747" x="1589" y="2960" z="7" />
-		<areaspawn ref="yes" centerx="1578" centery="2976" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Pastoria -->
 		<itemspawn ref="yes" id="18747" x="1341" y="3252" z="7" />
 		<itemspawn ref="yes" id="18747" x="1350" y="3254" z="7" />
 		<itemspawn ref="yes" id="18747" x="1347" y="3254" z="7" />
 		<itemspawn ref="yes" id="18747" x="1337" y="3252" z="7" />
 		<itemspawn ref="yes" id="18747" x="1354" y="3237" z="7" />
-		<areaspawn ref="yes" centerx="1343" centery="3253" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Celestic -->
 		<itemspawn ref="yes" id="18747" x="1239" y="2878" z="7" />
 		<itemspawn ref="yes" id="18747" x="1236" y="2872" z="7" />
@@ -473,63 +380,42 @@
 		<itemspawn ref="yes" id="18747" x="1261" y="847" z="7" />
 		<itemspawn ref="yes" id="18747" x="1262" y="855" z="7" />
 		<itemspawn ref="yes" id="18747" x="1254" y="847" z="7" />
-		<areaspawn ref="yes" centerx="1261" centery="860" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Accumula -->
 		<itemspawn ref="yes" id="18747" x="1210" y="681" z="7" />
 		<itemspawn ref="yes" id="18747" x="1207" y="672" z="7" />
 		<itemspawn ref="yes" id="18747" x="1207" y="675" z="7" />
 		<itemspawn ref="yes" id="18747" x="1219" y="671" z="7" />
 		<itemspawn ref="yes" id="18747" x="1216" y="670" z="7" />
-		<areaspawn ref="yes" centerx="1217" centery="682" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Striaton -->
 		<itemspawn ref="yes" id="18747" x="1214" y="595" z="7" />
 		<itemspawn ref="yes" id="18747" x="1223" y="597" z="7" />
 		<itemspawn ref="yes" id="18747" x="1220" y="597" z="7" />
 		<itemspawn ref="yes" id="18747" x="1210" y="595" z="7" />
 		<itemspawn ref="yes" id="18747" x="1209" y="581" z="7" />
-		<areaspawn ref="yes" centerx="1216" centery="596" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Nacrene -->
 		<itemspawn ref="yes" id="18747" x="1081" y="635" z="7" />
 		<itemspawn ref="yes" id="18747" x="1084" y="635" z="7" />
 		<itemspawn ref="yes" id="18747" x="1077" y="637" z="7" />
 		<itemspawn ref="yes" id="18747" x="1074" y="637" z="7" />
 		<itemspawn ref="yes" id="18747" x="1086" y="622" z="7" />
-		<areaspawn ref="yes" centerx="1070" centery="636" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Castelia -->
 		<itemspawn ref="yes" id="18747" x="767" y="765" z="7" />
 		<itemspawn ref="yes" id="18747" x="761" y="767" z="7" />
 		<itemspawn ref="yes" id="18747" x="758" y="767" z="7" />
 		<itemspawn ref="yes" id="18747" x="752" y="750" z="7" />
 		<itemspawn ref="yes" id="18747" x="770" y="751" z="7" />
-		<areaspawn ref="yes" centerx="754" centery="766" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Nimbasa -->
 		<itemspawn ref="yes" id="18747" x="754" y="535" z="7" />
 		<itemspawn ref="yes" id="18747" x="751" y="535" z="7" />
 		<itemspawn ref="yes" id="18747" x="746" y="535" z="7" />
 		<itemspawn ref="yes" id="18747" x="759" y="535" z="7" />
 		<itemspawn ref="yes" id="18747" x="742" y="521" z="7" />
-		<areaspawn ref="yes" centerx="756" centery="534" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Driftveil -->
 		<itemspawn ref="yes" id="18747" x="490" y="567" z="7" />
 		<itemspawn ref="yes" id="18747" x="487" y="568" z="7" />
 		<itemspawn ref="yes" id="18747" x="479" y="566" z="7" />
 		<itemspawn ref="yes" id="18747" x="493" y="569" z="7" />
 		<itemspawn ref="yes" id="18747" x="496" y="551" z="7" />
-		<areaspawn ref="yes" centerx="492" centery="567" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Mistralton -->
 		<itemspawn ref="yes" id="18747" x="230" y="417" z="7" />
 		<itemspawn ref="yes" id="18747" x="239" y="419" z="7" />
@@ -590,27 +476,18 @@
 		<itemspawn ref="yes" id="18747" x="234" y="721" z="7" />
 		<itemspawn ref="yes" id="18747" x="230" y="719" z="7" />
 		<itemspawn ref="yes" id="18747" x="229" y="704" z="7" />
-		<areaspawn ref="yes" centerx="236" centery="720" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Floccesy -->
 		<itemspawn ref="yes" id="18747" x="283" y="626" z="7" />
 		<itemspawn ref="yes" id="18747" x="291" y="615" z="7" />
 		<itemspawn ref="yes" id="18747" x="292" y="618" z="7" />
 		<itemspawn ref="yes" id="18747" x="286" y="615" z="7" />
 		<itemspawn ref="yes" id="18747" x="292" y="623" z="7" />
-		<areaspawn ref="yes" centerx="290" centery="627" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Virbank -->
 		<itemspawn ref="yes" id="18747" x="410" y="766" z="7" />
 		<itemspawn ref="yes" id="18747" x="414" y="765" z="7" />
 		<itemspawn ref="yes" id="18747" x="407" y="767" z="7" />
 		<itemspawn ref="yes" id="18747" x="399" y="767" z="7" />
 		<itemspawn ref="yes" id="18747" x="413" y="768" z="7" />
-		<areaspawn ref="yes" centerx="412" centery="766" centerz="7" radius="4">
-			<monster name="Team Rocket" amount="1"/>
-		</areaspawn>
 	<!-- Humilau -->
 		<itemspawn ref="yes" id="18747" x="1310" y="309" z="7" />
 		<itemspawn ref="yes" id="18747" x="1314" y="308" z="7" />

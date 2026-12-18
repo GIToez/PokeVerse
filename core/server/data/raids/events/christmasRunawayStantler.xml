@@ -2,82 +2,57 @@
 <raid>
 	<announce delay="0" type="warning" message="Christmas raid: Santa's Stantler ran off! Round them up in every city."/>
 	<!-- Viridian -->
-		<areaspawn ref="yes" centerx="3295" centery="605" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3328" centery="584" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3279" centery="555" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3312" centery="559" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3295" centery="605" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Cerulean -->
 		<areaspawn ref="yes" centerx="3875" centery="278" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3894" centery="258" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3932" centery="268" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3914" centery="279" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3922" centery="293" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Celadon -->
 		<areaspawn ref="yes" centerx="3662" centery="420" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3644" centery="458" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3669" centery="448" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3683" centery="482" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3708" centery="469" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Cinnabar -->
 		<areaspawn ref="yes" centerx="3374" centery="1060" centerz="7" radius="4">
@@ -128,41 +103,21 @@
 		</areaspawn>
 	<!-- Lavender -->
 		<areaspawn ref="yes" centerx="4149" centery="548" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="4159" centery="569" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="4176" centery="584" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Pewter -->
-		<areaspawn ref="yes" centerx="3298" centery="332" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3299" centery="310" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3268" centery="289" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3287" centery="266" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Saffron -->
 		<areaspawn ref="yes" centerx="3927" centery="445" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
@@ -191,140 +146,90 @@
 		</areaspawn>
 	<!-- Vermilion -->
 		<areaspawn ref="yes" centerx="3937" centery="599" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3918" centery="605" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3917" centery="645" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3953" centery="639" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="3945" centery="661" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- every town of Johto, Hoenn, Sinnoh and Unova: scripts/build_holidays.py writes this part -->
 	<!-- Littleroot -->
-		<areaspawn ref="yes" centerx="518" centery="1839" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="510" centery="1839" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Oldale -->
-		<areaspawn ref="yes" centerx="516" centery="1715" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="526" centery="1715" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Petalburg -->
-		<areaspawn ref="yes" centerx="393" centery="1695" centerz="6" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="401" centery="1696" centerz="6" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Rustboro -->
-		<areaspawn ref="yes" centerx="260" centery="1512" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="252" centery="1514" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Dewford -->
-		<areaspawn ref="yes" centerx="409" centery="2012" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="401" centery="2013" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Slateport -->
 		<areaspawn ref="yes" centerx="728" centery="1794" centerz="6" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="720" centery="1793" centerz="6" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Mauville -->
 		<areaspawn ref="yes" centerx="780" centery="1457" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="770" centery="1458" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Verdanturf -->
 		<areaspawn ref="yes" centerx="544" centery="1517" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="552" centery="1516" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Fallarbor -->
 		<areaspawn ref="yes" centerx="477" centery="1149" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="469" centery="1152" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Lavaridge -->
 		<areaspawn ref="yes" centerx="572" centery="1333" centerz="5" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="564" centery="1334" centerz="5" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Fortree -->
 		<areaspawn ref="yes" centerx="990" centery="1157" centerz="5" radius="4">
@@ -382,70 +287,40 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- New Bark -->
-		<areaspawn ref="yes" centerx="2714" centery="805" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2722" centery="805" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Cherrygrove -->
-		<areaspawn ref="yes" centerx="2545" centery="834" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2548" centery="821" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Violet -->
-		<areaspawn ref="yes" centerx="2523" centery="565" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2515" centery="565" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Azalea -->
 		<areaspawn ref="yes" centerx="2388" centery="1038" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="2396" centery="1038" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Goldenrod -->
 		<areaspawn ref="yes" centerx="2289" centery="728" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="2281" centery="729" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Ecruteak -->
 		<areaspawn ref="yes" centerx="2299" centery="409" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="2291" centery="409" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Olivine -->
 		<areaspawn ref="yes" centerx="2118" centery="499" centerz="7" radius="4">
@@ -492,38 +367,8 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Twinleaf -->
-		<areaspawn ref="yes" centerx="741" centery="3377" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="733" centery="3378" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Sandgem -->
-		<areaspawn ref="yes" centerx="829" centery="3306" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="829" centery="3293" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Jubilife -->
-		<areaspawn ref="yes" centerx="824" centery="3156" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="833" centery="3156" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Canalave -->
 		<areaspawn ref="yes" centerx="673" centery="3121" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
@@ -536,81 +381,71 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Oreburgh -->
-		<areaspawn ref="yes" centerx="1045" centery="3132" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1053" centery="3133" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Floaroma -->
 		<areaspawn ref="yes" centerx="866" centery="3034" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="856" centery="3034" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Eterna -->
 		<areaspawn ref="yes" centerx="1032" centery="2874" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1042" centery="2874" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Hearthome -->
 		<areaspawn ref="yes" centerx="1279" centery="3072" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1267" centery="3072" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Solaceon -->
 		<areaspawn ref="yes" centerx="1382" centery="2986" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1371" centery="2984" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Veilstone -->
 		<areaspawn ref="yes" centerx="1578" centery="2976" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1587" centery="2976" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Pastoria -->
 		<areaspawn ref="yes" centerx="1343" centery="3253" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1352" centery="3253" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Celestic -->
 		<areaspawn ref="yes" centerx="1248" centery="2879" centerz="7" radius="4">
@@ -690,81 +525,51 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Nuvema -->
-		<areaspawn ref="yes" centerx="1261" centery="860" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1249" centery="853" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Accumula -->
-		<areaspawn ref="yes" centerx="1217" centery="682" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1220" centery="669" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Striaton -->
-		<areaspawn ref="yes" centerx="1216" centery="596" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1225" centery="596" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Nacrene -->
 		<areaspawn ref="yes" centerx="1070" centery="636" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="1079" centery="637" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Castelia -->
 		<areaspawn ref="yes" centerx="754" centery="766" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="763" centery="767" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Nimbasa -->
 		<areaspawn ref="yes" centerx="756" centery="534" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="748" centery="534" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Driftveil -->
 		<areaspawn ref="yes" centerx="492" centery="567" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="483" centery="567" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Mistralton -->
 		<areaspawn ref="yes" centerx="232" centery="418" centerz="7" radius="4">
@@ -833,37 +638,17 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Aspertia -->
-		<areaspawn ref="yes" centerx="236" centery="720" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="245" centery="720" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Floccesy -->
-		<areaspawn ref="yes" centerx="290" centery="627" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="282" centery="628" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
-		</areaspawn>
 	<!-- Virbank -->
 		<areaspawn ref="yes" centerx="412" centery="766" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 		<areaspawn ref="yes" centerx="404" centery="767" centerz="7" radius="4">
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="2"/>
-			<monster name="Runaway Stantler" amount="1"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="2"/>
+			<monster name="Stray Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Humilau -->
 		<areaspawn ref="yes" centerx="1312" centery="309" centerz="7" radius="4">
