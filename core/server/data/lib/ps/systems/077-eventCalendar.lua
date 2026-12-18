@@ -949,6 +949,72 @@ EventCalendar.RAIDS = {
                                                 "christmasRunawayStantler" } },
 }
 local RAID_FIRST_DELAY = 5 * 60
+local RAID_SWEEP_DELAY = 5 -- seconds between clearing a holiday's last raid and starting the next
+
+-- What a raid file puts down (data/raids/events/<file>.xml): its monster areas and loose items
+local raidLeftovers = {}
+local function leftoversOf(name)
+    if (raidLeftovers[name]) then
+        return raidLeftovers[name]
+    end
+    local found = { areas = {}, items = {}, monsters = {} }
+    local list = io.open("data/raids/raids.xml", "r")
+    local text = list and list:read("*a") or ""
+    if (list) then
+        list:close()
+    end
+    local fileName = nil
+    for raid in text:gmatch("<raid [^>]+>") do
+        if (raid:match('name="([^"]+)"') == name) then
+            fileName = raid:match('file="([^"]+)"')
+        end
+    end
+    local file = fileName and io.open("data/raids/" .. fileName, "r")
+    if (file) then
+        local body = file:read("*a")
+        file:close()
+        for x, y, z, radius in body:gmatch('<areaspawn[^>]-centerx="(%d+)" centery="(%d+)" centerz="(%d+)" radius="(%d+)"') do
+            found.areas[#found.areas + 1] = { pos = { x = tonumber(x), y = tonumber(y), z = tonumber(z) }, radius = tonumber(radius) }
+        end
+        for id, x, y, z in body:gmatch('<itemspawn[^>]-id="(%d+)" x="(%d+)" y="(%d+)" z="(%d+)"') do
+            found.items[#found.items + 1] = { id = tonumber(id), pos = { x = tonumber(x), y = tonumber(y), z = tonumber(z) } }
+        end
+        for monster in body:gmatch('<monster name="([^"]+)"') do
+            found.monsters[monster] = true
+        end
+    end
+    raidLeftovers[name] = found
+    return found
+end
+
+-- Takes away what a holiday's raids left (the monsters nobody fought, the items nobody picked up).
+-- The raids are written with ref="yes": one doesn't start again while anything it put down is
+-- still there, and with a raid in every town of every region some town always has some left.
+function EventCalendar.sweepRaids(id)
+    local raid = EventCalendar.RAIDS[id]
+    local removed = 0
+    for _, name in ipairs(raid and raid.names or {}) do
+        local left = leftoversOf(name)
+        for _, area in ipairs(left.areas) do
+            local reach = area.radius + 8 -- they wander and chase a little
+            for _, cid in ipairs(getSpectators(area.pos, reach, reach, false) or {}) do
+                if (isMonster(cid) and not isSummon(cid) and left.monsters[getCreatureName(cid)]) then
+                    doRemoveCreature(cid)
+                    removed = removed + 1
+                end
+            end
+        end
+        for _, item in ipairs(left.items) do
+            local thing = getTileItemById(item.pos, item.id)
+            while (thing and thing.uid and thing.uid > 0) do
+                doRemoveItem(thing.uid)
+                removed = removed + 1
+                thing = getTileItemById(item.pos, item.id)
+            end
+        end
+    end
+    return removed
+end
 
 -- AnniversaryEvent and the old globalevents call this name
 if (not executeRaid) then
@@ -1019,17 +1085,23 @@ function EventCalendar.onThink()
     AnniversaryEvent.sync()
     AnniversaryEvent.syncNpcs()
     HalloweenEvent.syncNpcs()
+    ChristmasEvent.syncNpcs()
     BeachPikachu.onThink()
     RareSpawns.onThink()
 
     for id, raid in pairs(EventCalendar.RAIDS) do
         if (not EventCalendar.isActive(id)) then
+            if (lastRaid[id]) then
+                EventCalendar.sweepRaids(id)
+            end
             lastRaid[id] = nil
         elseif (not lastRaid[id]) then
             lastRaid[id] = now - raid.interval + RAID_FIRST_DELAY
         elseif (now - lastRaid[id] >= raid.interval) then
             lastRaid[id] = now
-            doExecuteRaid(raid.names[getRandom(1, #raid.names)])
+            EventCalendar.sweepRaids(id)
+            local name = raid.names[getRandom(1, #raid.names)]
+            addEvent(doExecuteRaid, RAID_SWEEP_DELAY * 1000, name)
         end
     end
 

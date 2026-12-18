@@ -3309,7 +3309,11 @@ local function testDecorations(cid)
         local ids = {}
         for _, id in ipairs(set.items) do ids[id] = true end
         if (set.first) then ids[set.first] = true end
-        local r = D.CONFIG.maxDistance
+        for _, roles in ipairs({ set.roles or {}, set.noSnowRoles or {} }) do
+            for _, id in pairs({ roles.center or 0, roles.door or 0, roles.wall or 0 }) do ids[id] = true end
+            for _, id in ipairs(roles.ring or {}) do ids[id] = true end
+        end
+        local r = math.max(D.CONFIG.maxDistance, 24) -- a layout reaches 24 tiles from the temple
         for x = viridian.pos.x - r, viridian.pos.x + r do
             for y = viridian.pos.y - r, viridian.pos.y + r do
                 local pos = { x = x, y = y, z = viridian.pos.z }
@@ -3325,6 +3329,29 @@ local function testDecorations(cid)
         check("Decorations: the set is up in Viridian, script protected so players can't move it", #props >= 3, #props)
         check("Decorations: a tile with a prop is no longer a spot", props[1] and not D.isSpot(props[1]))
     end
+    -- the towns' layouts (lib/ps/config/decorationLayouts.lua): every prop still fits the map
+    -- (with the props of the set up now, which checkSpot doesn't count against their own tile)
+    local towns, misfits = 0, {}
+    local roles = set and set.roles or { center = 2105, ring = { 2105 }, door = 2105, wall = 6502 }
+    for _, zone in ipairs(Weather.getZones()) do
+        local layout = D.getLayout(zone)
+        if (layout) then
+            towns = towns + 1
+            local zoneRoles = (set and set.noSnowRoles and (zone.climate == "tropical" or zone.climate == "desert"))
+                and set.noSnowRoles or roles
+            for _, prop in ipairs(D.layoutProps(layout, zoneRoles)) do
+                local fits = prop.wall and D.hasHook(prop.pos) or (not prop.wall and D.checkSpot(prop.pos, prop.itemid))
+                if (not fits) then
+                    misfits[#misfits + 1] = string.format("%s %d,%d,%d", zone.name, prop.pos.x, prop.pos.y, prop.pos.z)
+                end
+            end
+        end
+    end
+    check("Decorations: most towns have a layout", towns >= 80, towns)
+    check("Decorations: every layout prop fits (a wall with a hook, or a clear tile)", #misfits == 0,
+        table.concat(misfits, "; ", 1, math.min(#misfits, 8)))
+    local santa = viridian and ChristmasEvent.getSantaSpot(viridian)
+    check("Christmas: Santa has a spot in Viridian, off the decorations", santa ~= nil)
 end
 
 local function testHandDecorations(cid)

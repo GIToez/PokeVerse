@@ -80,3 +80,89 @@ ChristmasEvent.onPlayerKill = function(cid, target, lastHit)
         doPlayerSafeAddItem(cid, table.random(ChristmasEvent.PRESENT_ITEMIDS), 1, true, true)
     end
 end
+---------------------------------------------------------------------------------------------------
+-- Santa Claus in every town while Christmas runs
+---------------------------------------------------------------------------------------------------
+
+-- npc/Santa Claus.xml: Christmas Tokens (from the raids' Rocket Bots, Stantler and Team Rocket) and
+-- Token Boxes (from presents and the Grinch invasion) for christmas gifts
+ChristmasEvent.NPC = "Santa Claus"
+ChristmasEvent.NPC_NEAR = 2 -- tiles from the town's temple spot, at least
+ChristmasEvent.NPC_FAR = 10
+ChristmasEvent.NPC_DELAY = 100 -- ms between towns, so the search is spread out
+
+local santaSpots = {}
+
+-- A clear tile near the temple, off the decorations, the doorways and the tiles next to them (the same
+-- every time, so a restart or the next sync finds the Santa it placed)
+function ChristmasEvent.getSantaSpot(zone)
+    if (santaSpots[zone.id] ~= nil) then
+        return santaSpots[zone.id] or nil
+    end
+    local deco = Decorations.busyTiles(zone)
+    local center, best = zone.pos, nil
+    for distance = ChristmasEvent.NPC_NEAR, ChristmasEvent.NPC_FAR do
+        for dx = -distance, distance do
+            for dy = -distance, distance do
+                if (not best and math.max(math.abs(dx), math.abs(dy)) == distance) then
+                    local pos = { x = center.x + dx, y = center.y + dy, z = center.z }
+                    local free = true
+                    for _, spot in ipairs(deco) do
+                        if (math.max(math.abs(spot.x - pos.x), math.abs(spot.y - pos.y)) <= 1) then
+                            free = false
+                            break
+                        end
+                    end
+                    if (free and Decorations.isSpot(pos, 1)) then
+                        best = pos
+                    end
+                end
+            end
+        end
+        if (best) then
+            break
+        end
+    end
+    santaSpots[zone.id] = best or false
+    return best
+end
+
+local santaShown = nil
+local santaPlaced = {}
+
+function ChristmasEvent.syncNpcs()
+    local active = EventCalendar.isActive("christmas") ~= nil
+    if (santaShown == active) then
+        return
+    end
+    santaShown = active
+    for i, zone in ipairs(Weather.getZones()) do
+        addEvent(function()
+            if (santaShown ~= active) then
+                return
+            end
+            local placed = santaPlaced[zone.id]
+            if (placed and not (isCreature(placed) and getCreatureName(placed) == ChristmasEvent.NPC)) then
+                placed = nil
+            end
+            if (not active) then
+                local pos = santaSpots[zone.id]
+                local npc = placed or (pos and getNpcAtPosition(pos, ChristmasEvent.NPC))
+                if (npc) then
+                    doRemoveCreature(npc)
+                end
+                santaPlaced[zone.id] = nil
+            elseif (not zone.none) then
+                local pos = ChristmasEvent.getSantaSpot(zone)
+                if (pos) then
+                    local npc = placed or getNpcAtPosition(pos, ChristmasEvent.NPC)
+                    if (not npc) then
+                        local cid = doCreateNpc(ChristmasEvent.NPC, pos, false, 1)
+                        npc = type(cid) == "number" and cid or nil
+                    end
+                    santaPlaced[zone.id] = npc
+                end
+            end
+        end, i * ChristmasEvent.NPC_DELAY)
+    end
+end
