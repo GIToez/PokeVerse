@@ -3347,6 +3347,16 @@ local function testDecorations(cid)
                     fits, why = D.hasHook(prop.pos), "no hook"
                 else
                     fits, why = D.checkSpot(prop.pos, prop.itemid)
+                    -- the props up now may be another set's (a preview, a change of season under way): a
+                    -- tile with a decoration on it fits if it would without that decoration
+                    local info = getTileInfo(prop.pos)
+                    for stackpos = 0, (info and info.things or 1) - 1 do
+                        local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
+                        if (not fits and thing and thing.uid and thing.uid > 0 and not isCreature(thing.uid) and
+                                getItemAttribute(thing.uid, "scriptprotected") == true) then
+                            fits, why = D.checkSpot(prop.pos, thing.itemid)
+                        end
+                    end
                 end
                 if (not fits) then
                     local ids = {}
