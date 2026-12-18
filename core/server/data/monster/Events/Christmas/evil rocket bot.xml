@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <monster name="Evil Rocket Bot" nameDescription="an Evil Rocket Bot" race="blood" experience="17" speed="290" manacost="0" minLevel="100" maxLevel="100" sex="2">
 	<health now="1000" max="1000"/>
 	<look type="1226" head="0" body="0" legs="0" feet="0" corpse="18751"/>
@@ -24,8 +24,6 @@
 		<attack name="script_Earthquake" interval="6000" chance="30" />
 		<attack name="script_Flame Wheel" interval="8000" chance="30" />
 		<attack name="script_Hydro Pump" interval="10000" chance="30" />
-		<attack name="script_Sing" interval="12000" chance="30" />
-		<attack name="script_Sleep Powder" interval="14000" chance="30" />
 		<attack name="script_Thunder" interval="16000" chance="30" />
 		<attack name="script_Hurricane" interval="18000" chance="30" />
 		<attack name="script_Inferno" interval="20000" chance="30" />

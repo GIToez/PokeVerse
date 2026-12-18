@@ -52,6 +52,9 @@ ChristmasEvent.DROP_CHANCE = 20000 -- 20%
 ChristmasEvent.PRESENT_ITEMIDS = {14639, 14640}
 
 ChristmasEvent.onSpawn = function(cid)
+    if (ChristmasEvent.noSwap) then -- set while a test spawns the very Pokemon it means to
+        return false
+    end
     local special = SPECIAL_POKEMON[getCreatureName(cid)]
     if (special and getRandom(1, SPECIAL_POKEMON_CHANCE) <= 1) then
         if (type(special) == "table") then

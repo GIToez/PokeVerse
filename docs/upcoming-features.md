@@ -3206,6 +3206,13 @@ trade NPCs that are placed. These parts were never put on this map, so they don'
   and Unova too (`scripts/build_holidays.py` writes those sections). Before the next raid of a
   holiday, and when it ends, `EventCalendar.sweepRaids` takes away what the last one left: a
   raid doesn't start again while anything it put down is still there.
+- **Done:** the city raids go by a town's place on a trainer's journey (`EARLY`/`LATE` in
+  `scripts/build_holidays.py`): the starting towns and first gyms' get only the presents and pots to
+  pick up, the middle ones Mini Rocket Bots (level 18-22) and Stray Stantler (18-24) and no Team
+  Rocket or Evil Rocket Bot, the later ones the lot. The Rocket Snowball never puts a trainer to
+  sleep (they turn into a snowman), sends a Pokemon to sleep one time in five, and not again for
+  10 seconds after it wakes; the Evil Rocket Bot lost Sing and Sleep Powder. What a raid leaves is
+  cleared after 15 minutes.
 - **Christmas:** Rundolph and Aldabonero aren't placed, so Santa's delivery quest can't start. Aldabonero's North Pole teleport (3221,1306,7) is marked "TODO POS FIX".
   Officer Jenny's Christmas quests (radar, cloak, saw) are commented out, but Santa's quest
   needs the radar, and no Officer Jenny stands at the Christmas village (5423,383,7).

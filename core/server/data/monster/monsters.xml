@@ -2075,6 +2075,8 @@
 			<monster name="Rocket Bot" file="Events/Christmas/rocket bot.xml"/>
 			<monster name="Evil Rocket Bot" file="Events/Christmas/evil rocket bot.xml"/>
 			<monster name="Runaway Stantler" file="Events/Christmas/runaway stantler.xml"/>
+			<monster name="Mini Rocket Bot" file="Events/Christmas/mini rocket bot.xml"/>
+			<monster name="Stray Stantler" file="Events/Christmas/stray stantler.xml"/>
 			<monster name="Christmas Abra" file="Events/Christmas/christmas abra.xml"/>
 			<monster name="Christmas Bulbasaur" file="Events/Christmas/christmas bulbasaur.xml"/>
 			<monster name="Christmas Caterpie" file="Events/Christmas/christmas caterpie.xml"/>

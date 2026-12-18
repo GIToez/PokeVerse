@@ -2,34 +2,6 @@
 <raid>
 	<announce delay="0" type="warning" message="Halloween raid: Haunted Gastly, Haunter and Gengar are loose in every city!"/>
 	<!-- Viridian -->
-		<areaspawn ref="yes" centerx="3295" centery="605" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3328" centery="584" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3285" centery="908" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3279" centery="555" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3312" centery="559" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3326" centery="550" centerz="7" radius="4">
-			<monster name="Halloween Boss Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Cerulean -->
 		<areaspawn ref="yes" centerx="3875" centery="278" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
@@ -201,44 +173,6 @@
 			<monster name="Halloween Boss Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Pewter -->
-		<areaspawn ref="yes" centerx="3298" centery="332" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3299" centery="310" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3268" centery="289" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3287" centery="266" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3266" centery="257" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3318" centery="287" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3317" centery="317" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="3338" centery="287" centerz="7" radius="4">
-			<monster name="Halloween Boss Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Saffron -->
 		<areaspawn ref="yes" centerx="3927" centery="445" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
@@ -304,60 +238,10 @@
 		</areaspawn>
 	<!-- every town of Johto, Hoenn, Sinnoh and Unova: scripts/build_holidays.py writes this part -->
 	<!-- Littleroot -->
-		<areaspawn ref="yes" centerx="518" centery="1839" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="510" centery="1839" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Oldale -->
-		<areaspawn ref="yes" centerx="516" centery="1715" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="526" centery="1715" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Petalburg -->
-		<areaspawn ref="yes" centerx="393" centery="1695" centerz="6" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="401" centery="1696" centerz="6" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Rustboro -->
-		<areaspawn ref="yes" centerx="260" centery="1512" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="252" centery="1514" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Dewford -->
-		<areaspawn ref="yes" centerx="409" centery="2012" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="401" centery="2013" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Slateport -->
 		<areaspawn ref="yes" centerx="728" centery="1794" centerz="6" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
@@ -469,205 +353,135 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- New Bark -->
-		<areaspawn ref="yes" centerx="2711" centery="805" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2723" centery="804" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Cherrygrove -->
-		<areaspawn ref="yes" centerx="2546" centery="840" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2536" centery="834" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Violet -->
-		<areaspawn ref="yes" centerx="2512" centery="565" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="2524" centery="565" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Azalea -->
-		<areaspawn ref="yes" centerx="2395" centery="1044" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2388" centery="1038" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2397" centery="1032" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2396" centery="1038" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Goldenrod -->
-		<areaspawn ref="yes" centerx="2289" centery="732" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2289" centery="728" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2280" centery="729" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2281" centery="729" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Ecruteak -->
-		<areaspawn ref="yes" centerx="2288" centery="409" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2299" centery="409" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2300" centery="409" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2291" centery="409" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Olivine -->
-		<areaspawn ref="yes" centerx="2107" centery="499" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2118" centery="499" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2119" centery="499" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2110" centery="499" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Cianwood -->
-		<areaspawn ref="yes" centerx="1902" centery="640" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1913" centery="640" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1914" centery="640" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1905" centery="640" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Mahogany -->
-		<areaspawn ref="yes" centerx="2526" centery="391" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2535" centery="391" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2538" centery="391" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2534" centery="378" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Blackthorn -->
-		<areaspawn ref="yes" centerx="2721" centery="387" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2732" centery="387" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="2733" centery="387" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="2724" centery="387" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Twinleaf -->
-		<areaspawn ref="yes" centerx="731" centery="3377" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="743" centery="3382" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Sandgem -->
-		<areaspawn ref="yes" centerx="818" centery="3307" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="832" centery="3303" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Jubilife -->
-		<areaspawn ref="yes" centerx="830" centery="3161" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="820" centery="3156" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Canalave -->
-		<areaspawn ref="yes" centerx="679" centery="3126" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="673" centery="3121" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="685" centery="3115" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="682" centery="3121" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Oreburgh -->
-		<areaspawn ref="yes" centerx="1053" centery="3137" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1045" centery="3134" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Floaroma -->
+		<areaspawn ref="yes" centerx="866" centery="3034" centerz="7" radius="4">
+			<monster name="Halloween Gastly" amount="2"/>
+			<monster name="Halloween Haunter" amount="2"/>
+			<monster name="Halloween Gengar" amount="1"/>
+		</areaspawn>
 		<areaspawn ref="yes" centerx="856" centery="3034" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="868" centery="3035" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Eterna -->
-		<areaspawn ref="yes" centerx="1038" centery="2879" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1032" centery="2874" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1028" centery="2874" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1042" centery="2874" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Hearthome -->
-		<areaspawn ref="yes" centerx="1278" centery="3077" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1279" centery="3072" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1268" centery="3072" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1267" centery="3072" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Solaceon -->
-		<areaspawn ref="yes" centerx="1384" centery="2989" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1382" centery="2986" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
@@ -678,29 +492,29 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Veilstone -->
-		<areaspawn ref="yes" centerx="1584" centery="2981" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1578" centery="2976" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1576" centery="2982" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1587" centery="2976" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Pastoria -->
-		<areaspawn ref="yes" centerx="1349" centery="3258" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1343" centery="3253" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1339" centery="3253" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1352" centery="3253" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Celestic -->
-		<areaspawn ref="yes" centerx="1247" centery="2885" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1248" centery="2879" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
@@ -711,29 +525,29 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Snowpoint -->
-		<areaspawn ref="yes" centerx="1139" centery="2575" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1143" centery="2570" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1131" centery="2572" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1131" centery="2570" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Sunyshore -->
-		<areaspawn ref="yes" centerx="1820" centery="3201" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1820" centery="3196" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1810" centery="3196" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1811" centery="3197" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Valor Lakefront -->
-		<areaspawn ref="yes" centerx="1561" centery="3234" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1571" centery="3234" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
@@ -744,7 +558,7 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Fight Area -->
-		<areaspawn ref="yes" centerx="1451" centery="2814" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1452" centery="2809" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
@@ -766,139 +580,109 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Resort Area -->
-		<areaspawn ref="yes" centerx="1646" centery="2840" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1655" centery="2837" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1658" centery="2838" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1652" centery="2824" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Nuvema -->
-		<areaspawn ref="yes" centerx="1249" centery="853" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1257" centery="865" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Accumula -->
-		<areaspawn ref="yes" centerx="1219" centery="682" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1206" centery="678" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Striaton -->
-		<areaspawn ref="yes" centerx="1222" centery="601" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="1212" centery="596" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Nacrene -->
-		<areaspawn ref="yes" centerx="1079" centery="641" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1070" centery="636" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1071" centery="636" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1079" centery="637" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Castelia -->
-		<areaspawn ref="yes" centerx="763" centery="771" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="754" centery="766" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="755" centery="766" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="763" centery="767" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Nimbasa -->
-		<areaspawn ref="yes" centerx="755" centery="539" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="756" centery="534" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="745" centery="534" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="748" centery="534" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Driftveil -->
-		<areaspawn ref="yes" centerx="491" centery="572" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="492" centery="567" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="481" centery="570" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="483" centery="567" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Mistralton -->
-		<areaspawn ref="yes" centerx="228" centery="418" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="232" centery="418" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="239" centery="424" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="241" centery="418" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Icirrus -->
-		<areaspawn ref="yes" centerx="491" centery="255" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="487" centery="250" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="483" centery="250" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="479" centery="237" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Opelucid -->
-		<areaspawn ref="yes" centerx="720" centery="296" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="721" centery="291" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="726" centery="284" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="713" centery="291" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Lacunosa -->
-		<areaspawn ref="yes" centerx="1101" centery="295" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1111" centery="295" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1113" centery="295" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1101" centery="282" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Undella -->
-		<areaspawn ref="yes" centerx="1182" centery="444" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1174" centery="443" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
@@ -909,67 +693,47 @@
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Black -->
-		<areaspawn ref="yes" centerx="1029" centery="523" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1030" centery="518" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1019" centery="518" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1018" centery="518" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Aspertia -->
-		<areaspawn ref="yes" centerx="242" centery="725" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="232" centery="723" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Floccesy -->
-		<areaspawn ref="yes" centerx="292" centery="627" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
-		<areaspawn ref="yes" centerx="277" centery="629" centerz="7" radius="4">
-			<monster name="Halloween Gastly" amount="2"/>
-			<monster name="Halloween Haunter" amount="2"/>
-			<monster name="Halloween Gengar" amount="1"/>
-		</areaspawn>
 	<!-- Virbank -->
-		<areaspawn ref="yes" centerx="408" centery="771" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="412" centery="766" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="400" centery="768" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="404" centery="767" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Humilau -->
-		<areaspawn ref="yes" centerx="1301" centery="309" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1312" centery="309" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1313" centery="309" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1304" centery="309" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
 	<!-- Lentimas -->
-		<areaspawn ref="yes" centerx="1132" centery="500" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1129" centery="495" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1138" centery="487" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="1137" centery="495" centerz="7" radius="4">
 			<monster name="Halloween Gastly" amount="2"/>
 			<monster name="Halloween Haunter" amount="2"/>
 			<monster name="Halloween Gengar" amount="1"/>
