@@ -7,7 +7,7 @@ Decorations (lib/ps/config/decorationLayouts.lua, used by lib/ps/systems/080-dec
 each town gets a layout of places by role, and each decoration set fills the roles with its own
 props (Decorations.SETS[...].roles), so one layout serves Christmas, Halloween and every season:
 
-- house: a prop beside each house's front door (map-house.xml's entries), on the street side.
+- house: a prop by each house's front door (map-house.xml's entries), a step out and to one side.
 - door: the public buildings near the temple (the Pokemon Center, the Mart, the Gym, ...; a
   two-tile doorway under a roof with a wall on each side, houses have one-tile doors): a prop
   each side of the doorway, on the street, a wall prop (a wreath, a tapestry) on the wall beside
@@ -249,12 +249,13 @@ def layout_for(s, pos, entries=()):
     if best:
         center, ring = best[1], best[2]
 
-    # a prop beside each house's front door, on the street
+    # a prop by each house's front door, a step out into the street and to one side: right beside the
+    # door, a tall prop (a tree) is drawn up into the house's wall
     taken = used + ([center] + ring if center else [])
     houses = []
     for out, step in fronts:
         for side in (1, -1):
-            q = (out[0] + side * abs(step[1]), out[1] + side * abs(step[0]), z)
+            q = (out[0] + side * abs(step[1]) + step[0], out[1] + side * abs(step[0]) + step[1], z)
             if s.walkable(*q) and s.bare(*q) and s.outdoors(*q) and ring_joined(s, q) and \
                     q not in clear and not any(near(q, t, 1) for t in taken + houses):
                 houses.append(q)
