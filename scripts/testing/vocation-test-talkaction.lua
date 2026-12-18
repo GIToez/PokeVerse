@@ -2633,7 +2633,7 @@ local function testHalloween(cid)
         date(halloween.endsAt) == "2026-11-02 06:00", halloween and date(halloween.startsAt) .. " - " .. date(halloween.endsAt))
 
     local raids = read("data/raids/raids.xml") or ""
-    -- the raids that come to the Kanto towns (the others have their own arenas)
+    -- the raids that come to the towns (the others have their own arenas)
     local townRaids = { ["Halloween"] = true, ["christmasStolenPresent"] = true, ["christmasRocketBots"] = true,
                         ["christmasRunawayStantler"] = true }
     local names = {}
@@ -2648,30 +2648,48 @@ local function testHalloween(cid)
         check("Holiday raids: " .. name .. " doesn't block the others", line and line:find('reftype="single"') ~= nil, line)
         local text = line and read("data/raids/" .. line:match('file="([^"]+)"'))
         check("Holiday raids: " .. name .. " has its file", text ~= nil, line)
+        -- one check a raid file: with every town of every region they hold hundreds of areas
+        local areas, cramped, far = 0, {}, {}
         for cx, cy, cz, r, body in (text or ""):gmatch('<areaspawn[^>]-centerx="(%d+)" centery="(%d+)" centerz="(%d+)" radius="(%d+)">(.-)</areaspawn>') do
             local center, radius, amount = { x = tonumber(cx), y = tonumber(cy), z = tonumber(cz) }, tonumber(r), 0
             for count in body:gmatch('amount="(%d+)"') do amount = amount + tonumber(count) end
-            local free = 0
-            for dx = -radius, radius do
-                for dy = -radius, radius do
-                    local pos = { x = center.x + dx, y = center.y + dy, z = center.z }
-                    local ground = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = 0 })
-                    local info = getTileInfo(pos)
-                    if (ground and ground.itemid ~= 0 and info and not info.protection and not info.house and
-                            doTileQueryAdd(cid, pos) == RETURNVALUE_NOERROR) then
-                        free = free + 1
+            local need, free = math.min(amount, (2 * radius + 1) ^ 2), 0
+            areas = areas + 1
+            -- nearest tiles first, and no further than it takes (a script call slows down with every tile it reads)
+            for ring = 0, radius do
+                for dx = -ring, ring do
+                    for dy = -ring, ring do
+                        if (free < need and math.max(math.abs(dx), math.abs(dy)) == ring) then
+                            local pos = { x = center.x + dx, y = center.y + dy, z = center.z }
+                            local ground = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = 0 })
+                            local info = getTileInfo(pos)
+                            if (ground and ground.itemid ~= 0 and info and not info.protection and not info.house and
+                                    doTileQueryAdd(cid, pos) == RETURNVALUE_NOERROR) then
+                                free = free + 1
+                            end
+                        end
                     end
                 end
             end
             local where = string.format("%d,%d,%d", center.x, center.y, center.z)
-            check("Holiday raids: " .. name .. " spawn " .. where .. " has room for its " .. amount, free >= math.min(amount, (2 * radius + 1) ^ 2),
-                free .. " free")
+            if (free < need) then
+                cramped[#cramped + 1] = where .. " (" .. free .. "/" .. need .. ")"
+            end
             if (townRaids[name]) then
                 local zone = Weather.zoneAt(center)
                 local distance = zone and math.max(math.abs(zone.pos.x - center.x), math.abs(zone.pos.y - center.y))
-                check("Holiday raids: " .. name .. " spawn " .. where .. " is by a town", zone and distance <= 150,
-                    zone and (zone.name .. " " .. distance))
+                if (not zone or distance > 150) then
+                    far[#far + 1] = where
+                end
             end
+        end
+        if (areas > 0) then
+            check("Holiday raids: every spawn area of " .. name .. " has room for its monsters", #cramped == 0,
+                areas .. " areas; " .. table.concat(cramped, ", ", 1, math.min(#cramped, 8)))
+        end
+        if (areas > 0 and townRaids[name]) then
+            check("Holiday raids: every spawn area of " .. name .. " is by a town", #far == 0,
+                table.concat(far, ", ", 1, math.min(#far, 8)))
         end
         local items, grounded = 0, 0
         for x, y, z in (text or ""):gmatch('<itemspawn[^>]-x="(%d+)" y="(%d+)" z="(%d+)"') do
