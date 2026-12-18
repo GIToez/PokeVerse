@@ -3334,6 +3334,14 @@ local function testDecorations(cid)
     -- the towns' layouts (lib/ps/config/decorationLayouts.lua): every prop still fits the map
     -- (with the props of the set up now, which checkSpot doesn't count against their own tile)
     local towns, misfits = 0, {}
+    local decorationIds = {}
+    for _, each in pairs(D.SETS) do
+        for _, r in ipairs({ each.roles or {}, each.noSnowRoles or {} }) do
+            for _, id in pairs({ r.center or 0, r.door or 0, r.wall or 0, r.facade or 0, r.house or 0 }) do decorationIds[id] = true end
+            for _, id in ipairs(r.ring or {}) do decorationIds[id] = true end
+        end
+        for _, id in ipairs(each.items or {}) do decorationIds[id] = true end
+    end
     local roles = set and set.roles or { center = 2105, ring = { 2105 }, door = 2105, wall = 6502 }
     for _, zone in ipairs(Weather.getZones()) do
         local layout = D.getLayout(zone)
@@ -3352,8 +3360,7 @@ local function testDecorations(cid)
                     local info = getTileInfo(prop.pos)
                     for stackpos = 0, (info and info.things or 1) - 1 do
                         local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
-                        if (not fits and thing and thing.uid and thing.uid > 0 and not isCreature(thing.uid) and
-                                getItemAttribute(thing.uid, "scriptprotected") == true) then
+                        if (not fits and thing and thing.itemid and decorationIds[thing.itemid]) then
                             fits, why = D.checkSpot(prop.pos, thing.itemid)
                         end
                     end
