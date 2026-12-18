@@ -56,6 +56,7 @@ REACH = 24          # tiles from the temple a layout looks
 DOORS = 4           # public buildings decorated per town, nearest the temple first
 ALWAYS_ON_TOP = 1 << 13
 HORIZONTAL = 1 << 18  # items.otb: a wall with a hook on its south face
+HANGABLE = 1 << 16    # items.otb: a thing that hangs on a hook
 DECO = dict(per_town=6, min_distance=2, max_distance=16, clearance=2, spacing=3)  # Decorations.CONFIG
 
 
@@ -69,6 +70,16 @@ def door_ids():
 
 
 DOOR_IDS = door_ids()
+
+
+def sliding_ids():
+    """the automatic doors' panels (lib/ps/events/movements/activationTile.lua turns them into each other)"""
+    path = os.path.join(ROOT, 'core', 'server', 'data', 'lib', 'ps', 'events', 'movements', 'activationTile.lua')
+    text = open(path, encoding='latin-1').read()
+    return {int(i) for i in re.findall(r'(?:fromId|toId)\s*=\s*(\d+)', text)}
+
+
+SLIDING = sliding_ids()
 
 
 def region_of(x, y):
@@ -132,8 +143,17 @@ class Spots:
     def door(self, x, y, z):
         return any(i in DOOR_IDS for i in self.ids.get((x, y, z), []))
 
+    def wall(self, x, y, z):
+        """a wall facing the street (a hook on its south face), or an automatic door's panel"""
+        return any(self.flags(i) & HORIZONTAL or i in SLIDING for i in self.ids.get((x, y, z), []))
+
     def hook(self, x, y, z):
-        return any(self.flags(i) & HORIZONTAL for i in self.ids.get((x, y, z), []))
+        """a wall with a hook and nothing hanging on it yet: a hanging thing (a wreath) has the flag too.
+        Not an automatic door's panel either: it slides (turns into another item) when someone comes."""
+        ids = self.ids.get((x, y, z), [])
+        if any(self.flags(i) & HANGABLE or i in SLIDING for i in ids):
+            return False
+        return any(self.flags(i) & HORIZONTAL for i in ids)
 
     def open(self, x, y, z):
         return self.walkable(x, y, z) and self.outdoors(x, y, z)
@@ -179,7 +199,7 @@ def find_doors(s, pos):
             def doorway(a):
                 return s.walkable(a, y, z) and not s.outdoors(a, y, z) and s.open(a, y + 1, z)
             if doorway(x) and doorway(x + 1) and not doorway(x - 1) and not doorway(x + 2) \
-                    and s.hook(x - 1, y, z) and s.hook(x + 2, y, z):
+                    and s.wall(x - 1, y, z) and s.wall(x + 2, y, z):
                 found.append((max(abs(x - pos[0]), abs(y - pos[1])), x, y))
     found.sort()
     return [(x, y) for _, x, y in found]
@@ -190,13 +210,16 @@ def layout_for(s, pos, entries=()):
     doors, clear = [], []
     for x, y in find_doors(s, pos)[:DOORS]:
         door = {'walls': [], 'floor': [], 'facade': []}
-        for wx in (x - 1, x + 2):
-            door['walls'].append((wx, y, z))
+        for wx, step in ((x - 1, -1), (x + 2, 1)):
+            # beside the doorway, or past the door's sliding panel
+            wall = next((wx + k * step for k in (0, 1) if s.hook(wx + k * step, y, z)), None)
+            if wall is not None:
+                door['walls'].append((wall, y, z))
         # the rest of the front: every other hook along the wall, out from the door, while it lasts
         for step in (-1, 1):
             wx = x - 1 if step < 0 else x + 2
             while s.hook(wx + step, y, z) and len(door['facade']) < 8:
-                if s.hook(wx + 2 * step, y, z):
+                if s.hook(wx + 2 * step, y, z) and not any(abs(wx + 2 * step - w[0]) <= 1 for w in door['walls']):
                     door['facade'].append((wx + 2 * step, y, z))
                 wx += 2 * step
         # the doorway and two tiles in front of it stay clear
