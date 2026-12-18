@@ -1712,12 +1712,15 @@ play data. Pokémon energy balance (see [energy](#pokémon-energy)) is still to 
       - **Town layouts** (`lib/ps/config/decorationLayouts.lua`, written from the map by
         `scripts/build_holidays.py`; run it again after a town changes): every town but four
         tiny islands has one. The town's square (the most open ground near the temple) gets a
-        centrepiece with a prop on each corner around it, and the Pokemon Center's and the
-        Mart's doorways are framed: a prop each side on the street and a wall prop (a wreath,
-        a tapestry) on the wall each side. The doorways and the two tiles in front stay clear.
+        centrepiece with a prop on each corner around it; the Pokemon Center's and the Mart's
+        doorways are framed: a prop each side on the street, a wall prop (a wreath, a
+        tapestry) on the wall each side and more along the rest of the front; and every
+        house's front door gets a prop beside it on the street (a small Christmas tree, a
+        jack-o'-lantern). The doorways and the steps in front stay clear.
         Each set fills the roles with its own props (`roles` in `Decorations.SETS`): Christmas
-        is a big decorated tree with snowmen and presents around it, snowmen at the doors and
-        wreaths on the walls (presents instead of snowmen in the tropics and the desert);
+        is a big decorated tree with snowmen and presents around it, snowmen at the doors,
+        wreaths along the fronts and small trees by the houses (presents instead of snowmen in
+        the tropics and the desert);
         Halloween a pumpkin tree, jack-o'-lanterns and skull candles, skull tapestries; Lunar
         New Year a dragon statue and red lanterns; Anniversary the big cake; Winter a fir tree.
       - A town with no layout gets up to 6 automatic props around the temple: open sky,

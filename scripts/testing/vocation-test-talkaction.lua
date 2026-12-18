@@ -3310,7 +3310,7 @@ local function testDecorations(cid)
         for _, id in ipairs(set.items) do ids[id] = true end
         if (set.first) then ids[set.first] = true end
         for _, roles in ipairs({ set.roles or {}, set.noSnowRoles or {} }) do
-            for _, id in pairs({ roles.center or 0, roles.door or 0, roles.wall or 0 }) do ids[id] = true end
+            for _, id in pairs({ roles.center or 0, roles.door or 0, roles.wall or 0, roles.facade or 0, roles.house or 0 }) do ids[id] = true end
             for _, id in ipairs(roles.ring or {}) do ids[id] = true end
         end
         local r = math.max(D.CONFIG.maxDistance, 24) -- a layout reaches 24 tiles from the temple

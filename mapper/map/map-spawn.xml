@@ -10105,9 +10105,6 @@
   <spawn centerx="571" centery="1324" centerz="5" radius="1">
     <npc name="Nurse Joy" x="1" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="562" centery="1327" centerz="5" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="5" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="793" centery="1370" centerz="5" radius="1">
     <monster name="Trapinch" x="1" y="-1" z="5" spawntime="512" level="0"/>
   </spawn>
@@ -16189,9 +16186,6 @@
   <spawn centerx="988" centery="1312" centerz="6" radius="1">
     <monster name="Wingull" x="0" y="-1" z="6" spawntime="512" level="0"/>
   </spawn>
-  <spawn centerx="1347" centery="1317" centerz="6" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="6" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="1301" centery="1353" centerz="6" radius="1">
     <monster name="Gulpin" x="1" y="-1" z="6" spawntime="60" level="0"/>
   </spawn>
@@ -16537,9 +16531,6 @@
   <spawn centerx="4444" centery="1674" centerz="6" radius="1">
     <monster name="Clefable" x="1" y="0" z="6" spawntime="60" level="0"/>
     <monster name="Wigglytuff" x="1" y="1" z="6" spawntime="60" level="0"/>
-  </spawn>
-  <spawn centerx="384" centery="1680" centerz="6" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="401" centery="1680" centerz="6" radius="1">
     <npc name="Mart" x="-1" y="1" z="6" spawntime="60" level="0"/>
@@ -26635,9 +26626,6 @@
   <spawn centerx="449" centery="1143" centerz="7" radius="1">
     <npc name="Upton Gavin" x="-1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="485" centery="1146" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="4903" centery="1148" centerz="7" radius="1">
     <npc name="Nurse Joy" x="1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
@@ -26852,9 +26840,6 @@
   <spawn centerx="717" centery="1461" centerz="7" radius="1">
     <npc name="Old Man" x="1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="787" centery="1461" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="741" centery="1462" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
@@ -26967,9 +26952,6 @@
   <spawn centerx="3495" centery="1501" centerz="7" radius="1">
     <monster name="Sentret" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="239" centery="1502" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="804" centery="1503" centerz="7" radius="1">
     <npc name="Braidy Salina" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
@@ -27017,9 +26999,6 @@
   <spawn centerx="3512" centery="1510" centerz="7" radius="1">
     <monster name="Hoothoot" x="-1" y="-1" z="7" spawntime="60" level="23"/>
     <monster name="Sentret" x="1" y="-1" z="7" spawntime="60" level="0"/>
-  </spawn>
-  <spawn centerx="554" centery="1512" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3185" centery="1513" centerz="7" radius="1">
     <monster name="Krabby" x="-1" y="-1" z="7" spawntime="60" level="0"/>
@@ -27730,9 +27709,6 @@
   </spawn>
   <spawn centerx="4405" centery="1720" centerz="7" radius="1">
     <npc name="Adventurer Lucy" x="1" y="0" z="7" spawntime="60" level="0"/>
-  </spawn>
-  <spawn centerx="531" centery="1721" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3073" centery="1721" centerz="7" radius="1">
     <npc name="Guide Jocelyn" x="1" y="0" z="7" spawntime="60" level="0"/>
@@ -28613,9 +28589,6 @@
   </spawn>
   <spawn centerx="3633" centery="2006" centerz="7" radius="1">
     <monster name="Weavile" x="-1" y="1" z="7" spawntime="60" level="0"/>
-  </spawn>
-  <spawn centerx="417" centery="2007" centerz="7" radius="1">
-    <npc name="Ranger Club" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="3614" centery="2009" centerz="7" radius="1">
     <monster name="Sneasel" x="-1" y="0" z="7" spawntime="60" level="0"/>
@@ -132526,5 +132499,32 @@
   </spawn>
   <spawn centerx="1089" centery="636" centerz="7" radius="1">
     <npc name="Hiker Tod" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="411" centery="2041" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="477" centery="1209" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="603" centery="1319" centerz="5" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="5" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1395" centery="1358" centerz="6" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="771" centery="1424" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="529" centery="1732" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="368" centery="1734" centerz="6" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="6" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="274" centery="1547" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="516" centery="1499" centerz="7" radius="1">
+    <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
 </spawns>

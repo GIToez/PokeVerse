@@ -7,10 +7,11 @@ Decorations (lib/ps/config/decorationLayouts.lua, used by lib/ps/systems/080-dec
 each town gets a layout of places by role, and each decoration set fills the roles with its own
 props (Decorations.SETS[...].roles), so one layout serves Christmas, Halloween and every season:
 
+- house: a prop beside each house's front door (map-house.xml's entries), on the street side.
 - door: the public buildings near the temple (the Pokemon Center, the Mart, the Gym, ...; a
   two-tile doorway under a roof with a wall on each side, houses have one-tile doors): a prop
-  each side of the doorway, on the street, and a wall prop (a wreath, a tapestry) on the wall
-  beside it. The doorway and the two tiles in front of it stay clear.
+  each side of the doorway, on the street, a wall prop (a wreath, a tapestry) on the wall beside
+  it, and wall props (garlands) along the rest of its front. The doorway and the two tiles in front of it stay clear.
 - center: the town's square, the most open ground near the temple (6x6 tiles walkable and under the
   sky, 4x4 in a cramped town), with the centrepiece (the Christmas tree) in the middle and a prop on
   each corner around it.
@@ -54,6 +55,18 @@ DOORS = 4           # public buildings decorated per town, nearest the temple fi
 ALWAYS_ON_TOP = 1 << 13
 HORIZONTAL = 1 << 18  # items.otb: a wall with a hook on its south face
 DECO = dict(per_town=6, min_distance=2, max_distance=16, clearance=2, spacing=3)  # Decorations.CONFIG
+
+
+def door_ids():
+    xml = open(os.path.join(ROOT, 'core', 'server', 'data', 'items', 'items.xml'), encoding='latin-1').read()
+    ids = set()
+    for m in re.finditer(r'<item (?:id="(\d+)"|fromid="(\d+)" toid="(\d+)")[^>]*name="([^"]*)"', xml):
+        if 'door' in m.group(4).lower():
+            ids |= set(range(int(m.group(1) or m.group(2)), int(m.group(1) or m.group(3)) + 1))
+    return ids
+
+
+DOOR_IDS = door_ids()
 
 
 def region_of(x, y):
@@ -114,6 +127,9 @@ class Spots:
         """nothing loose on the ground: only always-on-top things (borders) besides it"""
         return all(self.flags(i) & ALWAYS_ON_TOP for i in (self.ids.get((x, y, z)) or [])[1:])
 
+    def door(self, x, y, z):
+        return any(i in DOOR_IDS for i in self.ids.get((x, y, z), []))
+
     def hook(self, x, y, z):
         return any(self.flags(i) & HORIZONTAL for i in self.ids.get((x, y, z), []))
 
@@ -167,13 +183,20 @@ def find_doors(s, pos):
     return [(x, y) for _, x, y in found]
 
 
-def layout_for(s, pos):
+def layout_for(s, pos, entries=()):
     z = pos[2]
     doors, clear = [], []
     for x, y in find_doors(s, pos)[:DOORS]:
-        door = {'walls': [], 'floor': []}
+        door = {'walls': [], 'floor': [], 'facade': []}
         for wx in (x - 1, x + 2):
             door['walls'].append((wx, y, z))
+        # the rest of the front: every other hook along the wall, out from the door, while it lasts
+        for step in (-1, 1):
+            wx = x - 1 if step < 0 else x + 2
+            while s.hook(wx + step, y, z) and len(door['facade']) < 8:
+                if s.hook(wx + 2 * step, y, z):
+                    door['facade'].append((wx + 2 * step, y, z))
+                wx += 2 * step
         # the doorway and two tiles in front of it stay clear
         clear += [(x, y, z), (x + 1, y, z), (x, y + 1, z), (x + 1, y + 1, z), (x, y + 2, z), (x + 1, y + 2, z)]
         for fx in (x - 1, x + 2):
@@ -183,6 +206,22 @@ def layout_for(s, pos):
             door['floor'] = []
         doors.append(door)
     used = [p for d in doors for p in d['floor']]
+
+    # the houses' front doors (map-house.xml's entries): the step outside each stays clear
+    fronts = []
+    for hx, hy, hz in entries:
+        if hz != z or max(abs(hx - pos[0]), abs(hy - pos[1])) > REACH + 8:
+            continue
+        # the door is next to the entry: the street side is the entry, or the tile past the door
+        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+            if s.door(hx + dx, hy + dy, z):
+                if s.open(hx, hy, z):
+                    fronts.append(((hx, hy), (-dx, -dy)))
+                elif s.open(hx + 2 * dx, hy + 2 * dy, z):
+                    fronts.append(((hx + 2 * dx, hy + 2 * dy), (dx, dy)))
+                break
+    for out, step in fronts:
+        clear += [(out[0], out[1], z), (out[0] + step[0], out[1] + step[1], z)]
 
     # the square: the most open ground near the temple, not in front of a door or on the temple tile.
     # The big centrepieces (a decorated tree, a statue) stand on two tiles by two, drawn up and left of
@@ -209,9 +248,28 @@ def layout_for(s, pos):
     center = ring = None
     if best:
         center, ring = best[1], best[2]
-    if not center and not any(d['floor'] or d['walls'] for d in doors):
+
+    # a prop beside each house's front door, on the street
+    taken = used + ([center] + ring if center else [])
+    houses = []
+    for out, step in fronts:
+        for side in (1, -1):
+            q = (out[0] + side * abs(step[1]), out[1] + side * abs(step[0]), z)
+            if s.walkable(*q) and s.bare(*q) and s.outdoors(*q) and ring_joined(s, q) and \
+                    q not in clear and not any(near(q, t, 1) for t in taken + houses):
+                houses.append(q)
+                break
+    if not center and not houses and not any(d['floor'] or d['walls'] for d in doors):
         return None
-    return {'center': center, 'ring': ring or [], 'doors': doors, 'clear': clear}
+    return {'center': center, 'ring': ring or [], 'doors': doors, 'houses': houses, 'clear': clear}
+
+
+def ring_joined(s, q):
+    """a prop on q leaves the walkable tiles round it joined up (no way through is cut)"""
+    x, y, z = q
+    ring = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]
+    walk = [s.walkable(x + dx, y + dy, z) for dx, dy in ring]
+    return sum(walk) >= 5 and (all(walk) or sum(1 for i in range(8) if walk[i] and not walk[i - 1]) <= 1)
 
 
 def lua_pos(p):
@@ -222,7 +280,8 @@ def write_layouts(layouts):
     lines = ['-- Written by scripts/build_holidays.py from the map: run it again after the towns change.',
              '-- Where each town\'s decorations go, by role (Decorations.SETS[...].roles fills them):',
              '-- center: the square\'s centrepiece; ring: the corners around it; doors: a public building\'s',
-             '-- doorway, a wall prop each side (walls) and a prop each side on the street (floor);',
+             '-- doorway, a wall prop each side (walls), a prop each side on the street (floor) and wall props',
+             '-- along the rest of its front (facade); houses: beside each house\'s front door, on the street;',
              '-- clear: the doorways and the tiles in front of them, which nothing is put on.',
              'DecorationLayouts = {']
     for key, (name, lay) in sorted(layouts.items(), key=lambda kv: kv[1][0]):
@@ -233,9 +292,11 @@ def write_layouts(layouts):
             lines.append('        ring = { %s },' % ', '.join(lua_pos(p) for p in lay['ring']))
         lines.append('        doors = {')
         for d in lay['doors']:
-            lines.append('            { walls = { %s }, floor = { %s } },' % (
-                ', '.join(lua_pos(p) for p in d['walls']), ', '.join(lua_pos(p) for p in d['floor'])))
+            lines.append('            { walls = { %s }, floor = { %s }, facade = { %s } },' % (
+                ', '.join(lua_pos(p) for p in d['walls']), ', '.join(lua_pos(p) for p in d['floor']),
+                ', '.join(lua_pos(p) for p in d['facade'])))
         lines.append('        },')
+        lines.append('        houses = { %s },' % ', '.join(lua_pos(p) for p in lay['houses']))
         lines.append('        clear = { %s },' % ', '.join(lua_pos(p) for p in lay['clear']))
         lines.append('    },')
     lines.append('}')
@@ -245,7 +306,8 @@ def write_layouts(layouts):
 def floor_spots(lay):
     if not lay:
         return []
-    return ([lay['center']] if lay['center'] else []) + lay['ring'] + [p for d in lay['doors'] for p in d['floor']]
+    return ([lay['center']] if lay['center'] else []) + lay['ring'] + [p for d in lay['doors'] for p in d['floor']] + \
+        lay['houses']
 
 
 def santa_spot(s, pos, busy, clear):
@@ -316,13 +378,16 @@ def main():
     read = johto_edit.read_boxes(data, boxes)
     otb = pvmap.Otb(walkcheck.ITEMS_OTB)
     fc = walkcheck.floor_changes()
+    houses_xml = open(os.path.join(ROOT, 'mapper', 'map', 'map-house.xml'), encoding='latin-1').read()
+    entries = [(int(m.group(1)), int(m.group(2)), int(m.group(3))) for m in
+               re.finditer(r'entryx="(\d+)" entryy="(\d+)" entryz="(\d+)"', houses_xml)]
     bodies = {f: [] for f in FILES}
     layouts, report = {}, []
     for tid, name, pos in sorted(towns, key=lambda t: t[0]):
         if name in NO_DECORATIONS:
             continue
         s = Spots(read[tid], otb, fc)
-        lay = layout_for(s, pos)
+        lay = layout_for(s, pos, entries)
         if lay:
             layouts[slug(name)] = (name, lay)
         busy = floor_spots(lay)
@@ -331,10 +396,10 @@ def main():
             for c in range(DECO['clearance'], 0, -1):
                 busy += s.pick(pos, DECO['per_town'] - len(busy), DECO['min_distance'], DECO['max_distance'], c,
                                DECO['spacing'], taken=busy)
-        report.append('%-18s %-7s doors %d (%d framed)  square %s  props %d' % (
+        report.append('%-18s %-7s doors %d (%d framed)  square %s  houses %2d  props %d' % (
             name, region_of(*pos[:2]), len(lay['doors']) if lay else 0,
             sum(1 for d in lay['doors'] if d['floor']) if lay else 0,
-            'yes' if lay and lay['center'] else 'no ', len(busy)))
+            'yes' if lay and lay['center'] else 'no ', len(lay['houses']) if lay else 0, len(busy)))
         if region_of(*pos[:2]) not in NEW:
             continue
         busy = busy + santa_spot(s, pos, busy, clear)

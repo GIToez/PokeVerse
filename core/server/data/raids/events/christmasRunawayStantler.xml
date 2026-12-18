@@ -233,7 +233,7 @@
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="525" centery="1715" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="526" centery="1715" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
@@ -288,7 +288,7 @@
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="770" centery="1457" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="770" centery="1458" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
@@ -299,7 +299,7 @@
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="536" centery="1518" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="552" centery="1516" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
@@ -343,7 +343,7 @@
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1342" centery="1321" centerz="6" radius="4">
+		<areaspawn ref="yes" centerx="1345" centery="1321" centerz="6" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
@@ -503,12 +503,12 @@
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
 	<!-- Sandgem -->
-		<areaspawn ref="yes" centerx="831" centery="3306" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="818" centery="3307" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="818" centery="3307" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="832" centery="3303" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
@@ -530,7 +530,7 @@
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="665" centery="3110" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="685" centery="3115" centerz="7" radius="4">
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="2"/>
 			<monster name="Runaway Stantler" amount="1"/>

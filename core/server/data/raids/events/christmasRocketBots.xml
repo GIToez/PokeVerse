@@ -260,7 +260,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="525" centery="1715" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="526" centery="1715" centerz="7" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
@@ -279,7 +279,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="407" centery="1688" centerz="6" radius="4">
+		<areaspawn ref="yes" centerx="385" centery="1680" centerz="6" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Rustboro -->
@@ -307,7 +307,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="417" centery="2012" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="417" centery="2009" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Slateport -->
@@ -330,12 +330,12 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="770" centery="1457" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="770" centery="1458" centerz="7" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="788" centery="1457" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="788" centery="1458" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Verdanturf -->
@@ -344,12 +344,12 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="536" centery="1518" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="552" centery="1516" centerz="7" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="552" centery="1517" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="536" centery="1518" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Fallarbor -->
@@ -363,7 +363,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="485" centery="1151" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="485" centery="1149" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Lavaridge -->
@@ -377,7 +377,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="581" centery="1325" centerz="5" radius="4">
+		<areaspawn ref="yes" centerx="581" centery="1324" centerz="5" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Fortree -->
@@ -400,7 +400,7 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1342" centery="1321" centerz="6" radius="4">
+		<areaspawn ref="yes" centerx="1345" centery="1321" centerz="6" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
@@ -605,17 +605,17 @@
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Sandgem -->
-		<areaspawn ref="yes" centerx="831" centery="3306" centerz="7" radius="4">
-			<monster name="Rocket Bot" amount="2"/>
-			<monster name="Rocket Bot" amount="2"/>
-			<monster name="Rocket Bot" amount="1"/>
-		</areaspawn>
 		<areaspawn ref="yes" centerx="818" centery="3307" centerz="7" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="817" centery="3315" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="832" centery="3303" centerz="7" radius="4">
+			<monster name="Rocket Bot" amount="2"/>
+			<monster name="Rocket Bot" amount="2"/>
+			<monster name="Rocket Bot" amount="1"/>
+		</areaspawn>
+		<areaspawn ref="yes" centerx="815" centery="3315" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Jubilife -->
@@ -638,12 +638,12 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="665" centery="3110" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="685" centery="3115" centerz="7" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="685" centery="3115" centerz="7" radius="4">
+		<areaspawn ref="yes" centerx="665" centery="3117" centerz="7" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Oreburgh -->
