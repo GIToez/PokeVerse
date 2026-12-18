@@ -214,7 +214,8 @@ local function checkWalkable(pos, ignoreId)
     end
     for stackpos = 0, info.things - 1 do
         local thing = getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = stackpos })
-        if (thing and thing.itemid and thing.itemid > 0 and thing.itemid ~= ignoreId and not isCreature(thing.uid)) then
+        local ignored = type(ignoreId) == "table" and ignoreId[thing and thing.itemid or 0] or (thing and thing.itemid == ignoreId)
+        if (thing and thing.itemid and thing.itemid > 0 and not ignored and not isCreature(thing.uid)) then
             if (hasItemProperty(thing.uid, CONST_PROP_BLOCKSOLID) or changesFloor(thing.itemid)) then
                 return false
             end
@@ -718,6 +719,39 @@ function Decorations.busyTiles(zone)
         tiles[#tiles + 1] = pos
     end
     return tiles
+end
+
+-- Every item a set puts down (its own props and its layout roles)
+local decorationIds = nil
+function Decorations.allPropIds()
+    if (not decorationIds) then
+        decorationIds = {}
+        for _, set in pairs(Decorations.SETS) do
+            for _, list in ipairs({ set.items or {}, set.noSnow or {}, { set.first } }) do
+                for _, id in pairs(list) do
+                    decorationIds[id] = true
+                end
+            end
+            for _, roles in ipairs({ set.roles or {}, set.noSnowRoles or {} }) do
+                for key, value in pairs(roles) do
+                    if (type(value) == "table") then
+                        for _, id in ipairs(value) do
+                            decorationIds[id] = true
+                        end
+                    else
+                        decorationIds[value] = true
+                    end
+                end
+            end
+        end
+    end
+    return decorationIds
+end
+
+-- A layout's floor spot still fits the map: a creature could stand there but for the decorations
+function Decorations.layoutSpotFits(pos)
+    local info = tileInfo(pos)
+    return info ~= nil and not info.house and not info.depot and checkWalkable(pos, Decorations.allPropIds())
 end
 
 local function placeLayout(set, zone, layout)

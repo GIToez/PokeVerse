@@ -3332,16 +3332,7 @@ local function testDecorations(cid)
         check("Decorations: a tile with a prop is no longer a spot", props[1] and not D.isSpot(props[1]))
     end
     -- the towns' layouts (lib/ps/config/decorationLayouts.lua): every prop still fits the map
-    -- (with the props of the set up now, which checkSpot doesn't count against their own tile)
     local towns, misfits = 0, {}
-    local decorationIds = {}
-    for _, each in pairs(D.SETS) do
-        for _, r in ipairs({ each.roles or {}, each.noSnowRoles or {} }) do
-            for _, id in pairs({ r.center or 0, r.door or 0, r.wall or 0, r.facade or 0, r.house or 0 }) do decorationIds[id] = true end
-            for _, id in ipairs(r.ring or {}) do decorationIds[id] = true end
-        end
-        for _, id in ipairs(each.items or {}) do decorationIds[id] = true end
-    end
     local roles = set and set.roles or { center = 2105, ring = { 2105 }, door = 2105, wall = 6502 }
     for _, zone in ipairs(Weather.getZones()) do
         local layout = D.getLayout(zone)
@@ -3354,16 +3345,8 @@ local function testDecorations(cid)
                 if (prop.wall) then
                     fits, why = D.hasHook(prop.pos), "no hook"
                 else
-                    fits, why = D.checkSpot(prop.pos, prop.itemid)
-                    -- the props up now may be another set's (a preview, a change of season under way): a
-                    -- tile with a decoration on it fits if it would without that decoration
-                    local info = getTileInfo(prop.pos)
-                    for stackpos = 0, (info and info.things or 1) - 1 do
-                        local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
-                        if (not fits and thing and thing.itemid and decorationIds[thing.itemid]) then
-                            fits, why = D.checkSpot(prop.pos, thing.itemid)
-                        end
-                    end
+                    -- whatever set is up (a preview, a season changing over) doesn't count against it
+                    fits, why = D.layoutSpotFits(prop.pos), "blocked"
                 end
                 if (not fits) then
                     local ids = {}
@@ -3372,8 +3355,8 @@ local function testDecorations(cid)
                         local thing = getTileThingByPos({ x = prop.pos.x, y = prop.pos.y, z = prop.pos.z, stackpos = stackpos })
                         ids[#ids + 1] = tostring(thing and thing.itemid or "?")
                     end
-                    misfits[#misfits + 1] = string.format("%s %d,%d,%d: %s [%s]", zone.name, prop.pos.x, prop.pos.y, prop.pos.z,
-                        tostring(why), table.concat(ids, " "))
+                    misfits[#misfits + 1] = string.format("%s %d,%d,%d: %s [%s]%s", zone.name, prop.pos.x, prop.pos.y, prop.pos.z,
+                        tostring(why), table.concat(ids, " "), info and info.house and " house" or "")
                 end
             end
         end
