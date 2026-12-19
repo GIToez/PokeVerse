@@ -124,6 +124,24 @@ local function plain(text)
     return (text:gsub('[{}]', ''))
 end
 
+-- An NPC's {keyword} shows as the word alone, in the keyword colour (as in the NPC dialog), not in braces
+local KEYWORD_COLOR = '#6fb6ff'
+local function keywordText(text, color)
+    local parts, last = {}, 1
+    for from, content, to in text:gmatch('()%{([^}]*)%}()') do
+        if from > last then
+            parts[#parts + 1] = string.format('{%s, %s}', text:sub(last, from - 1), color)
+        end
+        local word = (content:match('^([^,]*)') or content):gsub('^%s+', ''):gsub('%s+$', '')
+        parts[#parts + 1] = string.format('{%s, %s}', word, KEYWORD_COLOR)
+        last = to
+    end
+    if last <= #text then
+        parts[#parts + 1] = string.format('{%s, %s}', text:sub(last), color)
+    end
+    return table.concat(parts)
+end
+
 local function tabs()
     local c = console()
     if not c or not c.consoleTabBar then
@@ -261,8 +279,12 @@ local function fillRow(row, line)
     end
     local time = g_ui.createWidget('PokegearChatTime', head)
     time:setText(line.time)
-    row.text:setText(line.text)
-    row.text:setColor(textColor(line))
+    if line.npc and line.text:find('{', 1, true) then
+        row.text:setColoredText(keywordText(line.text, textColor(line)))
+    else
+        row.text:setText(line.text)
+        row.text:setColor(textColor(line))
+    end
     if line.own then
         row:setImageColor('#1a2742')
     end
