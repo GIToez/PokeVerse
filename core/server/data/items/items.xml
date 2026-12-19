@@ -18277,7 +18277,7 @@
 	<item id="12278" article="an" name="ice flute" />
 	<item id="12279" article="a" name="star flute" />
 	<item id="12280" article="a" name="badge case" >
-		<attribute key="containerSize" value="8" />
+		<attribute key="containerSize" value="16" />
 	</item>
 	<item id="12281" article="a" name="pokedex">
 		<attribute key="writeable" value="1" />
@@ -24712,7 +24712,7 @@
 	<item fromid="18334" toid="18621" article="a" name="mystic rock altar" />
 	<item id="18622" article="an" name="empty coloured balls" />
 	<item id="18623" article="a" name="badge case" >
-		<attribute key="containerSize" value="12" />
+		<attribute key="containerSize" value="20" />
 	</item>
 	<item id="18624" article="a" name="coral-eye badge slot" />
 	<item id="18625" article="a" name="sea ruby badge slot" />
@@ -51093,4 +51093,20 @@
 	<item id="34874" article="a" name="meteorite">
 		<attribute key="description" value="A meteorite from Meteor Falls. Team Magma wanted it to make Mt. Chimney erupt." />
 	</item>
+	<item id="34875" article="a" name="zephyr badge"/>
+	<item id="34876" article="a" name="zephyr badge slot"/>
+	<item id="34877" article="a" name="hive badge"/>
+	<item id="34878" article="a" name="hive badge slot"/>
+	<item id="34879" article="a" name="plain badge"/>
+	<item id="34880" article="a" name="plain badge slot"/>
+	<item id="34881" article="a" name="fog badge"/>
+	<item id="34882" article="a" name="fog badge slot"/>
+	<item id="34883" article="a" name="storm badge"/>
+	<item id="34884" article="a" name="storm badge slot"/>
+	<item id="34885" article="a" name="mineral badge"/>
+	<item id="34886" article="a" name="mineral badge slot"/>
+	<item id="34887" article="a" name="glacier badge"/>
+	<item id="34888" article="a" name="glacier badge slot"/>
+	<item id="34889" article="a" name="rising badge"/>
+	<item id="34890" article="a" name="rising badge slot"/>
 </items>

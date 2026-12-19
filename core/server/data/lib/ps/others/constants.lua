@@ -749,6 +749,15 @@ BADGES = {
     SEA_RUBY = { newItemId = 18198, oldItemId = 18625, name = "Sea Ruby" },
     SPIKE_SHELL = { newItemId = 18199, oldItemId = 18626, name = "Spike Shell" },
     JADE_STAR = { newItemId = 18200, oldItemId = 18627, name = "Jade Star" },
+    -- Johto (no slot in the badge case: the badge goes into it, NpcBattle:doPlayerGiveBadge)
+    ZEPHYR = { newItemId = 34875, oldItemId = 34876, name = "Zephyr" },
+    HIVE = { newItemId = 34877, oldItemId = 34878, name = "Hive" },
+    PLAIN = { newItemId = 34879, oldItemId = 34880, name = "Plain" },
+    FOG = { newItemId = 34881, oldItemId = 34882, name = "Fog" },
+    STORM = { newItemId = 34883, oldItemId = 34884, name = "Storm" },
+    MINERAL = { newItemId = 34885, oldItemId = 34886, name = "Mineral" },
+    GLACIER = { newItemId = 34887, oldItemId = 34888, name = "Glacier" },
+    RISING = { newItemId = 34889, oldItemId = 34890, name = "Rising" },
 }
 
 MOVE_CATEGORY = {

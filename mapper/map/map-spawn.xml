@@ -132527,4 +132527,145 @@
   <spawn centerx="516" centery="1499" centerz="7" radius="1">
     <npc name="Ranger Club" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
+  <spawn centerx="4731" centery="1360" centerz="9" radius="1">
+    <npc name="Al Tanaka" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4723" centery="1358" centerz="9" radius="1">
+    <npc name="Benny Marsh" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4745" centery="1358" centerz="9" radius="1">
+    <npc name="Josh Pell" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4732" centery="1351" centerz="9" radius="1">
+    <npc name="Amy Quill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4724" centery="1347" centerz="9" radius="1">
+    <npc name="May Quill" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4744" centery="1347" centerz="9" radius="1">
+    <npc name="Wade Linton" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4731" centery="1344" centerz="9" radius="1">
+    <npc name="Bugsy" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4772" centery="1361" centerz="9" radius="1">
+    <npc name="Carrie Bell" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4786" centery="1355" centerz="9" radius="1">
+    <npc name="Bridget Hale" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4778" centery="1365" centerz="9" radius="1">
+    <npc name="Victoria Rhee" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4790" centery="1365" centerz="9" radius="1">
+    <npc name="Samantha Vance" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4769" centery="1346" centerz="9" radius="1">
+    <npc name="Ruth Abner" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4791" centery="1346" centerz="9" radius="1">
+    <npc name="Lola Pryor" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4777" centery="1344" centerz="9" radius="1">
+    <npc name="Whitney" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4819" centery="1362" centerz="9" radius="1">
+    <npc name="Martha Greer" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4814" centery="1359" centerz="9" radius="1">
+    <npc name="Grace Doyle" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4827" centery="1359" centerz="9" radius="1">
+    <npc name="Jeffrey Lamb" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4825" centery="1354" centerz="9" radius="1">
+    <npc name="Ping Lowe" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4830" centery="1351" centerz="9" radius="1">
+    <npc name="Edith Rowan" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4821" centery="1344" centerz="9" radius="1">
+    <npc name="Morty" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4858" centery="1360" centerz="9" radius="1">
+    <npc name="Yoshi Kane" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4878" centery="1358" centerz="9" radius="1">
+    <npc name="Lao Fenn" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4876" centery="1354" centerz="9" radius="1">
+    <npc name="Nob Garret" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4860" centery="1352" centerz="9" radius="1">
+    <npc name="Lung Waller" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4871" centery="1353" centerz="9" radius="1">
+    <npc name="Kiyo Brand" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4865" centery="1344" centerz="9" radius="1">
+    <npc name="Chuck" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4905" centery="1362" centerz="9" radius="1">
+    <npc name="Preston Coil" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4922" centery="1357" centerz="9" radius="1">
+    <npc name="Gwen Harlow" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4907" centery="1352" centerz="9" radius="1">
+    <npc name="Dale Fenwick" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4920" centery="1349" centerz="9" radius="1">
+    <npc name="Ivy Stroud" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4903" centery="1348" centerz="8" radius="1">
+    <npc name="Rocco Vail" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4925" centery="1348" centerz="8" radius="1">
+    <npc name="Tess Moran" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4911" centery="1344" centerz="8" radius="1">
+    <npc name="Jasmine" x="0" y="0" z="8" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4948" centery="1361" centerz="9" radius="1">
+    <npc name="Roxanne Frost" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4970" centery="1357" centerz="9" radius="1">
+    <npc name="Clark Winters" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4953" centery="1354" centerz="9" radius="1">
+    <npc name="Shaun Ridley" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4966" centery="1353" centerz="9" radius="1">
+    <npc name="Bill Haskins" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4948" centery="1345" centerz="9" radius="1">
+    <npc name="Diana Snow" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4970" centery="1345" centerz="9" radius="1">
+    <npc name="Ricky Holt" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4956" centery="1344" centerz="9" radius="1">
+    <npc name="Pryce" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4994" centery="1361" centerz="9" radius="1">
+    <npc name="Paulo Draven" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="5013" centery="1359" centerz="9" radius="1">
+    <npc name="Lola Wyrm" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="5010" centery="1354" centerz="9" radius="1">
+    <npc name="Cody Blaise" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4993" centery="1354" centerz="9" radius="1">
+    <npc name="Fran Ashby" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="4994" centery="1349" centerz="9" radius="1">
+    <npc name="Mike Tarrow" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="5012" centery="1349" centerz="9" radius="1">
+    <npc name="Erin Scale" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="5000" centery="1344" centerz="9" radius="1">
+    <npc name="Clair" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
 </spawns>
