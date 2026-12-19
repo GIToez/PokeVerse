@@ -86,7 +86,7 @@ Gyms = {
     ["Mossdeep City Gym"] = {
         key = "tateliza", town = "Mossdeep", leader = "Tate and Liza",
         box = {x0 = 4855, y0 = 1385, x1 = 4883, y1 = 1415, z0 = 9, z1 = 9},
-        start = {x = 4869, y = 1414, z = 9}, exit = {x = 1751, y = 1414, z = 6},
+        start = {x = 4869, y = 1414, z = 9}, exit = {x = 1751, y = 1416, z = 6},
     },
     ["Sootopolis City Gym"] = {
         key = "juan", town = "Sootopolis", leader = "Juan",

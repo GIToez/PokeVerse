@@ -133,7 +133,7 @@ GYMS = [
                  "I am Winona. I am the Leader of the Fortree Pokemon Gym. I have become one with bird Pokemon and have soared the skies...",
                  "However grueling the battle, we have triumphed with grace...",
                  "Never before have I seen a Trainer command Pokemon with more grace than I... In recognition of your prowess, I present to you this Gym Badge.")},
-    {'key': 'tateliza', 'region': 'Hoenn', 'town': 'Mossdeep', 'name': 'Mossdeep City Gym', 'building': (1749, 1409, 6),
+    {'key': 'tateliza', 'region': 'Hoenn', 'town': 'Mossdeep', 'name': 'Mossdeep City Gym', 'building': (1749, 1411, 6),
      'plan': H.mossdeep, 'walls': 'marble', 'floor': 31129, 'floor2': 11842,
      'decor': {'m': [1515]},
      'leader': L('Tate and Liza', 'MIND', 'PSYCHIC', 75, ['Solrock', 'Lunatone', 'Claydol', 'Xatu', 'Metagross', 'Gardevoir'],
