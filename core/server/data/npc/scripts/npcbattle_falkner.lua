@@ -6,6 +6,7 @@ local talkState = {}
 local npcBattle = NpcBattle:new(getNpcName(), 9315, 9715, npcHandler)
 npcBattle:setPokemons({"Pidgeot", "Noctowl", "Fearow", "Xatu", "Dodrio", "Skarmory"})
 npcBattle:setRewardBaseExp(5000)
+npcBattle:setRewardBadge(BADGES.ZEPHYR)
 npcBattle:setRewardRespect(2)
 npcBattle:setPayRespect(3)
 npcBattle:setOneWin(true)

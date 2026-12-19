@@ -371,8 +371,8 @@ local function testTrainerCard(cid, friend)
             real = real + (badge.upcoming and 0 or 1)
         end
     end
-    check("card: badges by region, Kanto first, 28 in all and 12 in the game",
-        table.concat(regions, ", ") == "Kanto 8, Orange Islands 4, Johto 8, Hoenn 8" and slots == 28 and real == 12,
+    check("card: badges by region, Kanto first, 28 in all and 20 in the game",
+        table.concat(regions, ", ") == "Kanto 8, Orange Islands 4, Johto 8, Hoenn 8" and slots == 28 and real == 20,
         table.concat(regions, ", "))
     check("card: the stats", card and card.stats and card.stats.dexTotal == POKEMON_SPECIES)
     check("card: hometown, outfit, play time", card and card.town and card.town.name == getTownName(getPlayerTown(cid)) and
@@ -6081,6 +6081,76 @@ local function testWorldBoss()
     doBroadcastMessage = original
 end
 
+-- The Johto gyms (scripts/mapper/build_gyms.py, lib/ps/systems/109-gymPuzzles.lua): every leader and
+-- trainer stands in their hall with a team the server knows, the leader gives a badge the banner and
+-- the case know, and the bridges, falls and boulders work.
+function testGyms(cid) -- (global: onSay has no room for more upvalues)
+    local home = getCreaturePosition(cid)
+    local missing, teams, badges, starts = {}, {}, {}, {}
+    local function team(list, who)
+        for _, species in ipairs(list) do
+            if (not getMonsterInfo(species)) then
+                teams[#teams + 1] = who .. ": " .. species
+            end
+        end
+    end
+    for name, t in pairs(GymTrainers) do
+        if (not isCreature(getCreatureByName(name))) then missing[#missing + 1] = name end
+        team(t.team, name)
+    end
+    for name, l in pairs(GymLeaderBattles) do
+        if (not isCreature(getCreatureByName(name))) then missing[#missing + 1] = name end
+        team(l.team, name)
+        local leader = GymLeaders.LEADERS[name]
+        if (not BADGES[l.badge] or not leader or leader.badge ~= BADGES[l.badge] or not getItemInfo(BADGES[l.badge].newItemId)) then
+            badges[#badges + 1] = name
+        end
+        for _, trainer in ipairs(l.trainers) do
+            if (not GymTrainers[trainer] or GymTrainers[trainer].gym ~= l.gym) then badges[#badges + 1] = name .. " -> " .. trainer end
+        end
+    end
+    for name, gym in pairs(Gyms) do
+        if (not isWalkable(cid, gym.start) or not isWalkable(cid, gym.exit)) then starts[#starts + 1] = name end
+    end
+    check("Gyms: every leader and trainer stands in their hall", #missing == 0, table.concat(missing, ", "))
+    check("Gyms: every team is Pokemon the server knows", #teams == 0, table.concat(teams, ", "))
+    check("Gyms: every leader gives a badge the banner knows, after their own gym's trainers", #badges == 0, table.concat(badges, ", "))
+    check("Gyms: the entrances and the ways back out are walkable", #starts == 0, table.concat(starts, ", "))
+
+    -- the Hive Gym's bridges swap, and a step into its pit drops you at the entrance
+    local hive = Gyms["Azalea Town Gym"]
+    local a, b = hive.bridgesA[1], hive.bridgesB[1]
+    local function groundId(pos) return getTileThingByPos({ x = pos.x, y = pos.y, z = pos.z, stackpos = 0 }).itemid end
+    GymPuzzles.swapBridges("Azalea Town Gym")
+    local swapped = groundId(a) == GymPuzzles.PIT and groundId(b) == GymPuzzles.PLANK
+    GymPuzzles.swapBridges("Azalea Town Gym")
+    check("Gyms: a lever swaps the Hive Gym's bridges", swapped and groundId(a) == GymPuzzles.PLANK and groundId(b) == GymPuzzles.PIT)
+    doTeleportThing(cid, a, false)
+    GymPuzzles.fall(cid, { itemid = GymPuzzles.PIT }, a)
+    local p = getCreaturePosition(cid)
+    check("Gyms: a fall goes back to the entrance", p.x == hive.start.x and p.y == hive.start.y and p.z == hive.start.z)
+
+    -- the Rising Gym's first boulder, pushed twice from the south, fills the lava gap; the lever puts it back
+    local rising = Gyms["Blackthorn City Gym"]
+    local boulder = rising.boulders[#rising.boulders]
+    for _, bp in ipairs(rising.boulders) do
+        if (bp.y > boulder.y) then boulder = bp end
+    end
+    local lava = { x = boulder.x, y = boulder.y - 2, z = boulder.z }
+    doTeleportThing(cid, { x = boulder.x, y = boulder.y + 1, z = boulder.z }, false)
+    GymPuzzles.pushBoulder(cid, getTileItemById(boulder, GymPuzzles.BOULDER), boulder)
+    local moved = { x = boulder.x, y = boulder.y - 1, z = boulder.z }
+    local first = getTileItemById(moved, GymPuzzles.BOULDER).uid > 0
+    doTeleportThing(cid, boulder, false)
+    GymPuzzles.pushBoulder(cid, getTileItemById(moved, GymPuzzles.BOULDER), moved)
+    local filled = groundId(lava) == GymPuzzles.FILLED and getTileItemById(moved, GymPuzzles.BOULDER).uid == 0
+    check("Gyms: a boulder pushed into the lava fills it", first and filled, tostring(first) .. " " .. groundId(lava))
+    GymPuzzles.resetBoulders("Blackthorn City Gym")
+    check("Gyms: the lever puts the boulder back and the lava with it",
+        groundId(lava) == GymPuzzles.LAVA and getTileItemById(boulder, GymPuzzles.BOULDER).uid > 0)
+    doTeleportThing(cid, home, false)
+end
+
 function onSay(cid, words, param, channel)
     tester, passed, failed = cid, 0, 0
     local friend = getPlayerByName(param ~= "" and param or "-")
@@ -6108,7 +6178,7 @@ function onSay(cid, words, param, channel)
     local tests = {
         { "ranks", testRanks }, { "trials", testTrials },
         { "trainer card", function() testTrainerCard(cid, friend) end }, { "outfits", function() quietly(function() testOutfits(cid) end) end }, { "ace", testAce }, { "catcher odds", testCatcherOdds },
-        { "incubator", withoutCalendarBonuses(testBreederIncubator) }, { "daycare", testDaycare }, { "pokemon shop", testPokemonShop }, { "move lists", testMoveLists }, { "mount order", testMountOrder }, { "held items", testHeldItems }, { "shiny event", withoutCalendarBonuses(testShinyEvent) }, { "admin", withoutCalendarBonuses(testAdmin) }, { "quests", testQuests }, { "calendar", testCalendar }, { "halloween", testHalloween }, { "world boss", testWorldBoss }, { "summer chests", testSummerChests }, { "anniversary boss", testAnniversaryBoss }, { "anniversary npcs", testAnniversaryNpcs }, { "event shop", testEventShop }, { "server restart", testServerRestart }, { "decoration items", testDecorationItems }, { "seasons", testSeasons }, { "hints", testHints }, { "weather", function() testWeather(cid, arena) end }, { "decorations", testDecorations }, { "hand decorations", testHandDecorations }, { "ball slot", testBallSlotUse }, { "pokemon outfit", testPokemonOutfit }, { "tmnt blastoise", testTurtleBlastoise }, { "habitat", testPokemonHabitat }, { "analyser", testAnalyser }, { "mega items", testMegaItems }, { "bag", testBag }, { "mega forms", withoutMegaBurst(testMegaForms) }, { "more megas", withoutMegaBurst(testMoreMegas) }, { "mega drops", testMegaDrops }, { "mega quest", testMegaQuest }, { "mega gauge", withoutMegaBurst(testMegaGauge) }, { "running shoes", testRunningShoes }, { "legendaries", function() testLegendaries(cid, friend, arena) end }, { "move info", function() testMoveInfo(cid, arena) end }, { "duel wilds", function() testDuelWilds(cid, arena) end }, { "baby call", function() testBabyCall(cid, arena) end }, { "poketrader", function() testPokeTrader(cid, friend) end }, { "ranger", function() testRanger(cid, arena) end },
+        { "incubator", withoutCalendarBonuses(testBreederIncubator) }, { "daycare", testDaycare }, { "pokemon shop", testPokemonShop }, { "move lists", testMoveLists }, { "mount order", testMountOrder }, { "held items", testHeldItems }, { "shiny event", withoutCalendarBonuses(testShinyEvent) }, { "admin", withoutCalendarBonuses(testAdmin) }, { "quests", testQuests }, { "gyms", testGyms }, { "calendar", testCalendar }, { "halloween", testHalloween }, { "world boss", testWorldBoss }, { "summer chests", testSummerChests }, { "anniversary boss", testAnniversaryBoss }, { "anniversary npcs", testAnniversaryNpcs }, { "event shop", testEventShop }, { "server restart", testServerRestart }, { "decoration items", testDecorationItems }, { "seasons", testSeasons }, { "hints", testHints }, { "weather", function() testWeather(cid, arena) end }, { "decorations", testDecorations }, { "hand decorations", testHandDecorations }, { "ball slot", testBallSlotUse }, { "pokemon outfit", testPokemonOutfit }, { "tmnt blastoise", testTurtleBlastoise }, { "habitat", testPokemonHabitat }, { "analyser", testAnalyser }, { "mega items", testMegaItems }, { "bag", testBag }, { "mega forms", withoutMegaBurst(testMegaForms) }, { "more megas", withoutMegaBurst(testMoreMegas) }, { "mega drops", testMegaDrops }, { "mega quest", testMegaQuest }, { "mega gauge", withoutMegaBurst(testMegaGauge) }, { "running shoes", testRunningShoes }, { "legendaries", function() testLegendaries(cid, friend, arena) end }, { "move info", function() testMoveInfo(cid, arena) end }, { "duel wilds", function() testDuelWilds(cid, arena) end }, { "baby call", function() testBabyCall(cid, arena) end }, { "poketrader", function() testPokeTrader(cid, friend) end }, { "ranger", function() testRanger(cid, arena) end },
         { "angler", testAngler }, { "angler spot", function() testAnglerSpot(cid, arena) end },
         { "medic", function()
             if (isPlayer(friend)) then

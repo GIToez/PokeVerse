@@ -221,6 +221,8 @@
 	<action itemid="13296" event="script" value="../../lib/ps/events/actions/surpriseBox/yellow.lua" />
 	<!-- Gyms -->
 	<action itemid="14809-14810" event="script" value="../../lib/ps/events/actions/gyms/vermilion.lua" />
+	<action fromaid="46010" toaid="46011" event="script" value="../../lib/ps/events/actions/gyms/gymPuzzles.lua" />
+	<action actionid="46040" event="script" value="../../lib/ps/events/actions/gyms/gymPuzzles.lua" />
   <!-- End PS -->
   <action itemid="21394-21411;21284-21301;22811;26662-26677" event="script" value="other/doors.lua" />
   <!-- Quests -->

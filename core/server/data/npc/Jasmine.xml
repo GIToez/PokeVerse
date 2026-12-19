@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Jasmine" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="612" head="0" body="87" legs="0" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="...Thank you for your help at the Lighthouse... Um... I am the Gym Leader. I use the steel type. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

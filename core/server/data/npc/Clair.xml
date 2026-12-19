@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Clair" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="612" head="0" body="87" legs="87" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I am Clair. The world's best dragon master. I can hold my own against even the Pokemon League's Elite Four. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

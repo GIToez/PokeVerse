@@ -529,8 +529,20 @@ if (NpcBattle == nil) then
         self.cooldowns = {}
     end
 
+    -- The badge takes its slot's place in the badge case; a case with no slot for it (Johto's badges)
+    -- gets the badge put in, and a trainer with no case or a full one gets it in the bag
     function NpcBattle:doPlayerGiveBadge(pid, badge)
-        doTransformItem(getPlayerItemById(pid, true, badge.oldItemId).uid, badge.newItemId)
+        local slot = getPlayerItemById(pid, true, badge.oldItemId)
+        if (slot and slot.uid > 0) then
+            doTransformItem(slot.uid, badge.newItemId)
+            return
+        end
+        local case = getPlayerSlotItem(pid, PLAYER_SLOT_BADGES)
+        if (case and case.uid > 0 and isContainer(case.uid) and getContainerSize(case.uid) < getContainerCap(case.uid)) then
+            doAddContainerItem(case.uid, badge.newItemId, 1)
+            return
+        end
+        doPlayerSafeAddItem(pid, badge.newItemId, 1, true, true, true)
     end
 
     function NpcBattle:doPokemonsStatusReset()

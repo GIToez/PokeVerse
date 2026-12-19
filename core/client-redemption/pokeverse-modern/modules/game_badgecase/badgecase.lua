@@ -23,7 +23,16 @@ local REGIONS = {
         {name = 'Spike Shell', earned = 16846, empty = 17273},
         {name = 'Jade Star', earned = 16847, empty = 17274},
     } },
-    { name = 'Johto', upcoming = {'Zephyr', 'Hive', 'Plain', 'Fog', 'Storm', 'Mineral', 'Glacier', 'Rising'} },
+    { name = 'Johto', badges = {
+        {name = 'Zephyr', earned = 34150, empty = 34151},
+        {name = 'Hive', earned = 34152, empty = 34153},
+        {name = 'Plain', earned = 34154, empty = 34155},
+        {name = 'Fog', earned = 34156, empty = 34157},
+        {name = 'Storm', earned = 34158, empty = 34159},
+        {name = 'Mineral', earned = 34160, empty = 34161},
+        {name = 'Glacier', earned = 34162, empty = 34163},
+        {name = 'Rising', earned = 34164, empty = 34165},
+    } },
     { name = 'Hoenn', upcoming = {'Stone', 'Knuckle', 'Dynamo', 'Heat', 'Balance', 'Feather', 'Mind', 'Rain'} },
 }
 

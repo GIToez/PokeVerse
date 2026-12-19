@@ -14,6 +14,8 @@ local DUEL_MESSAGE_SUPPRESS_MS = 3000
 local BADGE_ITEMS = {
     brock = 11174, misty = 11176, ltsurge = 11178, erika = 11180,
     koga = 11182, sabrina = 11184, blaine = 11186, giovanni = 11188,
+    falkner = 34150, bugsy = 34152, whitney = 34154, morty = 34156,
+    chuck = 34158, jasmine = 34160, pryce = 34162, clair = 34164,
 }
 
 local ELEMENTS = { [0] = 'Normal', 'Fight', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel',

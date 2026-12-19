@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Morty" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="630" head="79" body="0" legs="113" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Good of you to have come. Here in Ecruteak, Pokemon have been revered. It's said that a rainbow-hued Pokemon will come down to appear before a truly powerful Trainer. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>
