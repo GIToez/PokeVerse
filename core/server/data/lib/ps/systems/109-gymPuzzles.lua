@@ -173,7 +173,7 @@ function GymPuzzles.pushBoulder(cid, item, pos)
     local dx, dy = pos.x - p.x, pos.y - p.y
     if (p.z ~= pos.z or math.abs(dx) + math.abs(dy) ~= 1) then
         doPlayerSendCancel(cid, __L(cid, "Stand right beside the boulder, on the side you want to push it from."))
-        return true
+        return "far"
     end
     local s = stateOf(name)
     local entry
@@ -197,17 +197,17 @@ function GymPuzzles.pushBoulder(cid, item, pos)
         s.filled[key(to)] = to
         doPlayerSendCancel(cid, __L(cid, "The boulder sinks into the lava. You can cross here now!"))
         scheduleReset(name)
-        return true
+        return "sunk"
     end
     if (g.uid <= 0 or doTileQueryAdd(cid, to, 0, false) ~= 1 or getTileItemById(to, GymPuzzles.BOULDER).uid > 0) then
         doPlayerSendCancel(cid, __L(cid, "It won't budge."))
-        return true
+        return "blocked " .. tostring(g.uid > 0 and doTileQueryAdd(cid, to, 0, false))
     end
     doTeleportThing(item.uid, to)
     doSendMagicEffect(pos, EFFECT_POFF)
     entry.cur = to
     scheduleReset(name)
-    return true
+    return "moved"
 end
 
 -- A step onto a pit or off the hidden path (a bridge's plank is safe)

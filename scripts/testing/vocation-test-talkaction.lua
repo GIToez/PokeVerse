@@ -6138,13 +6138,15 @@ function testGyms(cid) -- (global: onSay has no room for more upvalues)
     end
     local lava = { x = boulder.x, y = boulder.y - 2, z = boulder.z }
     doTeleportThing(cid, { x = boulder.x, y = boulder.y + 1, z = boulder.z }, false)
-    GymPuzzles.pushBoulder(cid, getTileItemById(boulder, GymPuzzles.BOULDER), boulder)
+    local at = getCreaturePosition(cid)
+    local push1 = GymPuzzles.pushBoulder(cid, getTileItemById(boulder, GymPuzzles.BOULDER), boulder)
     local moved = { x = boulder.x, y = boulder.y - 1, z = boulder.z }
     local first = getTileItemById(moved, GymPuzzles.BOULDER).uid > 0
     doTeleportThing(cid, boulder, false)
-    GymPuzzles.pushBoulder(cid, getTileItemById(moved, GymPuzzles.BOULDER), moved)
+    local push2 = GymPuzzles.pushBoulder(cid, getTileItemById(moved, GymPuzzles.BOULDER), moved)
     local filled = groundId(lava) == GymPuzzles.FILLED and getTileItemById(moved, GymPuzzles.BOULDER).uid == 0
-    check("Gyms: a boulder pushed into the lava fills it", first and filled, tostring(first) .. " " .. groundId(lava))
+    check("Gyms: a boulder pushed into the lava fills it", first and filled,
+        string.format("%s %s, from %d,%d: %s", tostring(push1), tostring(push2), at.x, at.y, tostring(groundId(lava))))
     GymPuzzles.resetBoulders("Blackthorn City Gym")
     check("Gyms: the lever puts the boulder back and the lava with it",
         groundId(lava) == GymPuzzles.LAVA and getTileItemById(boulder, GymPuzzles.BOULDER).uid > 0)
