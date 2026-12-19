@@ -503,9 +503,16 @@ local function throwAt(cid, pos, pokemon, after)
     -- a busy tile puts the monster on a free one next to it, and its body falls there
     pos = getThingPosition(m)
     doTargetCombatHealth(cid, m, COMBAT_PHYSICALDAMAGE, -10000000, -10000000, CONST_ME_NONE)
-    addEvent(function()
-        -- its own body: other tests running at the same time leave bodies on these tiles too
+    local tries = 0
+    local function afterDeath()
+        -- its own body: other tests running at the same time leave bodies on these tiles too. On a
+        -- busy server (a holiday going up) the death can come a second or more after the blow
         local corpse = getTileItemById(pos, getMonsterInfo(pokemon).lookCorpse)
+        if (isPlayer(cid) and not isItem(corpse) and tries < 10) then
+            tries = tries + 1
+            addEvent(afterDeath, 300)
+            return
+        end
         if (not isPlayer(cid) or not isItem(corpse)) then
             check("catch test: corpse", false)
             return
@@ -519,7 +526,8 @@ local function throwAt(cid, pos, pokemon, after)
                 after(count - getPlayerItemCount(cid, itemid))
             end
         end, 6000)
-    end, 500)
+    end
+    addEvent(afterDeath, 500)
 end
 
 local function countCaught(cid)
