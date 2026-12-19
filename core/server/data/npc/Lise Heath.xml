@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Lise Heath" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="155" head="64" body="69" legs="82" feet="57" addons="0"/>
+	<look type="625" head="64" body="69" legs="82" feet="57" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Undella, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Cleo Vance" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="134" head="95" body="116" legs="118" feet="80" addons="0"/>
+	<look type="621" head="95" body="116" legs="118" feet="80" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Mossdeep, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

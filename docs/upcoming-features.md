@@ -509,7 +509,7 @@ under the zoom switches back to the minimap. The HUD minimap is unchanged.
   after a small change). About 120 MB with the house pictures, downloaded once.
 - **Hidden regions:** a region listed in `scripts/mapper/hidden-regions.txt` is left out of
   the map and the house pictures until its line is removed and a client is published. Its
-  `bounds` line (0,0 - 4650,3530) leaves out everything outside: the instances, Beginner
+  `bounds` line (0,0 - 4650,3750) leaves out everything outside: the instances, Beginner
   Island and the tutorial island.
 - A piece is drawn again only when its tiles or the sprites of the items on it change, so new
   art redraws just the pieces that show it. Only main saves the render to the Actions cache.

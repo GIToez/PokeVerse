@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Xena Lake" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="137" head="43" body="47" legs="103" feet="23" addons="0"/>
+	<look type="623" head="43" body="47" legs="103" feet="23" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Sootopolis, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

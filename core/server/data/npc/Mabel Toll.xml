@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Mabel Toll" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="132" head="96" body="97" legs="7" feet="47" addons="0"/>
+	<look type="619" head="96" body="97" legs="7" feet="47" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
 	</parameters>

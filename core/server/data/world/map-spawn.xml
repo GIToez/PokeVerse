@@ -27920,13 +27920,13 @@
     <monster name="Bayleef" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="543" centery="1793" centerz="7" radius="1">
-    <monster name="Beautifly" x="1" y="1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="1" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="4108" centery="1793" centerz="7" radius="1">
     <monster name="Ledian" x="-1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="492" centery="1795" centerz="7" radius="1">
-    <monster name="Cascoon" x="0" y="-1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="-1" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2773" centery="1797" centerz="7" radius="1">
     <monster name="Victreebel" x="0" y="-1" z="7" spawntime="60" level="0"/>
@@ -27946,7 +27946,7 @@
     <monster name="Weepinbell" x="1" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="479" centery="1803" centerz="7" radius="1">
-    <monster name="Cascoon" x="-1" y="-1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="-1" y="-1" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2791" centery="1806" centerz="7" radius="1">
     <monster name="Chikorita" x="0" y="-1" z="7" spawntime="60" level="0"/>
@@ -27969,7 +27969,7 @@
     <monster name="Politoed" x="1" y="1" z="7" spawntime="60" level="94"/>
   </spawn>
   <spawn centerx="480" centery="1812" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2760" centery="1814" centerz="7" radius="1">
     <monster name="Bayleef" x="1" y="-1" z="7" spawntime="60" level="0"/>
@@ -27992,7 +27992,7 @@
     <monster name="Victreebel" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="471" centery="1825" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="494" centery="1825" centerz="7" radius="1">
     <npc name="Jarred Purdie" x="0" y="-1" z="7" spawntime="60" level="0"/>
@@ -28010,7 +28010,7 @@
     <monster name="Chikorita" x="-1" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="550" centery="1834" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="-1" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2818" centery="1834" centerz="7" radius="1">
     <monster name="Bayleef" x="-1" y="0" z="7" spawntime="60" level="0"/>
@@ -28099,17 +28099,17 @@
     <monster name="Ariados" x="0" y="1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="525" centery="1860" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="-1" z="7" spawntime="60" level="0"/>
-    <monster name="Wurmple" x="-1" y="1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="-1" z="7" spawntime="60" level="4"/>
+    <monster name="Wurmple" x="-1" y="1" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="703" centery="1860" centerz="7" radius="1">
     <monster name="Corphish" x="1" y="-1" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="543" centery="1863" centerz="7" radius="1">
-    <monster name="Wurmple" x="1" y="1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="1" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="488" centery="1864" centerz="7" radius="1">
-    <monster name="Silcoon" x="1" y="1" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="1" y="1" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="630" centery="1864" centerz="7" radius="1">
     <monster name="Wingull" x="1" y="-1" z="7" spawntime="1024" level="0"/>
@@ -54338,7 +54338,7 @@
     <monster name="Weepinbell" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2746" centery="751" centerz="5" radius="1">
-    <monster name="Quagsire" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Quagsire" x="0" y="0" z="5" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2614" centery="752" centerz="5" radius="1">
     <monster name="Ariados" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -54347,7 +54347,7 @@
     <monster name="Pidgeotto" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2739" centery="753" centerz="5" radius="1">
-    <monster name="Fearow" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Fearow" x="0" y="0" z="5" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2884" centery="753" centerz="5" radius="1">
     <monster name="Arbok" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -57281,7 +57281,7 @@
     <monster name="Silcoon" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="491" centery="1895" centerz="5" radius="1">
-    <monster name="Cascoon" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="5" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1336" centery="1895" centerz="5" radius="1">
     <monster name="Swellow" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -57299,7 +57299,7 @@
     <monster name="Mightyena" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="497" centery="1899" centerz="5" radius="1">
-    <monster name="Mightyena" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="5" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="592" centery="1901" centerz="5" radius="1">
     <monster name="Silcoon" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -61178,7 +61178,7 @@
     <monster name="Fearow" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2726" centery="743" centerz="6" radius="1">
-    <monster name="Spearow" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2757" centery="743" centerz="6" radius="1">
     <monster name="Arbok" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61208,7 +61208,7 @@
     <monster name="Wooper" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2699" centery="746" centerz="6" radius="1">
-    <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2975" centery="746" centerz="6" radius="1">
     <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61262,7 +61262,7 @@
     <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2686" centery="754" centerz="6" radius="1">
-    <monster name="Spearow" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2823" centery="754" centerz="6" radius="1">
     <monster name="Dodrio" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61283,7 +61283,7 @@
     <monster name="Geodude" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2749" centery="756" centerz="6" radius="1">
-    <monster name="Ponyta" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Ponyta" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2556" centery="757" centerz="6" radius="1">
     <monster name="Weedle" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61298,7 +61298,7 @@
     <monster name="Metapod" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2763" centery="758" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2946" centery="758" centerz="6" radius="1">
     <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61313,7 +61313,7 @@
     <monster name="Wooper" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2712" centery="759" centerz="6" radius="1">
-    <monster name="Geodude" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2495" centery="760" centerz="6" radius="1">
     <monster name="Bellsprout" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61322,13 +61322,13 @@
     <monster name="Noctowl" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2721" centery="762" centerz="6" radius="1">
-    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2830" centery="762" centerz="6" radius="1">
     <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2690" centery="763" centerz="6" radius="1">
-    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2955" centery="763" centerz="6" radius="1">
     <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61373,7 +61373,7 @@
     <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2682" centery="771" centerz="6" radius="1">
-    <monster name="Geodude" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2846" centery="771" centerz="6" radius="1">
     <monster name="Quagsire" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61412,7 +61412,7 @@
     <monster name="Noctowl" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2780" centery="780" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2460" centery="781" centerz="6" radius="1">
     <monster name="Mareep" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61451,7 +61451,7 @@
     <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2783" centery="788" centerz="6" radius="1">
-    <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2380" centery="789" centerz="6" radius="1">
     <monster name="Hypno" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61739,7 +61739,7 @@
     <monster name="Dodrio" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2675" centery="856" centerz="6" radius="1">
-    <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2261" centery="857" centerz="6" radius="1">
     <monster name="Metapod" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61778,7 +61778,7 @@
     <monster name="Weepinbell" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2680" centery="864" centerz="6" radius="1">
-    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2949" centery="864" centerz="6" radius="1">
     <monster name="Rapidash" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -61862,7 +61862,7 @@
     <monster name="Raticate" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2699" centery="877" centerz="6" radius="1">
-    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2264" centery="878" centerz="6" radius="1">
     <monster name="Metapod" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66140,7 +66140,7 @@
     <monster name="Tentacool" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="450" centery="1820" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="443" centery="1821" centerz="6" radius="1">
     <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66173,7 +66173,7 @@
     <monster name="Taillow" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="448" centery="1828" centerz="6" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="814" centery="1828" centerz="6" radius="1">
     <monster name="Wingull" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66263,7 +66263,7 @@
     <monster name="Corphish" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="488" centery="1876" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="605" centery="1882" centerz="6" radius="1">
     <monster name="Cascoon" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66272,22 +66272,22 @@
     <monster name="Cascoon" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="490" centery="1885" centerz="6" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1359" centery="1886" centerz="6" radius="1">
     <monster name="Taillow" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="470" centery="1887" centerz="6" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="611" centery="1888" centerz="6" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="481" centery="1889" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="503" centery="1889" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="614" centery="1889" centerz="6" radius="1">
     <monster name="Oddish" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66302,10 +66302,10 @@
     <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="495" centery="1893" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="518" centery="1893" centerz="6" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1312" centery="1894" centerz="6" radius="1">
     <monster name="Plusle" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -66323,7 +66323,7 @@
     <monster name="Tentacool" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="523" centery="1901" centerz="6" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="450" centery="1902" centerz="6" radius="1">
     <monster name="Wurmple" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -71924,10 +71924,10 @@
     <monster name="Tentacool" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2694" centery="757" centerz="7" radius="1">
-    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2733" centery="757" centerz="7" radius="1">
-    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2925" centery="757" centerz="7" radius="1">
     <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -71963,7 +71963,7 @@
     <monster name="Spinarak" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2703" centery="760" centerz="7" radius="1">
-    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2936" centery="760" centerz="7" radius="1">
     <monster name="Quagsire" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -71990,7 +71990,7 @@
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2768" centery="762" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2388" centery="763" centerz="7" radius="1">
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72014,7 +72014,7 @@
     <monster name="Tentacruel" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2729" centery="766" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2901" centery="766" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72038,7 +72038,7 @@
     <monster name="Mareep" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2708" centery="770" centerz="7" radius="1">
-    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2920" centery="770" centerz="7" radius="1">
     <monster name="Tentacool" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72074,7 +72074,7 @@
     <monster name="Spinarak" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2771" centery="774" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2894" centery="774" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72098,7 +72098,7 @@
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2669" centery="779" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2500" centery="780" centerz="7" radius="1">
     <monster name="Mareep" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72122,7 +72122,7 @@
     <monster name="Ekans" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2695" centery="782" centerz="7" radius="1">
-    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2813" centery="782" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72146,7 +72146,7 @@
     <monster name="Caterpie" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2773" centery="786" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2986" centery="787" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72158,7 +72158,7 @@
     <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2659" centery="789" centerz="7" radius="1">
-    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2793" centery="789" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72236,10 +72236,10 @@
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2768" centery="797" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2782" centery="797" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2576" centery="798" centerz="7" radius="1">
     <monster name="Caterpie" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72266,7 +72266,7 @@
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2652" centery="802" centerz="7" radius="1">
-    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2828" centery="802" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72407,7 +72407,7 @@
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2784" centery="826" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2965" centery="826" centerz="7" radius="1">
     <monster name="Ponyta" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72433,13 +72433,13 @@
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2753" centery="830" centerz="7" radius="1">
-    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2466" centery="831" centerz="7" radius="1">
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2704" centery="831" centerz="7" radius="1">
-    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="3040" centery="831" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72448,7 +72448,7 @@
     <monster name="Tentacool" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2744" centery="834" centerz="7" radius="1">
-    <monster name="Ledyba" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Ledyba" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2482" centery="835" centerz="7" radius="1">
     <monster name="Ekans" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72476,7 +72476,7 @@
     <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2759" centery="840" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2416" centery="841" centerz="7" radius="1">
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72485,7 +72485,7 @@
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2745" centery="843" centerz="7" radius="1">
-    <monster name="Ponyta" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Ponyta" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="3039" centery="843" centerz="7" radius="1">
     <monster name="Sandslash" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72497,7 +72497,7 @@
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2713" centery="844" centerz="7" radius="1">
-    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2311" centery="845" centerz="7" radius="1">
     <monster name="Drowzee" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72539,7 +72539,7 @@
     <monster name="Hoothoot" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2677" centery="850" centerz="7" radius="1">
-    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Geodude" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2943" centery="850" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72557,19 +72557,19 @@
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2712" centery="853" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2284" centery="854" centerz="7" radius="1">
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2698" centery="855" centerz="7" radius="1">
-    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2482" centery="856" centerz="7" radius="1">
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2692" centery="857" centerz="7" radius="1">
-    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2254" centery="858" centerz="7" radius="1">
     <monster name="Caterpie" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72590,7 +72590,7 @@
     <monster name="Kakuna" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2706" centery="860" centerz="7" radius="1">
-    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Pidgey" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="2928" centery="860" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72599,16 +72599,16 @@
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2703" centery="861" centerz="7" radius="1">
-    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Spearow" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="2495" centery="862" centerz="7" radius="1">
     <monster name="Bellsprout" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2685" centery="863" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2764" centery="863" centerz="7" radius="1">
-    <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2378" centery="864" centerz="7" radius="1">
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72617,7 +72617,7 @@
     <monster name="Caterpie" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2715" centery="865" centerz="7" radius="1">
-    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2958" centery="865" centerz="7" radius="1">
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72638,10 +72638,10 @@
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2742" centery="867" centerz="7" radius="1">
-    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="2754" centery="867" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2882" centery="867" centerz="7" radius="1">
     <monster name="Raticate" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72665,7 +72665,7 @@
     <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2695" centery="869" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="2969" centery="869" centerz="7" radius="1">
     <monster name="Ponyta" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -72707,7 +72707,7 @@
     <monster name="Weedle" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2709" centery="877" centerz="7" radius="1">
-    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Rattata" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="2959" centery="877" centerz="7" radius="1">
     <monster name="Arbok" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79841,7 +79841,7 @@
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="529" centery="1765" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="565" centery="1765" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79850,7 +79850,7 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="520" centery="1766" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="435" centery="1767" centerz="7" radius="1">
     <monster name="Taillow" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79877,13 +79877,13 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="495" centery="1772" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="669" centery="1772" centerz="7" radius="1">
     <monster name="Minun" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="537" centery="1773" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="571" centery="1773" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79892,10 +79892,10 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="486" centery="1774" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="505" centery="1774" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="573" centery="1774" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79904,13 +79904,13 @@
     <monster name="Wingull" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="544" centery="1775" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="589" centery="1775" centerz="7" radius="1">
     <monster name="Marill" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="526" centery="1776" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="560" centery="1776" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79919,28 +79919,28 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="515" centery="1778" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="449" centery="1779" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="472" centery="1779" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="447" centery="1781" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="533" centery="1782" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="586" centery="1783" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="501" centery="1784" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="537" centery="1784" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="577" centery="1784" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79949,13 +79949,13 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="487" centery="1785" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="547" centery="1785" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="561" centery="1786" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="662" centery="1786" centerz="7" radius="1">
     <monster name="Tentacool" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79967,19 +79967,19 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="472" centery="1789" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="519" centery="1791" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="530" centery="1791" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="509" centery="1792" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="570" centery="1792" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="446" centery="1793" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -79994,7 +79994,7 @@
     <monster name="Marill" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="464" centery="1796" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="579" centery="1796" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80006,13 +80006,13 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="562" centery="1798" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="553" centery="1799" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="453" centery="1801" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="410" centery="1802" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80021,7 +80021,7 @@
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="462" centery="1805" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="585" centery="1805" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80030,16 +80030,16 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="556" centery="1808" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="571" centery="1808" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="416" centery="1809" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="471" centery="1809" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="594" centery="1809" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80051,10 +80051,10 @@
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="454" centery="1813" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="579" centery="1814" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="393" centery="1815" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80063,13 +80063,13 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="565" centery="1816" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="553" centery="1818" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="470" centery="1819" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="594" centery="1820" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80081,28 +80081,28 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="581" centery="1825" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="456" centery="1826" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="571" centery="1827" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="641" centery="1827" centerz="7" radius="1">
     <monster name="Electrike" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="471" centery="1828" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="555" centery="1829" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="593" centery="1829" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="462" centery="1834" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="394" centery="1835" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80111,7 +80111,7 @@
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="561" centery="1837" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="647" centery="1837" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80123,28 +80123,28 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="452" centery="1841" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="585" centery="1841" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="467" centery="1842" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="576" centery="1842" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="397" centery="1844" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="566" centery="1845" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="407" centery="1846" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="446" centery="1848" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="648" centery="1848" centerz="7" radius="1">
     <monster name="Gulpin" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80155,7 +80155,7 @@
   <spawn centerx="557" centery="1851" centerz="7" radius="1">
   </spawn>
   <spawn centerx="574" centery="1852" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="659" centery="1853" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80167,7 +80167,7 @@
     <monster name="Minun" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="461" centery="1855" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="393" centery="1857" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80188,7 +80188,7 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="575" centery="1861" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="401" centery="1862" centerz="7" radius="1">
     <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80196,7 +80196,7 @@
   <spawn centerx="559" centery="1862" centerz="7" radius="1">
   </spawn>
   <spawn centerx="459" centery="1864" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="660" centery="1864" centerz="7" radius="1">
     <monster name="Plusle" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80226,7 +80226,7 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="546" centery="1869" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="585" centery="1869" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80235,10 +80235,10 @@
     <monster name="Wingull" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="495" centery="1870" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="511" centery="1871" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="625" centery="1871" centerz="7" radius="1">
     <monster name="Electrike" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80256,19 +80256,19 @@
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="569" centery="1874" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="502" centery="1876" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="578" centery="1876" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="518" centery="1877" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="558" centery="1878" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="649" centery="1878" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80280,7 +80280,7 @@
     <monster name="Electrike" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="532" centery="1879" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="579" centery="1880" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80292,22 +80292,22 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="542" centery="1882" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="691" centery="1882" centerz="7" radius="1">
     <monster name="Oddish" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="495" centery="1883" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="573" centery="1884" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="509" centery="1886" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="527" centery="1887" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="562" centery="1887" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80322,7 +80322,7 @@
     <monster name="Gulpin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="548" centery="1890" centerz="7" radius="1">
-    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Poochyena" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="671" centery="1891" centerz="7" radius="1">
     <monster name="Electrike" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -80334,7 +80334,7 @@
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="540" centery="1896" centerz="7" radius="1">
-    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="567" centery="1899" centerz="7" radius="1">
     <monster name="Wurmple" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -85461,13 +85461,13 @@
     <monster name="Kirlia" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="686" centery="3390" centerz="5" radius="1">
-    <monster name="Arcanine" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Arcanine" x="0" y="0" z="5" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1152" centery="3390" centerz="5" radius="1">
     <monster name="Shellos" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="675" centery="3391" centerz="5" radius="1">
-    <monster name="Nidorina" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Nidorana" x="0" y="0" z="5" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1099" centery="3391" centerz="5" radius="1">
     <monster name="Phanpy" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -85488,13 +85488,13 @@
     <monster name="Shellos" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="680" centery="3399" centerz="5" radius="1">
-    <monster name="Starly" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="5" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1125" centery="3399" centerz="5" radius="1">
     <monster name="Arbok" x="0" y="0" z="5" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="676" centery="3401" centerz="5" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="5" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="5" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1153" centery="3401" centerz="5" radius="1">
     <monster name="Shellos" x="0" y="0" z="5" spawntime="60" level="0"/>
@@ -88758,7 +88758,7 @@
     <monster name="Azumarill" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="726" centery="3314" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="992" centery="3314" centerz="6" radius="1">
     <monster name="Golbat" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88779,10 +88779,10 @@
     <monster name="Mr. Mime" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="759" centery="3317" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="766" centery="3317" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1088" centery="3317" centerz="6" radius="1">
     <monster name="Phanpy" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88812,28 +88812,28 @@
     <monster name="Chatot" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="767" centery="3321" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="999" centery="3321" centerz="6" radius="1">
     <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="722" centery="3322" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1180" centery="3322" centerz="6" radius="1">
     <monster name="Turtwig" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="734" centery="3323" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="758" centery="3323" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="779" centery="3323" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="730" centery="3324" centerz="6" radius="1">
-    <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1270" centery="3324" centerz="6" radius="1">
     <monster name="Shellos" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88902,7 +88902,7 @@
     <monster name="Turtwig" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="749" centery="3336" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1231" centery="3336" centerz="6" radius="1">
     <monster name="Marill" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88941,10 +88941,10 @@
     <monster name="Machop" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="745" centery="3345" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="790" centery="3345" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="895" centery="3345" centerz="6" radius="1">
     <monster name="Shinx" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88965,7 +88965,7 @@
     <monster name="Sentret" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="783" centery="3353" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1093" centery="3353" centerz="6" radius="1">
     <monster name="Machop" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88983,7 +88983,7 @@
     <monster name="Zigzagoon" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="789" centery="3362" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="889" centery="3364" centerz="6" radius="1">
     <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -88992,7 +88992,7 @@
     <monster name="Linoone" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="779" centery="3365" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1190" centery="3366" centerz="6" radius="1">
     <monster name="Smeargle" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89022,10 +89022,10 @@
     <monster name="Roselia" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="675" centery="3378" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="683" centery="3378" centerz="6" radius="1">
-    <monster name="Growlithe" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Growlithe" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1005" centery="3378" centerz="6" radius="1">
     <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89037,7 +89037,7 @@
     <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="679" centery="3380" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1366" centery="3380" centerz="6" radius="1">
     <monster name="Azumarill" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89049,7 +89049,7 @@
     <monster name="Shellos" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="690" centery="3383" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="668" centery="3384" centerz="6" radius="1">
     <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89118,7 +89118,7 @@
     <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="707" centery="3398" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1000" centery="3398" centerz="6" radius="1">
     <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89130,7 +89130,7 @@
     <monster name="Shellos" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="688" centery="3400" centerz="6" radius="1">
-    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="6" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1186" centery="3400" centerz="6" radius="1">
     <monster name="Azumarill" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89145,7 +89145,7 @@
     <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="697" centery="3402" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="991" centery="3403" centerz="6" radius="1">
     <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89160,7 +89160,7 @@
     <monster name="Buizel" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="681" centery="3406" centerz="6" radius="1">
-    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1284" centery="3406" centerz="6" radius="1">
     <monster name="Bibarel" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -89178,7 +89178,7 @@
     <monster name="Buizel" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="692" centery="3413" centerz="6" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="6" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1001" centery="3413" centerz="6" radius="1">
     <monster name="Kricketot" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -97209,7 +97209,7 @@
     <monster name="Floatzel" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="743" centery="3318" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1313" centery="3318" centerz="7" radius="1">
     <monster name="Kirlia" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97356,7 +97356,7 @@
     <monster name="Nidorano" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="742" centery="3328" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1294" centery="3328" centerz="7" radius="1">
     <monster name="Shellos" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97365,7 +97365,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="712" centery="3329" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1314" centery="3329" centerz="7" radius="1">
     <monster name="Marill" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97389,7 +97389,7 @@
     <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="776" centery="3330" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="936" centery="3330" centerz="7" radius="1">
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97461,7 +97461,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="720" centery="3335" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1450" centery="3335" centerz="7" radius="1">
     <monster name="Buizel" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97473,10 +97473,10 @@
     <monster name="Gastrodon" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="699" centery="3336" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="783" centery="3336" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1276" centery="3336" centerz="7" radius="1">
     <monster name="Turtwig" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97485,7 +97485,7 @@
     <monster name="Buizel" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="761" centery="3337" centerz="7" radius="1">
-    <monster name="Nidorana" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Nidorana" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1287" centery="3337" centerz="7" radius="1">
     <monster name="Kirlia" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97503,7 +97503,7 @@
     <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="729" centery="3338" centerz="7" radius="1">
-    <monster name="Nidorano" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Nidorano" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="954" centery="3338" centerz="7" radius="1">
     <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97521,10 +97521,10 @@
     <monster name="Floatzel" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="684" centery="3339" centerz="7" radius="1">
-    <monster name="Growlithe" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Growlithe" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="761" centery="3339" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1430" centery="3339" centerz="7" radius="1">
     <monster name="Shellos" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97536,7 +97536,7 @@
     <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="710" centery="3340" centerz="7" radius="1">
-    <monster name="Growlithe" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Growlithe" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="969" centery="3340" centerz="7" radius="1">
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97590,7 +97590,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="776" centery="3345" centerz="7" radius="1">
-    <monster name="Nidorana" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Nidorana" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1372" centery="3345" centerz="7" radius="1">
     <monster name="Marill" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97614,7 +97614,7 @@
     <monster name="Shellos" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="703" centery="3347" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="851" centery="3347" centerz="7" radius="1">
     <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97686,7 +97686,7 @@
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="687" centery="3350" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="983" centery="3350" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97701,7 +97701,7 @@
     <monster name="Grimer" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="799" centery="3351" centerz="7" radius="1">
-    <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="861" centery="3351" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97746,7 +97746,7 @@
     <monster name="Grimer" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="708" centery="3355" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="996" centery="3355" centerz="7" radius="1">
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97806,10 +97806,10 @@
     <monster name="Wingull" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="702" centery="3359" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="796" centery="3359" centerz="7" radius="1">
-    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="980" centery="3359" centerz="7" radius="1">
     <monster name="Sentret" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97878,16 +97878,16 @@
     <monster name="Roselia" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="679" centery="3366" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1248" centery="3366" centerz="7" radius="1">
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="688" centery="3367" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="709" centery="3367" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="877" centery="3367" centerz="7" radius="1">
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97911,7 +97911,7 @@
     <monster name="Staravia" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="702" centery="3369" centerz="7" radius="1">
-    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Doduo" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1073" centery="3369" centerz="7" radius="1">
     <monster name="Ponyta" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -97956,7 +97956,7 @@
     <monster name="Grimer" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="789" centery="3373" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="613" centery="3374" centerz="7" radius="1">
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98004,7 +98004,7 @@
     <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="701" centery="3378" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="984" centery="3378" centerz="7" radius="1">
     <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98019,7 +98019,7 @@
     <monster name="Quagsire" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="777" centery="3381" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="929" centery="3381" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98061,7 +98061,7 @@
     <monster name="Wooper" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="784" centery="3386" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="976" centery="3386" centerz="7" radius="1">
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98082,7 +98082,7 @@
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="710" centery="3388" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="959" centery="3388" centerz="7" radius="1">
     <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98253,7 +98253,7 @@
     <monster name="Quagsire" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="701" centery="3411" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="853" centery="3411" centerz="7" radius="1">
     <monster name="Shinx" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98292,10 +98292,10 @@
     <monster name="Kricketot" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="690" centery="3417" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="708" centery="3417" centerz="7" radius="1">
-    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Starly" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="991" centery="3417" centerz="7" radius="1">
     <monster name="Zigzagoon" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -98316,7 +98316,7 @@
     <monster name="Nidorana" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="682" centery="3419" centerz="7" radius="1">
-    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Bidoof" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1205" centery="3420" centerz="7" radius="1">
     <monster name="Marill" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -104883,7 +104883,7 @@
     <monster name="Purrloin" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1269" centery="800" centerz="6" radius="1">
-    <monster name="Herdier" x="0" y="0" z="6" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="6" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="175" centery="804" centerz="6" radius="1">
     <monster name="Purrloin" x="0" y="0" z="6" spawntime="60" level="0"/>
@@ -114414,7 +114414,7 @@
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1242" centery="795" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1303" centery="795" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114459,7 +114459,7 @@
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1255" centery="800" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="269" centery="801" centerz="7" radius="1">
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114495,7 +114495,7 @@
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1224" centery="807" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="158" centery="808" centerz="7" radius="1">
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114513,7 +114513,7 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1283" centery="809" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="217" centery="810" centerz="7" radius="1">
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114547,7 +114547,7 @@
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1233" centery="812" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1249" centery="812" centerz="7" radius="1">
   </spawn>
@@ -114558,12 +114558,12 @@
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1224" centery="814" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1269" centery="814" centerz="7" radius="1">
   </spawn>
   <spawn centerx="1295" centery="814" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="279" centery="815" centerz="7" radius="1">
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114596,7 +114596,7 @@
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1284" centery="818" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="175" centery="819" centerz="7" radius="1">
     <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114608,7 +114608,7 @@
     <monster name="Darumaka" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1209" centery="819" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1253" centery="821" centerz="7" radius="1">
   </spawn>
@@ -114621,21 +114621,21 @@
     <monster name="Darumaka" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1200" centery="823" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1224" centery="823" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1236" centery="823" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1200" centery="824" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1270" centery="824" centerz="7" radius="1">
   </spawn>
   <spawn centerx="1292" centery="824" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1165" centery="826" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114650,37 +114650,37 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1211" centery="831" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1250" centery="831" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1052" centery="832" centerz="7" radius="1">
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1223" centery="832" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1235" centery="832" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1079" centery="834" centerz="7" radius="1">
     <monster name="Purrloin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1278" centery="834" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1082" centery="835" centerz="7" radius="1">
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1266" centery="835" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1168" centery="836" centerz="7" radius="1">
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1203" centery="836" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1158" centery="837" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114695,10 +114695,10 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1225" centery="841" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1194" centery="842" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="566" centery="843" centerz="7" radius="1">
     <monster name="Frillish" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114713,10 +114713,10 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1201" centery="846" centerz="7" radius="1">
-    <monster name="Scraggy" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Scraggy" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1212" centery="846" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="530" centery="848" centerz="7" radius="1">
     <monster name="Pidove" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114728,7 +114728,7 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1199" centery="850" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="574" centery="851" centerz="7" radius="1">
     <monster name="Scraggy" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114740,10 +114740,10 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1227" centery="852" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1212" centery="855" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1089" centery="856" centerz="7" radius="1">
     <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114770,22 +114770,22 @@
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1222" centery="861" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1050" centery="862" centerz="7" radius="1">
     <monster name="Zebstrika" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1190" centery="862" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1199" centery="863" centerz="7" radius="1">
-    <monster name="Scraggy" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Scraggy" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1067" centery="866" centerz="7" radius="1">
     <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1212" centery="866" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="3"/>
   </spawn>
   <spawn centerx="1171" centery="867" centerz="7" radius="1">
     <monster name="Scrafty" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114800,7 +114800,7 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1203" centery="869" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="556" centery="870" centerz="7" radius="1">
     <monster name="Trubbish" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114809,7 +114809,7 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1198" centery="872" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1166" centery="875" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
@@ -114818,46 +114818,46 @@
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1216" centery="877" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1227" centery="877" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1193" centery="880" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1201" centery="881" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1184" centery="883" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1218" centery="886" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1173" centery="891" centerz="7" radius="1">
     <monster name="Basculin" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1194" centery="892" centerz="7" radius="1">
-    <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1231" centery="892" centerz="7" radius="1">
-    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Lillipup" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1201" centery="893" centerz="7" radius="1">
-    <monster name="Watchog" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="5"/>
   </spawn>
   <spawn centerx="1185" centery="894" centerz="7" radius="1">
     <monster name="Herdier" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="1242" centery="894" centerz="7" radius="1">
-    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Patrat" x="0" y="0" z="7" spawntime="60" level="4"/>
   </spawn>
   <spawn centerx="1212" centery="895" centerz="7" radius="1">
-    <monster name="Audino" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Audino" x="0" y="0" z="7" spawntime="60" level="7"/>
   </spawn>
   <spawn centerx="1229" centery="901" centerz="7" radius="1">
-    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="0"/>
+    <monster name="Jigglypuff" x="0" y="0" z="7" spawntime="60" level="6"/>
   </spawn>
   <spawn centerx="1196" centery="902" centerz="7" radius="1">
     <monster name="Basculin" x="0" y="0" z="7" spawntime="60" level="0"/>

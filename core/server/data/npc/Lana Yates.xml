@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Lana Yates" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="139" head="8" body="55" legs="8" feet="56" addons="0"/>
+	<look type="625" head="8" body="55" legs="8" feet="56" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
 	</parameters>

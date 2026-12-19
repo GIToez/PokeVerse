@@ -847,10 +847,20 @@ function PokeverseMap.load(minimap)
     attachQuestMarks(minimap)
 end
 
--- the region a position is in: MAP_REGIONS' boxes in order, the rest is Kanto
+-- The order the boxes are tried in where they overlap, as the sounds' and the server's weather
+-- boxes go (sounds_pokeverse.lua): Johto over Hoenn's sea, Unova over Hoenn's north (Nuvema is at
+-- y 863, inside both), Sinnoh over Hoenn's south. MAP_REGIONS' own order is the Places list's.
+local REGION_LOOKUP = { 'johto', 'orange', 'unova', 'sinnoh', 'hoenn', 'other' }
+
+-- the region a position is in: the first box in REGION_LOOKUP's order, the rest is Kanto
 function PokeverseMap.regionAt(pos)
+    local byId = {}
     for _, region in ipairs(MAP_REGIONS) do
-        if region.from and pos.x >= region.from.x and pos.x <= region.to.x and pos.y >= region.from.y and
+        byId[region.id] = region
+    end
+    for _, id in ipairs(REGION_LOOKUP) do
+        local region = byId[id]
+        if region and region.from and pos.x >= region.from.x and pos.x <= region.to.x and pos.y >= region.from.y and
             pos.y <= region.to.y then
             return region.id
         end

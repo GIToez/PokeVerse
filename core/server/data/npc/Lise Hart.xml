@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Lise Hart" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="151" head="93" body="30" legs="49" feet="33" addons="0"/>
+	<look type="153" head="93" body="30" legs="49" feet="33" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Nacrene, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

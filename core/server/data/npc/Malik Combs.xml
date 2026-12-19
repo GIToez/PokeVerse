@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Malik Combs" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="136" head="110" body="89" legs="14" feet="11" addons="0"/>
+	<look type="622" head="110" body="89" legs="14" feet="11" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
 	</parameters>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Tamsin Eames" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="140" head="116" body="43" legs="87" feet="1" addons="0"/>
+	<look type="626" head="116" body="43" legs="87" feet="1" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Jubilife, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

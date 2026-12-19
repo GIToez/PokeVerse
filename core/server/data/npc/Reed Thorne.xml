@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Reed Thorne" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="158" head="68" body="99" legs="30" feet="24" addons="0"/>
+	<look type="630" head="68" body="99" legs="30" feet="24" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
 	</parameters>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Cecil Bell" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="155" head="102" body="132" legs="43" feet="77" addons="0"/>
+	<look type="625" head="102" body="132" legs="43" feet="77" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
 	</parameters>

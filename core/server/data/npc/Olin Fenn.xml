@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Olin Fenn" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="141" head="57" body="68" legs="36" feet="80" addons="0"/>
+	<look type="627" head="57" body="68" legs="36" feet="80" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hi there, |PLAYERNAME|. You look like you know your way round Pokemon."/>
 	</parameters>
