@@ -2494,6 +2494,14 @@ local function testRareSpawns()
     cid = RareSpawns.get("redGyarados")
     check("Rare spawns: still out at a restart, the Red Gyarados comes back without telling Discord",
         cid ~= nil and not isInArray(told, "Shiny Gyarados:rare"), table.concat(told, ", "))
+    -- nothing kept for it (a restart that lost the server's storage): quietly too
+    RareSpawns.sendAway(gyarados)
+    setGlobalStorageValue(GLOBAL_STORAGES.RARE_SPAWNS, "m;")
+    told = {}
+    RareSpawns.onThink(true)
+    cid = RareSpawns.get("redGyarados")
+    check("Rare spawns: with no timer kept, the Red Gyarados comes back without telling Discord",
+        cid ~= nil and not isInArray(told, "Shiny Gyarados:rare"), table.concat(told, ", "))
     DiscordBridge.onSpawn = onSpawn
     local pos = cid and getCreaturePosition(cid)
     check("Rare spawns: the Red Gyarados is a Shiny Gyarados at the Lake of Rage",

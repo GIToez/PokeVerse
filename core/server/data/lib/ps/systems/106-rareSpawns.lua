@@ -8,7 +8,8 @@ end
 --     defeated, and it swims off when Friday ends
 -- When each is due again is kept in GLOBAL_STORAGES.RARE_SPAWNS, so a restart doesn't bring it back early.
 -- One still out when the server stops is marked there too ("out"): after the restart it is put back
--- quietly, and Discord only hears of it when it truly comes back (source "rare").
+-- quietly, and Discord only hears of it when it truly comes back (source "rare"): its timer, set when
+-- it was caught or defeated, ran out. With no timer kept at all it comes back quietly too.
 RareSpawns = {}
 
 RareSpawns.CHECK_INTERVAL = 60
@@ -118,10 +119,10 @@ function RareSpawns.sendAway(entry)
     return false
 end
 
--- Clears the timer so it can spawn on the next check (staff and tests)
+-- Runs the timer out so it comes back on the next check (staff and tests)
 function RareSpawns.reset(key)
     local due = loadDue()
-    due[key] = nil
+    due[key] = 0
     saveDue(due)
 end
 
@@ -148,8 +149,10 @@ function RareSpawns.onThink(force)
             changed = true
         elseif (not cid and RareSpawns.inSeason(entry, now) and
                 (due[entry.key] == "out" or now >= (due[entry.key] or 0))) then
-            -- out (when the server stopped): put back quietly; otherwise it comes back for real
-            if (RareSpawns.spawn(entry, due[entry.key] == "out") and due[entry.key] ~= "out") then
+            -- out when the server stopped, or no timer kept for it at all: put back quietly. Only a
+            -- timer running out (it was caught or defeated) brings it back for real, told to Discord.
+            local quiet = type(due[entry.key]) ~= "number"
+            if (RareSpawns.spawn(entry, quiet) and due[entry.key] ~= "out") then
                 due[entry.key] = "out"
                 changed = true
             end
