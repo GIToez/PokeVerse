@@ -101,7 +101,8 @@ New mechanics in `109-gymPuzzles.lua` for these: switched barriers (actionid 460
 wall, or the gym's own: hedges in Eterna, shelves in Nacrene), arrow panels that carry you on
 (46060-46063, items 34945-34948), thin ice (46070) and its way off (46071), and crevices that
 boulders fill (`sink`, Rustboro and Driftveil). Lavaridge, Mossdeep and Sootopolis got a gym building
-in town (they had none); the creatures that spawned where the buildings went were dropped.
+in town (they had none; Mossdeep's took its fly taxi stand's place, and the stand moved south of it
+with three stalls, `build_region_taxis.py --only Mossdeep --at 1747,1411 --narrow`); the creatures that spawned where the buildings went were dropped.
 
 ## Art (PixelLab, in the current style)
 

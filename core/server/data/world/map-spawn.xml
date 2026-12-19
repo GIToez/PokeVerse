@@ -114884,9 +114884,6 @@
   <spawn centerx="1304" centery="1313" centerz="6" radius="1">
     <npc name="Felicity Marsh" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
-  <spawn centerx="1757" centery="1405" centerz="6" radius="1">
-    <npc name="Rhett Calloway" x="0" y="0" z="6" spawntime="60" level="0"/>
-  </spawn>
   <spawn centerx="772" centery="3109" centerz="7" radius="1">
     <npc name="Wren Sutton" x="0" y="0" z="7" spawntime="60" level="0"/>
   </spawn>
@@ -133229,5 +133226,8 @@
   </spawn>
   <spawn centerx="4866" centery="1479" centerz="9" radius="1">
     <npc name="Marlon" x="0" y="0" z="9" spawntime="60" level="0"/>
+  </spawn>
+  <spawn centerx="1752" centery="1418" centerz="6" radius="1">
+    <npc name="Rhett Calloway" x="0" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
 </spawns>
