@@ -18277,7 +18277,7 @@
 	<item id="12278" article="an" name="ice flute" />
 	<item id="12279" article="a" name="star flute" />
 	<item id="12280" article="a" name="badge case" >
-		<attribute key="containerSize" value="20" />
+		<attribute key="containerSize" value="16" />
 	</item>
 	<item id="12281" article="a" name="pokedex">
 		<attribute key="writeable" value="1" />
