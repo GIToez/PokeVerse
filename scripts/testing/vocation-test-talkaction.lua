@@ -371,8 +371,8 @@ local function testTrainerCard(cid, friend)
             real = real + (badge.upcoming and 0 or 1)
         end
     end
-    check("card: badges by region, Kanto first, 28 in all and 20 in the game",
-        table.concat(regions, ", ") == "Kanto 8, Orange Islands 4, Johto 8, Hoenn 8" and slots == 28 and real == 20,
+    check("card: badges by region, Kanto first, 47 in all and all in the game",
+        table.concat(regions, ", ") == "Kanto 8, Orange Islands 4, Johto 8, Hoenn 8, Sinnoh 8, Unova 11" and slots == 47 and real == 47,
         table.concat(regions, ", "))
     check("card: the stats", card and card.stats and card.stats.dexTotal == POKEMON_SPECIES)
     check("card: hometown, outfit, play time", card and card.town and card.town.name == getTownName(getPlayerTown(cid)) and
@@ -6167,6 +6167,58 @@ function testGyms(cid) -- (global: onSay has no room for more upvalues)
     GymPuzzles.resetBoulders("Blackthorn City Gym")
     check("Gyms: the lever puts the boulder back and the lava with it",
         groundId(lava) == GymPuzzles.LAVA and getTileItemById(boulder, GymPuzzles.BOULDER).uid > 0)
+    -- Aspertia's first barrier sends you back until its trainer is beaten
+    local aspertia = Gyms["Aspertia City Gym"]
+    local gate = aspertia and aspertia.gates and aspertia.gates[1]
+    if (gate) then
+        local from = { x = gate.x, y = gate.y + 1, z = gate.z }
+        if (not isWalkable(cid, from)) then
+            from = { x = gate.x - 1, y = gate.y, z = gate.z }
+        end
+        doTeleportThing(cid, gate, false)
+        GymPuzzles.gate(cid, gate, from)
+        local at = getCreaturePosition(cid)
+        check("Gyms: a barrier sends you back until its trainer is beaten", at.x == from.x and at.y == from.y,
+            string.format("%d,%d,%d", at.x, at.y, at.z))
+    else
+        check("Gyms: a barrier sends you back until its trainer is beaten", false, "no gates in the Aspertia gym")
+    end
+    -- Mauville's lever swaps its electric walls
+    local mauville = Gyms["Mauville City Gym"]
+    if (mauville and mauville.barriersA and mauville.barriersB) then
+        local wall = mauville.barrier or GymPuzzles.BARRIER
+        local a, b = mauville.barriersA[1], mauville.barriersB[1]
+        local before = getTileItemById(a, wall).uid > 0 and getTileItemById(b, wall).uid == 0
+        GymPuzzles.swapBridges("Mauville City Gym")
+        local after = getTileItemById(a, wall).uid == 0 and getTileItemById(b, wall).uid > 0
+        GymPuzzles.swapBridges("Mauville City Gym")
+        check("Gyms: a switch swaps Mauville's electric walls", before and after and getTileItemById(a, wall).uid > 0
+            and getTileItemById(b, wall).uid == 0, tostring(before) .. " " .. tostring(after))
+    else
+        check("Gyms: a switch swaps Mauville's electric walls", false, "no barriers in the Mauville gym")
+    end
+    -- Sootopolis's thin ice: the way off stays shut until the field is cracked, a second step drops you
+    local sootopolis = Gyms["Sootopolis City Gym"]
+    local tg = sootopolis and sootopolis.thinGates and sootopolis.thinGates[1]
+    if (tg) then
+        local ice = { x = tg.x, y = tg.y + 1, z = tg.z }
+        local floor = { x = sootopolis.start.x, y = sootopolis.start.y, z = sootopolis.start.z }
+        doTeleportThing(cid, ice, false)
+        GymPuzzles.thinIce(cid, ice, floor)
+        doTeleportThing(cid, tg, false)
+        GymPuzzles.thinGate(cid, tg, ice)
+        local at = getCreaturePosition(cid)
+        local shut = at.x == ice.x and at.y == ice.y
+        GymPuzzles.thinIce(cid, ice, ice)
+        at = getCreaturePosition(cid)
+        check("Gyms: thin ice keeps its way shut, and gives way on a second step", shut and at.x == sootopolis.start.x
+            and at.y == sootopolis.start.y, string.format("%s %d,%d,%d", tostring(shut), at.x, at.y, at.z))
+    else
+        check("Gyms: thin ice keeps its way shut, and gives way on a second step", false, "no thin ice in the Sootopolis gym")
+    end
+    local count = 0
+    for _ in pairs(Gyms) do count = count + 1 end
+    check("Gyms: 34 gyms outside Kanto (Johto's 7, Hoenn's 8, Sinnoh's 8, Unova's 11)", count == 34, count)
     doTeleportThing(cid, home, false)
 end
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Yara Quill" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="613" head="73" body="29" legs="46" feet="62" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Before you face Burgh, you'll have to get past me! Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

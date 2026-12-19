@@ -16,6 +16,13 @@ local BADGE_ITEMS = {
     koga = 11182, sabrina = 11184, blaine = 11186, giovanni = 11188,
     falkner = 34150, bugsy = 34152, whitney = 34154, morty = 34156,
     chuck = 34158, jasmine = 34160, pryce = 34162, clair = 34164,
+    roxanne = 34166, brawly = 34168, wattson = 34170, flannery = 34172,
+    norman = 34174, winona = 34176, tateliza = 34178, juan = 34180,
+    roark = 34182, gardenia = 34184, maylene = 34186, wake = 34188,
+    fantina = 34190, byron = 34192, candice = 34194, volkner = 34196,
+    cheren = 34198, cilan = 34200, roxie = 34202, lenora = 34204,
+    burgh = 34206, elesa = 34208, clay = 34210, skyla = 34212,
+    brycen = 34214, drayden = 34216, marlon = 34218,
 }
 
 local ELEMENTS = { [0] = 'Normal', 'Fight', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel',

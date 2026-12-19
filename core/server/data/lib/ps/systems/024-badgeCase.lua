@@ -7,11 +7,15 @@ BADGE_CASES[BADGE_CASE_IDS.KANTO] = {itemId = 12280, upgrade = BADGE_CASE_IDS.OR
 BADGE_CASES[BADGE_CASE_IDS.ORANGE_ARCHIPELAGO] = {itemId = 18623, badges = {BADGES.JADE_STAR,
     BADGES.SPIKE_SHELL, BADGES.SEA_RUBY, BADGES.CORAL_EYE}}
 
--- Regions with no case of their own (Johto): their grey slots go into whichever case the trainer has,
+-- Regions with no case of their own (Johto, Hoenn, Sinnoh, Unova): their grey slots go into whichever case the trainer has,
 -- after its own badges (a case's size is its region's badges and these), and each badge takes its
 -- slot's place (NpcBattle:doPlayerGiveBadge). Listed in reverse, as above.
-local EXTRA_BADGES = {BADGES.RISING, BADGES.GLACIER, BADGES.MINERAL, BADGES.STORM, BADGES.FOG, BADGES.PLAIN,
-    BADGES.HIVE, BADGES.ZEPHYR}
+local EXTRA_BADGES = {BADGES.WAVE, BADGES.LEGEND, BADGES.FREEZE, BADGES.JET, BADGES.QUAKE, BADGES.BOLT, BADGES.INSECT,
+    BADGES.LORE, BADGES.TOXIC, BADGES.TRIO, BADGES.BASIC, BADGES.BEACON, BADGES.ICICLE, BADGES.MINE,
+    BADGES.RELIC, BADGES.FEN, BADGES.COBBLE, BADGES.FOREST, BADGES.COAL, BADGES.RAIN, BADGES.MIND,
+    BADGES.FEATHER, BADGES.BALANCE, BADGES.HEAT, BADGES.DYNAMO, BADGES.KNUCKLE, BADGES.STONE,
+    BADGES.RISING, BADGES.GLACIER, BADGES.MINERAL, BADGES.STORM, BADGES.FOG, BADGES.PLAIN, BADGES.HIVE,
+    BADGES.ZEPHYR}
 
 local BADGE_CASE_BY_ITEMID = {}
 for k, v in pairs(BADGE_CASES) do

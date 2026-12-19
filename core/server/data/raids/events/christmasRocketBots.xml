@@ -288,12 +288,12 @@
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1586" centery="1551" centerz="5" radius="4">
+		<areaspawn ref="yes" centerx="1566" centery="1548" centerz="5" radius="4">
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="2"/>
 			<monster name="Rocket Bot" amount="1"/>
 		</areaspawn>
-		<areaspawn ref="yes" centerx="1588" centery="1559" centerz="5" radius="4">
+		<areaspawn ref="yes" centerx="1592" centery="1544" centerz="5" radius="4">
 			<monster name="Evil Rocket Bot" amount="1"/>
 		</areaspawn>
 	<!-- Pacifidlog -->

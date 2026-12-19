@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Ian Draper" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="635" head="21" body="74" legs="113" feet="125" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Before you face Candice, you'll have to get past me! Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

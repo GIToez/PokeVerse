@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Todd Ellison" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="626" head="115" body="117" legs="95" feet="65" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Before you face Drayden, you'll have to get past me! Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

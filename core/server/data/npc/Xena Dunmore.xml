@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Xena Dunmore" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="611" head="2" body="110" legs="102" feet="3" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Before you face Gardenia, you'll have to get past me! Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

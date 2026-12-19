@@ -45,7 +45,9 @@ local BADGE_REGIONS = {
     { name = "Kanto", badges = { "BOULDER", "CASCADE", "THUNDER", "RAINBOW", "SOUL", "MARSH", "VOLCANO", "EARTH" } },
     { name = "Orange Islands", badges = { "CORAL_EYE", "SEA_RUBY", "SPIKE_SHELL", "JADE_STAR" } },
     { name = "Johto", badges = { "ZEPHYR", "HIVE", "PLAIN", "FOG", "STORM", "MINERAL", "GLACIER", "RISING" } },
-    { name = "Hoenn", upcoming = { "Stone", "Knuckle", "Dynamo", "Heat", "Balance", "Feather", "Mind", "Rain" } },
+    { name = "Hoenn", badges = { "STONE", "KNUCKLE", "DYNAMO", "HEAT", "BALANCE", "FEATHER", "MIND", "RAIN" } },
+    { name = "Sinnoh", badges = { "COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE", "ICICLE", "BEACON" } },
+    { name = "Unova", badges = { "BASIC", "TRIO", "TOXIC", "LORE", "INSECT", "BOLT", "QUAKE", "JET", "FREEZE", "LEGEND", "WAVE" } },
 }
 
 local function send(cid, data)

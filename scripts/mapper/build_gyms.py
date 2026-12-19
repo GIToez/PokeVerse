@@ -30,6 +30,10 @@ Plan tiles (one character a tile, rows north to south):
   'w' lava a boulder fills   'W' lava   'h' a hedge
   'U' / 'D' a lift up (to the tile north of it, a floor up) / down (to the tile south, a floor down)
   'g' a girder (on an upper floor)   'x' a cracked girder that drops you to the floor below
+  'G' a barrier its trainer opens ('gates')   'P' a warp pad ('warps')
+  '[' / ']' barriers the levers switch: the '[' ones up at first, the ']' ones down
+  '^' '>' 'V' '<' arrow panels: they carry you on north, east, south, west
+  '~' thin ice (one step a tile)   '!' the way off a field of thin ice, open once it's all cracked
   any other letter: that gym's decoration (DECOR), on the floor
 """
 import argparse
@@ -45,6 +49,8 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import johto_edit  # noqa: E402
 import pvmap  # noqa: E402
+import gym_halls  # noqa: E402
+import gym_data  # noqa: E402
 
 DATA = os.path.join(ROOT, 'core', 'server', 'data')
 CONFIG = os.path.join(DATA, 'lib', 'ps', 'config', 'gyms.lua')
@@ -77,6 +83,12 @@ LAVA, LAVA_AID = 598, 46041
 HEDGE = 23539
 LIFT, LIFT_UP_AID, LIFT_DOWN_AID = 446, 46001, 46002
 CRACKED, CRACKED_AID = 9231, 46000
+GATE, GATE_AID = 1491, 46050          # an energy field: lets you through once its trainer is beaten
+BARRIER, BARRIER_AID = 1497, 46051    # a barrier the levers switch, an electric wall (a gym's own: 'barrier')
+ARROWS, ARROW_AID = {'^': 34945, '>': 34946, 'V': 34947, '<': 34948}, 46060   # arrow panels, N E S W
+ARROW_DIRS = '^>V<'
+THIN, THIN_AID, THIN_GATE_AID = 6683, 46070, 46071   # thin ice, and the way off a field of it
+PAD = 5023                            # a warp pad (a teleport, so the map's destination does it)
 
 # walls: horizontal, vertical, corner (walls north and west of it), pole (walls east and south)
 WALLS = {
@@ -516,11 +528,19 @@ def arena_stamp(data):
 
 def build_gym(gym, origin, arena, out):
     """Draws a gym's plan at origin into out {(x, y, z): RawTile}; returns what the config needs."""
-    plans = gym['plan']()
+    made = gym['plan']()
+    plans = {k: v for k, v in made.items() if isinstance(k, int)}
+    if gym.get('region'):
+        gym_halls.check(gym['key'], made, ''.join(gym['decor']))
+    warps = dict(made.get('warps', ()))
+    gates = dict(made.get('gates', ()))
     walls = WALLS[gym['walls']]
+    pit, bridge = gym.get('pit', PIT), gym.get('bridge', PLANK)
     floor, floor2 = gym['floor'], gym['floor2']
     ox, oy = origin
-    info = {'trainers': {}, 'bridges': ([], []), 'levers': [], 'boulders': [], 'lavas': [], 'falls': 0, 'ice': 0}
+    info = {'trainers': {}, 'bridges': ([], []), 'levers': [], 'boulders': [], 'lavas': [], 'falls': 0, 'ice': 0,
+            'gates': [], 'warps': 0, 'barriers': ([], []), 'thin': []}
+    pending_warps = []
     for dz, plan in plans.items():
         z = Z + dz
         g = [list(r) for r in plan]
@@ -555,9 +575,9 @@ def build_gym(gym, origin, arena, out):
                 elif ch.isdigit():
                     info['trainers'][int(ch)] = pos
                 elif ch == 'o':
-                    ground, items = None, pvmap.item_node(PIT, FALL_AID)
+                    ground, items = None, pvmap.item_node(pit, FALL_AID)
                 elif ch in 'bB':
-                    ground, items = None, pvmap.item_node(PLANK if ch == 'b' else PIT, FALL_AID)
+                    ground, items = None, pvmap.item_node(bridge if ch == 'b' else pit, FALL_AID)
                     info['bridges'][ch == 'B'].append(pos)
                 elif ch in 'lz':
                     items = pvmap.item_node(LEVER, LEVER_AID if ch == 'l' else RESET_AID)
@@ -574,12 +594,31 @@ def build_gym(gym, origin, arena, out):
                     items = pvmap.item_node(BOULDER, BOULDER_AID)
                     info['boulders'].append(pos)
                 elif ch == 'w':
-                    ground, items = None, pvmap.item_node(LAVA, LAVA_AID)
+                    ground, items = None, pvmap.item_node(gym.get('sink', LAVA), LAVA_AID)
                     info['lavas'].append(pos)
+                elif ch in '[]':
+                    ground, items = None, pvmap.item_node(floor, BARRIER_AID)
+                    if ch == '[':
+                        items += pvmap.item_node(gym.get('barrier', BARRIER))
+                    info['barriers'][ch == ']'].append(pos)
+                elif ch in ARROWS:
+                    ground = gym.get('arrow_ground', ground)
+                    items = pvmap.item_node(ARROWS[ch], ARROW_AID + ARROW_DIRS.index(ch))
+                elif ch == '~':
+                    ground, items = None, pvmap.item_node(gym.get('thin', THIN), THIN_AID)
+                elif ch == '!':
+                    ground, items = None, pvmap.item_node(floor, THIN_GATE_AID)
+                    info['thin'].append((pos, thin_field(g, x, y)))
                 elif ch == 'W':
                     ground = LAVA
                 elif ch == 'h':
-                    items = pvmap.item_node(HEDGE)
+                    items = pvmap.item_node(gym.get('hedge', HEDGE))
+                elif ch == 'G':
+                    items = pvmap.item_node(GATE, GATE_AID)
+                    info['gates'].append((pos, gates[(x, y)]))
+                elif ch == 'P':
+                    pending_warps.append((pos, warps[(x, y)]))
+                    info['warps'] += 1
                 elif ch in 'UD':
                     ground, items = None, pvmap.item_node(LIFT, LIFT_UP_AID if ch == 'U' else LIFT_DOWN_AID)
                 elif ch == 'g':
@@ -587,7 +626,7 @@ def build_gym(gym, origin, arena, out):
                 elif ch == 'x':
                     ground, items = None, pvmap.item_node(CRACKED, CRACKED_AID)
                 elif ch in gym['decor']:
-                    items = b''.join(pvmap.item_node(i) for i in gym['decor'][ch])
+                    items = b''.join(pvmap.item_node(BOULDER if i == 'BOULDER' else i) for i in gym['decor'][ch])
                 elif ch != '.':
                     raise ValueError('%s: unknown plan tile %r' % (gym['key'], ch))
                 out[pos] = pvmap.RawTile(0, 0, ground, items)
@@ -597,15 +636,33 @@ def build_gym(gym, origin, arena, out):
         assert t.children == b'', '%s: the battle field covers %s' % (gym['key'], (ax + dx, ay + dy, az))
         out[(ax + dx, ay + dy, az)] = pvmap.RawTile(0, 0, t.ground, items)
     info['leader'] = (ax + ARENA_LEADER[0], ay + ARENA_LEADER[1], az)
+    for pos, (dx_, dy_) in pending_warps:
+        t = out[pos]
+        out[pos] = pvmap.RawTile(0, 0, t.ground, tele_node(PAD, (ox + dx_, oy + dy_, Z)))
     sx, sy, sz = info['start']
     t = out[info['exit']]
     out[info['exit']] = pvmap.RawTile(0, 0, t.ground, tele_node(TELEPORT, gym['back']))
+    if 'moves' in made:
+        info['moves'] = made['moves']
     info['box'] = (ox, oy, ox + max(len(r) for p in plans.values() for r in p) - 1,
                    oy + max(len(p) for p in plans.values()) - 1, Z + min(plans), Z)
     n = len(gym['trainers'])
     assert sorted(info['trainers']) == list(range(1, n + 1)), '%s: the plan has trainers %s for %d names' % (
         gym['key'], sorted(info['trainers']), n)
     return info
+
+
+def thin_field(g, x, y):
+    """How many tiles of thin ice the field next to a way off it at (x, y) has."""
+    seen, todo = set(), [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    while todo:
+        cx, cy = todo.pop()
+        if (cx, cy) in seen or not (0 <= cy < len(g) and 0 <= cx < len(g[cy])) or g[cy][cx] != '~':
+            continue
+        seen.add((cx, cy))
+        todo += [(cx + dx, cy + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    assert seen, 'a way off thin ice at %s with no thin ice by it' % ((x, y),)
+    return len(seen)
 
 
 def lua_pos(p):
@@ -618,7 +675,7 @@ def lua_list(xs):
 
 def write_config(gyms):
     out = ['-- Generated by scripts/mapper/build_gyms.py; edit that, not this.',
-           '-- The gyms of Johto (docs/gyms.md): where each gym\'s hall is, its puzzle\'s tiles',
+           '-- The gyms of Johto, Hoenn, Sinnoh and Unova (docs/gyms.md): where each gym\'s hall is, its puzzle\'s tiles',
            '-- (lib/ps/systems/109-gymPuzzles.lua), its trainers and its leader (npc/scripts/npcbattle_gym.lua).',
            '-- Storages: 50000 + 2n is an NPC\'s last battle, 50001 + 2n the level its battle was won at.',
            'Gyms = {']
@@ -634,6 +691,22 @@ def write_config(gyms):
         for k, ps in (('bridgesA', b[0]), ('bridgesB', b[1]), ('boulders', info['boulders']), ('lavas', info['lavas'])):
             if ps:
                 out.append('        %s = { %s },' % (k, ', '.join(lua_pos(p) for p in ps)))
+        if gym.get('bridge') or gym.get('pit'):
+            out.append('        bridge = %d, pit = %d,' % (gym.get('bridge', PLANK), gym.get('pit', PIT)))
+        if gym.get('sink'):
+            out.append('        sink = %d, filled = %d,' % (gym['sink'], gym.get('filled', gym['floor'])))
+        ba = info['barriers']
+        for k, ps in (('barriersA', ba[0]), ('barriersB', ba[1])):
+            if ps:
+                out.append('        %s = { %s },' % (k, ', '.join(lua_pos(p) for p in ps)))
+        if ba[0] or ba[1]:
+            out.append('        barrier = %d,' % gym.get('barrier', BARRIER))
+        if info['thin']:
+            out.append('        thinGates = { %s },' % ', '.join('{x = %d, y = %d, z = %d, tiles = %d}' % (p + (n,))
+                                                          for p, n in info['thin']))
+        if info['gates']:
+            out.append('        gates = { %s },' % ', '.join('{x = %d, y = %d, z = %d, trainer = "%s"}'
+                                                         % (p + (gym['trainers'][t - 1][0],)) for p, t in info['gates']))
         out.append('    },')
         names = []
         for i, (name, level, tm) in enumerate(gym['trainers']):
@@ -653,6 +726,18 @@ def write_config(gyms):
     out.append('')
     out.append('GymLeaderBattles = {')
     out += leaders
+    out.append('}')
+    out.append('')
+    out.append('-- The duel banner of the leaders not written into GymLeaders.LEADERS (068-gymLeaders.lua) by hand')
+    out.append('GymBanners = {')
+    for gym in gyms:
+        L = gym['leader']
+        if 'title' in L and gym.get('region'):
+            esc = lambda t: t.replace('\\', '\\\\').replace('"', '\\"')
+            out.append('    ["%s"] = { key = "%s", gym = "%s", title = "%s", element = "%s", badge = "%s",\n'
+                       '        intro = "%s",\n        victory = "%s" },'
+                       % (L['name'], gym['key'], gym['name'], esc(L['title']), gym_data.ELEMENTS[L['element']], L['badge'],
+                          esc(L['intro']), esc(L['victory'])))
     out.append('}')
     open(CONFIG, 'w').write('\n'.join(out) + '\n')
 
@@ -718,6 +803,101 @@ def doors(data, gyms):
     return out
 
 
+SHELL = (2354, 1044, 2367, 1056, 7)   # the Johto gym building (Azalea's) that Hoenn's are copied from
+SHELL_WARPS = ((1, 5, 0), (7, 9, -2))  # its warps into the gym, on its floor and two floors up
+
+
+def entrance_back(gym):
+    """Where the hall's exit warp leads, in town."""
+    if 'doors' in gym:
+        d = gym['doors'][0]
+        return (d[0] + 1, d[1], d[2])
+    if 'building' in gym:
+        x, y, z = gym['building']
+        return (x + 2, y + 5, z)
+    x, y, z = gym['portal']
+    return (x + 2, y + 2, z)
+
+
+def entrances(data, gyms):
+    """The Hoenn gym buildings (copies of the Johto one) and portals, their warps into the halls."""
+    out = {}
+    x0, y0, x1, y1, sz = SHELL
+    src = johto_edit.read_boxes(data, {0: (x0, y0, x1, y1)})[0]
+    need = {}
+    for gym in gyms:
+        if 'building' in gym:
+            x, y, z = gym['building']
+            need[gym['key']] = (x - 2, y - 2, x + x1 - x0 + 2, y + y1 - y0 + 4)
+        elif 'portal' in gym:
+            x, y, z = gym['portal']
+            need[gym['key']] = (x, y, x + 4, y + 2)
+    dest = johto_edit.read_boxes(data, need)
+
+    def bare(pos, area):
+        t = area.get(pos)
+        if t is not None:
+            out[pos] = pvmap.RawTile(0, 0, t.ground, b'')
+    for gym in gyms:
+        start = gym['info']['start']
+        if 'building' in gym:
+            x, y, z = gym['building']
+            area = dest[gym['key']]
+            # clear the nature round it, the door's way out most of all
+            for yy in range(y - 1, y + y1 - y0 + 3):
+                for xx in range(x - 1, x + x1 - x0 + 2):
+                    bare((xx, yy, z), area)
+            for (sx, sy, szz), t in src.items():
+                pos = (x + sx - x0, y + sy - y0, z + szz - sz)
+                if szz == sz and not t.children and not t.house_id:
+                    continue
+                out[pos] = pvmap.RawTile(0, t.flags, t.ground, t.children)
+            for dx, dy, dz in SHELL_WARPS:
+                pos = (x + dx, y + dy, z + dz)
+                t = out[pos]
+                blobs = pvmap.split_items(t.children)
+                ids = [struct.unpack_from('<H', pvmap.unescape(b[2:6]), 0)[0] for b in blobs]
+                assert TELEPORT in ids, '%s: the building has no warp at %s' % (gym['key'], pos)
+                out[pos] = pvmap.RawTile(0, t.flags, t.ground,
+                                         b''.join(tele_node(TELEPORT, start) if i == TELEPORT else b for i, b in zip(ids, blobs)))
+        elif 'portal' in gym:
+            x, y, z = gym['portal']
+            area = dest[gym['key']]
+            for yy in range(y, y + 3):
+                for xx in range(x, x + 5):
+                    bare((xx, yy, z), area)
+            for xx in (x + 1, x + 3):
+                t = out[(xx, y + 1, z)]
+                out[(xx, y + 1, z)] = pvmap.RawTile(0, 0, t.ground, pvmap.item_node(1515))
+            t = out[(x + 2, y + 1, z)]
+            out[(x + 2, y + 1, z)] = pvmap.RawTile(0, 0, t.ground, tele_node(PAD, start))
+    return out
+
+
+def unique_names(gyms):
+    """Trainers' names, no two alike and none an NPC's already (the gyms' own NPCs aside)."""
+    ours = {n for g in gyms for n, _, _ in g['trainers']} | {g['leader']['name'] for g in gyms}
+    taken = {f[:-4] for f in os.listdir(NPC_DIR) if f.endswith('.xml')}
+    known = set(open(CONFIG).read().split('"')) if os.path.exists(CONFIG) else set()
+    taken = {n for n in taken if n not in known}
+    seen = set(g['leader']['name'] for g in gyms)
+    for gym in gyms:
+        fixed = []
+        for name, level, team in gym['trainers']:
+            first, last = name.split(' ', 1)
+            k = 0
+            while name in seen or name in taken:
+                k += 1
+                name = '%s %s' % (first, gym_data.LAST[(gym_data.LAST.index(last) + k) % len(gym_data.LAST)])
+            seen.add(name)
+            fixed.append((name, level, team))
+        gym['trainers'] = fixed
+
+
+def origin(i):
+    return (ORIGIN[0] + STEP * (i % 10), ORIGIN[1] + STEP * (i // 10))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--map', default=os.path.join(ROOT, 'mapper', 'map', 'dev.otbm'))
@@ -725,31 +905,37 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--plans', action='store_true', help='print the plans and stop')
     args = ap.parse_args()
+    gyms = GYMS + gym_data.GYMS
+    unique_names(gyms)
     if args.plans:
-        for gym in GYMS:
+        for gym in gyms:
             for dz, plan in gym['plan']().items():
-                print('%s (floor %d)' % (gym['key'], Z + dz))
-                print('\n'.join(plan))
+                if isinstance(dz, int):
+                    print('%s (floor %d)' % (gym['key'], Z + dz))
+                    print('\n'.join(plan))
         return
     data = open(args.map, 'rb').read()
     arena = arena_stamp(data)
     tiles = {}
-    for i, gym in enumerate(GYMS):
-        d = gym['doors'][0]
-        gym['back'] = (d[0] + 1, d[1], d[2])
-        gym['info'] = build_gym(gym, (ORIGIN[0] + STEP * i, ORIGIN[1]), arena, tiles)
+    for i, gym in enumerate(gyms):
+        gym['back'] = entrance_back(gym)
+        gym['info'] = build_gym(gym, origin(i), arena, tiles)
         info = gym['info']
-        print('%-8s %-20s hall %s, entrance %s, %d trainers, %d bridges, %d boulders, %d lava gaps, %d fall tiles, %d ice'
-              % (gym['town'], gym['name'], info['box'][:4], info['start'], len(info['trainers']), len(info['bridges'][0]) + len(info['bridges'][1]),
-                 len(info['boulders']), len(info['lavas']), info['falls'], info['ice']))
-    tiles.update(doors(data, GYMS))
+        print('%-10s %-20s hall %s, entrance %s, %d trainers, %d bridges, %d boulders, %d lava gaps, %d fall tiles, '
+              '%d ice%s, %d gates, %d warp pads'
+              % (gym['town'], gym['name'], info['box'][:4], info['start'], len(info['trainers']),
+                 len(info['bridges'][0]) + len(info['bridges'][1]), len(info['boulders']), len(info['lavas']),
+                 info['falls'], info['ice'], ' (%d moves)' % info['moves'] if 'moves' in info else '',
+                 len(info['gates']), info['warps']))
+    tiles.update(doors(data, [g for g in gyms if 'doors' in g]))
+    tiles.update(entrances(data, gyms))
     if args.dry_run:
         return
     pvmap.write_map(data, args.map, tiles)
     print('wrote', args.map, '(%d tiles)' % len(tiles))
-    write_config(GYMS)
-    write_npcs(GYMS)
-    place_npcs(GYMS, args.spawns)
+    write_config(gyms)
+    write_npcs(gyms)
+    place_npcs(gyms, args.spawns)
     print('wrote', os.path.relpath(CONFIG, ROOT), 'the NPCs and', os.path.relpath(args.spawns, ROOT))
 
 

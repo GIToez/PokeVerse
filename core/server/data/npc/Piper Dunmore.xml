@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Piper Dunmore" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="632" head="23" body="65" legs="69" feet="87" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Before you face Marlon, you'll have to get past me! Up for a {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

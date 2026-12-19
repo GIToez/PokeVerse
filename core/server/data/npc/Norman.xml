@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Norman" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="630" head="0" body="94" legs="79" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I'm the Gym Leader of Petalburg. Each room behind the doors holds a trainer with a lesson. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

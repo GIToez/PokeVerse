@@ -48,6 +48,10 @@
 		<movement type="stepIn" fromaid="46001" toaid="46002" event="script" value="../../lib/ps/events/movements/gyms/liftPlatform.lua" />
 		<movement type="stepIn" actionid="46020" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
 		<movement type="stepIn" actionid="46030" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
+		<movement type="stepIn" actionid="46050" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
+		<movement type="stepIn" actionid="46051" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
+		<movement type="stepIn" fromaid="46060" toaid="46063" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
+		<movement type="stepIn" fromaid="46070" toaid="46071" event="script" value="../../lib/ps/events/movements/gyms/gymPuzzles.lua" />
 		<movement type="stepIn" itemid="18132" event="script" value="../../lib/ps/events/movements/battleTowerTeleport.lua" />
 		
 		<movevent type="StepOut" itemid="5111" event="script" value="closingdoor.lua"/>

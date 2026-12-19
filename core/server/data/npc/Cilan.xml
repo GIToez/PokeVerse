@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Cilan" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="630" head="82" body="0" legs="0" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome to the Striaton Gym! I'm Cilan, and with my brothers Chili and Cress I lead this gym. Each curtain in our dining room leads to a different kitchen. Choose well! Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

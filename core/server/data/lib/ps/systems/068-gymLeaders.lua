@@ -75,6 +75,14 @@ GymLeaders.LEADERS = {
         victory = "I lost? I don't believe it... Fine. Here's the Rising Badge. You've earned it." },
 }
 
+-- The rest of the leaders' banners come with their gyms (lib/ps/config/gyms.lua, build_gyms.py)
+for name, b in pairs(GymBanners or {}) do
+    if (not GymLeaders.LEADERS[name]) then
+        GymLeaders.LEADERS[name] = { key = b.key, gym = b.gym, title = b.title, element = _G[b.element],
+            badge = BADGES[b.badge], intro = b.intro, victory = b.victory }
+    end
+end
+
 function GymLeaders.get(npcName, rewardBadge)
     local leader = GymLeaders.LEADERS[npcName]
     if (leader and rewardBadge and leader.badge == rewardBadge) then
