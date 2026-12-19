@@ -837,7 +837,9 @@ def entrances(data, gyms):
     def bare(pos, area):
         t = area.get(pos)
         if t is not None:
-            out[pos] = pvmap.RawTile(0, 0, t.ground, b'')
+            # a ground laid as the tile's first item (sand on a beach) stays
+            keep = pvmap.split_items(t.children)[0] if t.ground is None and t.children else b''
+            out[pos] = pvmap.RawTile(0, 0, t.ground, keep)
     for gym in gyms:
         start = gym['info']['start']
         if 'building' in gym:
@@ -849,8 +851,6 @@ def entrances(data, gyms):
                     bare((xx, yy, z), area)
             for (sx, sy, szz), t in src.items():
                 pos = (x + sx - x0, y + sy - y0, z + szz - sz)
-                if szz == sz and not t.children and not t.house_id:
-                    continue
                 out[pos] = pvmap.RawTile(0, t.flags, t.ground, t.children)
             for dx, dy, dz in SHELL_WARPS:
                 pos = (x + dx, y + dy, z + dz)
