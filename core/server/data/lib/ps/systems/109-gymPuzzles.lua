@@ -203,7 +203,12 @@ function GymPuzzles.pushBoulder(cid, item, pos)
         doPlayerSendCancel(cid, __L(cid, "It won't budge."))
         return "blocked " .. tostring(g.uid > 0 and doTileQueryAdd(cid, to, 0, false))
     end
-    doTeleportThing(item.uid, to)
+    -- (boulders can't be moved by hand, so not by doTeleportThing either: it goes and comes back)
+    doRemoveItem(item.uid)
+    local uid = doCreateItem(GymPuzzles.BOULDER, 1, to)
+    if (uid and uid > 0) then
+        doItemSetAttribute(uid, "aid", GymPuzzles.BOULDER_AID)
+    end
     doSendMagicEffect(pos, EFFECT_POFF)
     entry.cur = to
     scheduleReset(name)
