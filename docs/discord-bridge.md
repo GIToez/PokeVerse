@@ -268,7 +268,9 @@ also for offline trainers: `title`, `about`, `since`, `vocation {key, name, rank
 (absent before choosing), `favorite` and `trophies[]` (`{key, name, level, sex, number, shiny, look,
 types}`), `playTime`, `dex {seen, total}`, `badges[] {region, earned[] (badge names), total}` and
 `hidden[]`: what the trainer's privacy settings keep off other trainers' view (`playTime`, `stats`,
-`trophies`); the matching fields are left out and the bot leaves out the statistics.
+`trophies`); the matching fields are left out and the bot leaves out the statistics. A staff
+trainer (a group with access 1 and up, `hiddenTrainerMinAccess`) is found too, with `staff` set to
+the group's name ("Gamemaster", ...), and `online` is always false for them.
 
 Link summary: `linked`, `discordUserId`, `linkedAt`, `characterCount`, `groupIds[]` (the
 distinct `players.group_id` values of the account's characters, lowest first; an online

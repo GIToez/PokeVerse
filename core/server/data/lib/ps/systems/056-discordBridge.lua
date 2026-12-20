@@ -38,7 +38,8 @@ local CONFIG = {
     -- reported at most once per species within this many seconds.
     scriptSpawnCooldown = 300,
 
-    -- Trainers in a group with access >= this value (staff) are hidden from lookups.
+    -- Trainers in a group with access >= this value are staff: /trainer shows them with their staff
+    -- group (`staff`) and never says whether they are online; other lookups leave them out.
     hiddenTrainerMinAccess = 1,
     trainerAchievementNames = 5,
 
@@ -501,9 +502,10 @@ local function handleTrainerLookup(params)
             lastlogin = "number", guild = "string"})
 
     local row = rows[1]
-    if (not row or isHiddenGroup(row.group_id)) then
+    if (not row) then
         return {found = false}
     end
+    local staff = isHiddenGroup(row.group_id)
 
     local guid = row.id
     local trainer = {
@@ -521,8 +523,13 @@ local function handleTrainerLookup(params)
             " AND `key` = ", key, " LIMIT 1;"), "value") or 0
     end
 
+    if (staff) then
+        local group = getGroupInfo(row.group_id)
+        -- "God", "Gamemaster" (the engine may give the name in lower case)
+        trainer.staff = (group and group.name or "staff"):gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)
+    end
     if (cid and isPlayer(cid)) then
-        trainer.online = true
+        trainer.online = not staff -- staff may be on duty unseen
         trainer.level = getPlayerLevel(cid)
         trainer.vocation = getVocationInfo(getPlayerVocation(cid)).name
         local guild = getPlayerGuildName(cid)
