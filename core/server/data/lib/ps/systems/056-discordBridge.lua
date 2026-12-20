@@ -41,6 +41,9 @@ local CONFIG = {
     -- Trainers in a group with access >= this value are staff: /trainer shows them with their staff
     -- group (`staff`) and never says whether they are online; other lookups leave them out.
     hiddenTrainerMinAccess = 1,
+
+    -- A wild Pokemon caught at this level or higher goes to Discord as a rare catch.
+    notableCatchLevel = 80,
     trainerAchievementNames = 5,
 
     -- Highest town id scanned when looking for the nearest town of a spawn.
@@ -217,15 +220,78 @@ end
 -- Called only after a catch is confirmed: the ball was created and the caught
 -- Pokemon was registered for the player.
 -- info = {name, level, sex, ball, ballUid, extraPoints, safari}
--- Only shiny and legendary catches go to Discord, whatever catch mode the bot is set to.
-function DiscordBridge.announcesCatch(name)
-    return DiscordBridge.isShiny(name) or DiscordBridge.isLegendary(name)
+-- Only notable catches go to Discord, whatever catch mode the bot is set to: shiny and legendary
+-- ones, and the rare ones (`rare`, with the `reason`): named Pokemon (Surfing Pikachu, the TMNT
+-- Blastoise, Christmas Pikachu, Santa Blissey, ...), starters, pseudo-legendaries, fossils and wild Pokemon at level
+-- CONFIG.notableCatchLevel and up. The bot's rare_only mode posts them all, shiny_legendary_only
+-- only the first two.
+local function lineSet(text)
+    local set = {}
+    for name in text:gmatch("[^,]+") do
+        set[name:gsub("^%s+", ""):gsub("%s+$", ""):lower()] = true
+    end
+    return set
+end
+
+DiscordBridge.NOTABLE_SPECIES = {
+    starter = lineSet([[Bulbasaur, Ivysaur, Venusaur, Charmander, Charmeleon, Charizard, Squirtle, Wartortle,
+        Blastoise, Chikorita, Bayleef, Meganium, Cyndaquil, Quilava, Typhlosion, Totodile, Croconaw, Feraligatr,
+        Treecko, Grovyle, Sceptile, Torchic, Combusken, Blaziken, Mudkip, Marshtomp, Swampert, Turtwig, Grotle,
+        Torterra, Chimchar, Monferno, Infernape, Piplup, Prinplup, Empoleon, Snivy, Servine, Serperior, Tepig,
+        Pignite, Emboar, Oshawott, Dewott, Samurott, Chespin, Quilladin, Chesnaught, Fennekin, Braixen, Delphox,
+        Froakie, Frogadier, Greninja, Rowlet, Dartrix, Decidueye, Litten, Torracat, Incineroar, Popplio, Brionne,
+        Primarina, Grookey, Thwackey, Rillaboom, Scorbunny, Raboot, Cinderace, Sobble, Drizzile, Inteleon]]),
+    pseudo = lineSet([[Dratini, Dragonair, Dragonite, Larvitar, Pupitar, Tyranitar, Bagon, Shelgon, Salamence,
+        Beldum, Metang, Metagross, Gible, Gabite, Garchomp, Deino, Zweilous, Hydreigon, Goomy, Sliggoo, Goodra,
+        Jangmo-o, Hakamo-o, Kommo-o, Dreepy, Drakloak, Dragapult]]),
+    fossil = lineSet([[Omanyte, Omastar, Kabuto, Kabutops, Aerodactyl, Lileep, Cradily, Anorith, Armaldo, Cranidos,
+        Rampardos, Shieldon, Bastiodon, Tirtouga, Carracosta, Archen, Archeops, Tyrunt, Tyrantrum, Amaura, Aurorus,
+        Dracozolt, Arctozolt, Dracovish, Arctovish]]),
+}
+
+local speciesSet = nil
+
+-- A named Pokemon: a species with a name of its own in front (Surfing Pikachu, Leonardo Blastoise,
+-- Christmas Pikachu, Santa Blissey, Easter Bulbasaur), not a species whose name has two words
+-- (Mr. Mime, Tapu Koko, Iron Moth)
+function DiscordBridge.isNamedPokemon(base)
+    if (not speciesSet) then
+        speciesSet = {}
+        for _, species in ipairs(pokemonNamesWithoutShiny or {}) do
+            speciesSet[species] = true
+        end
+    end
+    local first, last = base:match("^(.+) (%S+)$")
+    return first ~= nil and speciesSet[last] == true
+end
+
+-- Why a catch is rare ("named", "starter", "pseudo", "fossil", "level"), or nil
+function DiscordBridge.rareCatchReason(name, level)
+    local base = stripShiny(name)
+    if (DiscordBridge.isNamedPokemon(base)) then
+        return "named"
+    end
+    for _, reason in ipairs({ "starter", "pseudo", "fossil" }) do
+        if (DiscordBridge.NOTABLE_SPECIES[reason][base:lower()]) then
+            return reason
+        end
+    end
+    if ((tonumber(level) or 0) >= CONFIG.notableCatchLevel) then
+        return "level"
+    end
+    return nil
+end
+
+function DiscordBridge.announcesCatch(name, level)
+    return DiscordBridge.isShiny(name) or DiscordBridge.isLegendary(name) or
+        DiscordBridge.rareCatchReason(name, level) ~= nil
 end
 
 local function onCatch(cid, info)
-    if (not isPlayer(cid) or not info.ballUid or not DiscordBridge.announcesCatch(info.name)) then
+    if (not isPlayer(cid) or not info.ballUid or not DiscordBridge.announcesCatch(info.name, info.level)) then
         return
     end
+    local reason = DiscordBridge.rareCatchReason(info.name, info.level)
 
     DiscordBridge.emit({
         kind = "catch",
@@ -237,6 +303,8 @@ local function onCatch(cid, info)
         sex = info.sex,
         shiny = DiscordBridge.isShiny(info.name),
         legendary = DiscordBridge.isLegendary(info.name),
+        rare = reason ~= nil,
+        reason = reason,
         extraPoints = tonumber(info.extraPoints) or 0,
         ball = info.ball,
         safari = info.safari == true,
