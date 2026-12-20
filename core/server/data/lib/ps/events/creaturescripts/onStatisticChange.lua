@@ -1,4 +1,7 @@
 function onStatisticChange(cid, statisticId, newValue)
+    if (DiscordLeaderboards) then
+        DiscordLeaderboards.onStatistic(cid, statisticId)
+    end
     if (statisticId == PLAYER_STATISTIC_IDS.HOOKED_FISH) then
         doPlayerAchievementCheck(cid, ACHIEVEMENT_IDS.FISH_1, newValue)
         Tasks.onEvent(cid, "fish")

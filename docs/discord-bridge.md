@@ -43,6 +43,7 @@ All settings (defaults in `config.lua`):
 | `discordBridgeBoostPerkExpPercent` | `5` | Level 1 and up: kill experience +this % (`0` = no perk). |
 | `discordBridgeBoostPerkCatchPercent` | `5` | Level 2 and up: catch chance x(1 + this/100) (`0` = no perk). |
 | `discordBridgeBoostPerkShinyPercent` | `10` | Level 3: shiny chance x(1 + this/100) (`0` = no perk). |
+| `discordBridgeLeaderboards` | `true` | The bot's leaderboards (`leaderboard.*`): the weekly counts and, with giveaways on, the weekly prizes. |
 | `discordBridgeGiveaways` | `true` | Discord giveaways for linked accounts (`giveaway.*` requests, `!claim` in game). Needs `discordBridgeAccountLinking`. |
 | `discordBridgeGiveawayMinLevel` | `20` | A giveaway entry needs a character at this level (a giveaway can ask for another). |
 | `discordBridgeGiveawayMinDays` | `3` | ... and logins on this many different days (a giveaway can ask for another). |
@@ -245,6 +246,8 @@ which only add and deliver giveaway prizes.
 | `booster.rules` | - | `weekly`, `loyaltyEvery`, `loyalty`, `yearlyEvery`, `yearly`, `communityEvery`, `communityMax` (the config values), `perks[] {level, text}` (the [server boost perks](#server-boost-perks); empty when they are off) |
 | `booster.week` | `discordUserId`, `boostSince` (unix seconds), `week` (1-5200), `serverBoosts` (0-1000) | `deposited`, `week`, `weekly`, `loyalty`, `yearly`, `community`, `total` ([Booster rewards](#booster-rewards)) |
 | `boost.level` | `level` (0-3), `boosts` (0-1000) | `level`, `perks[]` (the texts of the perks active at that level) ([Server boost perks](#server-boost-perks)) |
+| `leaderboard.get` | `board` (`trainers`, `pokedex`, `shiny`, `duels`, `tower`, `week_catches`, `week_shiny`, `week_quests`), `discordUserId` (optional) | `board`, `title`, `unit`, `entries[] {rank, name, value, extra, discordUserId}` (top 10), `total`, weekly boards `weekStart`/`weekEnd` and `prizes[]` (a text per place); with a linked `discordUserId` also `you {rank, name, value, extra, gap}` (`rank` 0: not on the board) ([Leaderboards](#leaderboards)) |
+| `leaderboard.payout` | - | `weekStart`, `weekEnd` of the last finished week, `boards[] {board, title, unit, winners[] {place, name, value, discordUserId, prizes[] {text, status, character}}}`; pays them the first time |
 | `giveaway.rules` | - | `minLevel`, `minDays`, `maxOrbs`, `maxItems` (the config values), `currency` ([Giveaways](#giveaways)) |
 | `giveaway.prize` | `kind` (`orbs`, `item`), `amount`, `item` (name or id, items only) | `kind`, `amount`, `itemId`, `name`, `text` ("10 Verse Orbs", "3x rare candy") |
 | `giveaway.check` | `discordUserId`, `linkedBefore` (unix seconds, optional), `minLevel`, `minDays` (optional) | `eligible`, `reason` (when not), `level`, `days`, `accountKey`, `ipKey`, `linkedAt` |
@@ -426,6 +429,23 @@ bonus get `community` and `server_boosts` from an `ALTER TABLE ... ADD COLUMN IF
 in the same script (undo: `ALTER TABLE discord_booster_rewards DROP COLUMN community, DROP
 COLUMN server_boosts`).
 
+## Leaderboards
+
+`111-discordLeaderboards.lua` (`discordBridgeLeaderboards`) ranks characters for the bot's
+`#leaderboards` and `/leaderboard`. All-time: **Top Trainers** (level, then experience),
+**Pokedex** (species registered), **Shiny Hunters** (shiny catches, with the last shiny),
+**Duelists** (duel wins, 10 duels at least, with the win rate) and **Battle Tower** (the best of the
+three towers' highscores). Weekly, from Monday 00:00 server time: **Catches**, **Shinies** and
+**Quests** (quests, daily quests and tasks), counted in `discord_leaderboard_weekly` as they happen.
+Staff and trainers who hide their statistics on their Trainer Card are on no board.
+
+`leaderboard.payout` pays the last finished week: on each weekly board the top 3 linked accounts
+(an unlinked trainer's place goes to the next linked one, one place per account), fixed in
+`discord_leaderboard_winners`. Prizes (`DiscordLeaderboards.REWARDS`): 1st 1 Verse Orb, 2 Rare
+Candy, 10 Ultra Balls; 2nd 1 Rare Candy, 5 Ultra Balls; 3rd 3 Ultra Balls. They go through the
+giveaway ledger (items to the main character's PC inbox), so a repeated call pays nothing new, and
+the Verse Orb is paid once per account and week (`lb-<week>-orbs`) however many boards it tops.
+
 ## Giveaways
 
 The bot runs Discord giveaways (`110-discordGiveaways.lua`, `discordBridgeGiveaways`): timed
@@ -453,7 +473,10 @@ address; it uses the keys so one account and one IP address win once per giveawa
 - Verse Orbs go on the account (`accounts.soulcoins`, status `paid`), and the account's online
   characters are told.
 - Items go to the main character's PC inbox (the depot for trainers without the PC), status
-  `delivered`. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
+  `delivered`, when that character is in the game; otherwise they wait (`pending`, with
+  `character` set) and arrive at its next login (`DiscordGiveaways.onLogin`). `giveaway.claim`
+  for an offline character does the same and answers `atLogin[]`. A bridge request never writes
+  into an offline trainer's depot. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
   picks a character: `/claim` in Discord (`giveaway.claim`) or `!claim` in game on that character.
 
 The ledger `discord_giveaway_prizes` has `UNIQUE (giveaway_id, discord_user_id)` and

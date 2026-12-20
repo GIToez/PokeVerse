@@ -162,6 +162,13 @@ function onLogin(cid)
         Hints.onLogin(cid)
         ShinyEvent.onLogin(cid)
         DiscordBoostPerks.onLogin(cid)
+        if (DiscordGiveaways) then
+            addEvent(function()
+                if (isPlayer(cid)) then
+                    DiscordGiveaways.onLogin(cid)
+                end
+            end, 3000)
+        end
         EventCalendar.onLogin(cid)
         doExtraLootRateCheck(cid)
         doExtraCatchRateCheck(cid)

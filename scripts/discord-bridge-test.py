@@ -547,39 +547,109 @@ def giveaway_tests(b, args):
     sql("UPDATE discord_account_links SET discord_user_id = '%s' WHERE account_id = %s" % (DISCORD_E, account_id))
 
     r = award("test-main", {"kind": "item", "item": "rare candy", "amount": 3})
-    check("an item prize goes to the main character", result(r) ==
-          {"awarded": True, "status": "delivered", "character": first, "text": "3x rare candy"}, str(r))
-    time.sleep(1)
-    held = sql("SELECT COUNT(*) FROM player_depotitems WHERE player_id = %s AND itemtype = 14463" % first_id)
-    inbox = sql("SELECT COUNT(*) FROM pc_inbox WHERE player_id = %s AND itemtype = 14463" % first_id)
-    check("the main character's depot or PC inbox holds the prize", int(held) + int(inbox) >= 1, "%s %s" % (held, inbox))
+    check("an item prize for an offline main character waits for its login", result(r) ==
+          {"awarded": True, "status": "pending", "character": first, "text": "3x rare candy"}, str(r))
 
     r = award("test-hold", {"kind": "item", "item": "rare candy", "amount": 2}, deliver="hold")
-    check("a held item prize waits for a claim", result(r).get("status") == "pending", str(r))
+    check("a held item prize waits for a claim", result(r).get("status") == "pending" and "character" not in result(r), str(r))
     r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
     prizes = result(r).get("prizes", [])
-    check("giveaway.pending lists it", len(prizes) == 1 and prizes[0]["text"] == "2x rare candy"
-          and prizes[0]["giveawayId"] == "test-hold", str(r))
+    check("giveaway.pending lists them", [p["text"] for p in prizes] == ["3x rare candy", "2x rare candy"]
+          and prizes[1]["giveawayId"] == "test-hold", str(r))
     check("giveaway.claim refuses a character of another account",
           error(b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": "Bridge Trainer"})) == "not_found")
     r = b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": second.lower()})
-    check("giveaway.claim sends it to the chosen character", result(r) ==
-          {"character": second, "delivered": ["2x rare candy"], "waiting": 0}, str(r))
-    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
-    check("nothing waits after the claim", result(r).get("prizes") == [], str(r))
+    check("giveaway.claim to an offline character sends them at its login", result(r) ==
+          {"character": second, "delivered": [], "waiting": 0, "atLogin": ["3x rare candy", "2x rare candy"]}, str(r))
 
     award("test-ingame", {"kind": "item", "item": "rare candy", "amount": 1}, deliver="hold")
+    sql("UPDATE discord_giveaway_prizes SET player_id = NULL WHERE giveaway_id = 'test-ingame'")
     gifter = Player(args, account, password, second)
-    gifter.collect(1.5)
+    gifter.collect(5)
+    text = b"\n".join(gifter.packets).decode("latin-1")
+    check("at login the claimed prizes arrive", "Discord giveaway: 3x rare candy arrived in your" in text
+          and "Discord giveaway: 2x rare candy arrived in your" in text, text[-400:])
+    check("at login the trainer hears of the prize still waiting", "You have 1 Discord prize waiting" in text, text[-400:])
     text = gifter.command("!claim", 2)
     check("!claim in game delivers the waiting prize", "Discord giveaway: 1x rare candy arrived in your" in text, text[-300:])
     text = gifter.command("!claim", 1.5)
     check("!claim with nothing waiting says so", "You have no Discord giveaway prizes waiting" in text, text[-300:])
+    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
+    check("nothing waits after the claims", result(r).get("prizes") == [], str(r))
     rows = sql("SELECT GROUP_CONCAT(status ORDER BY id) FROM discord_giveaway_prizes WHERE account_id = %s" % account_id)
     check("the ledger holds one row per prize", rows == "paid,delivered,delivered,delivered", rows)
+    gifter.logout()
+    gifter.collect(1)
     gifter.close()
+    check("the second giveaway character logs out", logout_event(b, second, 60) is not None)
     r = b.request("link.unlink", {"discordUserId": DISCORD_E})
     check("giveaway account unlinks", r and r["ok"], str(r))
+
+
+def leaderboard_tests(b, args):
+    """After giveaway_tests: the gift account is unlinked again, with Gift Second at level 25."""
+    def sql(statement):
+        out = subprocess.run(shlex.split(args.sql) + ["-N", "-e", statement], check=True, capture_output=True, text=True)
+        return out.stdout.strip()
+
+    def result(r):
+        return (r and r["ok"] and r["result"]) or {}
+
+    account, password, first, second = args.gifter.split(":", 3)
+    check("leaderboard.get rejects an unknown board",
+          (b.request("leaderboard.get", {"board": "money"}) or {}).get("error", {}).get("code") == "invalid_params")
+    r = result(b.request("leaderboard.get", {"board": "trainers"}))
+    names = [e["name"] for e in r.get("entries", [])]
+    check("leaderboard.get: the top trainers, best first", second in names and r.get("unit") == "Level"
+          and [e["rank"] for e in r["entries"]] == list(range(1, len(names) + 1)), str(r)[:400])
+    check("leaderboard.get leaves staff out", "Bridge Staff" not in names, str(names))
+
+    # linked straight in the table: the account asked for a link code moments ago (giveaway checks)
+    second_id = sql("SELECT id FROM players WHERE name = '%s'" % second)
+    account_id = sql("SELECT id FROM accounts WHERE name = '%s'" % account)
+    other_id = sql("SELECT id FROM players WHERE name = 'Quest Greeter'")
+    now = int(time.time())
+    sql("INSERT INTO discord_account_links (account_id, discord_user_id, linked_at, updated_at) VALUES (%s, '%s', %d, %d)"
+        % (account_id, DISCORD_E, now, now))
+
+    r = result(b.request("leaderboard.get", {"board": "week_catches"}))
+    week = r.get("weekStart", 0)
+    check("leaderboard.get: a weekly board has its week", week > 0 and r.get("weekEnd", 0) - week in (604800, 601200, 608400), str(r)[:300])
+    last = week - 604800
+    sql("INSERT INTO discord_leaderboard_weekly (week, board, player_id, value, updated_at) VALUES "
+        "(%d, 'catches', %s, 9, %d), (%d, 'catches', %s, 12, %d), (%d, 'quests', %s, 4, %d), (%d, 'catches', %s, 30, %d) "
+        "ON DUPLICATE KEY UPDATE value = VALUES(value)"
+        % (last, second_id, now, last, other_id, now, last, second_id, now, week, second_id, now))
+    r = result(b.request("leaderboard.get", {"board": "week_catches", "discordUserId": DISCORD_E}))
+    check("leaderboard.get: this week's catches, and the asker's place", r.get("entries", [{}])[0].get("name") == second
+          and r["entries"][0].get("value") == 30 and r["entries"][0].get("discordUserId") == DISCORD_E
+          and r.get("you", {}).get("rank") == 1, str(r)[:400])
+
+    coins = int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id))
+    r = result(b.request("leaderboard.payout", {}))
+    boards = {x["board"]: x["winners"] for x in r.get("boards", [])}
+    catches = boards.get("week_catches", [])
+    check("leaderboard.payout: an unlinked trainer's place goes to the next linked one",
+          len(catches) == 1 and catches[0]["name"] == second and catches[0]["place"] == 1 and catches[0]["value"] == 9, str(catches))
+    texts = [p["text"] for p in (catches[0]["prizes"] if catches else [])]
+    check("leaderboard.payout: 1st place gets 1 Verse Orb, 2 Rare Candy and 10 Ultra Balls",
+          texts == ["1 Verse Orb", "2x rare candy", "10x ultra ball"], str(texts))
+    quests = boards.get("week_quests", [])
+    qtexts = [p["text"] for p in (quests[0]["prizes"] if quests else [])]
+    check("leaderboard.payout: the Verse Orb only once a week, the items on every board", qtexts == ["2x rare candy", "10x ultra ball"], str(qtexts))
+    check("leaderboard.payout: the orb is on the account", int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id)) == coins + 1)
+    raw = b.request("leaderboard.payout", {}, timeout=20)
+    again = result(raw)
+    check("leaderboard.payout again pays nothing new", int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id)) == coins + 1
+          and again.get("weekStart") == r.get("weekStart") and len(again.get("boards", [])) == 3, str(raw)[:500])
+    rows = int(sql("SELECT COUNT(*) FROM discord_giveaway_prizes WHERE account_id = %s AND giveaway_id LIKE 'lb-%%'" % account_id))
+    check("leaderboard.payout: five prizes in the ledger", rows == 5, str(rows))
+
+    sql("INSERT INTO player_storage (player_id, `key`, value) VALUES (%s, 7109, '2') ON DUPLICATE KEY UPDATE value = '2'" % second_id)
+    r = result(b.request("leaderboard.get", {"board": "week_catches"}))
+    check("leaderboard.get leaves out trainers who hide their statistics", all(e["name"] != second for e in r.get("entries", [])), str(r)[:300])
+    sql("DELETE FROM player_storage WHERE player_id = %s AND `key` = 7109" % second_id)
+    b.request("link.unlink", {"discordUserId": DISCORD_E})
 
 
 PERKS = [{"level": 1, "text": "+5% experience"}, {"level": 2, "text": "+5% catch rate"},
@@ -981,6 +1051,7 @@ def main():
         booster_tests(b, args)
     if args.giveaway_test:
         giveaway_tests(b, args)
+        leaderboard_tests(b, args)
 
     # Reconnect: a second authenticated client replaces the first.
     listener.close()

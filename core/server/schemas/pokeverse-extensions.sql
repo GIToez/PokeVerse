@@ -857,6 +857,37 @@ CREATE TABLE IF NOT EXISTS `discord_giveaway_prizes` (
   CONSTRAINT `discord_giveaway_prizes_account` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
+-- ---------------------------------------------------------------------------
+-- Discord leaderboards (111-discordLeaderboards.lua, docs/discord-bridge.md)
+-- ---------------------------------------------------------------------------
+-- The weekly boards' counts: per week (Monday 00:00 server time, unix seconds), counter
+-- (catches, shiny, quests) and character. updated_at breaks ties: who got there first.
+-- Rollback: DROP TABLE `discord_leaderboard_weekly`, `discord_leaderboard_winners`; nothing refers
+-- to them. Prizes already paid stay with the players (the giveaway ledger keeps them).
+CREATE TABLE IF NOT EXISTS `discord_leaderboard_weekly` (
+  `week` BIGINT UNSIGNED NOT NULL,
+  `board` VARCHAR(16) NOT NULL,
+  `player_id` INT NOT NULL,
+  `value` INT NOT NULL DEFAULT 0,
+  `updated_at` BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (`week`, `board`, `player_id`),
+  KEY `ranking` (`week`, `board`, `value`),
+  CONSTRAINT `discord_leaderboard_weekly_player` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+-- A finished week's prize winners per weekly board, fixed the first time the week is paid.
+CREATE TABLE IF NOT EXISTS `discord_leaderboard_winners` (
+  `week` BIGINT UNSIGNED NOT NULL,
+  `board` VARCHAR(16) NOT NULL,
+  `place` TINYINT UNSIGNED NOT NULL,
+  `player_id` INT NOT NULL,
+  `account_id` INT NOT NULL,
+  `discord_user_id` VARCHAR(20) NOT NULL,
+  `name` VARCHAR(255) NOT NULL,
+  `value` INT NOT NULL,
+  PRIMARY KEY (`week`, `board`, `place`)
+) ENGINE = InnoDB;
+
 -- Days played (giveaway entry rule) counts an account's logins; this keeps that quick.
 CREATE INDEX IF NOT EXISTS `player_id` ON `datalog_logins` (`player_id`);
 
