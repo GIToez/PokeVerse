@@ -603,29 +603,25 @@ def leaderboard_tests(b, args):
           and [e["rank"] for e in r["entries"]] == list(range(1, len(names) + 1)), str(r)[:400])
     check("leaderboard.get leaves staff out", "Bridge Staff" not in names, str(names))
 
-    gifter = Player(args, account, password, first)
-    gifter.collect(1.5)
-    code, text = gifter.link_code()
-    check("leaderboard account links", (b.request("link.redeem", {"discordUserId": DISCORD_E, "code": code}) or {}).get("ok"))
-    gifter.logout()
-    gifter.collect(1)
-    gifter.close()
-    check("the leaderboard character logs out", logout_event(b, first, 60) is not None)
+    # linked straight in the table: the account asked for a link code moments ago (giveaway checks)
     second_id = sql("SELECT id FROM players WHERE name = '%s'" % second)
     account_id = sql("SELECT id FROM accounts WHERE name = '%s'" % account)
     other_id = sql("SELECT id FROM players WHERE name = 'Quest Greeter'")
+    now = int(time.time())
+    sql("INSERT INTO discord_account_links (account_id, discord_user_id, linked_at, updated_at) VALUES (%s, '%s', %d, %d)"
+        % (account_id, DISCORD_E, now, now))
 
     r = result(b.request("leaderboard.get", {"board": "week_catches"}))
     week = r.get("weekStart", 0)
     check("leaderboard.get: a weekly board has its week", week > 0 and r.get("weekEnd", 0) - week in (604800, 601200, 608400), str(r)[:300])
     last = week - 604800
-    now = int(time.time())
     sql("INSERT INTO discord_leaderboard_weekly (week, board, player_id, value, updated_at) VALUES "
-        "(%d, 'catches', %s, 9, %d), (%d, 'catches', %s, 12, %d), (%d, 'quests', %s, 4, %d), (%d, 'catches', %s, 3, %d)"
+        "(%d, 'catches', %s, 9, %d), (%d, 'catches', %s, 12, %d), (%d, 'quests', %s, 4, %d), (%d, 'catches', %s, 30, %d) "
+        "ON DUPLICATE KEY UPDATE value = VALUES(value)"
         % (last, second_id, now, last, other_id, now, last, second_id, now, week, second_id, now))
     r = result(b.request("leaderboard.get", {"board": "week_catches", "discordUserId": DISCORD_E}))
     check("leaderboard.get: this week's catches, and the asker's place", r.get("entries", [{}])[0].get("name") == second
-          and r["entries"][0].get("value") == 3 and r["entries"][0].get("discordUserId") == DISCORD_E
+          and r["entries"][0].get("value") == 30 and r["entries"][0].get("discordUserId") == DISCORD_E
           and r.get("you", {}).get("rank") == 1, str(r)[:400])
 
     coins = int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id))
