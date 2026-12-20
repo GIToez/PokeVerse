@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <raid>
-	<announce delay="0" type="warning" message="Christmas raid: The Grinch is coming for the presents! Grab them before he does."/>
+	<announce delay="0" type="warning" message="Christmas raid: The Grinch is coming for the presents at the North Pole! Grab them before he does: Aldabonero in the Union Room takes you there."/>
 		<script file="christmasGrinchInvasion.lua"/>
 </raid>
