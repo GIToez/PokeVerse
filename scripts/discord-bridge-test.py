@@ -12,6 +12,8 @@ Runs against a live server started with the bridge enabled. Uses real game clien
   unlinked account (--booster) and database access (--sql) to move times into the past.
   --boost-test needs discordBridgeBoostPerks = true with the default percentages and the
   /bridgetest talkaction; it leaves the server boost level at 2 for the restart check.
+  --giveaway-test needs discordBridgeGiveaways = true with the default limits, an unlinked
+  account with two characters (--gifter) and database access (--sql).
   --booster-disabled only checks that booster and boost perk requests are refused (features off).
 """
 import argparse
@@ -188,6 +190,8 @@ DISCORD_A = "1234567890123456789"   # above 2^53: must survive without precision
 DISCORD_B = "98765432109876543210"
 DISCORD_C = "11111111111111111"
 DISCORD_D = "22222222222222222222"
+DISCORD_E = "33333333333333333"
+DISCORD_F = "44444444444444444"
 WEEK = 7 * 24 * 3600
 
 
@@ -441,6 +445,143 @@ def booster_tests(b, args):
     booster.close()
 
 
+def giveaway_tests(b, args):
+    def sql(statement):
+        out = subprocess.run(shlex.split(args.sql) + ["-N", "-e", statement], check=True, capture_output=True, text=True)
+        return out.stdout.strip()
+
+    def error(r):
+        return r and not r["ok"] and r["error"]["code"]
+
+    def result(r):
+        return (r and r["ok"] and r["result"]) or {}
+
+    account, password, first, second = args.gifter.split(":", 3)
+    r = b.request("giveaway.rules")
+    check("giveaway.rules returns the configured limits", result(r) ==
+          {"minLevel": 20, "minDays": 3, "maxOrbs": 500, "maxItems": 100, "currency": "Verse Orbs"}, str(r))
+
+    r = b.request("giveaway.prize", {"kind": "orbs", "amount": 10})
+    check("giveaway.prize names Verse Orbs", result(r).get("text") == "10 Verse Orbs", str(r))
+    r = b.request("giveaway.prize", {"kind": "item", "item": "Rare Candy", "amount": 3})
+    check("giveaway.prize finds an item by name", result(r).get("itemId") == 14463
+          and result(r).get("text") == "3x rare candy", str(r))
+    r = b.request("giveaway.prize", {"kind": "item", "item": "14463", "amount": 1})
+    check("giveaway.prize finds an item by id", result(r).get("itemId") == 14463, str(r))
+    for params, name in (({"kind": "orbs", "amount": 0}, "0 Verse Orbs"),
+                         ({"kind": "orbs", "amount": 501}, "more Verse Orbs than the limit"),
+                         ({"kind": "orbs", "amount": 2.5}, "fractional Verse Orbs"),
+                         ({"kind": "item", "item": "no such item at all", "amount": 1}, "an unknown item"),
+                         ({"kind": "item", "item": "rare candy", "amount": 101}, "more items than the limit"),
+                         ({"kind": "pokemon", "amount": 1}, "an unknown kind")):
+        check("giveaway.prize rejects " + name, error(b.request("giveaway.prize", params)) == "invalid_prize")
+
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E})
+    check("giveaway.check: an unlinked user may not enter", result(r) == {"eligible": False, "reason": "not_linked"}, str(r))
+    check("giveaway.check rejects a bad Discord id",
+          error(b.request("giveaway.check", {"discordUserId": "12ab"})) == "invalid_params")
+    check("giveaway.check rejects a bad minLevel",
+          error(b.request("giveaway.check", {"discordUserId": DISCORD_E, "minLevel": -1})) == "invalid_params")
+
+    gifter = Player(args, account, password, first)
+    gifter.collect(1.5)
+    code, text = gifter.link_code()
+    r = b.request("link.redeem", {"discordUserId": DISCORD_E, "code": code})
+    check("giveaway account links", r and r["ok"], str(r))
+    gifter.logout()
+    gifter.collect(1)
+    gifter.close()
+    check("the giveaway character logs out", logout_event(b, first, 60) is not None)
+    account_id = sql("SELECT id FROM accounts WHERE name = '%s'" % account)
+    first_id = sql("SELECT id FROM players WHERE name = '%s'" % first)
+    second_id = sql("SELECT id FROM players WHERE name = '%s'" % second)
+    sql("UPDATE players SET level = 3 WHERE account_id = %s" % account_id)
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E})
+    check("giveaway.check: below the minimum level", result(r).get("reason") == "level" and result(r).get("level") == 3, str(r))
+    sql("UPDATE players SET level = 25 WHERE id = %s" % second_id)
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E})
+    check("giveaway.check: one day played is not enough", result(r).get("reason") == "days"
+          and result(r).get("level") == 25 and result(r).get("days") == 1, str(r))
+    now = int(time.time())
+    sql("INSERT INTO datalog_logins (player_id, date, ip) VALUES (%s, %d, 16777343), (%s, %d, 16777343), (%s, %d, 16777343)"
+        % (first_id, now - 86400, second_id, now - 2 * 86400, second_id, now - 2 * 86400 + 60))
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E})
+    res = result(r)
+    check("giveaway.check: eligible at level 25 with 3 days", res.get("eligible") is True and res.get("days") == 3
+          and len(res.get("ipKey", "")) == 16 and len(res.get("accountKey", "")) == 16, str(r))
+    check("giveaway.check never sends the IP address", "127.0.0.1" not in json.dumps(r) and "16777343" not in json.dumps(r))
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E, "linkedBefore": now - 3600})
+    check("giveaway.check: linked after the giveaway started", result(r).get("reason") == "linked_late", str(r))
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E, "minLevel": 30, "minDays": 0})
+    check("giveaway.check: a giveaway's own minimum level", result(r).get("reason") == "level", str(r))
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E, "minLevel": 0, "minDays": 0})
+    check("giveaway.check: no minimums", result(r).get("eligible") is True, str(r))
+    sql("UPDATE players SET group_id = 2 WHERE id = %s" % second_id)
+    r = b.request("giveaway.check", {"discordUserId": DISCORD_E})
+    check("giveaway.check: staff may not enter", result(r).get("reason") == "staff", str(r))
+    sql("UPDATE players SET group_id = 1 WHERE id = %s" % second_id)
+
+    def coins():
+        return int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id))
+
+    def award(giveaway, prize, deliver="main", user=DISCORD_E):
+        return b.request("giveaway.award", {"giveawayId": giveaway, "discordUserId": user, "prize": prize,
+                                            "title": "Test giveaway", "deliver": deliver})
+
+    before = coins()
+    r = award("test-orbs", {"kind": "orbs", "amount": 10})
+    check("giveaway.award pays Verse Orbs", result(r) == {"awarded": True, "status": "paid", "text": "10 Verse Orbs"}, str(r))
+    check("soulcoins rose by 10", coins() == before + 10, "%d -> %d" % (before, coins()))
+    r = award("test-orbs", {"kind": "orbs", "amount": 10})
+    check("the same award again is not paid twice", result(r).get("awarded") is False and coins() == before + 10, str(r))
+    r = award("test-orbs", {"kind": "orbs", "amount": 400})
+    check("a repeat with another prize keeps the first", result(r).get("text") == "10 Verse Orbs" and coins() == before + 10, str(r))
+    check("giveaway.award rejects a bad giveaway id",
+          error(award("has space", {"kind": "orbs", "amount": 1})) == "invalid_params")
+    check("giveaway.award rejects a bad prize", error(award("test-bad", {"kind": "orbs", "amount": 0})) == "invalid_prize")
+    check("giveaway.award refuses an unlinked user",
+          error(award("test-unlinked", {"kind": "orbs", "amount": 1}, user=DISCORD_F)) == "not_linked")
+    sql("UPDATE discord_account_links SET discord_user_id = '%s' WHERE account_id = %s" % (DISCORD_F, account_id))
+    check("one account wins once per giveaway, whatever Discord user it is linked to",
+          error(award("test-orbs", {"kind": "orbs", "amount": 10}, user=DISCORD_F)) == "already_won")
+    sql("UPDATE discord_account_links SET discord_user_id = '%s' WHERE account_id = %s" % (DISCORD_E, account_id))
+
+    r = award("test-main", {"kind": "item", "item": "rare candy", "amount": 3})
+    check("an item prize goes to the main character", result(r) ==
+          {"awarded": True, "status": "delivered", "character": first, "text": "3x rare candy"}, str(r))
+    time.sleep(1)
+    held = sql("SELECT COUNT(*) FROM player_depotitems WHERE player_id = %s AND itemtype = 14463" % first_id)
+    inbox = sql("SELECT COUNT(*) FROM pc_inbox WHERE player_id = %s AND itemtype = 14463" % first_id)
+    check("the main character's depot or PC inbox holds the prize", int(held) + int(inbox) >= 1, "%s %s" % (held, inbox))
+
+    r = award("test-hold", {"kind": "item", "item": "rare candy", "amount": 2}, deliver="hold")
+    check("a held item prize waits for a claim", result(r).get("status") == "pending", str(r))
+    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
+    prizes = result(r).get("prizes", [])
+    check("giveaway.pending lists it", len(prizes) == 1 and prizes[0]["text"] == "2x rare candy"
+          and prizes[0]["giveawayId"] == "test-hold", str(r))
+    check("giveaway.claim refuses a character of another account",
+          error(b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": "Bridge Trainer"})) == "not_found")
+    r = b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": second.lower()})
+    check("giveaway.claim sends it to the chosen character", result(r) ==
+          {"character": second, "delivered": ["2x rare candy"], "waiting": 0}, str(r))
+    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
+    check("nothing waits after the claim", result(r).get("prizes") == [], str(r))
+
+    award("test-ingame", {"kind": "item", "item": "rare candy", "amount": 1}, deliver="hold")
+    gifter = Player(args, account, password, second)
+    gifter.collect(1.5)
+    text = gifter.command("!claim", 2)
+    check("!claim in game delivers the waiting prize", "Discord giveaway: 1x rare candy arrived in your" in text, text[-300:])
+    text = gifter.command("!claim", 1.5)
+    check("!claim with nothing waiting says so", "You have no Discord giveaway prizes waiting" in text, text[-300:])
+    rows = sql("SELECT GROUP_CONCAT(status ORDER BY id) FROM discord_giveaway_prizes WHERE account_id = %s" % account_id)
+    check("the ledger holds one row per prize", rows == "paid,delivered,delivered,delivered", rows)
+    gifter.close()
+    r = b.request("link.unlink", {"discordUserId": DISCORD_E})
+    check("giveaway account unlinks", r and r["ok"], str(r))
+
+
 PERKS = [{"level": 1, "text": "+5% experience"}, {"level": 2, "text": "+5% catch rate"},
          {"level": 3, "text": "+10% shiny spawn rate"}]
 
@@ -636,6 +777,9 @@ def main():
     ap.add_argument("--booster-test", action="store_true", help="booster reward checks (feature on)")
     ap.add_argument("--booster", default="bridgebooster:secret:Booster Trainer",
                     help="account:password:character of an unlinked account (booster reward checks)")
+    ap.add_argument("--giveaway-test", action="store_true", help="Discord giveaway checks (feature on)")
+    ap.add_argument("--gifter", default="bridgegift:secret:Gift Trainer:Gift Second",
+                    help="account:password:first character:second character of an unlinked account (giveaway checks)")
     ap.add_argument("--boost-test", action="store_true", help="server boost perk checks (feature on)")
     ap.add_argument("--booster-disabled", action="store_true",
                     help="only check that booster and boost perk requests are refused")
@@ -832,6 +976,8 @@ def main():
         link_tests(b, args, boot, listener, speaker, trainer, speaker_name)
     if args.booster_test:
         booster_tests(b, args)
+    if args.giveaway_test:
+        giveaway_tests(b, args)
 
     # Reconnect: a second authenticated client replaces the first.
     listener.close()
