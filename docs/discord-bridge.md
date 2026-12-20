@@ -473,7 +473,10 @@ address; it uses the keys so one account and one IP address win once per giveawa
 - Verse Orbs go on the account (`accounts.soulcoins`, status `paid`), and the account's online
   characters are told.
 - Items go to the main character's PC inbox (the depot for trainers without the PC), status
-  `delivered`. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
+  `delivered`, when that character is in the game; otherwise they wait (`pending`, with
+  `character` set) and arrive at its next login (`DiscordGiveaways.onLogin`). `giveaway.claim`
+  for an offline character does the same and answers `atLogin[]`. A bridge request never writes
+  into an offline trainer's depot. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
   picks a character: `/claim` in Discord (`giveaway.claim`) or `!claim` in game on that character.
 
 The ledger `discord_giveaway_prizes` has `UNIQUE (giveaway_id, discord_user_id)` and
