@@ -577,7 +577,10 @@ def giveaway_tests(b, args):
     check("!claim with nothing waiting says so", "You have no Discord giveaway prizes waiting" in text, text[-300:])
     rows = sql("SELECT GROUP_CONCAT(status ORDER BY id) FROM discord_giveaway_prizes WHERE account_id = %s" % account_id)
     check("the ledger holds one row per prize", rows == "paid,delivered,delivered,delivered", rows)
+    gifter.logout()
+    gifter.collect(1)
     gifter.close()
+    check("the second giveaway character logs out", logout_event(b, second, 60) is not None)
     r = b.request("link.unlink", {"discordUserId": DISCORD_E})
     check("giveaway account unlinks", r and r["ok"], str(r))
 
