@@ -259,6 +259,28 @@ local function waitingRows(accountId)
         " AND `kind` = 'item' AND `status` = 'pending'")), PRIZE_FIELDS)
 end
 
+-- At login: the prizes waiting for this character (its account's main when they were won)
+function DiscordGiveaways.onLogin(cid)
+    if (not DiscordGiveaways.isEnabled()) then
+        return
+    end
+    local guid = getPlayerGUID(cid)
+    local name = getCreatureName(cid)
+    local sent = 0
+    for _, row in ipairs(queryRows(prizeQuery(string.concat("`player_id` = ", guid, " AND `kind` = 'item' AND `status` = 'pending'")),
+            PRIZE_FIELDS)) do
+        if (deliver(row, guid, name)) then
+            sent = sent + 1
+        end
+    end
+    local waiting = DiscordGiveaways.waitingCount(getPlayerAccountId(cid))
+    if (waiting > 0) then
+        doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, string.format(
+            "You have %d Discord prize%s waiting: type !claim to get %s on this character.", waiting, waiting == 1 and "" or "s",
+            waiting == 1 and "it" or "them"))
+    end
+end
+
 -- Sends every waiting item prize of an account to one character. Returns the texts sent and how
 -- many are still waiting.
 function DiscordGiveaways.claimAll(accountId, playerId, name)
@@ -380,7 +402,14 @@ local function handleAward(params)
                 main = character
             end
         end
-        if (main and deliver(row, main.id, main.name)) then
+        -- only to a character in the game: an offline one gets it at login (DiscordGiveaways.onLogin);
+        -- writing into an offline trainer's depot from here is not safe
+        local online = main and getPlayerByGUID(main.id)
+        if (online and isPlayer(online) and deliver(row, main.id, main.name)) then
+            return awardReply(storedAward(giveawayId, discordUserId), true)
+        end
+        if (main) then
+            db.executeQuery(string.concat("UPDATE `discord_giveaway_prizes` SET `player_id` = ", main.id, " WHERE `id` = ", row.id, ";"))
             return awardReply(storedAward(giveawayId, discordUserId), true)
         end
     end
@@ -416,6 +445,19 @@ local function handleClaim(params)
     end
     if (not character) then
         fail("not_found", "no character by that name on the linked account")
+    end
+    local online = getPlayerByGUID(character.id)
+    if (not (online and isPlayer(online))) then
+        -- an offline trainer gets them at login (DiscordGiveaways.onLogin)
+        local rows = waitingRows(link.account_id)
+        for _, row in ipairs(rows) do
+            db.executeQuery(string.concat("UPDATE `discord_giveaway_prizes` SET `player_id` = ", character.id, " WHERE `id` = ", row.id, ";"))
+        end
+        local texts = JSON.array()
+        for _, row in ipairs(rows) do
+            texts[#texts + 1] = rowText(row)
+        end
+        return {character = character.name, delivered = JSON.array(), waiting = 0, atLogin = texts}
     end
     local sent, waiting = DiscordGiveaways.claimAll(link.account_id, character.id, character.name)
     return {character = character.name, delivered = sent, waiting = waiting}

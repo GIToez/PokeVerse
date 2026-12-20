@@ -547,34 +547,35 @@ def giveaway_tests(b, args):
     sql("UPDATE discord_account_links SET discord_user_id = '%s' WHERE account_id = %s" % (DISCORD_E, account_id))
 
     r = award("test-main", {"kind": "item", "item": "rare candy", "amount": 3})
-    check("an item prize goes to the main character", result(r) ==
-          {"awarded": True, "status": "delivered", "character": first, "text": "3x rare candy"}, str(r))
-    time.sleep(1)
-    held = sql("SELECT COUNT(*) FROM player_depotitems WHERE player_id = %s AND itemtype = 14463" % first_id)
-    inbox = sql("SELECT COUNT(*) FROM pc_inbox WHERE player_id = %s AND itemtype = 14463" % first_id)
-    check("the main character's depot or PC inbox holds the prize", int(held) + int(inbox) >= 1, "%s %s" % (held, inbox))
+    check("an item prize for an offline main character waits for its login", result(r) ==
+          {"awarded": True, "status": "pending", "character": first, "text": "3x rare candy"}, str(r))
 
     r = award("test-hold", {"kind": "item", "item": "rare candy", "amount": 2}, deliver="hold")
-    check("a held item prize waits for a claim", result(r).get("status") == "pending", str(r))
+    check("a held item prize waits for a claim", result(r).get("status") == "pending" and "character" not in result(r), str(r))
     r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
     prizes = result(r).get("prizes", [])
-    check("giveaway.pending lists it", len(prizes) == 1 and prizes[0]["text"] == "2x rare candy"
-          and prizes[0]["giveawayId"] == "test-hold", str(r))
+    check("giveaway.pending lists them", [p["text"] for p in prizes] == ["3x rare candy", "2x rare candy"]
+          and prizes[1]["giveawayId"] == "test-hold", str(r))
     check("giveaway.claim refuses a character of another account",
           error(b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": "Bridge Trainer"})) == "not_found")
     r = b.request("giveaway.claim", {"discordUserId": DISCORD_E, "character": second.lower()})
-    check("giveaway.claim sends it to the chosen character", result(r) ==
-          {"character": second, "delivered": ["2x rare candy"], "waiting": 0}, str(r))
-    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
-    check("nothing waits after the claim", result(r).get("prizes") == [], str(r))
+    check("giveaway.claim to an offline character sends them at its login", result(r) ==
+          {"character": second, "delivered": [], "waiting": 0, "atLogin": ["3x rare candy", "2x rare candy"]}, str(r))
 
     award("test-ingame", {"kind": "item", "item": "rare candy", "amount": 1}, deliver="hold")
+    sql("UPDATE discord_giveaway_prizes SET player_id = NULL WHERE giveaway_id = 'test-ingame'")
     gifter = Player(args, account, password, second)
-    gifter.collect(1.5)
+    gifter.collect(5)
+    text = b"\n".join(gifter.packets).decode("latin-1")
+    check("at login the claimed prizes arrive", "Discord giveaway: 3x rare candy arrived in your" in text
+          and "Discord giveaway: 2x rare candy arrived in your" in text, text[-400:])
+    check("at login the trainer hears of the prize still waiting", "You have 1 Discord prize waiting" in text, text[-400:])
     text = gifter.command("!claim", 2)
     check("!claim in game delivers the waiting prize", "Discord giveaway: 1x rare candy arrived in your" in text, text[-300:])
     text = gifter.command("!claim", 1.5)
     check("!claim with nothing waiting says so", "You have no Discord giveaway prizes waiting" in text, text[-300:])
+    r = b.request("giveaway.pending", {"discordUserId": DISCORD_E})
+    check("nothing waits after the claims", result(r).get("prizes") == [], str(r))
     rows = sql("SELECT GROUP_CONCAT(status ORDER BY id) FROM discord_giveaway_prizes WHERE account_id = %s" % account_id)
     check("the ledger holds one row per prize", rows == "paid,delivered,delivered,delivered", rows)
     gifter.logout()
