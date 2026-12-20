@@ -220,8 +220,8 @@ end
 -- Pokemon was registered for the player.
 -- info = {name, level, sex, ball, ballUid, extraPoints, safari}
 -- Only notable catches go to Discord, whatever catch mode the bot is set to: shiny and legendary
--- ones, and the rare ones (`rare`, with the `reason`): starters, pseudo-legendaries, fossils,
--- event Pokemon (Christmas Pikachu, Santa Blissey, ...) and wild Pokemon at level
+-- ones, and the rare ones (`rare`, with the `reason`): named Pokemon (Surfing Pikachu, the TMNT
+-- Blastoise, Christmas Pikachu, Santa Blissey, ...), starters, pseudo-legendaries, fossils and wild Pokemon at level
 -- CONFIG.notableCatchLevel and up. The bot's rare_only mode posts them all, shiny_legendary_only
 -- only the first two.
 local function lineSet(text)
@@ -248,11 +248,27 @@ DiscordBridge.NOTABLE_SPECIES = {
         Dracozolt, Arctozolt, Dracovish, Arctovish]]),
 }
 
--- Why a catch is rare ("starter", "pseudo", "fossil", "event", "level"), or nil
+local speciesSet = nil
+
+-- A named Pokemon: a species with a name of its own in front (Surfing Pikachu, Leonardo Blastoise,
+-- Christmas Pikachu, Santa Blissey, Easter Bulbasaur), not a species whose name has two words
+-- (Mr. Mime, Tapu Koko, Iron Moth)
+function DiscordBridge.isNamedPokemon(base)
+    if (not speciesSet) then
+        speciesSet = {}
+        for _, species in ipairs(pokemonNamesWithoutShiny or {}) do
+            speciesSet[species] = true
+        end
+    end
+    local first, last = base:match("^(.+) (%S+)$")
+    return first ~= nil and speciesSet[last] == true
+end
+
+-- Why a catch is rare ("named", "starter", "pseudo", "fossil", "level"), or nil
 function DiscordBridge.rareCatchReason(name, level)
     local base = stripShiny(name)
-    if (base:match("^Christmas ") or base:match("^Santa ")) then
-        return "event"
+    if (DiscordBridge.isNamedPokemon(base)) then
+        return "named"
     end
     for _, reason in ipairs({ "starter", "pseudo", "fossil" }) do
         if (DiscordBridge.NOTABLE_SPECIES[reason][base:lower()]) then

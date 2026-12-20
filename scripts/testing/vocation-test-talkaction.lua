@@ -5335,7 +5335,9 @@ local function testAnalyser(cid)
     check("Discord: a common catch at a low level is not announced", not DiscordBridge.announcesCatch("Caterpie", 20))
     check("Discord: rare catches are announced with their reason",
         DiscordBridge.rareCatchReason("Charmander", 5) == "starter" and DiscordBridge.rareCatchReason("Gible", 10) == "pseudo"
-        and DiscordBridge.rareCatchReason("Omanyte", 10) == "fossil" and DiscordBridge.rareCatchReason("Christmas Pikachu", 10) == "event"
+        and DiscordBridge.rareCatchReason("Omanyte", 10) == "fossil" and DiscordBridge.rareCatchReason("Christmas Pikachu", 10) == "named"
+        and DiscordBridge.rareCatchReason("Surfing Pikachu", 10) == "named" and DiscordBridge.rareCatchReason("Shiny Leonardo Blastoise", 10) == "named"
+        and DiscordBridge.rareCatchReason("Mr. Mime", 10) == nil and DiscordBridge.rareCatchReason("Iron Moth", 10) == nil
         and DiscordBridge.rareCatchReason("Caterpie", 85) == "level" and DiscordBridge.rareCatchReason("Caterpie", 20) == nil
         and DiscordBridge.announcesCatch("Gible", 10))
 
