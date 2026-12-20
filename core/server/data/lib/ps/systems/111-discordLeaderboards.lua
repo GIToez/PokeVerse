@@ -203,6 +203,22 @@ local function entry(board, row, rank, users)
     return { rank = rank, name = row.name, value = row.value, extra = extraText(board, row), discordUserId = users[row.account_id] }
 end
 
+-- "1 Verse Orb, 2 rare candy, 10 ultra ball" per place
+function DiscordLeaderboards.prizeTexts()
+    local texts = JSON.array()
+    for _, reward in ipairs(DiscordLeaderboards.REWARDS) do
+        local parts = {}
+        if ((reward.orbs or 0) > 0) then
+            parts[#parts + 1] = reward.orbs == 1 and "1 Verse Orb" or string.format("%d Verse Orbs", reward.orbs)
+        end
+        for _, item in ipairs(reward.items or {}) do
+            parts[#parts + 1] = string.format("%d %s", item[2], getItemNameById(item[1]) or "item")
+        end
+        texts[#texts + 1] = table.concat(parts, ", ")
+    end
+    return texts
+end
+
 local function requireBoard(key)
     local board = BOARD[key]
     if (not board) then
@@ -226,6 +242,7 @@ local function handleGet(params)
     local answer = { board = board.key, title = board.title, unit = board.unit, entries = entries, total = #list }
     if (board.weekly) then
         answer.weekStart, answer.weekEnd = week, nextWeek(week)
+        answer.prizes = DiscordLeaderboards.prizeTexts()
     end
     local asker = type(params.discordUserId) == "string" and DiscordAccounts.getLinkByDiscordUser(params.discordUserId)
     if (asker) then
