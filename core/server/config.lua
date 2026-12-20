@@ -409,6 +409,14 @@
 	discordBridgeBoostPerkShinyPercent = 10 -- level 3: shiny chance (1 in 4,096 becomes about 1 in 3,724)
 	-- In-game Counselor (Tutor+) and Staff (Gamemaster+) channels with the bot's private rooms.
 	discordBridgeStaffChat = true
+	-- Giveaways the Discord bot runs for members with a linked account (needs account linking).
+	-- Entering needs a character at MinLevel and logins on MinDays different days (a giveaway can ask
+	-- for other values); staff never win. A prize is at most MaxOrbs Verse Orbs or MaxItems items.
+	discordBridgeGiveaways = true
+	discordBridgeGiveawayMinLevel = 20
+	discordBridgeGiveawayMinDays = 3
+	discordBridgeGiveawayMaxOrbs = 500
+	discordBridgeGiveawayMaxItems = 100
 
 	-- Daily game server restart with in-game warnings (30, 15, 10, 5 and 1 minutes, then 30 and
 	-- 10 seconds). Players, Pokemon, items and the world are saved before the server stops;

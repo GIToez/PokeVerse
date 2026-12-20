@@ -43,6 +43,11 @@ All settings (defaults in `config.lua`):
 | `discordBridgeBoostPerkExpPercent` | `5` | Level 1 and up: kill experience +this % (`0` = no perk). |
 | `discordBridgeBoostPerkCatchPercent` | `5` | Level 2 and up: catch chance x(1 + this/100) (`0` = no perk). |
 | `discordBridgeBoostPerkShinyPercent` | `10` | Level 3: shiny chance x(1 + this/100) (`0` = no perk). |
+| `discordBridgeGiveaways` | `true` | Discord giveaways for linked accounts (`giveaway.*` requests, `!claim` in game). Needs `discordBridgeAccountLinking`. |
+| `discordBridgeGiveawayMinLevel` | `20` | A giveaway entry needs a character at this level (a giveaway can ask for another). |
+| `discordBridgeGiveawayMinDays` | `3` | ... and logins on this many different days (a giveaway can ask for another). |
+| `discordBridgeGiveawayMaxOrbs` | `500` | The most Verse Orbs one prize can be. |
+| `discordBridgeGiveawayMaxItems` | `100` | The most items one prize can be. |
 | `discordBridgeStaffChat` | `true` | Relay the in-game Counselor (Tutor+) and Staff (Gamemaster+) channels with the bot's private `#tutor-room` and `#gm-room`. |
 
 On startup the server prints either `>> Discord bridge listening on 127.0.0.1:7199 ...` or
@@ -216,7 +221,8 @@ Requests that are not valid JSON objects are logged and ignored.
 All handlers are read-only except `chat.send` and `chat.staff`, which only display a message, the
 `link.*` requests, which only change `discord_account_links`, `report.setStatus`, which only
 changes that report, `booster.week`, which only adds a ledger row and the Soul Coins it pays, and
-`boost.level`, which only stores the server boost level.
+`boost.level`, which only stores the server boost level, and `giveaway.award` and `giveaway.claim`,
+which only add and deliver giveaway prizes.
 
 | Method | Params | Result |
 | --- | --- | --- |
@@ -239,6 +245,12 @@ changes that report, `booster.week`, which only adds a ledger row and the Soul C
 | `booster.rules` | - | `weekly`, `loyaltyEvery`, `loyalty`, `yearlyEvery`, `yearly`, `communityEvery`, `communityMax` (the config values), `perks[] {level, text}` (the [server boost perks](#server-boost-perks); empty when they are off) |
 | `booster.week` | `discordUserId`, `boostSince` (unix seconds), `week` (1-5200), `serverBoosts` (0-1000) | `deposited`, `week`, `weekly`, `loyalty`, `yearly`, `community`, `total` ([Booster rewards](#booster-rewards)) |
 | `boost.level` | `level` (0-3), `boosts` (0-1000) | `level`, `perks[]` (the texts of the perks active at that level) ([Server boost perks](#server-boost-perks)) |
+| `giveaway.rules` | - | `minLevel`, `minDays`, `maxOrbs`, `maxItems` (the config values), `currency` ([Giveaways](#giveaways)) |
+| `giveaway.prize` | `kind` (`orbs`, `item`), `amount`, `item` (name or id, items only) | `kind`, `amount`, `itemId`, `name`, `text` ("10 Verse Orbs", "3x rare candy") |
+| `giveaway.check` | `discordUserId`, `linkedBefore` (unix seconds, optional), `minLevel`, `minDays` (optional) | `eligible`, `reason` (when not), `level`, `days`, `accountKey`, `ipKey`, `linkedAt` |
+| `giveaway.award` | `giveawayId` (1-64 of letters, digits, `-_:`), `discordUserId`, `prize` (as `giveaway.prize`), `title`, `deliver` (`main` or `hold`) | `awarded` (false: already awarded, the stored prize is returned), `status` (`paid`, `delivered`, `pending`), `character`, `text` |
+| `giveaway.pending` | `discordUserId` | `prizes[] {id, giveawayId, title, text}` (items waiting for a claim) |
+| `giveaway.claim` | `discordUserId`, `character` | `character`, `delivered[]` (texts), `waiting` (prizes that could not be sent) |
 | `report.setStatus` | `id`, `status`, `note` (optional), `by` | `id`, `status`, `changed`. The game records `<by> (Discord)` and tells the reporter (and the reporters of its duplicates). Unknown ids and statuses fail with `invalid_params`. |
 | `report.get` | `id` | `{found:false}` or `found`, `report` |
 | `report.screenshot` | `id`, `offset`, `length` (max 12000) | `{found:false}` or `found`, `done` (the upload finished), `total`, `offset`, `data` (that slice of the base64 PNG). Slices stay under the 16 KB line limit. |
@@ -412,6 +424,48 @@ bonus get `community` and `server_boosts` from an `ALTER TABLE ... ADD COLUMN IF
 in the same script (undo: `ALTER TABLE discord_booster_rewards DROP COLUMN community, DROP
 COLUMN server_boosts`).
 
+## Giveaways
+
+The bot runs Discord giveaways (`110-discordGiveaways.lua`, `discordBridgeGiveaways`): timed
+draws, first-come drops and the holiday and member milestone giveaways it starts on its own. The
+bot keeps the giveaway, its entries and the draw; the game decides who may win and pays.
+
+**Entering.** The bot asks `giveaway.check` when a member presses Enter and again for each
+winner it draws. A member may enter when:
+
+- their Discord account is linked, and was linked before the giveaway started (`linkedBefore`),
+  so nobody links a second account to enter twice;
+- none of the account's characters is staff (group 2, Tutor, and up);
+- a character is at `minLevel` and the account logged in on `minDays` different days
+  (`datalog_logins`; the config values unless the giveaway sets its own).
+
+`reason` says what is missing: `not_linked`, `linked_late`, `staff`, `level` or `days`. The
+answer also has `accountKey` and `ipKey`: short keys made from the bridge secret and the
+account id, and from the IP address the account last played from. The bot never sees the
+address; it uses the keys so one account and one IP address win once per giveaway.
+
+**Prizes.** `giveaway.prize` checks a prize before the giveaway starts: Verse Orbs (1 to
+`discordBridgeGiveawayMaxOrbs`) or an item players can carry, by name or id (1 to
+`discordBridgeGiveawayMaxItems`). `giveaway.award` pays a winner:
+
+- Verse Orbs go on the account (`accounts.soulcoins`, status `paid`), and the account's online
+  characters are told.
+- Items go to the main character's PC inbox (the depot for trainers without the PC), status
+  `delivered`. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
+  picks a character: `/claim` in Discord (`giveaway.claim`) or `!claim` in game on that character.
+
+The ledger `discord_giveaway_prizes` has `UNIQUE (giveaway_id, discord_user_id)` and
+`UNIQUE (giveaway_id, account_id)`: a retried award returns the stored prize (`awarded: false`)
+and a game account that is linked to another Discord user in between gets `already_won`.
+
+| Code | When |
+| --- | --- |
+| `disabled` | giveaways (or account linking) are off |
+| `invalid_prize` | the prize kind, amount or item is not allowed |
+| `not_linked` | `giveaway.award`, `.pending` and `.claim` for a user without a link |
+| `already_won` | the account already won this giveaway |
+| `not_found` | `giveaway.claim` names no character of the linked account |
+
 ## Server boost perks
 
 While the PokeVerse Discord has server boost level 1 or more, everyone online gets perks
@@ -457,7 +511,9 @@ booster rewards: the rules, parameter checks, `not_linked`, `not_due`, a week fr
 deposits (1, then 2 in week 4 and 17 in week 52) with the `soulcoins` balance and the
 in-game message, repeats that pay nothing, `stale_streak` for old and replayed streaks, and
 a new streak after the last payout, and the community bonus (week 4 with 14 server boosts
-pays 4, 100 boosts cap it at 5, week 52 pays 19). With `--boost-test` it checks the boost
+pays 4, 100 boosts cap it at 5, week 52 pays 19). With `--giveaway-test` it checks giveaways: prize checks, every entry
+reason, Verse Orbs paid once, `already_won`, items sent to the main character, held prizes,
+`/claim` and `!claim`. With `--boost-test` it checks the boost
 perks: `boost.level` parameter checks, each level's perks, the in-game broadcasts, the
 multipliers through the game code (`/bridgetest perks`: experience, catch 40% -> 42% and a
 200,000-throw roll, sure catches, shiny 1 in 4096 -> 3723), a real kill giving 5% more

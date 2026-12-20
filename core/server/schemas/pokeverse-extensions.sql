@@ -828,6 +828,39 @@ ALTER TABLE `discord_booster_rewards`
   ADD COLUMN IF NOT EXISTS `server_boosts` INT NOT NULL DEFAULT 0 AFTER `community`;
 
 -- ---------------------------------------------------------------------------
+-- Discord giveaways (110-discordGiveaways.lua, docs/discord-bridge.md)
+-- ---------------------------------------------------------------------------
+-- One row per prize won: per giveaway (the bot's id) and Discord user, and per giveaway and game
+-- account, so a retried award never pays twice and one account wins once per giveaway. Verse Orbs
+-- are `paid` on the account at once; items are `delivered` to `player_id`'s PC inbox, or `pending`
+-- until the winner claims them (/claim in Discord, !claim in game). `amount` is what is still
+-- waiting while pending.
+-- Rollback: DROP TABLE `discord_giveaway_prizes`; no other table refers to it and no existing table
+-- was changed. Verse Orbs and items already given stay with the players.
+CREATE TABLE IF NOT EXISTS `discord_giveaway_prizes` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `giveaway_id` VARCHAR(64) NOT NULL,
+  `discord_user_id` VARCHAR(20) NOT NULL,
+  `account_id` INT NOT NULL,
+  `title` VARCHAR(100) NOT NULL DEFAULT '',
+  `kind` VARCHAR(8) NOT NULL,
+  `itemtype` INT NOT NULL DEFAULT 0,
+  `amount` INT NOT NULL,
+  `status` VARCHAR(10) NOT NULL,
+  `player_id` INT NULL DEFAULT NULL,
+  `created_at` BIGINT UNSIGNED NOT NULL,
+  `delivered_at` BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `giveaway_user` (`giveaway_id`, `discord_user_id`),
+  UNIQUE KEY `giveaway_account` (`giveaway_id`, `account_id`),
+  KEY `account_status` (`account_id`, `status`),
+  CONSTRAINT `discord_giveaway_prizes_account` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+-- Days played (giveaway entry rule) counts an account's logins; this keeps that quick.
+CREATE INDEX IF NOT EXISTS `player_id` ON `datalog_logins` (`player_id`);
+
+-- ---------------------------------------------------------------------------
 -- Account emails and security log (src/accountemail.cpp)
 -- ---------------------------------------------------------------------------
 -- One live code per account and purpose (1 verify `email`, 2 password reset, 3 email change:
