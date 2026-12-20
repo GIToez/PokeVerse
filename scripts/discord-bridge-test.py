@@ -843,7 +843,10 @@ def main():
           and card["badges"][0]["total"] == 8 and isinstance(card.get("trophies"), list)
           and isinstance(card.get("hidden"), list) and "since" in card, str(r)[:600])
     r = b.request("trainer.lookup", {"name": args.staff_character})
-    check("trainer.lookup hides staff", r and r["ok"] and r["result"] == {"found": False}, str(r))
+    res = (r and r["ok"] and r["result"]) or {}
+    check("trainer.lookup shows staff with their group, never online",
+          res.get("found") is True and res.get("staff") in ("Tutor", "Senior Tutor", "Gamemaster", "Community Manager", "God")
+          and res.get("online") is False, str(r))
     r = b.request("trainer.lookup", {"name": "a' OR '1'='1"})
     check("trainer.lookup rejects invalid names", r and not r["ok"] and r["error"]["code"] == "invalid_params", str(r))
     r = b.request("no.such.method")
