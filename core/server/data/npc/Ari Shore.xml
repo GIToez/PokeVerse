@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Ari Shore" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="136" head="111" body="104" legs="117" feet="109" addons="0"/>
+	<look type="622" head="111" body="104" legs="117" feet="109" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
 	</parameters>

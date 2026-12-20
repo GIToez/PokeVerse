@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Nadia Brandt" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="145" head="112" body="65" legs="122" feet="37" addons="0"/>
+	<look type="631" head="112" body="65" legs="122" feet="37" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
 	</parameters>

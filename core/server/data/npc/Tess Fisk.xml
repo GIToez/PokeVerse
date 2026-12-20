@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Tess Fisk" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="158" head="79" body="46" legs="85" feet="121" addons="0"/>
+	<look type="630" head="79" body="46" legs="85" feet="121" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
 	</parameters>

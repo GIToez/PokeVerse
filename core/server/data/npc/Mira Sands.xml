@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Mira Sands" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="154" head="113" body="97" legs="127" feet="41" addons="0"/>
+	<look type="623" head="113" body="97" legs="127" feet="41" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
 	</parameters>

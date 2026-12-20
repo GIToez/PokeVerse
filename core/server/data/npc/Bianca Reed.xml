@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Bianca Reed" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="133" head="47" body="132" legs="66" feet="74" addons="0"/>
+	<look type="620" head="47" body="132" legs="66" feet="74" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Cherrygrove, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

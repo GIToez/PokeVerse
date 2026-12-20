@@ -199,6 +199,13 @@ closest to it in base stats, evolution stage and catch rate. Starter lines copy 
 Kanto's fossils (20-30, 70-80). The Orange Islands stay the high-level area: their spawns of species
 that got weaker keep their old level, fixed on the spawn (`level` in map-spawn.xml).
 
+**Round the starting towns.** Like Pallet's, the wild Pokemon round New Bark, Littleroot, Twinleaf and
+Nuvema (70 tiles, on the surface) are gentle: `scripts/mapper/starter_spawns.py` turns evolved ones
+into their first stage and fixes their level low on the spawn (2-5 by the town, up to 4-8 at the
+edge), and the early kinds of the new regions only fight back, as Pidgey and Caterpie do (`pacific`
+in their monster files: Zigzagoon, Lotad, Seedot, Starly, Bidoof, Kricketot, Burmy, Patrat, Lillipup,
+Pidove, Sewaddle). Run it again after `build_region_spawns.py`.
+
 **Around the starting towns.** Within 80 tiles of every town Red offers, at least half the wild
 Pokemon start at level 10 or lower and a fifth top out at 15, as around Kanto's towns (40-70%), and
 none start at 40 or higher. Strong Pokemon there became their first stage (Watchog to Patrat,

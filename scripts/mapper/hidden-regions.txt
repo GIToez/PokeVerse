@@ -12,5 +12,7 @@
 #
 # scripts/render-map.sh draws them anyway, to preview a region while it is being built.
 
-# east of 4650 and south of 3530 are the instances, Beginner Island and the tutorial island
-bounds: 0,0 - 4650,3530
+# east of 4650 are the instances, Beginner Island and the tutorial island. South of 3530 is the
+# rest of Sinnoh's south coast and sea (down to 3750), with an old fence line east of 2636 kept off
+bounds: 0,0 - 4650,3750
+old fence: 2636,3525 - 4650,3750

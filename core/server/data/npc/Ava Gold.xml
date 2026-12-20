@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Ava Gold" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="133" head="51" body="116" legs="79" feet="45" addons="0"/>
+	<look type="620" head="51" body="116" legs="79" feet="45" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
 	</parameters>

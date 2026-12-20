@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Leif Orr" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="155" head="123" body="88" legs="111" feet="123" addons="0"/>
+	<look type="625" head="123" body="88" legs="111" feet="123" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Hello, |PLAYERNAME|! Got a moment? I could use a hand."/>
 	</parameters>

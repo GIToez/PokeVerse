@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Cara Heath" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="133" head="8" body="13" legs="96" feet="113" addons="0"/>
+	<look type="620" head="8" body="13" legs="96" feet="113" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
 	</parameters>

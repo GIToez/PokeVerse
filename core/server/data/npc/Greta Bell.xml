@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Greta Bell" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="130" head="32" body="121" legs="129" feet="108" addons="0"/>
+	<look type="617" head="32" body="121" legs="129" feet="108" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Welcome to Cianwood, |PLAYERNAME|! Say, could you do me a favour?"/>
 	</parameters>

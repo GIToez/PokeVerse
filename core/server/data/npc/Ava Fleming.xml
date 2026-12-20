@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <npc name="Ava Fleming" script="quest_default.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100"/>
-	<look type="147" head="102" body="122" legs="28" feet="103" addons="0"/>
+	<look type="633" head="102" body="122" legs="28" feet="103" addons="0"/>
 	<parameters>
 		<parameter key="message_greet" value="Oh, a trainer! Could you help me with something?"/>
 	</parameters>
