@@ -52,7 +52,7 @@ function onRaid()
                 rate = 20
             end
 
-            doBroadcastMessage(string.format("The Grinch invasion has ended! %s presents were recovered (%s%% exp bonus)! Use the Santa chair to receive your reward.",
+            doBroadcastMessage(string.format("The Grinch invasion has ended! %s presents were recovered (%s%% exp bonus)! Use the Santa chair at the North Pole to receive your reward.",
                 count, rate))
         end
     end

@@ -1089,6 +1089,7 @@ function EventCalendar.onThink()
     AnniversaryEvent.syncNpcs()
     HalloweenEvent.syncNpcs()
     ChristmasEvent.syncNpcs()
+    ChristmasEvent.syncNorthPole()
     BeachPikachu.onThink()
     RareSpawns.onThink()
 

@@ -2650,6 +2650,25 @@ local function testHalloween(cid)
     check("Halloween: runs Oct 24 06:00 to Nov 2 06:00", halloween and date(halloween.startsAt) == "2026-10-24 06:00" and
         date(halloween.endsAt) == "2026-11-02 06:00", halloween and date(halloween.startsAt) .. " - " .. date(halloween.endsAt))
 
+    -- the Grinch invasion is on the North Pole island: Aldabonero in the Union Room goes there and back
+    do
+        local pole = ChristmasEvent.NORTH_POLE
+        for _, spot in ipairs({ "union", "island", "arrival", "back" }) do
+            local pos = pole[spot]
+            check("North Pole: the " .. spot .. " spot can be stood on", doTileQueryAdd(cid, pos) == RETURNVALUE_NOERROR or
+                getNpcAtPosition(pos, pole.npc) ~= nil, string.format("%d,%d,%d", pos.x, pos.y, pos.z))
+        end
+        check("North Pole: the island is the invasion's", ChristmasEvent.isOnNorthPole({ x = 5419, y = 391, z = 7 })
+            and ChristmasEvent.isOnNorthPole(pole.island) and not ChristmasEvent.isOnNorthPole(pole.union))
+        local from = getCreaturePosition(cid)
+        ChristmasEvent.toNorthPole(cid)
+        check("North Pole: Aldabonero's trip lands on the island", ChristmasEvent.isOnNorthPole(getCreaturePosition(cid)))
+        ChristmasEvent.fromNorthPole(cid)
+        local back = getCreaturePosition(cid)
+        check("North Pole: and back in the Union Room", math.abs(back.x - pole.back.x) <= 1 and math.abs(back.y - pole.back.y) <= 1)
+        doTeleportThing(cid, from, false)
+    end
+
     local raids = read("data/raids/raids.xml") or ""
     -- the raids that come to the towns (the others have their own arenas)
     local townRaids = { ["Halloween"] = true, ["christmasStolenPresent"] = true, ["christmasRocketBots"] = true,

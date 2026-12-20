@@ -127,6 +127,7 @@ PLACES = {
     'Route 20': ('route', 3460, 990),  # sea, Cinnabar - Seafoam Islands - Fuchsia
     'Route 21': ('route', 3305, 910),  # sea, Pallet - Cinnabar
     # Hoenn
+    'Mt. Chimney': ('landmark', 527, 1243),  # on its crater (the area's middle is the mountain's north side)
     'Route 101': ('route', 515, 1772),  # Littleroot - Oldale
     'Route 102': ('route', 455, 1702),  # Oldale - Petalburg
     'Route 103': ('route', 575, 1625),  # Oldale - Route 110

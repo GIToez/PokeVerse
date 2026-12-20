@@ -176,3 +176,69 @@ function ChristmasEvent.syncNpcs()
         end, i * ChristmasEvent.NPC_DELAY)
     end
 end
+
+---------------------------------------------------------------------------------------------------
+-- The North Pole: the Grinch invasion's island (off the edge of the map, no road leads there)
+---------------------------------------------------------------------------------------------------
+
+-- While Christmas runs Aldabonero stands in the Union Room (every Pokemon Center leads there) and
+-- sends players to the island; his twin on the island sends them back. When Christmas ends both go
+-- and anyone left on the island is sent back to the Union Room.
+ChristmasEvent.NORTH_POLE = {
+    npc = "Aldabonero",
+    union = { x = 4726, y = 137, z = 7 },     -- in the Union Room hall, by the east snowman
+    island = { x = 5418, y = 388, z = 7 },    -- by Santa's tree
+    arrival = { x = 5421, y = 392, z = 7 },   -- where the Grinch drops the presents (raids/scripts/christmasGrinchInvasion.lua)
+    back = { x = 4721, y = 138, z = 7 },      -- the Union Room emblem
+    area = { center = { x = 5420, y = 390, z = 7 }, rangeX = 40, rangeY = 40 },
+}
+
+function ChristmasEvent.isOnNorthPole(pos)
+    local area = ChristmasEvent.NORTH_POLE.area
+    return pos.z == area.center.z and math.abs(pos.x - area.center.x) <= area.rangeX
+        and math.abs(pos.y - area.center.y) <= area.rangeY
+end
+
+local function sendTo(cid, pos, text)
+    doTeleportThing(cid, pos, false)
+    doSendMagicEffect(pos, EFFECT_TELEPORT)
+    if (text) then
+        doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, text)
+    end
+end
+
+-- Aldabonero's travel (npc/scripts/event_aldabonero.lua)
+function ChristmasEvent.toNorthPole(cid)
+    sendTo(cid, ChristmasEvent.NORTH_POLE.arrival, "Welcome to the North Pole! When the Grinch comes for the presents, grab them before he does. Talk to Aldabonero to go back.")
+end
+
+function ChristmasEvent.fromNorthPole(cid)
+    sendTo(cid, ChristmasEvent.NORTH_POLE.back)
+end
+
+local northPoleShown = nil
+
+function ChristmasEvent.syncNorthPole()
+    local active = EventCalendar.isActive("christmas") ~= nil
+    if (northPoleShown == active) then
+        return
+    end
+    northPoleShown = active
+    local pole = ChristmasEvent.NORTH_POLE
+    for _, pos in ipairs({ pole.union, pole.island }) do
+        local npc = getNpcAtPosition(pos, pole.npc)
+        if (active and not npc) then
+            doCreateNpc(pole.npc, pos, false, 1)
+        elseif (not active and npc) then
+            doRemoveCreature(npc)
+        end
+    end
+    if (not active) then
+        local area = pole.area
+        for _, creature in ipairs(getSpectators(area.center, area.rangeX, area.rangeY) or {}) do
+            if (isPlayer(creature)) then
+                sendTo(creature, pole.back, "Christmas is over: the North Pole is closed until next year.")
+            end
+        end
+    end
+end
