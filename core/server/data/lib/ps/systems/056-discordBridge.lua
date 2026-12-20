@@ -525,7 +525,8 @@ local function handleTrainerLookup(params)
 
     if (staff) then
         local group = getGroupInfo(row.group_id)
-        trainer.staff = group and group.name or "Staff"
+        -- "God", "Gamemaster" (the engine may give the name in lower case)
+        trainer.staff = (group and group.name or "staff"):gsub("(%a)([%w']*)", function(a, b) return a:upper() .. b end)
     end
     if (cid and isPlayer(cid)) then
         trainer.online = not staff -- staff may be on duty unseen
