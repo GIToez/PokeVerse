@@ -637,9 +637,10 @@ def leaderboard_tests(b, args):
     qtexts = [p["text"] for p in (quests[0]["prizes"] if quests else [])]
     check("leaderboard.payout: the Verse Orb only once a week, the items on every board", qtexts == ["2x rare candy", "10x ultra ball"], str(qtexts))
     check("leaderboard.payout: the orb is on the account", int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id)) == coins + 1)
-    again = result(b.request("leaderboard.payout", {}))
+    raw = b.request("leaderboard.payout", {}, timeout=20)
+    again = result(raw)
     check("leaderboard.payout again pays nothing new", int(sql("SELECT soulcoins FROM accounts WHERE id = %s" % account_id)) == coins + 1
-          and again.get("weekStart") == r.get("weekStart") and len(again.get("boards", [])) == 3, str(again)[:300])
+          and again.get("weekStart") == r.get("weekStart") and len(again.get("boards", [])) == 3, str(raw)[:500])
     rows = int(sql("SELECT COUNT(*) FROM discord_giveaway_prizes WHERE account_id = %s AND giveaway_id LIKE 'lb-%%'" % account_id))
     check("leaderboard.payout: five prizes in the ledger", rows == 5, str(rows))
 
