@@ -412,6 +412,9 @@
 	-- Giveaways the Discord bot runs for members with a linked account (needs account linking).
 	-- Entering needs a character at MinLevel and logins on MinDays different days (a giveaway can ask
 	-- for other values); staff never win. A prize is at most MaxOrbs Verse Orbs or MaxItems items.
+	-- The Discord bot's leaderboards (#leaderboards, /leaderboard): weekly counts and the weekly prizes
+	-- (paid through the giveaways, so they need discordBridgeGiveaways for the prizes).
+	discordBridgeLeaderboards = true
 	discordBridgeGiveaways = true
 	discordBridgeGiveawayMinLevel = 20
 	discordBridgeGiveawayMinDays = 3

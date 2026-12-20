@@ -425,5 +425,7 @@ DiscordBridge.registerHandler("giveaway.rules", handleRules)
 DiscordBridge.registerHandler("giveaway.prize", handlePrize)
 DiscordBridge.registerHandler("giveaway.check", handleCheck)
 DiscordBridge.registerHandler("giveaway.award", handleAward)
+-- for other prizes paid through the ledger (111-discordLeaderboards.lua); raises the same errors
+DiscordGiveaways.award = handleAward
 DiscordBridge.registerHandler("giveaway.pending", handlePending)
 DiscordBridge.registerHandler("giveaway.claim", handleClaim)

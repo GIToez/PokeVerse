@@ -312,6 +312,9 @@ local function onCatch(cid, info)
 end
 
 function DiscordBridge.onCatch(cid, info)
+    if (DiscordLeaderboards) then
+        safeCall("leaderboards onCatch", DiscordLeaderboards.onCatch, cid, info.name)
+    end
     if (DiscordBridge.isEnabled()) then
         safeCall("onCatch", onCatch, cid, info)
     end
