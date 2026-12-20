@@ -803,6 +803,109 @@ def doors(data, gyms):
     return out
 
 
+# the front of a gym building, as Viridian's (Kanto) is laid out, from the building's corner: a street
+# lamp, sunflowers and a bench by the door, the sign reading the gym's name beside it, another bench
+FRONT = [{(-1, 13): 1479}, {(1, 13): 2752}, {(2, 13): 18103, (3, 13): 18104}, {(11, 15): 18103, (12, 15): 18104}]
+SIGN, SIGN_AT = 11914, (8, 13)
+DOOR = ((6, 13), (7, 13))             # the two tiles in front of the doorway, where the road starts
+REACH = 28                            # how far a road from the door looks for the town's streets
+STREET_MIN = 40                       # paving smaller than this isn't a street
+STREETS = ('stone tile', 'cobbled pavement', 'pavement', 'floor', 'dirt', 'gravel', 'road', 'path', 'earth', 'sand', 'rocks')
+
+
+def item_names():
+    names = {}
+    xml = open(os.path.join(DATA, 'items', 'items.xml'), errors='ignore').read()
+    for m in re.finditer(r'<item (?:id="(\d+)"|fromid="(\d+)" toid="(\d+)")[^>]*name="([^"]*)"', xml):
+        ids = [int(m.group(1))] if m.group(1) else range(int(m.group(2)), int(m.group(3)) + 1)
+        for i in ids:
+            names[i] = m.group(4).lower()
+    return names
+
+
+NAMES, OTB = None, None
+
+
+def front(gym, corner, area, out):
+    """A gym building's front, as Kanto's: the props and the sign by the door, and a road from the door
+    to the nearest street of the town's own paving (the way a player can walk, two tiles wide)."""
+    global NAMES, OTB
+    if NAMES is None:
+        NAMES, OTB = item_names(), pvmap.Otb(os.path.join(DATA, 'items', 'items.otb'))
+    x, y, z = corner
+
+    def tile(p):
+        return out.get(p) or area.get(p)
+
+    def ground_of(t):
+        if t is None:
+            return None
+        if t.ground is not None:
+            return t.ground
+        blobs = pvmap.split_items(t.children)
+        return struct.unpack_from('<H', pvmap.unescape(blobs[0][2:6]), 0)[0] if blobs else None
+
+    def items(t):
+        return [struct.unpack_from('<H', pvmap.unescape(b[2:6]), 0)[0] for b in pvmap.split_items(t.children)]
+
+    def walkable(p):
+        t = tile(p)
+        if t is None or ground_of(t) is None or 'water' in NAMES.get(ground_of(t), ''):
+            return False
+        return not any(OTB.blocks(i) for i in items(t)[(1 if t.ground is None else 0):])
+    def street_size(c):
+        """How big the patch of c's paving is (up to STREET_MIN): a street, or a bit of dirt?"""
+        want, seen, todo = ground_of(tile(c)), {c}, [c]
+        while todo and len(seen) < STREET_MIN:
+            p = todo.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (p[0] + dx, p[1] + dy, z)
+                if n not in seen and tile(n) is not None and ground_of(tile(n)) == want:
+                    seen.add(n)
+                    todo.append(n)
+        return len(seen)
+    # the road: from the door to the nearest street (a patch of paving STREET_MIN tiles or more)
+    starts = [(x + dx, y + dy, z) for dx, dy in DOOR]
+    prev, q, goal = {s: None for s in starts}, collections.deque(starts), None
+    while q and goal is None:
+        c = q.popleft()
+        g = NAMES.get(ground_of(tile(c)), '')
+        if c not in starts and any(w in g for w in STREETS) and street_size(c) >= STREET_MIN:
+            goal = c
+            break
+        for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)):
+            n = (c[0] + dx, c[1] + dy, z)
+            if n not in prev and abs(n[0] - x - 6) <= REACH and y + 13 <= n[1] <= y + 13 + REACH and walkable(n):
+                prev[n] = c
+                q.append(n)
+    road = []
+    if goal is not None:
+        street = ground_of(tile(goal))
+        c = prev[goal]
+        while c is not None:
+            road.append(c)
+            c = prev[c]
+        road += starts
+        for p in set(road) | {(p[0] + 1, p[1], z) for p in road if (p[0] + 1, p[1], z) not in starts}:
+            t = tile(p)
+            if t is None or not walkable(p):
+                continue
+            blobs = list(zip(pvmap.split_items(t.children), items(t)))[(1 if t.ground is None else 0):]
+            keep = [b for b, i in blobs if OTB.blocks(i)]
+            out[p] = pvmap.RawTile(t.house_id, t.flags, street, b''.join(keep))
+    on_road = set(road)
+    # the props and the sign, where their tiles are free (a bench's two halves both or neither)
+    for group in FRONT + [{SIGN_AT: SIGN}]:
+        spots = {(x + dx, y + dy, z): i for (dx, dy), i in group.items()}
+        if any(tile(p) is None or p in on_road or not walkable(p) for p in spots):
+            continue
+        for p, i in spots.items():
+            t = tile(p)
+            text = '%s Gym' % gym['leader']['badge'].title() if i == SIGN else None
+            out[p] = pvmap.RawTile(t.house_id, t.flags, ground_of(t), pvmap.item_node(i, text=text))
+    return len(road), goal
+
+
 SHELL = (2354, 1044, 2367, 1056, 7)   # the Johto gym building (Azalea's) that Hoenn's are copied from
 SHELL_WARPS = ((1, 5, 0), (7, 9, -2))  # its warps into the gym, on its floor and two floors up
 
@@ -828,7 +931,7 @@ def entrances(data, gyms):
     for gym in gyms:
         if 'building' in gym:
             x, y, z = gym['building']
-            need[gym['key']] = (x - 2, y - 2, x + x1 - x0 + 2, y + y1 - y0 + 4)
+            need[gym['key']] = (x - REACH, y - 2, x + x1 - x0 + REACH, y + y1 - y0 + REACH)
         elif 'portal' in gym:
             x, y, z = gym['portal']
             need[gym['key']] = (x, y, x + 4, y + 2)
@@ -850,8 +953,11 @@ def entrances(data, gyms):
                 for xx in range(x - 1, x + x1 - x0 + 2):
                     bare((xx, yy, z), area)
             for (sx, sy, szz), t in src.items():
+                if szz > sz:
+                    continue        # what lies under Azalea's gym isn't the building's (and would cover what's under the town)
                 pos = (x + sx - x0, y + sy - y0, z + szz - sz)
                 out[pos] = pvmap.RawTile(0, t.flags, t.ground, t.children)
+            front(gym, (x, y, z), area, out)
             for dx, dy, dz in SHELL_WARPS:
                 pos = (x + dx, y + dy, z + dz)
                 t = out[pos]
