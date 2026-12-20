@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Lenora" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="612" head="82" body="0" legs="82" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="I'm Lenora, the Nacrene Gym Leader, and the director of the museum. Find the right books in my library; they move the shelves. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

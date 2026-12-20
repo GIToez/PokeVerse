@@ -18277,7 +18277,7 @@
 	<item id="12278" article="an" name="ice flute" />
 	<item id="12279" article="a" name="star flute" />
 	<item id="12280" article="a" name="badge case" >
-		<attribute key="containerSize" value="16" />
+		<attribute key="containerSize" value="43" />
 	</item>
 	<item id="12281" article="a" name="pokedex">
 		<attribute key="writeable" value="1" />
@@ -24712,7 +24712,7 @@
 	<item fromid="18334" toid="18621" article="a" name="mystic rock altar" />
 	<item id="18622" article="an" name="empty coloured balls" />
 	<item id="18623" article="a" name="badge case" >
-		<attribute key="containerSize" value="20" />
+		<attribute key="containerSize" value="47" />
 	</item>
 	<item id="18624" article="a" name="coral-eye badge slot" />
 	<item id="18625" article="a" name="sea ruby badge slot" />
@@ -51109,4 +51109,70 @@
 	<item id="34888" article="a" name="glacier badge slot"/>
 	<item id="34889" article="a" name="rising badge"/>
 	<item id="34890" article="a" name="rising badge slot"/>
+	<item id="34891" article="a" name="stone badge"/>
+	<item id="34892" article="a" name="stone badge slot"/>
+	<item id="34893" article="a" name="knuckle badge"/>
+	<item id="34894" article="a" name="knuckle badge slot"/>
+	<item id="34895" article="a" name="dynamo badge"/>
+	<item id="34896" article="a" name="dynamo badge slot"/>
+	<item id="34897" article="a" name="heat badge"/>
+	<item id="34898" article="a" name="heat badge slot"/>
+	<item id="34899" article="a" name="balance badge"/>
+	<item id="34900" article="a" name="balance badge slot"/>
+	<item id="34901" article="a" name="feather badge"/>
+	<item id="34902" article="a" name="feather badge slot"/>
+	<item id="34903" article="a" name="mind badge"/>
+	<item id="34904" article="a" name="mind badge slot"/>
+	<item id="34905" article="a" name="rain badge"/>
+	<item id="34906" article="a" name="rain badge slot"/>
+	<item id="34907" article="a" name="coal badge"/>
+	<item id="34908" article="a" name="coal badge slot"/>
+	<item id="34909" article="a" name="forest badge"/>
+	<item id="34910" article="a" name="forest badge slot"/>
+	<item id="34911" article="a" name="cobble badge"/>
+	<item id="34912" article="a" name="cobble badge slot"/>
+	<item id="34913" article="a" name="fen badge"/>
+	<item id="34914" article="a" name="fen badge slot"/>
+	<item id="34915" article="a" name="relic badge"/>
+	<item id="34916" article="a" name="relic badge slot"/>
+	<item id="34917" article="a" name="mine badge"/>
+	<item id="34918" article="a" name="mine badge slot"/>
+	<item id="34919" article="a" name="icicle badge"/>
+	<item id="34920" article="a" name="icicle badge slot"/>
+	<item id="34921" article="a" name="beacon badge"/>
+	<item id="34922" article="a" name="beacon badge slot"/>
+	<item id="34923" article="a" name="basic badge"/>
+	<item id="34924" article="a" name="basic badge slot"/>
+	<item id="34925" article="a" name="trio badge"/>
+	<item id="34926" article="a" name="trio badge slot"/>
+	<item id="34927" article="a" name="toxic badge"/>
+	<item id="34928" article="a" name="toxic badge slot"/>
+	<item id="34929" article="a" name="lore badge"/>
+	<item id="34930" article="a" name="lore badge slot"/>
+	<item id="34931" article="a" name="insect badge"/>
+	<item id="34932" article="a" name="insect badge slot"/>
+	<item id="34933" article="a" name="bolt badge"/>
+	<item id="34934" article="a" name="bolt badge slot"/>
+	<item id="34935" article="a" name="quake badge"/>
+	<item id="34936" article="a" name="quake badge slot"/>
+	<item id="34937" article="a" name="jet badge"/>
+	<item id="34938" article="a" name="jet badge slot"/>
+	<item id="34939" article="a" name="freeze badge"/>
+	<item id="34940" article="a" name="freeze badge slot"/>
+	<item id="34941" article="a" name="legend badge"/>
+	<item id="34942" article="a" name="legend badge slot"/>
+	<item id="34943" article="a" name="wave badge"/>
+	<item id="34944" article="a" name="wave badge slot"/>
+	<item id="34945" article="an" name="arrow panel">
+		<attribute key="description" value="It points north." />
+	</item>
+	<item id="34946" article="an" name="arrow panel">
+		<attribute key="description" value="It points east." />
+	</item>
+	<item id="34947" article="an" name="arrow panel">
+		<attribute key="description" value="It points south." />
+	</item>
+	<item id="34948" article="an" name="arrow panel">
+		<attribute key="description" value="It points west." />
+	</item>
 </items>

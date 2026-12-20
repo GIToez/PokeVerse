@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Roark" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="633" head="79" body="0" legs="79" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Welcome! This is the Oreburgh Pokemon Gym! I'm Roark, the Gym Leader! I'm but a Trainer who will do anything to win! Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

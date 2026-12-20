@@ -59,47 +59,50 @@ Difficulty runs through each region as Kanto's does (first gym 25, eighth 80).
 | 7 | Mahogany | Glacier | Pryce | Ice | Glacier | the ice floor to slide across |
 | 8 | Blackthorn | Rising | Clair | Dragon | Rising | lava pits filled with boulders pushed in |
 
-### Hoenn (Omega Ruby and Alpha Sapphire)
+### Hoenn, Sinnoh and Unova: built
 
-| # | Town | Leader | Type | Badge | Puzzle |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Rustboro | Roxanne | Rock | Stone | a stone-pillar maze with a rock quiz on the boards |
-| 2 | Dewford | Brawly | Fighting | Knuckle | darkness: each trainer beaten lights the way on and opens the gate |
-| 3 | Mauville | Wattson | Electric | Dynamo | levers switch the laser barriers |
-| 4 | Lavaridge | Flannery | Fire | Heat | hot-spring vents in the sand warp you between basins |
-| 5 | Petalburg | Norman | Normal | Balance | rooms of doors (Speed, Accuracy, Defense...), each with a trainer |
-| 6 | Fortree | Winona | Flying | Feather | turnstiles over the walkways |
-| 7 | Mossdeep | Tate & Liza | Psychic | Mind | warp pads between floating platforms |
-| 8 | Sootopolis | Juan | Water | Rain | cracked ice: cross every tile to open the stairs |
+All 27 are built (`scripts/mapper/gym_halls.py` has the halls, `gym_data.py` the gyms and leaders).
+Each hall follows its gym in the games, laid out the Kanto way: the battle field at the top with the
+last two trainers before it, the puzzle across the middle with the first four, the entrance at the
+bottom. `gym_halls.check()` proves every hall can be crossed and every trainer reached (with the
+switches, arrows, ice, warp pads and thin ice) when it's built.
 
-### Sinnoh (Platinum)
+| Gym | Puzzle as built | Leader (level) |
+| --- | --- | --- |
+| Rustboro, Stone | three crevices across the hall; push a boulder into the one gap in each (lever by the entrance resets) | Roxanne (35) |
+| Dewford, Knuckle | the dark gym: a narrow zigzag, each door opened by beating its guard | Brawly (45) |
+| Mauville, Dynamo | electric walls in every wall; two switches flip which ones are up | Wattson (55) |
+| Lavaridge, Heat | a lava lake with rock islands; geysers (warp pads) throw you between them | Flannery (60) |
+| Petalburg, Balance | six rooms with a trainer each; doors open as you beat them, a left or right way up | Norman (65) |
+| Fortree, Feather | walkways over water; spinning gates (arrows) only let you one way | Winona (70) |
+| Mossdeep, Mind | rooms with no doors, only warp pads; find the chain | Tate and Liza (75) |
+| Sootopolis, Rain | two fields of thin ice: every tile once opens the way on, a second step drops you | Juan (80) |
+| Oreburgh, Coal | the mine's terraces: ledges you can only jump down; find the stairs up | Roark (35) |
+| Eterna, Forest | the flower clock: three hedge rings round a switch that turns which gaps are open | Gardenia (45) |
+| Veilstone, Cobble | one narrow way round the hall, a boulder at every corner to push into the nook beyond (lever resets) | Maylene (55) |
+| Pastoria, Fen | platforms on the water; switches raise and lower the walkways between them | Crasher Wake (60) |
+| Hearthome, Relic | three walls of doors in the dark; the wrong ones drop you, candles mark the right one | Fantina (65) |
+| Canalave, Mine | steel platforms over a pit; a switch swings the girders | Byron (70) |
+| Snowpoint, Icicle | an ice rink; only the snow patches and blocks stop you (26 moves at best) | Candice (75) |
+| Sunyshore, Beacon | conveyor walkways; a switch swaps the walls between the levels | Volkner (80) |
+| Aspertia, Basic | the Trainers' School: each classroom door opens once its trainer is beaten | Cheren (30) |
+| Striaton, Trio | three curtains in the dining room, each a warp to a kitchen; one has the way on | Cilan, Chili and Cress (35) |
+| Virbank, Toxic | the club: the band's barriers open one by one as you beat them | Roxie (40) |
+| Nacrene, Lore | the library: levers (the right books) move the shelves | Lenora (45) |
+| Castelia, Insect | the hive: honey walls open for their trainer, the other gaps lead to dead ends | Burgh (50) |
+| Nimbasa, Bolt | the roller coaster: tracks between platforms, some only bring you back | Elesa (55) |
+| Driftveil, Quake | the mine: ledges that only go down, a crevice in each to fill with a boulder (lever resets) | Clay (60) |
+| Mistralton, Jet | the airfield: cannons (warp pads) between platforms over the drop | Skyla (65) |
+| Icirrus, Freeze | crumbling ice: two fields to cross stepping on every tile once | Brycen (70) |
+| Opelucid, Legend | islands over a pit; every switch swings all the dragon-head bridges | Drayden (75) |
+| Humilau, Wave | platforms in the sea and currents (arrows) between them | Marlon (80) |
 
-| # | Town | Leader | Type | Badge | Puzzle |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Oreburgh | Roark | Rock | Coal | the mine's ledges and lifts |
-| 2 | Eterna | Gardenia | Grass | Forest | the clock: levers turn its hands (barriers) |
-| 3 | Veilstone | Maylene | Fighting | Cobble | punching bags (boulders) to push out of the way |
-| 4 | Pastoria | Crasher Wake | Water | Fen | buttons raise and lower the water (bridges) |
-| 5 | Hearthome | Fantina | Ghost | Relic | dark rooms of quiz doors |
-| 6 | Canalave | Byron | Steel | Mine | lifts between the platforms |
-| 7 | Snowpoint | Candice | Ice | Icicle | ice and snowballs to slide around |
-| 8 | Sunyshore | Volkner | Electric | Beacon | gear bridges turned by switches |
-
-### Unova (Black and White, Black 2 and White 2)
-
-| # | Town | Leader | Type | Badge | Puzzle |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Aspertia | Cheren | Normal | Basic | a straight hall with trainer gates |
-| 2 | Striaton | Cilan, Chili, Cress | Grass, Fire, Water | Trio | curtains and quiz switches |
-| 3 | Virbank | Roxie | Poison | Toxic | the club: trainer gates past the stage |
-| 4 | Nacrene | Lenora | Normal | Basic (BW) | the library: the right book opens the hidden stairs |
-| 5 | Castelia | Burgh | Bug | Insect | honey walls to break through |
-| 6 | Nimbasa | Elesa | Electric | Bolt | coaster tracks switched by levers |
-| 7 | Driftveil | Clay | Ground | Quake | mine lifts |
-| 8 | Mistralton | Skyla | Flying | Jet | cannons (warp pads) across the hangar |
-| 9 | Icirrus | Brycen | Ice | Freeze | ice to slide on |
-| 10 | Opelucid | Drayden | Dragon | Legend | the dragon heads: levers swing the bridges |
-| 11 | Humilau | Marlon | Water | Wave | floating platforms joined by trainer gates |
+New mechanics in `109-gymPuzzles.lua` for these: switched barriers (actionid 46051, an electric
+wall, or the gym's own: hedges in Eterna, shelves in Nacrene), arrow panels that carry you on
+(46060-46063, items 34945-34948), thin ice (46070) and its way off (46071), and crevices that
+boulders fill (`sink`, Rustboro and Driftveil). Lavaridge, Mossdeep and Sootopolis got a gym building
+in town (they had none; Mossdeep's took its fly taxi stand's place, and the stand moved south of it
+with three stalls, `build_region_taxis.py --only Mossdeep --at 1747,1411 --narrow`); the creatures that spawned where the buildings went were dropped.
 
 ## Art (PixelLab, in the current style)
 
@@ -129,9 +132,3 @@ through `scripts/art/gym_art.py`.
 | Olivine, Mineral | a lift up to girders, some cracked, to the field on the floor above | Jasmine (65) |
 | Mahogany, Glacier | an ice floor to slide across (21 moves at best) | Pryce (75) |
 | Blackthorn, Rising | three lava rivers; push boulders into their gaps; a lever puts them back | Clair (80) |
-
-## Order
-
-1. Shared mechanics (scripts) and the interior builder (`scripts/mapper/build_gyms.py`).
-2. Johto's seven, then Hoenn, Sinnoh, Unova: a PR per region, screenshots of each gym.
-3. Badges, portraits and bands as each region's gyms are done.

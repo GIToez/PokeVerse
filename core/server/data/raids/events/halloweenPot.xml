@@ -186,10 +186,9 @@
 	<!-- Sootopolis -->
 		<itemspawn ref="yes" id="18724" x="1581" y="1552" z="5" />
 		<itemspawn ref="yes" id="18724" x="1576" y="1554" z="5" />
-		<itemspawn ref="yes" id="18724" x="1584" y="1552" z="5" />
-		<itemspawn ref="yes" id="18724" x="1585" y="1555" z="5" />
 		<itemspawn ref="yes" id="18724" x="1578" y="1557" z="5" />
-		<itemspawn ref="yes" id="18724" x="1566" y="1548" z="5" />
+		<itemspawn ref="yes" id="18724" x="1566" y="1550" z="5" />
+		<itemspawn ref="yes" id="18724" x="1593" y="1561" z="5" />
 	<!-- Pacifidlog -->
 		<itemspawn ref="yes" id="18724" x="1319" y="1756" z="7" />
 		<itemspawn ref="yes" id="18724" x="1319" y="1759" z="7" />

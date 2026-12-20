@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The Johto gyms' art, made from the PixelLab pictures in scripts/art/gym_sources/:
+"""The gyms' art, made from the PixelLab pictures in scripts/art/gym_sources/:
 
     scripts/art/gym_art.py
 
-- the badges (gym_sources/badge_<badge>.png, 32x32) and their grey "not earned yet" slots, written
+- the badges of Johto, Hoenn, Sinnoh and Unova (gym_sources/badge_<badge>.png, 32x32) and their grey "not earned yet" slots, written
   to /tmp/gym_badges/<badge>.png and <badge>-slot.png for scripts/dat-add-sprite-items.py, and
-  over the badge case's images (data/images/pokeverse-ui/badges/johto-<badge>[-slot].png);
+  over the badge case's images (data/images/pokeverse-ui/badges/<region>-<badge>[-slot].png);
 - each leader's round portrait for the duel banner (game_gymbattle/images/leaders/<key>.png, 168x168),
   the PixelLab bust (gym_sources/leader_<key>.png) in a medallion of the gym type's colour like Kanto's;
 - each leader's band (game_gymbattle/images/band_<key>.png, 880x184): Misty's band in the type's colour.
@@ -22,10 +22,23 @@ GYM = os.path.join(ROOT, 'core/client-redemption/pokeverse-modern/modules/game_g
 CASE = os.path.join(ROOT, 'core/client-redemption/pokeverse-modern/data/images/pokeverse-ui/badges')
 OUT = '/tmp/gym_badges'
 
-BADGES = ['zephyr', 'hive', 'plain', 'fog', 'storm', 'mineral', 'glacier', 'rising']
+REGION_BADGES = [
+    ('johto', ['zephyr', 'hive', 'plain', 'fog', 'storm', 'mineral', 'glacier', 'rising']),
+    ('hoenn', ['stone', 'knuckle', 'dynamo', 'heat', 'balance', 'feather', 'mind', 'rain']),
+    ('sinnoh', ['coal', 'forest', 'cobble', 'fen', 'relic', 'mine', 'icicle', 'beacon']),
+    ('unova', ['basic', 'trio', 'toxic', 'lore', 'insect', 'bolt', 'quake', 'jet', 'freeze', 'legend', 'wave']),
+]
+BADGES = [b for _, bs in REGION_BADGES for b in bs]
 LEADERS = {   # key: the type's colour
     'falkner': (110, 170, 225), 'bugsy': (140, 178, 48), 'whitney': (232, 120, 170), 'morty': (106, 76, 147),
     'chuck': (192, 96, 42), 'jasmine': (150, 162, 176), 'pryce': (110, 200, 225), 'clair': (74, 79, 192),
+    'roxanne': (160, 130, 90), 'brawly': (192, 96, 42), 'wattson': (230, 190, 40), 'flannery': (225, 90, 50),
+    'norman': (170, 160, 140), 'winona': (130, 170, 225), 'tateliza': (220, 100, 170), 'juan': (60, 120, 220),
+    'roark': (160, 130, 90), 'gardenia': (110, 180, 70), 'maylene': (192, 96, 42), 'wake': (60, 120, 220),
+    'fantina': (106, 76, 147), 'byron': (150, 162, 176), 'candice': (110, 200, 225), 'volkner': (230, 190, 40),
+    'cheren': (170, 160, 140), 'cilan': (110, 180, 70), 'roxie': (160, 70, 170), 'lenora': (170, 160, 140),
+    'burgh': (140, 178, 48), 'elesa': (230, 190, 40), 'clay': (190, 150, 80), 'skyla': (130, 170, 225),
+    'brycen': (110, 200, 225), 'drayden': (74, 79, 192), 'marlon': (60, 120, 220),
 }
 
 
@@ -100,15 +113,20 @@ def band(base, colour):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name in BADGES:
-        im = Image.open(os.path.join(SRC, 'badge_%s.png' % name)).convert('RGBA')
-        im.save(os.path.join(OUT, name + '.png'))
-        slot(im).save(os.path.join(OUT, name + '-slot.png'))
-        im.save(os.path.join(CASE, 'johto-%s.png' % name))
-        slot(im).save(os.path.join(CASE, 'johto-%s-slot.png' % name))
+    for region, names in REGION_BADGES:
+        for name in names:
+            im = Image.open(os.path.join(SRC, 'badge_%s.png' % name)).convert('RGBA')
+            im.save(os.path.join(OUT, name + '.png'))
+            slot(im).save(os.path.join(OUT, name + '-slot.png'))
+            im.save(os.path.join(CASE, '%s-%s.png' % (region, name)))
+            slot(im).save(os.path.join(CASE, '%s-%s-slot.png' % (region, name)))
     misty = Image.open(os.path.join(GYM, 'band_misty.png')).convert('RGBA')
     for key, colour in LEADERS.items():
-        medallion(Image.open(os.path.join(SRC, 'leader_%s.png' % key)), colour).save(os.path.join(GYM, 'leaders', key + '.png'))
+        src = os.path.join(SRC, 'leader_%s.png' % key)
+        if not os.path.exists(src):
+            print('no portrait yet for', key)
+            continue
+        medallion(Image.open(src), colour).save(os.path.join(GYM, 'leaders', key + '.png'))
         band(misty, colour).save(os.path.join(GYM, 'band_%s.png' % key))
     print('badges in', OUT, '; portraits and bands in', os.path.relpath(GYM, ROOT))
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Crasher Wake" script="npcbattle_gym.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100"/>
+	<look type="633" head="87" body="0" legs="87" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_greet" value="Hah! Who the heck are you? It's me, Crasher Wake! The switches raise and drop the walkways over the water in here. Do you want to {battle}?"/>
+		<parameter key="idletime" value="30" />
+	</parameters>
+</npc>

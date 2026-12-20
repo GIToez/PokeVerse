@@ -6,6 +6,19 @@
 --   actionid 46030  ice: you slide on until something stops you
 --   actionid 46040  a boulder: Use it from the tile beside it to push it one tile away from you
 --   actionid 46041  lava a boulder pushed into fills, so you can walk across
+--   actionid 46050  a barrier (an energy field) that lets you through once the trainer it names is
+--                   beaten (Gyms[...].gates)
+--   actionid 46051  a barrier the lever (46010) switches: barriersA are up at first, barriersB down; each
+--                   pull swaps them, with the bridges (Gyms[...].barrier: the item, an electric wall,
+--                   a hedge or a bookshelf)
+--   actionid 46060-46063  an arrow (north, east, south, west): it carries you on a tile that way, and
+--                   on while there are arrows (spinners, conveyors, rails, ledges)
+--   actionid 46070  thin ice: each tile takes one step; a second one cracks it and you drop back to the
+--                   entrance. Stepping onto it from solid floor starts a new try.
+--   actionid 46071  the way off a field of thin ice: open once every tile of it is cracked
+--                   (Gyms[...].thinGates: the gate and how many tiles its field has)
+-- A gym's bridges and pits can be its own (Gyms[...].bridge, .pit: water under Fortree's walkways), and
+-- so can what its boulders fill (Gyms[...].sink, .filled: Rustboro's crevices).
 -- The bridges and boulders are the same for everyone in the gym; the boulders go back by themselves
 -- a while after the last push.
 
@@ -14,6 +27,8 @@ GymPuzzles = {
     PLANK = 9224, PIT = 20032,
     BOULDER = 23443, BOULDER_AID = 46040,
     LAVA = 598, LAVA_AID = 46041, FILLED = 3154,
+    BARRIER = 1497, BARRIER_AID = 46051,
+    ARROW_AID = 46060, THIN_AID = 46070, THIN_GATE_AID = 46071,
     RESET_AFTER = 10 * 60 * 1000,
     SLIDE_MS = 140,
     LEVER_EXHAUST = 2,    -- seconds
@@ -76,22 +91,40 @@ end
 
 function GymPuzzles.swapBridges(name)
     local gym, s = Gyms[name], stateOf(name)
+    local plank, pit = gym.bridge or GymPuzzles.PLANK, gym.pit or GymPuzzles.PIT
     s.bridgesB = not s.bridgesB
     local up = s.bridgesB and gym.bridgesB or gym.bridgesA
     local down = s.bridgesB and gym.bridgesA or gym.bridgesB
     for _, pos in ipairs(down or {}) do
         local g = ground(pos)
-        if (g.uid > 0 and g.itemid ~= GymPuzzles.PIT) then
-            doTransformItem(g.uid, GymPuzzles.PIT)
+        if (g.uid > 0 and g.itemid ~= pit) then
+            doTransformItem(g.uid, pit)
             doSendMagicEffect(pos, EFFECT_POFF)
             clearTile(pos, gym, "The bridge swung away under you!")
         end
     end
     for _, pos in ipairs(up or {}) do
         local g = ground(pos)
-        if (g.uid > 0 and g.itemid ~= GymPuzzles.PLANK) then
-            doTransformItem(g.uid, GymPuzzles.PLANK)
+        if (g.uid > 0 and g.itemid ~= plank) then
+            doTransformItem(g.uid, plank)
             doSendMagicEffect(pos, EFFECT_POFF)
+        end
+    end
+    local barrier = gym.barrier or GymPuzzles.BARRIER
+    local raise = s.bridgesB and gym.barriersB or gym.barriersA
+    local lower = s.bridgesB and gym.barriersA or gym.barriersB
+    for _, pos in ipairs(lower or {}) do
+        local b = getTileItemById(pos, barrier)
+        if (b.uid > 0) then
+            doRemoveItem(b.uid)
+            doSendMagicEffect(pos, EFFECT_POFF)
+        end
+    end
+    for _, pos in ipairs(raise or {}) do
+        if (getTileItemById(pos, barrier).uid <= 0) then
+            clearTile(pos, gym, "The barrier came up where you stood!")
+            doCreateItem(barrier, 1, pos)
+            doSendMagicEffect(pos, EFFECT_TELEPORT)
         end
     end
 end
@@ -114,7 +147,11 @@ function GymPuzzles.pullLever(cid, item, pos)
         doPlayerSendCancel(cid, __L(cid, "The boulders roll back to where they were."))
     else
         GymPuzzles.swapBridges(name)
-        doPlayerSendCancel(cid, __L(cid, "Clunk! The bridges swing round."))
+        if (gym.bridgesA or gym.bridgesB) then
+            doPlayerSendCancel(cid, __L(cid, "Clunk! The bridges swing round."))
+        else
+            doPlayerSendCancel(cid, __L(cid, "Clunk! The barriers switch over."))
+        end
     end
     return true
 end
@@ -128,10 +165,10 @@ function GymPuzzles.resetBoulders(name)
     for k, pos in pairs(s.filled) do
         local g = ground(pos)
         if (g.uid > 0) then
-            doTransformItem(g.uid, GymPuzzles.LAVA)
-            doSendMagicEffect(pos, EFFECT_FIRE)
+            doTransformItem(g.uid, gym.sink or GymPuzzles.LAVA)
+            doSendMagicEffect(pos, gym.sink and EFFECT_POFF or EFFECT_FIRE)
         end
-        clearTile(pos, gym, "The lava flows back!")
+        clearTile(pos, gym, gym.sink and "The ground gives way again!" or "The lava flows back!")
         s.filled[k] = nil
     end
     for _, b in ipairs(s.boulders) do
@@ -189,13 +226,14 @@ function GymPuzzles.pushBoulder(cid, item, pos)
 
     local to = { x = pos.x + dx, y = pos.y + dy, z = pos.z }
     local g = ground(to)
-    if (g.uid > 0 and g.itemid == GymPuzzles.LAVA and g.actionid == GymPuzzles.LAVA_AID) then
+    if (g.uid > 0 and g.actionid == GymPuzzles.LAVA_AID) then
         doRemoveItem(item.uid)
-        doTransformItem(g.uid, GymPuzzles.FILLED)
+        doTransformItem(g.uid, gym.filled or GymPuzzles.FILLED)
         doSendMagicEffect(to, EFFECT_POFF)
         entry.sunk = true
         s.filled[key(to)] = to
-        doPlayerSendCancel(cid, __L(cid, "The boulder sinks into the lava. You can cross here now!"))
+        doPlayerSendCancel(cid, __L(cid, gym.sink and "The boulder drops into the crevice. You can cross here now!"
+            or "The boulder sinks into the lava. You can cross here now!"))
         scheduleReset(name)
         return "sunk"
     end
@@ -217,10 +255,10 @@ end
 
 -- A step onto a pit or off the hidden path (a bridge's plank is safe)
 function GymPuzzles.fall(cid, item, pos)
-    if (item.itemid == GymPuzzles.PLANK) then
+    local _, gym = GymPuzzles.at(pos)
+    if (item.itemid == GymPuzzles.PLANK or (gym and gym.bridge and item.itemid == gym.bridge)) then
         return
     end
-    local _, gym = GymPuzzles.at(pos)
     if (gym) then
         GymPuzzles.toStart(cid, gym, "You fell! Back to the entrance...")
     end
@@ -242,4 +280,97 @@ function GymPuzzles.slide(cid, pos, from)
             doTeleportThing(cid, to, true)
         end
     end, GymPuzzles.SLIDE_MS)
+end
+
+-- A step onto a barrier: through if its trainer is beaten, else back where you came from
+function GymPuzzles.gate(cid, pos, from)
+    local _, gym = GymPuzzles.at(pos)
+    if (not gym) then
+        return
+    end
+    for _, g in ipairs(gym.gates or {}) do
+        if (g.x == pos.x and g.y == pos.y and g.z == pos.z) then
+            local trainer = GymTrainers[g.trainer]
+            if (trainer and getCreatureStorage(cid, trainer.storage + 1) <= 1) then
+                doTeleportThing(cid, from, true)
+                doPlayerSendCancel(cid, string.format(__L(cid, "The barrier won't let you through until you beat %s."), g.trainer))
+            end
+            return
+        end
+    end
+end
+
+-- A step onto a switched barrier: back where you came from while it is up
+function GymPuzzles.barrier(cid, pos, from)
+    local _, gym = GymPuzzles.at(pos)
+    if (gym and getTileItemById(pos, gym.barrier or GymPuzzles.BARRIER).uid > 0) then
+        doTeleportThing(cid, from, true)
+        doPlayerSendCancel(cid, __L(cid, "The way is shut. Find the switch."))
+    end
+end
+
+local ARROWS = { [0] = { 0, -1 }, [1] = { 1, 0 }, [2] = { 0, 1 }, [3] = { -1, 0 } }
+
+-- A step onto an arrow: on a tile its way after a moment (the next arrow takes it from there)
+function GymPuzzles.arrow(cid, pos, aid)
+    local d = ARROWS[aid - GymPuzzles.ARROW_AID]
+    if (not d) then
+        return
+    end
+    local at = { x = pos.x, y = pos.y, z = pos.z }
+    local to = { x = pos.x + d[1], y = pos.y + d[2], z = pos.z }
+    addEvent(function()
+        if (not isPlayer(cid) or not same(getCreaturePosition(cid), at)) then
+            return
+        end
+        if (isWalkable(cid, to)) then
+            doTeleportThing(cid, to, true)
+        end
+    end, GymPuzzles.SLIDE_MS)
+end
+
+-- Thin ice: the tiles each trainer has cracked on this try, by gym
+local thin = {}
+
+function GymPuzzles.thinIce(cid, pos, from)
+    local name, gym = GymPuzzles.at(pos)
+    if (not name) then
+        return
+    end
+    local t = thin[cid]
+    local onIce = ground(from).actionid == GymPuzzles.THIN_AID
+    if (not t or t.gym ~= name or not onIce) then
+        t = { gym = name, cracked = {}, n = 0 }
+        thin[cid] = t
+    end
+    local k = key(pos)
+    if (t.cracked[k]) then
+        thin[cid] = nil
+        doSendMagicEffect(pos, EFFECT_POFF)
+        GymPuzzles.toStart(cid, gym, "The ice cracked under you! Back to the entrance...")
+        return
+    end
+    t.cracked[k] = true
+    t.n = t.n + 1
+    doSendMagicEffect(pos, EFFECT_ICE)
+end
+
+function GymPuzzles.thinGate(cid, pos, from)
+    local name, gym = GymPuzzles.at(pos)
+    if (not name) then
+        return
+    end
+    for _, g in ipairs(gym.thinGates or {}) do
+        if (same(g, pos)) then
+            local t = thin[cid]
+            local n = (t and t.gym == name) and t.n or 0
+            if (n < g.tiles) then
+                doTeleportThing(cid, from, true)
+                doPlayerSendCancel(cid, string.format(__L(cid, "Crack every tile of the thin ice first (%d of %d)."), n, g.tiles))
+            else
+                thin[cid] = nil
+            end
+            return
+        end
+    end
 end

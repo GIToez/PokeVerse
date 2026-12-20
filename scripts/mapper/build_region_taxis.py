@@ -5,6 +5,13 @@ the south) copied near the town's Pokémon Center, its "Poketáxi" sign by the g
 like the town's streets from the gate to them.
 
     scripts/mapper/build_region_taxis.py --map mapper/map/dev.otbm --out <map.otbm>
+    scripts/mapper/build_region_taxis.py --map mapper/map/dev.otbm --out mapper/map/dev.otbm --only Mossdeep --at 1747,1411 --narrow
+
+--only rebuilds one town's stand (its taxi's old spawn and taxis.json entry replaced, the rest
+kept); --at puts the stand's top-left corner there instead of searching, and --narrow builds it
+with three stalls, its fence clearing what stood on its tiles (Mossdeep's: moved south of its gym, which took the stand's old place, into a
+strip ten tiles wide). Update the taxi's destination in
+npc/scripts/travels.lua to the new landing.
 
 The taxi waits where Vermilion's waits and passengers land beside it (johto_towns.TAXI_SPOT,
 TAXI_LANDING). The taxis are added to map-spawn.xml (written beside --out) and their stands to
@@ -29,6 +36,7 @@ import pvmap  # noqa: E402
 STABLE = T.BUILDINGS['taxi-stand']['box']          # Vermilion's bird stable, its ground floor
 GATE = (5, 10)                                     # the tile in front of its open south side
 OPENING = (3, 9)                                   # the open side's first and last column
+NARROW_DROP = (9, 10, 11)                          # --narrow: the fourth stall's columns, left out
 # region: [(town as the map's town list names it, its taxi)]; 'A|B': B where A has no room
 TAXIS = {
     'hoenn': [('Rustboro', 'Callum Reid'), ('Mauville', 'Imogen Hart'), ('Slateport|Petalburg|Fallarbor', 'Dorian Vale'),
@@ -56,7 +64,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--map', default=os.path.join(P.DEV, 'dev.otbm'))
     ap.add_argument('--out', required=True)
+    ap.add_argument('--only', help='one town: rebuild its stand only')
+    ap.add_argument('--at', help='X,Y: the top-left corner of the stand (with --only)')
+    ap.add_argument('--narrow', action='store_true', help='three stalls instead of four (10 tiles wide, not 13)')
     args = ap.parse_args()
+    taxis = TAXIS
+    if args.only:
+        taxis = {r: [(c, t) for c, t in row if args.only in c.split('|')] for r, row in TAXIS.items()}
+        taxis = {r: row for r, row in taxis.items() if row}
+        assert taxis, 'no taxi stand in %s' % args.only
+    forced = tuple(int(v) for v in args.at.split(',')) if args.at else None
     data = open(args.map, 'rb').read()
     B, natural = P.brushes_and_nature()
 
@@ -70,7 +87,7 @@ def main():
             towns[p[6:6 + n].decode('latin-1')] = struct.unpack_from('<HHB', p, 6 + n)
     sx0, sy0, sx1, sy1 = STABLE
     boxes = {'stable': (sx0, sy0, sx1, sy1 + 2)}
-    for region, row in TAXIS.items():
+    for region, row in taxis.items():
         for choice, _ in row:
             for town in choice.split('|'):
                 x, y, _ = towns[town]
@@ -94,6 +111,12 @@ def main():
         ids = johto_edit.ids_of(t)
         b = B.by_item.get(ids[0]) if ids else None
         d = (x - sx0, y - sy0)
+        if args.narrow:
+            # three stalls: the fourth stall's columns go and the east fence moves in
+            if d[0] in NARROW_DROP:
+                continue
+            if d[0] > max(NARROW_DROP):
+                d = (d[0] - len(NARROW_DROP), d[1])
         if b is not None and b.name in RT.OPEN:
             extra = [i for i in ids[1:] if i not in natural]
             if extra:
@@ -102,10 +125,10 @@ def main():
             stable[d] = t
             if b is not None:
                 yard.add(d)
-    W, H = sx1 - sx0 + 1, sy1 - sy0 + 1
+    W, H = sx1 - sx0 + 1 - (len(NARROW_DROP) if args.narrow else 0), sy1 - sy0 + 1
 
     new_tiles, staff, report = {}, [], {}
-    for region, row in TAXIS.items():
+    for region, row in taxis.items():
         for choice, taxi in row:
             for town in choice.split('|'):
                 tx, ty, tz = towns[town]
@@ -141,7 +164,9 @@ def main():
                 if os.environ.get('PV_DEBUG'):
                     print('   %s: %d spots (windows %d)' % (town, ok.sum(), (win == 0).sum()))
                 best = None
-                for py, px in zip(*np.nonzero(ok)):
+                if forced:
+                    best = (0, forced[0] - bx0, forced[1] - by0)
+                for py, px in ([] if forced else zip(*np.nonzero(ok))):
                     ax, ay = px + gx, py + gy
                     score = dist[ay, ax] + NEAR * np.hypot(ax + bx0 - tx, ay + by0 - ty)
                     if best is None or score < best[0]:
@@ -157,7 +182,8 @@ def main():
                     k = (ox + dx, oy + dy, tz)
                     if isinstance(t, list):
                         cur = edit.get(k)
-                        edit.set(k, cur[:1] + [i for i in cur[1:] if i not in natural or i in B.border_item_ids] + t)
+                        keep = [] if args.narrow else [i for i in cur[1:] if i not in natural or i in B.border_item_ids]
+                        edit.set(k, cur[:1] + keep + t)
                     else:
                         edit.copy(k, pvmap.RawTile(0, t.flags, t.ground, t.children))
                         if (dx, dy) in yard:
@@ -194,8 +220,14 @@ def main():
     pvmap.write_map(data, args.out, new_tiles, ())
     outdir = os.path.dirname(os.path.abspath(args.out))
     spawns = open(os.path.join(os.path.dirname(args.map), 'map-spawn.xml'), encoding='latin-1').read()
+    names = {t for row in taxis.values() for _, t in row} if args.only else set()
     with open(os.path.join(outdir, 'map-spawn.xml'), 'w', encoding='latin-1', newline='') as f:
-        f.write(johto_edit.edit_spawns(spawns, lambda *a: False, staff))
+        f.write(johto_edit.edit_spawns(spawns, lambda x, y, z, body: any('name="%s"' % n in body for n in names), staff))
+    if args.only:
+        old = json.load(open(os.path.join(outdir, 'taxis.json')))
+        for region, entries in report.items():
+            old[region] = [e for e in old.get(region, []) if e['town'] not in {n['town'] for n in entries}] + entries
+        report = old
     if os.path.abspath(outdir) != os.path.abspath(os.path.dirname(args.map)):
         import shutil
         shutil.copyfile(os.path.join(os.path.dirname(args.map), 'map-house.xml'), os.path.join(outdir, 'map-house.xml'))
