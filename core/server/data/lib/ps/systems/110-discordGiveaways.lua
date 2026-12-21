@@ -469,9 +469,42 @@ end
 
 -- In-game notices ---------------------------------------------------------------------------
 
--- The bot's open giveaways, by id: { id, title, prize, kind, endsAt, minLevel }. Kept in memory: the
--- bot sends them again ("sync") each time it connects, so a server restart loses nothing.
-DiscordGiveaways.open = DiscordGiveaways.open or {}
+-- The bot's open giveaways: { id, title, prize, kind, endsAt, minLevel }. In a global storage, as the
+-- bridge and the login script run in different Lua states. The table keeps only 255 characters of it
+-- across a restart (a cut list reads as none), but the bot sends them again ("sync") each time it
+-- connects, which a restart makes it do.
+local function openGiveaways()
+    local raw = getGlobalStorageValue(GLOBAL_STORAGES.DISCORD_GIVEAWAYS)
+    local list = type(raw) == "string" and raw:sub(1, 2) == "j;" and JSON.decode(raw:sub(3)) or nil
+    local open = {}
+    for _, g in ipairs(type(list) == "table" and list or {}) do
+        if (type(g) == "table" and type(g.id) == "string" and (tonumber(g.endsAt) or 0) > os.time()) then
+            open[#open + 1] = g
+        end
+    end
+    return open
+end
+
+local function saveOpen(open)
+    local list = JSON.array()
+    for _, g in ipairs(open) do
+        list[#list + 1] = g
+    end
+    setGlobalStorageValue(GLOBAL_STORAGES.DISCORD_GIVEAWAYS, "j;" .. JSON.encode(list))
+end
+
+local function setOpen(g, isOpen)
+    local open = {}
+    for _, other in ipairs(openGiveaways()) do
+        if (other.id ~= g.id) then
+            open[#open + 1] = other
+        end
+    end
+    if (isOpen) then
+        open[#open + 1] = g
+    end
+    saveOpen(open)
+end
 
 local function noticesOn()
     return DiscordGiveaways.isEnabled() and config("discordBridgeGiveawayNotices", true) == true
@@ -510,6 +543,7 @@ end
 -- whether the account is linked (a link made now is too late for this one: the bot only takes
 -- accounts linked before a giveaway started).
 local function openLines(cid, g, reminder)
+    g.endsAt, g.minLevel = tonumber(g.endsAt) or os.time(), tonumber(g.minLevel) or 0
     local left = timeLeft(g.endsAt - os.time())
     local what = g.kind == "drop" and "first come, first served" or ("ends in " .. left)
     local head = reminder
@@ -578,10 +612,9 @@ local function handleAnnounce(params)
     if (event == "sync") then
         local open = {}
         for _, value in ipairs(type(params.open) == "table" and params.open or {}) do
-            local g = readGiveaway(value)
-            open[g.id] = g
+            open[#open + 1] = readGiveaway(value)
         end
-        DiscordGiveaways.open = open
+        saveOpen(open)
         return {told = 0}
     end
     if (event ~= "start" and event ~= "reminder" and event ~= "end" and event ~= "cancel") then
@@ -589,10 +622,10 @@ local function handleAnnounce(params)
     end
     local g = readGiveaway(params.giveaway)
     if (event == "start" or event == "reminder") then
-        DiscordGiveaways.open[g.id] = g
+        setOpen(g, true)
         return {told = noticesOn() and tellAll(g, event == "reminder") or 0}
     end
-    DiscordGiveaways.open[g.id] = nil
+    setOpen(g, false)
     if (event == "cancel" or not noticesOn()) then
         return {told = 0}
     end
@@ -620,13 +653,9 @@ function DiscordGiveaways.noticeAtLogin(cid)
     if (not noticesOn()) then
         return
     end
-    for id, g in pairs(DiscordGiveaways.open) do
-        if (g.endsAt > os.time()) then
-            local head, how = openLines(cid, g, false)
-            doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, string.concat(head, " ", how))
-        else
-            DiscordGiveaways.open[id] = nil
-        end
+    for _, g in ipairs(openGiveaways()) do
+        local head, how = openLines(cid, g, false)
+        doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, string.concat(head, " ", how))
     end
 end
 

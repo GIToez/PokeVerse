@@ -483,7 +483,7 @@ address; it uses the keys so one account and one IP address win once per giveawa
 - In-game notices (`giveaway.announce`): when a giveaway starts every trainer online is told the
   prize and how to enter (a linked account: in #giveaways; else the invite and `!discord link`),
   again about an hour before a draw, and at the end with the winners' trainer names from the
-  ledger. The game keeps the open giveaways in memory for the notice at login; the bot sends them
+  ledger. The game keeps the open giveaways in a global storage for the notice at login; the bot sends them
   again (`sync`) whenever it connects, so a restart loses nothing. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
   picks a character: `/claim` in Discord (`giveaway.claim`) or `!claim` in game on that character.
 

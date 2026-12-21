@@ -78,6 +78,7 @@ GLOBAL_STORAGES = {
     DECORATIONS_ITEMS = 7163, -- "m;<set>:<item ids>;...": props staff added to a set's list (/deco items <set> add)
     DECORATIONS_SEEDED = 7164, -- the last Decorations.DEFAULT_SPOTS version saved into decoration_spots
     RARE_SPAWNS = 7165, -- "m;<key>=<due>;...": when each RareSpawns entry (Red Gyarados, Friday Lapras) can come back
+    DISCORD_GIVEAWAYS = 7166, -- "j;<JSON list>": the bot's open giveaways, for the notice at login (110-discordGiveaways.lua)
     --[[
     FROM 5001 TO 5152 RESERVED TO CAUGHT HIGHSCORES RELATED (last update 23/02/12)
     ]]
