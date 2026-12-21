@@ -576,7 +576,10 @@ end
 
 local points = nil
 
--- LEGENDARY_ANCHORS.POINTS read once per Lua state: { index, x, y, z, area, zone, tags, spawn, region, place }
+-- LEGENDARY_ANCHORS.POINTS read once per Lua state:
+-- { index, x, y, z, area, name, zone, tags, spawn, region, place }
+-- name is the map's area name ("Route 1"); area is what announcements say: a route with its region
+-- ("Route 1 in Unova"), since Kanto and Unova both number theirs from 1.
 function WildLegendaries.getPoints()
     if (not points) then
         points = {}
@@ -586,7 +589,12 @@ function WildLegendaries.getPoints()
                 tags[tag] = true
             end
             local region = Weather.regionAt({ x = p[1], y = p[2], z = p[3] })
-            points[index] = { index = index, x = p[1], y = p[2], z = p[3], area = p[4] ~= "" and p[4] or p[5],
+            local name = p[4] ~= "" and p[4] or p[5]
+            local area = name
+            if (region and name:match("^Route %d+$")) then
+                area = name .. " in " .. region.name
+            end
+            points[index] = { index = index, x = p[1], y = p[2], z = p[3], area = area, name = name,
                               named = p[4] ~= "", zone = p[5], tags = tags, spawn = p[7], region = region and region.id,
                               place = tags.cave and "cave" or (tags.indoor and "indoor" or "outdoor") }
         end
@@ -631,7 +639,7 @@ function WildLegendaries.getHabitat(species)
     local regions, places, homes = toSet(species.regions), toSet(species.places or { "outdoor" }), toSet(species.homes)
     for _, point in ipairs(WildLegendaries.getPoints()) do
         if (regions[point.region]) then
-            local home = (point.named and homes[point.area]) or homes[point.zone] or false
+            local home = (point.named and homes[point.name]) or homes[point.zone] or false
             if (home or places[point.place]) then
                 local weight, matched = 1, false
                 for tag, extra in pairs(species.tags or {}) do
