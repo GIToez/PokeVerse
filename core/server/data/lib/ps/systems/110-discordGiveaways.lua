@@ -13,6 +13,9 @@
 --                     main character's PC inbox (or wait for a claim)
 --   giveaway.pending  a winner's items still waiting for a claim
 --   giveaway.claim    sends the waiting items to one of the winner's characters (/claim in Discord)
+--   giveaway.announce tells the trainers in the game: a giveaway started (how to enter, the Discord
+--                     invite), ends soon, ended (with its winners) or was cancelled; "sync" sends the
+--                     open giveaways without a notice. Trainers logging in hear of the open ones.
 -- In game, !claim sends the waiting items of the account to the speaking character.
 --
 -- The ledger `discord_giveaway_prizes` (schemas/pokeverse-extensions.sql) has one row per giveaway
@@ -279,6 +282,7 @@ function DiscordGiveaways.onLogin(cid)
             "You have %d Discord prize%s waiting: type !claim to get %s on this character.", waiting, waiting == 1 and "" or "s",
             waiting == 1 and "it" or "them"))
     end
+    DiscordGiveaways.noticeAtLogin(cid)
 end
 
 -- Sends every waiting item prize of an account to one character. Returns the texts sent and how
@@ -463,6 +467,170 @@ local function handleClaim(params)
     return {character = character.name, delivered = sent, waiting = waiting}
 end
 
+-- In-game notices ---------------------------------------------------------------------------
+
+-- The bot's open giveaways, by id: { id, title, prize, kind, endsAt, minLevel }. Kept in memory: the
+-- bot sends them again ("sync") each time it connects, so a server restart loses nothing.
+DiscordGiveaways.open = DiscordGiveaways.open or {}
+
+local function noticesOn()
+    return DiscordGiveaways.isEnabled() and config("discordBridgeGiveawayNotices", true) == true
+end
+
+local function inviteUrl()
+    local url = tostring(config("discordInviteUrl", "https://discord.gg/P88WNBB56E") or "")
+    return url ~= "" and url or nil
+end
+
+local function timeLeft(seconds)
+    seconds = math.max(60, seconds)
+    if (seconds >= 2 * DAY) then
+        return plural(math.floor(seconds / DAY + 0.5), "day")
+    elseif (seconds >= 2 * 3600) then
+        return plural(math.floor(seconds / 3600 + 0.5), "hour")
+    end
+    return plural(math.floor(seconds / 60 + 0.5), "minute")
+end
+
+local function readGiveaway(value)
+    if (type(value) ~= "table" or not validGiveawayId(value.id)) then
+        fail("invalid_params", "giveaway needs an id")
+    end
+    return {
+        id = value.id,
+        title = DiscordBridge.sanitizeText(value.title or "", 100) or "",
+        prize = DiscordBridge.sanitizeText(value.prize or "", 100) or "a prize",
+        kind = value.kind == "drop" and "drop" or "timed",
+        endsAt = tonumber(value.endsAt) or os.time(),
+        minLevel = tonumber(value.minLevel) or 0,
+    }
+end
+
+-- What a trainer is told about an open giveaway: what it is, then how to enter, which depends on
+-- whether the account is linked (a link made now is too late for this one: the bot only takes
+-- accounts linked before a giveaway started).
+local function openLines(cid, g, reminder)
+    local left = timeLeft(g.endsAt - os.time())
+    local what = g.kind == "drop" and "first come, first served" or ("ends in " .. left)
+    local head = reminder
+        and string.format("Discord giveaway ending soon: %s (%s), %s left!", g.prize, g.title, left)
+        or string.format("Discord giveaway: %s (%s), %s!", g.prize, g.title, what)
+    local how
+    if (DiscordAccounts.getLinkByAccount(getPlayerAccountId(cid))) then
+        how = string.format("Your account is linked: enter in #giveaways on the PokeVerse Discord%s.",
+            g.minLevel > 0 and string.format(" (trainers level %d and up)", g.minLevel) or "")
+    else
+        local url = inviteUrl()
+        how = string.concat("Link your account to enter Discord giveaways: ", url and ("join " .. url .. " and ") or "join our Discord and ",
+            "type !discord link here.")
+    end
+    return head, how
+end
+
+local function tell(cid, head, how)
+    doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, head)
+    doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, string.concat(head, " ", how or ""))
+end
+
+local function tellAll(g, reminder)
+    local told = 0
+    for _, cid in ipairs(getPlayersOnline()) do
+        if (isPlayer(cid)) then
+            tell(cid, openLines(cid, g, reminder))
+            told = told + 1
+        end
+    end
+    return told
+end
+
+-- The winners' trainer names, from the ledger: the character that got the prize, else the main.
+local function winnerNames(giveawayId)
+    local names = {}
+    for _, row in ipairs(queryRows(prizeQuery(string.concat("`giveaway_id` = ", db.escapeString(giveawayId))), PRIZE_FIELDS)) do
+        local name = characterName(row.player_id)
+        if (not name) then
+            local link = DiscordAccounts.getLinkByAccount(row.account_id)
+            local characters = DiscordAccounts.getCharacters(row.account_id)
+            for _, character in ipairs(characters) do
+                if (link and character.id == link.main_player_id) then
+                    name = character.name
+                end
+            end
+            name = name or (characters[1] and characters[1].name)
+        end
+        if (name) then
+            names[#names + 1] = name
+        end
+    end
+    return names
+end
+
+local function joinNames(names)
+    if (#names <= 1) then
+        return names[1] or ""
+    end
+    return table.concat(names, ", ", 1, #names - 1) .. " and " .. names[#names]
+end
+
+local function handleAnnounce(params)
+    requireEnabled()
+    local event = params.event
+    if (event == "sync") then
+        local open = {}
+        for _, value in ipairs(type(params.open) == "table" and params.open or {}) do
+            local g = readGiveaway(value)
+            open[g.id] = g
+        end
+        DiscordGiveaways.open = open
+        return {told = 0}
+    end
+    if (event ~= "start" and event ~= "reminder" and event ~= "end" and event ~= "cancel") then
+        fail("invalid_params", "event must be start, reminder, end, cancel or sync")
+    end
+    local g = readGiveaway(params.giveaway)
+    if (event == "start" or event == "reminder") then
+        DiscordGiveaways.open[g.id] = g
+        return {told = noticesOn() and tellAll(g, event == "reminder") or 0}
+    end
+    DiscordGiveaways.open[g.id] = nil
+    if (event == "cancel" or not noticesOn()) then
+        return {told = 0}
+    end
+    local names = winnerNames(g.id)
+    if (#names == 0) then
+        return {told = 0}
+    end
+    local text = string.format("Congratulations to %s, who won %s in the Discord giveaway (%s)!", joinNames(names), g.prize, g.title)
+    local url = inviteUrl()
+    local how = string.concat(" Link your account with !discord link", url and (" and join " .. url) or "", " for the next one.")
+    local told = 0
+    for _, cid in ipairs(getPlayersOnline()) do
+        if (isPlayer(cid)) then
+            doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, text)
+            doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE,
+                DiscordAccounts.getLinkByAccount(getPlayerAccountId(cid)) and text or (text .. how))
+            told = told + 1
+        end
+    end
+    return {told = told, winners = #names}
+end
+
+-- At login: the giveaways still open
+function DiscordGiveaways.noticeAtLogin(cid)
+    if (not noticesOn()) then
+        return
+    end
+    for id, g in pairs(DiscordGiveaways.open) do
+        if (g.endsAt > os.time()) then
+            local head, how = openLines(cid, g, false)
+            doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, string.concat(head, " ", how))
+        else
+            DiscordGiveaways.open[id] = nil
+        end
+    end
+end
+
+DiscordBridge.registerHandler("giveaway.announce", handleAnnounce)
 DiscordBridge.registerHandler("giveaway.rules", handleRules)
 DiscordBridge.registerHandler("giveaway.prize", handlePrize)
 DiscordBridge.registerHandler("giveaway.check", handleCheck)

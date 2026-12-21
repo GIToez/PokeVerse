@@ -49,6 +49,8 @@ All settings (defaults in `config.lua`):
 | `discordBridgeGiveawayMinDays` | `3` | ... and logins on this many different days (a giveaway can ask for another). |
 | `discordBridgeGiveawayMaxOrbs` | `500` | The most Verse Orbs one prize can be. |
 | `discordBridgeGiveawayMaxItems` | `100` | The most items one prize can be. |
+| `discordBridgeGiveawayNotices` | `true` | Tell the trainers in the game when a giveaway starts, ends soon and ends (`giveaway.announce`). |
+| `discordInviteUrl` | `https://discord.gg/P88WNBB56E` | The Discord invite those notices give; `""` leaves it out. |
 | `discordBridgeStaffChat` | `true` | Relay the in-game Counselor (Tutor+) and Staff (Gamemaster+) channels with the bot's private `#tutor-room` and `#gm-room`. |
 
 On startup the server prints either `>> Discord bridge listening on 127.0.0.1:7199 ...` or
@@ -254,6 +256,7 @@ which only add and deliver giveaway prizes.
 | `giveaway.award` | `giveawayId` (1-64 of letters, digits, `-_:`), `discordUserId`, `prize` (as `giveaway.prize`), `title`, `deliver` (`main` or `hold`) | `awarded` (false: already awarded, the stored prize is returned), `status` (`paid`, `delivered`, `pending`), `character`, `text` |
 | `giveaway.pending` | `discordUserId` | `prizes[] {id, giveawayId, title, text}` (items waiting for a claim) |
 | `giveaway.claim` | `discordUserId`, `character` | `character`, `delivered[]` (texts), `waiting` (prizes that could not be sent) |
+| `giveaway.announce` | `event` (`start`, `reminder`, `end`, `cancel`), `giveaway` {`id`, `title`, `prize` (text), `kind`, `endsAt`, `minLevel`}; or `event: "sync"`, `open[]` | `told` (trainers told), `winners` (on `end`) |
 | `report.setStatus` | `id`, `status`, `note` (optional), `by` | `id`, `status`, `changed`. The game records `<by> (Discord)` and tells the reporter (and the reporters of its duplicates). Unknown ids and statuses fail with `invalid_params`. |
 | `report.get` | `id` | `{found:false}` or `found`, `report` |
 | `report.screenshot` | `id`, `offset`, `length` (max 12000) | `{found:false}` or `found`, `done` (the upload finished), `total`, `offset`, `data` (that slice of the base64 PNG). Slices stay under the 16 KB line limit. |
@@ -476,7 +479,12 @@ address; it uses the keys so one account and one IP address win once per giveawa
   `delivered`, when that character is in the game; otherwise they wait (`pending`, with
   `character` set) and arrive at its next login (`DiscordGiveaways.onLogin`). `giveaway.claim`
   for an offline character does the same and answers `atLogin[]`. A bridge request never writes
-  into an offline trainer's depot. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
+  into an offline trainer's depot.
+- In-game notices (`giveaway.announce`): when a giveaway starts every trainer online is told the
+  prize and how to enter (a linked account: in #giveaways; else the invite and `!discord link`),
+  again about an hour before a draw, and at the end with the winners' trainer names from the
+  ledger. The game keeps the open giveaways in memory for the notice at login; the bot sends them
+  again (`sync`) whenever it connects, so a restart loses nothing. With `deliver: "hold"`, or when that fails, they wait (`pending`) until the winner
   picks a character: `/claim` in Discord (`giveaway.claim`) or `!claim` in game on that character.
 
 The ledger `discord_giveaway_prizes` has `UNIQUE (giveaway_id, discord_user_id)` and
