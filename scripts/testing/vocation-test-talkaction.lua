@@ -2726,6 +2726,8 @@ local function testHalloween(cid)
             check("Christmas quests: quest " .. storage .. " is under Events in the quest log", entry and entry.category == "Events",
                 entry and tostring(entry.category))
         end
+        local sleigh = getTileItemById({ x = 5435, y = 386, z = 7 }, 25198)
+        check("Christmas quests: Santa's sleigh is at the North Pole", sleigh and sleigh.uid and sleigh.uid > 0)
         local santa = Quests.getEntry(8639)
         local have, need = Quests.progress(cid, santa and santa.quest)
         check("Christmas quests: Santa's quest counts the deliveries", need == 45 and have >= 0, tostring(have) .. "/" .. tostring(need))
@@ -5841,13 +5843,16 @@ local function testLegendaries(cid, friend, arena)
             W.CONFIG.rayquazaChance = chance
             check("Legendary: Rayquaza is called, comes a little later", not W.find("Rayquaza") and not W.findFlight("Rayquaza") and
                 table.concat(W.describe(true), " "):find("Rayquaza comes down") ~= nil)
+            -- where Groudon is when Rayquaza is called: it picks its landing there, and Groudon may
+            -- wander off before the check (that made this check fail now and then)
+            local groudonAt = getCreaturePosition(g)
             W.runRayquaza(os.time() + W.CONFIG.rayquazaDelay + 1)
             check("Legendary: Rayquaza comes down to them", (W.findFlight("Rayquaza") or W.find("Rayquaza")) ~= nil and
                 last():find("Rayquaza is coming down from the sky") ~= nil, last())
             -- still on its way in from 16 to 24 tiles out: land it first
             local ray = landNow("Rayquaza") or W.find("Rayquaza")
             check("Legendary: Rayquaza lands next to Groudon", ray and getDistanceBetween(getCreaturePosition(ray),
-                getCreaturePosition(g)) <= 10, ray and getDistanceBetween(getCreaturePosition(ray), getCreaturePosition(g)))
+                groudonAt) <= 10, ray and getDistanceBetween(getCreaturePosition(ray), groudonAt))
             W.runClashes(os.time())
             local after = Weather.getOverrides()[meetZone.id]
             check("Legendary: Rayquaza calms the storm, Kyogre's rain comes back", #W.getClashes() == 0 and

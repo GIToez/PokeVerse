@@ -3202,9 +3202,9 @@ trade NPCs that are placed. These parts were never put on this map, so they don'
   then caught in the trap in the Grinch's hideout under Cerulean) gives the radar, Rundolph by
   Santa's sleigh takes trainers to the Kanto cities and hands out each town's sack of presents (the
   sleighs aren't on this map), the Grinch waits in the second hideout for Martha May's presents.
-- **To decide:** Christmas present #3 always gives 50 Stones of Knowledge, past the cap of 50
-  from wild presents.
-- **To decide:** the holiday login gifts are once per character, so alts each get one.
+- **Decided (December 2026):** Christmas present #3 (50 Stones of Knowledge) only came from a Santa
+  quest that is switched off, so nobody gets it now; left as it is.
+- **Decided (December 2026):** the holiday login gifts stay once per character.
 - **Done:** Trevor, Hermitwo, Selam, Queter Phill and Peter Paul are only there while Halloween
   runs (`HalloweenEvent.syncNpcs`).
 
