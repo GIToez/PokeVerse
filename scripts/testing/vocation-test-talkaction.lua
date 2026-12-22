@@ -5407,6 +5407,14 @@ local function testLegendaries(cid, friend, arena)
     end
     check("Legendary: at least 90% of the points are good ground", good >= #points * 0.9,
         good .. "/" .. #points .. " " .. table.concat(bad, "; "))
+    local named = {}
+    for _, p in ipairs(points) do
+        named[p.name .. "/" .. (p.region or "?")] = p.area
+    end
+    check("Legendary: routes are announced with their region (Kanto and Unova both have a Route 1)",
+        named["Route 1/unova"] == "Route 1 in Unova" and named["Route 22/kanto"] == "Route 22 in Kanto"
+        and named["Route 22/unova"] == "Route 22 in Unova", tostring(named["Route 1/unova"]) .. " / "
+        .. tostring(named["Route 22/kanto"]) .. " / " .. tostring(named["Route 22/unova"]))
     check("Legendary: points in all six regions", (regions.kanto or 0) > 500 and (regions.johto or 0) > 500 and
         (regions.orange or 0) > 500 and (regions.hoenn or 0) > 500 and (regions.sinnoh or 0) > 500 and
         (regions.unova or 0) > 500, JSON.encode(regions))
