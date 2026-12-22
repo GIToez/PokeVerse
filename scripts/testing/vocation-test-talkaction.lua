@@ -2669,6 +2669,68 @@ local function testHalloween(cid)
         doTeleportThing(cid, from, false)
     end
 
+    -- the Easter and Summer Festival NPCs (Union Room) and the Anniversary's: each spot can take its NPC
+    do
+        local spots = {}
+        for _, list in pairs(HolidayNpcs.LIST) do
+            for _, entry in ipairs(list) do spots[#spots + 1] = entry end
+        end
+        spots[#spots + 1] = { name = "Logan", pos = AnniversaryEvent.NPC_SPOTS["Logan"] }
+        for _, entry in ipairs(spots) do
+            local npc = getNpcAtPosition(entry.pos, entry.name) or doCreateNpc(entry.name, entry.pos, false, 1)
+            local at = npc and getCreaturePosition(npc)
+            check("Holiday NPCs: " .. entry.name .. " stands in its spot", at and getSamePosition(at, entry.pos),
+                at and string.format("%d,%d,%d", at.x, at.y, at.z) or "not created")
+            if (npc) then doRemoveCreature(npc) end
+        end
+        for _, spot in ipairs(HolidayNpcs.SHADOW.spots) do
+            local shadow = doCreateMonster(HolidayNpcs.SHADOW.name, spot, false)
+            check("Easter: an Easter Rabbit Shadow can come out in Mt. Moon at " .. string.format("%d,%d,%d", spot.x, spot.y, spot.z),
+                shadow and not isBoolean(shadow))
+            if (shadow and not isBoolean(shadow)) then doRemoveCreature(shadow) end
+        end
+        HolidayNpcs.sync(true)
+    end
+
+    -- New Year: fireworks at midnight server time on January 1, not before
+    do
+        NewYear.stopShow()
+        NewYear.onThink(os.time({ year = 2026, month = 12, day = 31, hour = 23, min = 59, sec = 55 }))
+        check("New Year: no fireworks before midnight", not NewYear.isShowing())
+        NewYear.onThink(os.time({ year = 2027, month = 1, day = 1, hour = 0, min = 0, sec = 1 }))
+        check("New Year: the fireworks start at midnight on January 1", NewYear.isShowing())
+        NewYear.stopShow()
+        check("New Year: and stop", not NewYear.isShowing())
+    end
+
+    -- the Christmas quest line: Detective Jenny (North Pole, then the trap in the Grinch's hideout),
+    -- Rundolph and the Grinch stand only while Christmas runs, each where their quests expect them
+    do
+        for _, entry in ipairs(ChristmasEvent.QUEST_NPCS) do
+            local npc = getNpcAtPosition(entry.pos, entry.name) or doCreateNpc(entry.name, entry.pos, false, 1)
+            local at = npc and getCreaturePosition(npc)
+            check("Christmas quests: " .. entry.name .. " stands at " .. string.format("%d,%d,%d", entry.pos.x, entry.pos.y, entry.pos.z),
+                at and getSamePosition(at, entry.pos), at and string.format("%d,%d,%d", at.x, at.y, at.z) or "not created")
+            if (npc and not EventCalendar.isActive("christmas")) then
+                doRemoveCreature(npc)
+            end
+        end
+        for _, storage in ipairs({ 8563, 8641 }) do
+            local entry = Quests.getEntry(storage)
+            local quest = entry and entry.quest
+            local found = false
+            for _, spot in ipairs(ChristmasEvent.QUEST_NPCS) do
+                found = found or (quest and spot.name == "Detective Jenny" and getSamePosition(spot.pos, quest.startPosition))
+            end
+            check("Christmas quests: Detective Jenny stands where quest " .. storage .. " starts", found)
+            check("Christmas quests: quest " .. storage .. " is under Events in the quest log", entry and entry.category == "Events",
+                entry and tostring(entry.category))
+        end
+        local santa = Quests.getEntry(8639)
+        local have, need = Quests.progress(cid, santa and santa.quest)
+        check("Christmas quests: Santa's quest counts the deliveries", need == 45 and have >= 0, tostring(have) .. "/" .. tostring(need))
+    end
+
     local raids = read("data/raids/raids.xml") or ""
     -- the raids that come to the towns (the others have their own arenas)
     local townRaids = { ["Halloween"] = true, ["christmasStolenPresent"] = true, ["christmasRocketBots"] = true,

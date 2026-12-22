@@ -30,6 +30,7 @@ KEYWORDS["Gary Oak"] = { "mission", "pokemon", "trainer", "quest", "mission", "t
 KEYWORDS["Gord Scottie"] = { "mission", "task", "quest", "grape", "missao", "tarefa", "ajuda", "uva" }
 KEYWORDS["Professor Ivy"] = { "mission", "task", "quest", "problem", "help", "missao", "tarefa", "ajuda", "problema" }
 KEYWORDS["Roman"] = { "addon" }
+KEYWORDS["Detective Jenny"] = { "present", "thief", "trap", "cloak", "saw", "mission", "quest", "help" }
 KEYWORDS["Runford"] = { "orange", "archipelago", "arquipelago", "laranja" }
 KEYWORDS["Stiller"] = { "addon" }
 KEYWORDS["Zazi"] = { "fishing", "rod", "pesca" }

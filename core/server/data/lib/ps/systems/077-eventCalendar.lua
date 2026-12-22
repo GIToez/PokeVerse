@@ -1092,6 +1092,8 @@ function EventCalendar.onThink()
     ChristmasEvent.syncNorthPole()
     BeachPikachu.onThink()
     RareSpawns.onThink()
+    NewYear.onThink(now)
+    HolidayNpcs.onThink(now)
 
     for id, raid in pairs(EventCalendar.RAIDS) do
         if (not EventCalendar.isActive(id)) then

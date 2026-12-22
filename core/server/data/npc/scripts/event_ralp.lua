@@ -12,6 +12,9 @@ function onCreatureSay(cid, type, msg) npcHandler:onCreatureSay(cid, type, msg) 
 function onThink() npcHandler:onThink() end
 
 local SHOP = "easter_ralp"
+local COLORED_EGGS = { 6541, 6542, 6543, 6544, 6545 }
+local GOLDEN_EGG = 24549 -- the shop's token (EventShop easter_ralp)
+local EGGS_PER_GOLDEN = 5
 local TALK_STATES = {
     NONE = 0,
     DEPOSIT = 1,
@@ -21,14 +24,6 @@ local TALK_STATES = {
 local TALKSTATE_NONE = 0
 local TALKSTATE_EXCHANGING = 100
 
-local function addEggs(cid, yellow, red, blue, green, purple)
-    setGlobalStorageValue(1000, getGlobalStorageValue(1000) + yellow)
-    setGlobalStorageValue(1001, getGlobalStorageValue(1001) + red)
-    setGlobalStorageValue(1002, getGlobalStorageValue(1002) + blue)
-    setGlobalStorageValue(1003, getGlobalStorageValue(1003) + green)
-    setGlobalStorageValue(1004, getGlobalStorageValue(1004) + purple)
-    setPlayerDeliveredEasterEggs(cid, getPlayerDeliveredEasterEggs(cid) + yellow + red + blue + green + purple)
-end
 
 local function openShop(cid)
     if (EventShop.open(cid, SHOP, getNpcId())) then
@@ -48,27 +43,40 @@ function creatureSayCallback(cid, type, msg)
     msg = string.lower(msg)
     local offer = EventShop.findOffer(SHOP, msg)
 
-    if (msgcontains(msg, 'egg') or msgcontains(msg, 'colored') or msgcontains(msg, 'ovo') or msgcontains(msg, 'colorido')) then
-        selfSay("We are not collecting eggs anymore! Thank you!", cid)
---		talkState[talkUser] = TALK_STATES.DEPOSIT
---		selfSay("You found some colored egg?", cid)
-
-    elseif ((msgcontains(msg, 'yes') or msgcontains(msg, 'sim')) and talkState[talkUser] == TALK_STATES.DEPOSIT) then
-        local yellowEgg, redEgg, blueEgg, greenEgg, purpleEgg = getPlayerItemCount(cid, 6541), getPlayerItemCount(cid, 6542), getPlayerItemCount(cid, 6543), getPlayerItemCount(cid, 6544), getPlayerItemCount(cid, 6545)
-
-        if (yellowEgg > 0 or redEgg > 0 or blueEgg > 0 or greenEgg > 0 or purpleEgg > 0) then
-            doPlayerRemoveItem(cid, 6541, yellowEgg)
-            doPlayerRemoveItem(cid, 6542, redEgg)
-            doPlayerRemoveItem(cid, 6543, blueEgg)
-            doPlayerRemoveItem(cid, 6544, greenEgg)
-            doPlayerRemoveItem(cid, 6545, purpleEgg)
-            addEggs(cid, yellowEgg, redEgg, blueEgg, greenEgg, purpleEgg)
-            selfSay("Thanks! But do not stop looking, there are still missing eggs.", cid)
-
-        else
-            selfSay("No, you have no colored egg.", cid)
+    -- colored eggs (from the Easter eggs) for Golden Easter Eggs, EGGS_PER_GOLDEN to one
+    if ((msgcontains(msg, 'colored') or msgcontains(msg, 'coloured') or msgcontains(msg, 'colorido')
+            or (msgcontains(msg, 'egg') and not msgcontains(msg, 'golden') and not offer))) then
+        local have = 0
+        for _, id in ipairs(COLORED_EGGS) do
+            have = have + getPlayerItemCount(cid, id)
         end
-
+        if (have < EGGS_PER_GOLDEN) then
+            selfSay(string.format(__L(cid, "Bring me colored eggs from the Easter eggs and I'll give you a golden easter egg for every %d of them. You have %d."), EGGS_PER_GOLDEN, have), cid)
+            talkState[talkUser] = TALK_STATES.NONE
+        else
+            selfSay(string.format(__L(cid, "You have %d colored eggs: that's %d golden easter eggs. Trade them? {Yes} or {No}"), have, math.floor(have / EGGS_PER_GOLDEN)), cid)
+            talkState[talkUser] = TALK_STATES.DEPOSIT
+        end
+    elseif ((msgcontains(msg, 'yes') or msgcontains(msg, 'sim')) and talkState[talkUser] == TALK_STATES.DEPOSIT) then
+        local have = 0
+        for _, id in ipairs(COLORED_EGGS) do
+            have = have + getPlayerItemCount(cid, id)
+        end
+        local golden = math.floor(have / EGGS_PER_GOLDEN)
+        if (golden < 1) then
+            selfSay("You don't have enough colored eggs anymore.", cid)
+        else
+            local left = golden * EGGS_PER_GOLDEN
+            for _, id in ipairs(COLORED_EGGS) do
+                local take = math.min(left, getPlayerItemCount(cid, id))
+                if (take > 0) then
+                    doPlayerRemoveItem(cid, id, take)
+                    left = left - take
+                end
+            end
+            doPlayerSafeAddItem(cid, GOLDEN_EGG, golden, true)
+            selfSay(string.format(__L(cid, "Here you are: %d golden easter eggs. Happy Easter!"), golden), cid)
+        end
         talkState[talkUser] = TALK_STATES.NONE
 
     elseif (offer) then

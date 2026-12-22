@@ -5281,7 +5281,7 @@ QUESTS_CONFIG = {
         {
             storage = 8384,
             talk_questStarting = "My father gave me this camera a long time ago and she seems to be special. I ended up doing a very bad thing with her. The other day I found a different rabbit carrying several eggs, and found it so beautiful that I was taking his picture. But what I did not anticipate was that the camera would do something so sinister. The instant I pressed the button to take the picture of the rabbit, a very strong light threw me back and I fainted. When I woke up, he was there, standing where I had seen moments before taking the picture. When caught him he awoke and began to SPEAK! He told me it was the Easter Bunny, can you believe it! Now I need to help him... would you be willing to help too?",
-            talk_questStarted = "Great! He is resting upstairs... he will explain everything.",
+            talk_questStarted = "Great! He is resting right here next to me... he will explain everything.",
             talk_questFinishing = "You could help that poor creature?",
             talk_questFinished = "Oh, that's wonderful! I think we just are creating a better Easter to everyone! Yeah, I think this fits you, take as a reward!",
             talk_questFinishFail = "Looks like you didn't.",
@@ -5298,8 +5298,8 @@ QUESTS_CONFIG = {
     ["Easter Rabbit"] = {
         {
             storage = 8385,
-            talk_questStarting = "Have you talked to the photographer down there? Very good if you want to help me. I need to explain the situation. We in the world of fantasy are made of good energy. We are magical beings. When we left our world to accomplish our purposes we have to be very careful with the outside world or the consequences can be huge and we never know what can happen. When he took my picture a part of me fell off my body. This part wants to become free, away from all our obligations and objectives. This not happened  because his camera is special, but we can not be seen, much less recorded in photographs. You can search for this piece of me and bring it to me to follow my path?",
-            talk_questStarted = "Thank you! It is a lot like me, but it can be dangerous, so be careful! Ah, my appearance is according to the size that I am. Being a Pikachu is amazing...",
+            talk_questStarting = "Have you talked to the photographer next to me? Very good if you want to help me. I need to explain the situation. We in the world of fantasy are made of good energy. We are magical beings. When we left our world to accomplish our purposes we have to be very careful with the outside world or the consequences can be huge and we never know what can happen. When he took my picture a part of me fell off my body. This part wants to become free, away from all our obligations and objectives. This not happened  because his camera is special, but we can not be seen, much less recorded in photographs. It ran off deep into Mt. Moon. Can you find this piece of me and defeat it, so I can follow my path?",
+            talk_questStarted = "Thank you! It hides on the deepest floor of Mt. Moon. It is a lot like me, but it can be dangerous, so be careful! Ah, my appearance is according to the size that I am. Being a Pikachu is amazing...",
             talk_questFinishing = "Did you find my other part?",
             talk_questFinished = "You are really special! Thank you! Happy Easter!",
             talk_questFinishFail = "Looks like you didn't.",
@@ -5316,7 +5316,7 @@ QUESTS_CONFIG = {
         {
             storage = 8650,
             talk_questStarting = "I have a new mission for you!",
-            talk_questStarted = "There remain some shadows of that creature yet! Please check back to that cave and defeat them.",
+            talk_questStarted = "Some shadows of that creature are still out there! Please go back to the deepest floor of Mt. Moon and defeat five of them.",
             talk_questFinishing = "Did you defeat the shadows?",
             talk_questFinished = "Thank you! Take this as a gift.",
             talk_questFinishFail = "Looks like you didn't.",
@@ -5922,47 +5922,6 @@ QUESTS_CONFIG = {
         },
     },
     ["Officer Jenny"] = {
-        --[[{
-            storage = 8563,
-            talk_questStarting = "It was like this picture?",
-            talk_questStarted = "So is what we think, Grinch is the prime suspect, there are reports that he may have a hideout. Unfortunately I have to stay here as he can appears, please, if you find out anything about this hideout tell me, can you help me? Okay, so look for any clues. The sewers are a nice place to start out.",
-            talk_questFinishing = "You found any clues?",
-            talk_questFinished = "Hm, this old rag has the green furs, seems to be the same suspect we talk, please come back to the place and use this device to show if there is a false wall nearby, I will inform my superiors, we will met there.",
-            talk_questFinishFail = "Likes no.",
-            talk_questDone = "",
-            rewardItems = {
-                {type = REWARD_TYPE.ITEM, id = 25246, count = 1, unique = true}, -- jenny's radar
-            },
-            rewardExp = 0,
-            requiredLevel = 10,
-            questType = QUEST_TYPE.BRING_ITEMS,
-            questRequest = {25244, 1},
-            startPosition = {x = 3073, y = 383, z = 7},
-            finishPosition = {x = 3073, y = 383, z = 7},
-            onEnd = function(cid)
-                doCreatureSetStorage(cid, 8649, QUEST_STATUS.STARTED) -- Just for questlog
-            end
-        },
-        {
-            storage = 8641,
-            talk_questStarting = "Glad you came, I should not have come alone, I fell into a trap, can you help me?",
-            talk_questStarted = "Please try to find some way to get me out, but beware, here is full of traps, the suspect is very cunning, stay tuned.",
-            talk_questFinishing = "You found anything to help me?",
-            talk_questFinished = "To this must help, thank you, but I turn here, please collect some clues in this house did I think while I try to get rid of here. Go.",
-            talk_questFinishFail = "Where is the saw?",
-            talk_questDone = "",
-            rewardItems = {
-            },
-            rewardExp = 0,
-            requiredLevel = 10,
-            questType = QUEST_TYPE.BRING_ITEMS,
-            questRequest = {25245, 1},
-            startPosition = {x = 1548, y = 329, z = 10},
-            finishPosition = {x = 1548, y = 329, z = 10},
-            onStart = function(cid)
-                doCreatureSetStorage(cid, 8649, QUEST_STATUS.FINISHED) -- Just for questlog
-            end
-        },]]
         {
             storage = 8422,
             talk_questStarting = "I understand! Will you help me with this problem?",
@@ -7408,12 +7367,59 @@ QUESTS_CONFIG = {
             end
         }
     },
+    -- Officer Jenny on Christmas duty (ChristmasEvent.NPCS): the North Pole, then the Grinch's hideout
+    -- under Cerulean (her radar, used on the sewer wall at 3893,325,8, gets in: jennysRadar.lua)
+    ["Detective Jenny"] = {
+        {
+            storage = 8563,
+            talk_questStarting = "Someone has been stealing Santa's presents! The elves saw a green, furry figure run off with a sack. I tracked him all the way to Kanto: he hides somewhere under Cerulean City. Will you help me find his hideout?",
+            talk_questStarted = "Take my radar: it shows false walls. Go down into the sewers under Cerulean City and use it on the wall where the trail ends. Bring me anything the thief left behind.",
+            talk_questFinishing = "Did you find anything in his hideout?",
+            talk_questFinished = "A cloak with green fur... It's the Grinch! I'm going down there myself. Meet me in his hideout, and keep the radar: it gets you in.",
+            talk_questFinishFail = "Nothing yet? Use the radar on the sewer wall under Cerulean City, then look around his hideout.",
+            talk_questDone = "",
+            rewardExp = 0,
+            requiredLevel = 10,
+            questType = QUEST_TYPE.BRING_ITEMS,
+            questRequest = { 25244, 1 }, -- grinch's cloak, in the hideout (activationTile.lua, action 171)
+            questStartItems = { 25246, 1 }, -- jenny's radar
+            startPosition = { x = 5423, y = 383, z = 7 },
+            finishPosition = { x = 5423, y = 383, z = 7 },
+            steps = {
+                { storage = 8564, pos = { x = 3893, y = 325, z = 8 }, label = "Use Jenny's radar on the sewer wall" },
+            },
+        },
+        {
+            storage = 8641,
+            talk_questStarting = "Glad you came! I shouldn't have come alone: I walked right into one of his traps. Can you help me get out?",
+            talk_questStarted = "Find something to cut me loose, but watch your step: this place is full of traps.",
+            talk_questFinishing = "Did you find anything to get me out?",
+            talk_questFinished = "That did it, thank you! Now search his house for clues while I free myself. He must have left something behind.",
+            talk_questFinishFail = "I need a saw or something like it. He keeps his tools in the house.",
+            talk_questDone = "",
+            rewardExp = 0,
+            requiredLevel = 10,
+            questType = QUEST_TYPE.BRING_ITEMS,
+            questRequest = { 25245, 1 }, -- saw, in the house (action 163)
+            startPosition = { x = 3898, y = 329, z = 10 },
+            finishPosition = { x = 3898, y = 329, z = 10 },
+            canStart = function(cid)
+                return getCreatureStorage(cid, 8563) == QUEST_STATUS.FINISHED
+            end,
+            onEnd = function(cid)
+                doCreatureSetStorage(cid, 8649, QUEST_STATUS.STARTED) -- the clue search, in the quest log
+            end,
+            steps = {
+                { storage = 8565, pos = { x = 3932, y = 333, z = 10 }, label = "Find a saw in the Grinch's house" },
+            },
+        },
+    },
     ["Santa Claus"] = {
         {
             storage = 8639,
             counterStorage = 8640,
             talk_questStarting = "Disguise, I'm disguised as Santa to prevent it get me, it worked so far, I'm all present and must deliver all the houses so that Christmas is not lost, so can you help me?",
-            talk_questStarted = "So talk to my Rundolph, my Stantler, he has the ability to talk to you mentally, do not worry no one will listen to you, he was here somewhere, I can not look it now why I have to keep avoiding appearances they discover us, when you find Rundolph, tell him what city you want to get that in time he will inform me, do not worry, it will take you to this city. Remember to take the presents in the sleighs.",
+            talk_questStarted = "Talk to Rundolph, my Stantler: he waits by my sleigh at the North Pole. Tell him which Kanto city to start with and he takes you there with a sack of presents; the houses are marked on your map. Deliver to 45 houses, then come back to me with Jenny's radar.",
             talk_questFinishing = "Did you helped Rundolph?",
             talk_questFinished = "Thank you! This was the best Christmas ever!",
             talk_questFinishFail = "Likes no. You are also carrying the jenny's radar? I need it too!",
@@ -7424,6 +7430,64 @@ QUESTS_CONFIG = {
             questRequest = function(cid)
                 return getPlayerItemCountByUnique(cid, 25246) >= 1 and getCreatureStorage(cid, 8640) >= 45
             end,
+            -- 45 of the 50 houses (normalPresentBag.lua); Rundolph at the North Pole gives each town's sack
+            progress = function(cid)
+                return math.min(45, math.max(0, tonumber(getCreatureStorage(cid, 8640)) or 0)), 45
+            end,
+            steps = {
+                { storage = 8640, atLeast = 45, places = {
+                    { x = 3282, y = 815, z = 7, label = "Deliver a present here" },
+                    { x = 3290, y = 823, z = 7, label = "Deliver a present here" },
+                    { x = 3300, y = 825, z = 7, label = "Deliver a present here" },
+                    { x = 3317, y = 831, z = 7, label = "Deliver a present here" },
+                    { x = 3304, y = 813, z = 7, label = "Deliver a present here" },
+                    { x = 3290, y = 575, z = 7, label = "Deliver a present here" },
+                    { x = 3301, y = 581, z = 7, label = "Deliver a present here" },
+                    { x = 3273, y = 559, z = 7, label = "Deliver a present here" },
+                    { x = 3292, y = 548, z = 7, label = "Deliver a present here" },
+                    { x = 3317, y = 588, z = 7, label = "Deliver a present here" },
+                    { x = 3296, y = 277, z = 7, label = "Deliver a present here" },
+                    { x = 3321, y = 286, z = 7, label = "Deliver a present here" },
+                    { x = 3326, y = 302, z = 7, label = "Deliver a present here" },
+                    { x = 3310, y = 315, z = 7, label = "Deliver a present here" },
+                    { x = 3290, y = 296, z = 7, label = "Deliver a present here" },
+                    { x = 3899, y = 275, z = 7, label = "Deliver a present here" },
+                    { x = 3930, y = 291, z = 7, label = "Deliver a present here" },
+                    { x = 3913, y = 332, z = 7, label = "Deliver a present here" },
+                    { x = 3858, y = 325, z = 7, label = "Deliver a present here" },
+                    { x = 3845, y = 295, z = 7, label = "Deliver a present here" },
+                    { x = 3927, y = 460, z = 7, label = "Deliver a present here" },
+                    { x = 3950, y = 461, z = 7, label = "Deliver a present here" },
+                    { x = 3970, y = 491, z = 7, label = "Deliver a present here" },
+                    { x = 3928, y = 508, z = 7, label = "Deliver a present here" },
+                    { x = 3914, y = 472, z = 7, label = "Deliver a present here" },
+                    { x = 3653, y = 415, z = 7, label = "Deliver a present here" },
+                    { x = 3704, y = 425, z = 7, label = "Deliver a present here" },
+                    { x = 3697, y = 459, z = 7, label = "Deliver a present here" },
+                    { x = 3653, y = 451, z = 7, label = "Deliver a present here" },
+                    { x = 3670, y = 440, z = 7, label = "Deliver a present here" },
+                    { x = 4199, y = 536, z = 7, label = "Deliver a present here" },
+                    { x = 4209, y = 563, z = 7, label = "Deliver a present here" },
+                    { x = 4200, y = 592, z = 7, label = "Deliver a present here" },
+                    { x = 4168, y = 587, z = 7, label = "Deliver a present here" },
+                    { x = 4171, y = 565, z = 7, label = "Deliver a present here" },
+                    { x = 3946, y = 612, z = 7, label = "Deliver a present here" },
+                    { x = 3967, y = 610, z = 7, label = "Deliver a present here" },
+                    { x = 3993, y = 639, z = 7, label = "Deliver a present here" },
+                    { x = 3914, y = 653, z = 7, label = "Deliver a present here" },
+                    { x = 3910, y = 607, z = 7, label = "Deliver a present here" },
+                    { x = 3875, y = 814, z = 7, label = "Deliver a present here" },
+                    { x = 3898, y = 829, z = 7, label = "Deliver a present here" },
+                    { x = 3887, y = 858, z = 7, label = "Deliver a present here" },
+                    { x = 3864, y = 859, z = 7, label = "Deliver a present here" },
+                    { x = 3839, y = 828, z = 7, label = "Deliver a present here" },
+                    { x = 3352, y = 1019, z = 7, label = "Deliver a present here" },
+                    { x = 3385, y = 1017, z = 7, label = "Deliver a present here" },
+                    { x = 3390, y = 1038, z = 7, label = "Deliver a present here" },
+                    { x = 3360, y = 1057, z = 7, label = "Deliver a present here" },
+                    { x = 3337, y = 1036, z = 7, label = "Deliver a present here" }
+                } },
+            },
             onEnd = function(cid)
                 doPlayerRemoveItemByUnique(cid, 25246, 1)
                 doPlayerAchievementCheck(cid, ACHIEVEMENT_IDS.GRINCH_XMAS_QUEST)
