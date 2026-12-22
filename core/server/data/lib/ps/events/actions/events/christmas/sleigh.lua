@@ -104,7 +104,43 @@ local SLEIGHS = {
     [{x = 3358, y = 1042, z = 7}] = { deliveries = DELIVERIES[10], presentsStorage = 8638 },
 }
 
+-- Santa's sleigh at the North Pole: anyone can use it. Once a day while Christmas runs there's a
+-- present left in it, and it tells where the trainer is in the Christmas quests.
+local NORTH_POLE_SLEIGH = {x = 5435, y = 386, z = 7}
+local SLEIGH_PRESENT = 14639 -- Santa Claus Present #1
+
+local function questHint(cid)
+    local status = function(storage) return getCreatureStorage(cid, storage) end
+    if (status(8639) == QUEST_STATUS.FINISHED) then
+        return "Santa's presents are all delivered, thanks to you. Ho ho ho!"
+    elseif (status(8639) == QUEST_STATUS.STARTED) then
+        return "Rundolph, right by the sleigh, takes you to a Kanto city with a sack of presents. Deliver to 45 houses, then go back to Santa."
+    elseif (status(8572) == QUEST_STATUS.FINISHED) then
+        return "The Grinch has changed his ways! Talk to Santa Claus (he stands in every town) to help him deliver the presents."
+    elseif (getPlayerDefeatedNPC(cid, 9706)) then
+        return "You beat the Grinch. Martha May, on Route 5 between Cerulean and Saffron, knows his secrets."
+    elseif (status(8563) == QUEST_STATUS.UNSTARTED) then
+        return "Santa's presents are being stolen! Detective Jenny, by Santa's house, is looking for help."
+    end
+    return "Detective Jenny is on the thief's trail: her radar opens the false wall in the sewers under Cerulean City."
+end
+
+local function useNorthPoleSleigh(cid, pos)
+    doSendMagicEffect(pos, EFFECT_FIREWORK_RED)
+    local today = tonumber(os.date("%Y%m%d"))
+    if (EventCalendar.isActive("christmas") and getCreatureStorage(cid, playersStorages.sleighGift) ~= today) then
+        doCreatureSetStorage(cid, playersStorages.sleighGift, today)
+        doPlayerSafeAddItem(cid, SLEIGH_PRESENT, 1, true)
+        doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, "You found a present left in Santa's sleigh! (One a day.)")
+    end
+    doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, questHint(cid))
+    return true
+end
+
 function onUse(cid, item, fromPosition, itemEx, toPosition)
+    if (doComparePositions(fromPosition, NORTH_POLE_SLEIGH)) then
+        return useNorthPoleSleigh(cid, fromPosition)
+    end
     if (getCreatureStorage(cid, 8639) ~= QUEST_STATUS.STARTED) then
         doPlayerSendDefaultCancel(cid, RETURNVALUE_NOTPOSSIBLE)
         return true

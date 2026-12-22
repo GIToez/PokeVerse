@@ -17,7 +17,7 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
 		doCreatureSetStorage(cid, 8649, QUEST_STATUS.FINISHED) -- the clue search, in the quest log
 	end
 
-	local grinchPos = {x = 3930, y = 327, z = 10}
+	local grinchPos = ChristmasEvent.LETTER_GRINCH
 	if (not getAlreadyNpcAround(grinchPos, "Grinch")) then
 		local grinch = doCreateNpc("Grinch", grinchPos)
 		doSendMagicEffect(grinchPos, EFFECT_TELEPORT_DOWN)

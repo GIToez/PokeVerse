@@ -226,6 +226,8 @@ ChristmasEvent.QUEST_NPCS = {
     { name = "Rundolph", pos = { x = 5433, y = 388, z = 7 } },
     { name = "Grinch", pos = { x = 3927, y = 385, z = 10 } },
 }
+-- where reading the Grinch's letter brings him out (grinchLetter.lua): he goes when Christmas ends
+ChristmasEvent.LETTER_GRINCH = { x = 3930, y = 327, z = 10 }
 -- every NPC that is only out at Christmas (the quest log puts their quests under Events)
 ChristmasEvent.NPCS = { "Santa Claus", "Aldabonero", "Detective Jenny", "Rundolph", "Grinch" }
 
@@ -251,6 +253,11 @@ function ChristmasEvent.syncNorthPole()
         end
     end
     if (not active) then
+        -- the Grinch that reading his letter brings out in the first hideout (grinchLetter.lua)
+        local grinch = getNpcAtPosition(ChristmasEvent.LETTER_GRINCH, "Grinch")
+        if (grinch) then
+            doRemoveCreature(grinch)
+        end
         local area = pole.area
         for _, creature in ipairs(getSpectators(area.center, area.rangeX, area.rangeY) or {}) do
             if (isPlayer(creature)) then

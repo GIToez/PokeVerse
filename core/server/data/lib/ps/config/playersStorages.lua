@@ -145,7 +145,8 @@ playersStorages = {
     pokeTraderClient = base + 142, -- 1 while the trainer's client has the PokeTrader auction window (it says hello at login)
     pokeTraderNpc = base + 143, -- the name of the PokeTrader NPC whose auction window the trainer has open (PokeTrader)
     startRegion = base + 144, -- the region the trainer told Professor Oak they come from ("Kanto", "Johto", ...): their starters and Red's towns
-    questHub = base + 145,
-    lastShiny = base + 146, -- the name of the last shiny the trainer caught ("Shiny Gible"), for the Discord leaderboards -- the region whose professor last started one of Oak's lessons ("kanto", "johto", ...): config/questAliases.lua
+    questHub = base + 145, -- the region whose professor last started one of Oak's lessons ("kanto", "johto", ...): config/questAliases.lua
+    lastShiny = base + 146, -- the name of the last shiny the trainer caught ("Shiny Gible"), for the Discord leaderboards
+    sleighGift = base + 147, -- the day (os.date "%Y%m%d") the trainer last found a present in Santa's sleigh at the North Pole
     -- tournamentWeekWinnerStorage = base + 65
 }
