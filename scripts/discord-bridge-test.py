@@ -578,10 +578,47 @@ def giveaway_tests(b, args):
     check("nothing waits after the claims", result(r).get("prizes") == [], str(r))
     rows = sql("SELECT GROUP_CONCAT(status ORDER BY id) FROM discord_giveaway_prizes WHERE account_id = %s" % account_id)
     check("the ledger holds one row per prize", rows == "paid,delivered,delivered,delivered", rows)
+
+    # in-game notices
+    soon = int(time.time()) + 3600
+    notice = {"id": "test-notice", "title": "Test Giveaway", "prize": "1 Verse Orb", "kind": "timed", "endsAt": soon, "minLevel": 20}
+    start = len(gifter.packets)
+    r = b.request("giveaway.announce", {"event": "start", "giveaway": notice})
+    gifter.collect(1.5)
+    text = b"\n".join(gifter.packets[start:]).decode("latin-1")
+    check("giveaway.announce start tells the trainers in the game", result(r).get("told", 0) >= 1
+          and "Discord giveaway: 1 Verse Orb (Test Giveaway), ends in 60 minutes!" in text
+          and "Your account is linked: enter in #giveaways" in text, str(r) + " " + text[-400:])
+    start = len(gifter.packets)
+    b.request("giveaway.announce", {"event": "reminder", "giveaway": notice})
+    gifter.collect(1.5)
+    text = b"\n".join(gifter.packets[start:]).decode("latin-1")
+    check("giveaway.announce reminder says it ends soon", "Discord giveaway ending soon: 1 Verse Orb" in text, text[-300:])
+    start = len(gifter.packets)
+    r = b.request("giveaway.announce", {"event": "end", "giveaway": dict(notice, id="test-main", prize="3x rare candy")})
+    gifter.collect(1.5)
+    text = b"\n".join(gifter.packets[start:]).decode("latin-1")
+    check("giveaway.announce end names the winners", result(r).get("winners") == 1
+          and ("Congratulations to %s, who won 3x rare candy in the Discord giveaway (Test Giveaway)!" % second) in text,
+          str(r) + " " + text[-300:])
+    check("giveaway.announce refuses an unknown event",
+          error(b.request("giveaway.announce", {"event": "party", "giveaway": notice})) == "invalid_params")
+    r = b.request("giveaway.announce", {"event": "sync", "open": [notice]})
+    check("giveaway.announce sync tells nobody", result(r) == {"told": 0}, str(r))
+
     gifter.logout()
     gifter.collect(1)
     gifter.close()
     check("the second giveaway character logs out", logout_event(b, second, 60) is not None)
+    gifter = Player(args, account, password, second)
+    gifter.collect(5)
+    text = b"\n".join(gifter.packets).decode("latin-1")
+    check("at login a trainer hears of the open giveaways", "Discord giveaway: 1 Verse Orb (Test Giveaway), ends in" in text, text[-400:])
+    b.request("giveaway.announce", {"event": "cancel", "giveaway": notice})
+    gifter.logout()
+    gifter.collect(1)
+    gifter.close()
+    check("the second giveaway character logs out again", logout_event(b, second, 60) is not None)
     r = b.request("link.unlink", {"discordUserId": DISCORD_E})
     check("giveaway account unlinks", r and r["ok"], str(r))
 

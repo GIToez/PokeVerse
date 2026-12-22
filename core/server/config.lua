@@ -420,6 +420,9 @@
 	discordBridgeGiveawayMinDays = 3
 	discordBridgeGiveawayMaxOrbs = 500
 	discordBridgeGiveawayMaxItems = 100
+	-- tell the trainers in the game when a giveaway starts, ends soon and ends, with the invite below
+	discordBridgeGiveawayNotices = true
+	discordInviteUrl = "https://discord.gg/P88WNBB56E"
 
 	-- Daily game server restart with in-game warnings (30, 15, 10, 5 and 1 minutes, then 30 and
 	-- 10 seconds). Players, Pokemon, items and the world are saved before the server stops;
