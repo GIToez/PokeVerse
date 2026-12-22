@@ -1093,15 +1093,15 @@
 	
 	<quest id="49" name="Easter Rabbit" startstorageid="8384" startstoragevalue="0">
 		<mission name="Snap" storageid="8384" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Find the Easter Rabbit and help him get back his other part."/>
+			<missionstate id="0" description="Talk to the Easter Rabbit next to Snap in the Union Room (during Easter) and help him get back his other part."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Easter Rabbit Shadow" storageid="8385" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Search for Easter Rabbit Shadow."/>
+			<missionstate id="0" description="Defeat the Easter Rabbit Shadow on the deepest floor of Mt. Moon (only during Easter), then go back to the Easter Rabbit in the Union Room."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Easter Rabbit Shadow Remains" storageid="8650" startvalue="0" endvalue="1">
-			<missionstate id="0" description="There remain some shadows of that creature yet! Please check back to that cave and defeat them."/>
+			<missionstate id="0" description="Defeat five more Easter Rabbit Shadows on the deepest floor of Mt. Moon (only during Easter)."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>

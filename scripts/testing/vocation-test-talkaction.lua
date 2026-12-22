@@ -2669,6 +2669,29 @@ local function testHalloween(cid)
         doTeleportThing(cid, from, false)
     end
 
+    -- the Easter and Summer Festival NPCs (Union Room) and the Anniversary's: each spot can take its NPC
+    do
+        local spots = {}
+        for _, list in pairs(HolidayNpcs.LIST) do
+            for _, entry in ipairs(list) do spots[#spots + 1] = entry end
+        end
+        spots[#spots + 1] = { name = "Logan", pos = AnniversaryEvent.NPC_SPOTS["Logan"] }
+        for _, entry in ipairs(spots) do
+            local npc = getNpcAtPosition(entry.pos, entry.name) or doCreateNpc(entry.name, entry.pos, false, 1)
+            local at = npc and getCreaturePosition(npc)
+            check("Holiday NPCs: " .. entry.name .. " stands in its spot", at and getSamePosition(at, entry.pos),
+                at and string.format("%d,%d,%d", at.x, at.y, at.z) or "not created")
+            if (npc) then doRemoveCreature(npc) end
+        end
+        for _, spot in ipairs(HolidayNpcs.SHADOW.spots) do
+            local shadow = doCreateMonster(HolidayNpcs.SHADOW.name, spot, false)
+            check("Easter: an Easter Rabbit Shadow can come out in Mt. Moon at " .. string.format("%d,%d,%d", spot.x, spot.y, spot.z),
+                shadow and not isBoolean(shadow))
+            if (shadow and not isBoolean(shadow)) then doRemoveCreature(shadow) end
+        end
+        HolidayNpcs.sync(true)
+    end
+
     -- New Year: fireworks at midnight server time on January 1, not before
     do
         NewYear.stopShow()

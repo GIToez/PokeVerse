@@ -3192,43 +3192,26 @@ trade NPCs that are placed. These parts were never put on this map, so they don'
   mates and sailors on the ships stand only while Halloween runs (`HalloweenEvent.syncNpcs`).
   Calico, Javy Dones and Ed Blackhood award Pirate #1, #3 and #4; Nagumo Harbor awards
   Pirate #2.
-- **Easter:** Snap (starts the Easter quests), the Easter Rabbit and Ralp (golden egg shop)
-  aren't placed. Their old spots, 1520,265,6 and 2001,17,7, are from the old map. The Easter
-  Rabbit Shadow the quest asks for is never spawned. Ralp no longer takes colored eggs.
-- **Summer Festival:** Walter John, who trades the Fragments of The Chosen One from the
-  hunting chests, isn't placed.
-- **Done:** Santa Claus (`npc/Santa Claus.xml`) stands in every town, on a clear tile by the
-  temple off the decorations, only while Christmas runs (`ChristmasEvent.syncNpcs`). He trades
-  both Christmas Tokens (the raids' Rocket Bots, Stantler and Team Rocket) and Token Boxes
-  (presents, the Grinch invasion) for gifts: say "tokens" or "boxes" to pick.
-- **Done:** the Christmas and Halloween raids that cover every city (stolen presents, Rocket
-  Bots, runaway Stantler, haunted Gastly, treat pots) reach every town of Johto, Hoenn, Sinnoh
-  and Unova too (`scripts/build_holidays.py` writes those sections). Before the next raid of a
-  holiday, and when it ends, `EventCalendar.sweepRaids` takes away what the last one left: a
-  raid doesn't start again while anything it put down is still there.
-- **Done:** the city raids go by a town's place on a trainer's journey (`EARLY`/`LATE` in
-  `scripts/build_holidays.py`): the starting towns and first gyms' get only the presents and pots to
-  pick up, the middle ones Mini Rocket Bots (level 18-22) and Stray Stantler (18-24) and no Team
-  Rocket or Evil Rocket Bot, the later ones the lot. The Rocket Snowball never puts a trainer to
-  sleep (they turn into a snowman), sends a Pokemon to sleep one time in five, and not again for
-  10 seconds after it wakes; the Evil Rocket Bot lost Sing and Sleep Powder. What a raid leaves is
-  cleared after 15 minutes.
-- **Christmas:** Rundolph and Aldabonero aren't placed, so Santa's delivery quest can't start. Aldabonero's North Pole teleport (3221,1306,7) is marked "TODO POS FIX".
-  Officer Jenny's Christmas quests (radar, cloak, saw) are commented out, but Santa's quest
-  needs the radar, and no Officer Jenny stands at the Christmas village (5423,383,7).
-  `npc/Santa Claus.xml` and `npc/Santa Claus Old.xml` both use the name "Santa Claus".
-- **Anniversary:** Logan (trades PSoul letters) isn't placed; the cake town has no NPCs. The
-  Cenarion change turns item 10504 into 10506, but neither item exists, so that part never
-  happens.
+- **Done (December 2026):** the Easter, Summer Festival and Anniversary NPCs stand in the Union Room
+  hall while their holiday runs (`lib/ps/systems/113-holidayNpcs.lua`, `AnniversaryEvent.NPCS`):
+  Snap, the Easter Rabbit and Ralp at Easter, Walter John at the Summer Festival, Logan at the
+  Anniversary. The Easter Rabbit Shadows come out on Mt. Moon's deepest floor during Easter (five at
+  a time). Ralp gives a Golden Easter Egg for every 5 colored eggs. The Cenarion change with the
+  missing items 10504/10506 is gone.
+- **Done (December 2026):** the Christmas Grinch quest line works again: Detective Jenny (North Pole,
+  then caught in the trap in the Grinch's hideout under Cerulean) gives the radar, Rundolph by
+  Santa's sleigh takes trainers to the Kanto cities and hands out each town's sack of presents (the
+  sleighs aren't on this map), the Grinch waits in the second hideout for Martha May's presents.
 - **To decide:** Christmas present #3 always gives 50 Stones of Knowledge, past the cap of 50
   from wild presents.
 - **To decide:** the holiday login gifts are once per character, so alts each get one.
 - **Done:** Trevor, Hermitwo, Selam, Queter Phill and Peter Paul are only there while Halloween
   runs (`HalloweenEvent.syncNpcs`).
 
-## 27. Mega Evolution (planned, not built)
+## 27. Mega Evolution (built)
 
-Design agreed October 25. Nothing is built yet. The HUD layout has a
+Built (`lib/ps/systems/097-megaEvolution.lua`, the Mega Ring quest from Professor Oak and the
+regional professors). Below is the design as agreed on October 25. The HUD layout has a
 [concept](concepts/mega-gauge-hud.png). The first Mega forms are the three Kanto starters:
 **Mega Venusaur, Mega Charizard X, Mega Charizard Y and Mega Blastoise**. Running shoes, a small
 change to the same equipment slot, are planned at the end of this section.

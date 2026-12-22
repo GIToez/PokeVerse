@@ -5281,7 +5281,7 @@ QUESTS_CONFIG = {
         {
             storage = 8384,
             talk_questStarting = "My father gave me this camera a long time ago and she seems to be special. I ended up doing a very bad thing with her. The other day I found a different rabbit carrying several eggs, and found it so beautiful that I was taking his picture. But what I did not anticipate was that the camera would do something so sinister. The instant I pressed the button to take the picture of the rabbit, a very strong light threw me back and I fainted. When I woke up, he was there, standing where I had seen moments before taking the picture. When caught him he awoke and began to SPEAK! He told me it was the Easter Bunny, can you believe it! Now I need to help him... would you be willing to help too?",
-            talk_questStarted = "Great! He is resting upstairs... he will explain everything.",
+            talk_questStarted = "Great! He is resting right here next to me... he will explain everything.",
             talk_questFinishing = "You could help that poor creature?",
             talk_questFinished = "Oh, that's wonderful! I think we just are creating a better Easter to everyone! Yeah, I think this fits you, take as a reward!",
             talk_questFinishFail = "Looks like you didn't.",
@@ -5298,8 +5298,8 @@ QUESTS_CONFIG = {
     ["Easter Rabbit"] = {
         {
             storage = 8385,
-            talk_questStarting = "Have you talked to the photographer down there? Very good if you want to help me. I need to explain the situation. We in the world of fantasy are made of good energy. We are magical beings. When we left our world to accomplish our purposes we have to be very careful with the outside world or the consequences can be huge and we never know what can happen. When he took my picture a part of me fell off my body. This part wants to become free, away from all our obligations and objectives. This not happened  because his camera is special, but we can not be seen, much less recorded in photographs. You can search for this piece of me and bring it to me to follow my path?",
-            talk_questStarted = "Thank you! It is a lot like me, but it can be dangerous, so be careful! Ah, my appearance is according to the size that I am. Being a Pikachu is amazing...",
+            talk_questStarting = "Have you talked to the photographer next to me? Very good if you want to help me. I need to explain the situation. We in the world of fantasy are made of good energy. We are magical beings. When we left our world to accomplish our purposes we have to be very careful with the outside world or the consequences can be huge and we never know what can happen. When he took my picture a part of me fell off my body. This part wants to become free, away from all our obligations and objectives. This not happened  because his camera is special, but we can not be seen, much less recorded in photographs. It ran off deep into Mt. Moon. Can you find this piece of me and defeat it, so I can follow my path?",
+            talk_questStarted = "Thank you! It hides on the deepest floor of Mt. Moon. It is a lot like me, but it can be dangerous, so be careful! Ah, my appearance is according to the size that I am. Being a Pikachu is amazing...",
             talk_questFinishing = "Did you find my other part?",
             talk_questFinished = "You are really special! Thank you! Happy Easter!",
             talk_questFinishFail = "Looks like you didn't.",
@@ -5316,7 +5316,7 @@ QUESTS_CONFIG = {
         {
             storage = 8650,
             talk_questStarting = "I have a new mission for you!",
-            talk_questStarted = "There remain some shadows of that creature yet! Please check back to that cave and defeat them.",
+            talk_questStarted = "Some shadows of that creature are still out there! Please go back to the deepest floor of Mt. Moon and defeat five of them.",
             talk_questFinishing = "Did you defeat the shadows?",
             talk_questFinished = "Thank you! Take this as a gift.",
             talk_questFinishFail = "Looks like you didn't.",

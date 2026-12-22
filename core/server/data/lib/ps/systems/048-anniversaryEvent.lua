@@ -225,46 +225,6 @@ local CHANGES = {
         }
     },
     {
-        removeItemId = 10504,
-        addItemId = 10506,
-        positions = {
-            {x = 5279, y = 325, z = 7},
-            {x = 5287, y = 327, z = 7},
-            {x = 5290, y = 325, z = 7},
-            {x = 5294, y = 324, z = 7},
-            {x = 5295, y = 327, z = 7},
-            {x = 5292, y = 328, z = 7},
-            {x = 5301, y = 332, z = 7},
-            {x = 5312, y = 332, z = 7},
-            {x = 5313, y = 335, z = 7},
-            {x = 5317, y = 328, z = 7},
-            {x = 5321, y = 325, z = 7},
-            {x = 5323, y = 329, z = 7},
-            {x = 5329, y = 329, z = 7},
-            {x = 5331, y = 327, z = 7},
-            {x = 5336, y = 323, z = 7},
-            {x = 5329, y = 306, z = 7},
-            {x = 5324, y = 304, z = 7},
-            {x = 5328, y = 303, z = 7},
-            {x = 5322, y = 302, z = 7},
-            {x = 5323, y = 301, z = 7},
-            {x = 5326, y = 293, z = 7},
-            {x = 5322, y = 290, z = 7},
-            {x = 5321, y = 289, z = 7},
-            {x = 5318, y = 292, z = 7},
-            {x = 5315, y = 285, z = 7},
-            {x = 5300, y = 289, z = 7},
-            {x = 5301, y = 291, z = 7},
-            {x = 5300, y = 293, z = 7},
-            {x = 5297, y = 293, z = 7},
-            {x = 5278, y = 294, z = 7},
-            {x = 5282, y = 296, z = 7},
-            {x = 5279, y = 297, z = 7},
-            {x = 5283, y = 307, z = 7},
-            {x = 5264, y = 309, z = 7},
-        }
-    },
-    {
         removeItemId = 2767,
         addItemId = 2784,
         positions = {
@@ -765,10 +725,11 @@ end
 
 -- Timothy Kelvin and Murray Aaron stand in the Union Room only while the holiday (or a staff
 -- preview) is on. The map spawn puts them there year-round; this takes them away afterwards.
-AnniversaryEvent.NPCS = { "Timothy Kelvin", "Murray Aaron" }
+AnniversaryEvent.NPCS = { "Timothy Kelvin", "Murray Aaron", "Logan" }
 AnniversaryEvent.NPC_SPOTS = {
     ["Timothy Kelvin"] = { x = 4720, y = 141, z = 7 },
     ["Murray Aaron"] = { x = 4722, y = 132, z = 7 },
+    ["Logan"] = { x = 4724, y = 141, z = 7 }, -- PSoul letters for backpacks and ball paint tickets
 }
 
 local npcSpots = nil
