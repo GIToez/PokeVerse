@@ -13,6 +13,7 @@
 #   pokeverse-ctl health                     login, character list, movement, persistence and
 #                                            character creation checks against the running server
 #   pokeverse-ctl status                     releases, services, players online, backups, disk
+#   pokeverse-ctl stats                      how many play: active accounts, new ones, levels
 #   pokeverse-ctl configure key=value ...    host=, daily_restart=true|false, daily_time=HH:MM, timezone=,
 #                                            server_name=
 #   pokeverse-ctl set-rsa-key                install the private login key (PEM on stdin)
@@ -823,6 +824,49 @@ cmd_status() {
 }
 
 # ---------------------------------------------------------------------------------------
+# stats: how many people play. Read-only. Counts accounts, not characters (alts count once),
+# and leaves out staff characters (Gamemaster and up) and deleted ones.
+
+cmd_stats() {
+  local now day
+  now=$(date +%s)
+  day=86400
+  # Last login of each account's newest-played player character.
+  local seen="SELECT p.account_id, MAX(p.lastlogin) AS last FROM players p
+    WHERE p.deleted = 0 AND p.group_id < 4 AND p.lastlogin > 0 GROUP BY p.account_id"
+  active() { dbq "SELECT COUNT(*) FROM ($seen) s WHERE s.last >= $((now - $1 * day))"; }
+  created() { dbq "SELECT COUNT(*) FROM accounts WHERE signup_pending = 0 AND created_at >= $((now - $1 * day))"; }
+  # Of the accounts created between $1 and $2 days ago, those that logged in again a day or more later.
+  returned() {
+    dbq "SELECT CONCAT(COUNT(s.account_id), ' of ', COUNT(*)) FROM accounts a
+      LEFT JOIN ($seen) s ON s.account_id = a.id AND s.last >= a.created_at + $day
+      WHERE a.signup_pending = 0 AND a.created_at >= $((now - $2 * day)) AND a.created_at < $((now - $1 * day))"
+  }
+
+  echo "Players online now:        $(players_online)"
+  echo "Most online at once:       $(dbq "SELECT CONCAT(record, ' (', FROM_UNIXTIME(timestamp, '%Y-%m-%d'), ')') FROM server_record ORDER BY record DESC LIMIT 1")"
+  echo
+  echo "Accounts that played (alts count once, staff left out):"
+  echo "  last 24 hours:           $(active 1)"
+  echo "  last 7 days:             $(active 7)"
+  echo "  last 30 days:            $(active 30)"
+  echo "  ever:                    $(dbq "SELECT COUNT(*) FROM ($seen) s")"
+  echo
+  echo "Accounts and characters in all: $(dbq "SELECT COUNT(*) FROM accounts WHERE signup_pending = 0") accounts, $(dbq "SELECT COUNT(*) FROM players WHERE deleted = 0 AND group_id < 4") characters"
+  echo "  characters that never logged in: $(dbq "SELECT COUNT(*) FROM players WHERE deleted = 0 AND group_id < 4 AND lastlogin = 0")"
+  echo
+  echo "New accounts:"
+  echo "  last 7 days:             $(created 7)"
+  echo "  last 30 days:            $(created 30)"
+  echo "  came back after day one: $(returned 1 30) (accounts made 1 to 30 days ago)"
+  echo
+  echo "Levels of the characters played in the last 7 days:"
+  dbq "SELECT CASE WHEN level < 20 THEN '  1-19' WHEN level < 50 THEN '  20-49' WHEN level < 80 THEN '  50-79' ELSE '  80+' END AS band,
+    COUNT(*) FROM players WHERE deleted = 0 AND group_id < 4 AND lastlogin >= $((now - 7 * day))
+    GROUP BY band ORDER BY MIN(level)" | awk -F'\t' '{printf "%-27s%s\n", $1 ":", $2}'
+}
+
+# ---------------------------------------------------------------------------------------
 # Discord bot
 
 BOT_KEYS="DISCORD_TOKEN DISCORD_APPLICATION_ID DISCORD_GUILD_ID DISCORD_ADMIN_USER_IDS DISCORD_ADMIN_ROLE_IDS"
@@ -948,6 +992,7 @@ case "$command" in
   restart) cmd_restart "$@" ;;
   health) cmd_health ;;
   status) cmd_status ;;
+  stats) cmd_stats ;;
   configure) cmd_configure "$@" ;;
   set-rsa-key) cmd_set_rsa_key ;;
   set-mail) cmd_set_mail ;;

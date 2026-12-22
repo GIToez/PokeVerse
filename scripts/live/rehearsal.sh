@@ -306,6 +306,10 @@ endstep
 
 step "final status"
 deploy status
+stats=$(deploy stats 2>&1) || { echo "$stats"; fail "the stats action failed"; }
+echo "$stats"
+if echo "$stats" | grep -qi "error"; then fail "the stats action hit a database error"; fi
+echo "$stats" | grep -Eq "last 7 days: +[0-9]+$" || fail "the stats action shows no count of active accounts"
 if journal | grep -q "MYSQL ERROR"; then journal | grep "MYSQL ERROR" | sort | uniq -c; fail "database errors in the server log"; fi
 endstep
 echo "REHEARSAL PASSED"

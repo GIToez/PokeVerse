@@ -37,6 +37,7 @@ on:
           - verify
           - deploy
           - status
+          - stats
           - restart
           - rollback
           - backup

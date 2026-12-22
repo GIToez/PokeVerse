@@ -357,6 +357,14 @@ case "$action" in
     check_ssh
     remote_ctl "$CTL" status
     ;;
+  stats)
+    check_ssh
+    out=$(remote_ctl "$CTL" stats)
+    echo "$out"
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      { echo "## Player stats"; echo; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+    fi
+    ;;
   backup)
     check_ssh
     backup=$(remote_ctl "$CTL" backup manual)
