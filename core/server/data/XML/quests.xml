@@ -1491,15 +1491,15 @@
 	
 	<quest id="79" name="Grinch Quests" startstorageid="8563" startstoragevalue="0">
 		<mission name="The Misterious Monster" storageid="8563" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Find Grinch hideout. The sewers are a nice place to start out."/>
+			<missionstate id="0" description="Someone is stealing Santa's presents. Use Detective Jenny's radar on the sewer wall under Cerulean City to get into the thief's hideout, and bring her what he left behind (she is at the North Pole, by Santa's house)."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="PokeSherlock" storageid="8649" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Go back to the place and use this machine that shows whether there is a false wall nearby, I will inform my superiors, we met there."/>
+			<missionstate id="0" description="Search the house in the Grinch's hideout for clues and read what you find."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Trapped Officer" storageid="8641" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Please try to find some way to get me out, but beware, here is full of traps, the suspect is very cunning, stay tuned."/>
+			<missionstate id="0" description="Detective Jenny is caught in a trap in the Grinch's hideout. Find a saw in his house and cut her loose."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Martha May #1" storageid="8568" startvalue="0" endvalue="1">
@@ -1519,7 +1519,7 @@
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 		<mission name="Santa Claus" storageid="8639" startvalue="0" endvalue="1">
-			<missionstate id="0" description="Help Rundolph to deliver the presents around Kanto cities."/>
+			<missionstate id="0" description="Help Rundolph, Santa's Stantler at the North Pole, deliver the presents: he takes you to a Kanto city with a sack of presents and marks the houses on your map. Then bring Santa Jenny's radar."/>
 			<missionstate id="1" description="This mission is done."/>
 		</mission>
 	</quest>

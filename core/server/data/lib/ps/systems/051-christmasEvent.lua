@@ -216,6 +216,19 @@ function ChristmasEvent.fromNorthPole(cid)
     sendTo(cid, ChristmasEvent.NORTH_POLE.back)
 end
 
+-- The Christmas quests' NPCs, out only while Christmas runs: Detective Jenny at the North Pole and
+-- caught in the trap in the Grinch's hideout under Cerulean, Rundolph (Santa's Stantler, who takes
+-- trainers to the Kanto cities to deliver presents) by Santa's sleigh, and the Grinch in the
+-- second copy of his hideout, where trainers bring him Martha May's presents after beating him.
+ChristmasEvent.QUEST_NPCS = {
+    { name = "Detective Jenny", pos = { x = 5423, y = 383, z = 7 } },
+    { name = "Detective Jenny", pos = { x = 3898, y = 329, z = 10 } },
+    { name = "Rundolph", pos = { x = 5433, y = 388, z = 7 } },
+    { name = "Grinch", pos = { x = 3927, y = 385, z = 10 } },
+}
+-- every NPC that is only out at Christmas (the quest log puts their quests under Events)
+ChristmasEvent.NPCS = { "Santa Claus", "Aldabonero", "Detective Jenny", "Rundolph", "Grinch" }
+
 local northPoleShown = nil
 
 function ChristmasEvent.syncNorthPole()
@@ -225,10 +238,14 @@ function ChristmasEvent.syncNorthPole()
     end
     northPoleShown = active
     local pole = ChristmasEvent.NORTH_POLE
-    for _, pos in ipairs({ pole.union, pole.island }) do
-        local npc = getNpcAtPosition(pos, pole.npc)
+    local list = { { name = pole.npc, pos = pole.union }, { name = pole.npc, pos = pole.island } }
+    for _, entry in ipairs(ChristmasEvent.QUEST_NPCS) do
+        list[#list + 1] = entry
+    end
+    for _, entry in ipairs(list) do
+        local npc = getNpcAtPosition(entry.pos, entry.name)
         if (active and not npc) then
-            doCreateNpc(pole.npc, pos, false, 1)
+            doCreateNpc(entry.name, entry.pos, false, 1)
         elseif (not active and npc) then
             doRemoveCreature(npc)
         end

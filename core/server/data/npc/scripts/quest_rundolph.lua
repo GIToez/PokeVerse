@@ -8,8 +8,11 @@ function onCreatureDisappear(cid) npcHandler:onCreatureDisappear(cid) end
 function onCreatureSay(cid, type, msg) npcHandler:onCreatureSay(cid, type, msg) end
 function onThink()	npcHandler:onThink() end
 
+local PRESENT_BAG = 25262 -- normal present bag (events/christmas/normalPresentBag.lua)
+
 local TOWNS = {
     ["viridian"] = {
+        presents = 8630,
         destination = {x = 3307, y = 565, z = 7},
         marks = {
             {x = 3290, y = 575, z = 7},
@@ -20,6 +23,7 @@ local TOWNS = {
         }
     },
     ["pewter"] = {
+        presents = 8631,
         destination = {x = 3316, y = 301, z = 7},
         marks = {
             {x = 3296, y = 277, z = 7},
@@ -30,6 +34,7 @@ local TOWNS = {
         }
     },
     ["cerulean"] = {
+        presents = 8632,
         destination = {x = 3893, y = 319, z = 7},
         marks = {
             {x = 3899, y = 275, z = 7},
@@ -40,6 +45,7 @@ local TOWNS = {
         }
     },
     ["saffron"] = {
+        presents = 8633,
         destination = {x = 3917, y = 483, z = 7},
         marks = {
             {x = 3927, y = 460, z = 7},
@@ -50,6 +56,7 @@ local TOWNS = {
         }
     },
     ["celadon"] = {
+        presents = 8634,
         destination = {x = 3689, y = 439, z = 7},
         marks = {
             {x = 3653, y = 415, z = 7},
@@ -60,6 +67,7 @@ local TOWNS = {
         }
     },
     ["vermilion"] = {
+        presents = 8636,
         destination = {x = 3956, y = 645, z = 7},
         marks = {
             {x = 3946, y = 612, z = 7},
@@ -70,6 +78,7 @@ local TOWNS = {
         }
     },
     ["fuchsia"] = {
+        presents = 8637,
         destination = {x = 3868, y = 848, z = 7},
         marks = {
             {x = 3875, y = 814, z = 7},
@@ -80,6 +89,7 @@ local TOWNS = {
         }
     },
     ["pallet"] = {
+        presents = 8629,
         destination = {x = 3291, y = 796, z = 7},
         marks = {
             {x = 3282, y = 815, z = 7},
@@ -90,6 +100,7 @@ local TOWNS = {
         }
     },
     ["lavender"] = {
+        presents = 8635,
         destination = {x = 4197, y = 561, z = 7},
         marks = {
             {x = 4199, y = 536, z = 7},
@@ -100,6 +111,7 @@ local TOWNS = {
         }
     },
     ["cinnabar"] = {
+        presents = 8638,
         destination = {x = 3357, y = 1043, z = 7},
         marks = {
             {x = 3352, y = 1019, z = 7},
@@ -125,13 +137,25 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(cid, type, msg)
         return true
     end
 
-    if (TOWNS[msg]) then
-        doTeleportThing(cid, TOWNS[msg].destination)
-        doSendMagicEffect(TOWNS[msg].destination, EFFECT_TELEPORT_FRAME_TWO)
-
---        for k, v in pairs(TOWNS[msg].marks) do
---            doPlayerAddMapMark(cid, v, MAPMARK_EXCLAMATION, "Christmas Delivery Position.")
---        end
+    local town = TOWNS[msg]
+    if (town) then
+        doTeleportThing(cid, town.destination)
+        doSendMagicEffect(town.destination, EFFECT_TELEPORT_FRAME_TWO)
+        -- the town's sack of presents, the first time (it used to wait in a sleigh in each town)
+        if (getCreatureStorage(cid, town.presents) ~= QUEST_STATUS.FINISHED) then
+            doCreatureSetStorage(cid, town.presents, QUEST_STATUS.FINISHED)
+            doPlayerSafeAddItem(cid, PRESENT_BAG, #town.marks, true, true)
+            for _, pos in ipairs(town.marks) do
+                doPlayerAddMapMark(cid, pos, 0, "Christmas delivery position.")
+            end
+            doPlayerSendTextMessage(cid, MESSAGE_EVENT_ADVANCE, string.format(
+                "Rundolph gave you %d present bags. The houses are marked on your map: use a bag next to each one.", #town.marks))
+        else
+            doPlayerSendTextMessage(cid, MESSAGE_STATUS_CONSOLE_BLUE, "The houses of this town are still marked on your map.")
+            for _, pos in ipairs(town.marks) do
+                doPlayerAddMapMark(cid, pos, 0, "Christmas delivery position.")
+            end
+        end
 
     else
         selfSay("Your options are: {Viridian}, {Pewter}, {Cerulean}, {Saffron}, {Celadon}, {Vermilion}, {Fuchsia}, {Pallet}, {Lavender} and {Cinnabar}.", cid)
@@ -145,7 +169,7 @@ npcHandler:setCallback(CALLBACK_GREET, function(cid)
     end
 
     if (getCreatureStorage(cid, 8639) ~= QUEST_STATUS.UNSTARTED) then
-        selfSay("Hi, you must be Grinch who warned me, we will be brief, what city you want to start? Your options are: {Viridian}, {Pewter}, {Cerulean}, {Saffron}, {Celadon}, {Vermilion}, {Fuchsia}, {Pallet}, {Lavender} and {Cinnabar}.", cid)
+        selfSay("Stantlerrr! Santa told me about you. Which city shall we start with? Your options are: {Viridian}, {Pewter}, {Cerulean}, {Saffron}, {Celadon}, {Vermilion}, {Fuchsia}, {Pallet}, {Lavender} and {Cinnabar}.", cid)
         npcHandler:addFocus(cid)
         return false
     end

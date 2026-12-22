@@ -123,7 +123,8 @@ end
 
 -- NPCs that are only out while their holiday runs (HalloweenEvent.NPCS, AnniversaryEvent.NPCS)
 local function isHolidayNpc(npcName)
-    for _, list in ipairs({ HalloweenEvent and HalloweenEvent.NPCS, AnniversaryEvent and AnniversaryEvent.NPCS }) do
+    for _, list in ipairs({ HalloweenEvent and HalloweenEvent.NPCS, AnniversaryEvent and AnniversaryEvent.NPCS,
+                            ChristmasEvent and ChristmasEvent.NPCS }) do
         for _, name in ipairs(list or {}) do
             if (name == npcName) then
                 return true

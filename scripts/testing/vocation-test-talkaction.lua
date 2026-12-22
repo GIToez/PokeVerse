@@ -2669,6 +2669,29 @@ local function testHalloween(cid)
         doTeleportThing(cid, from, false)
     end
 
+    -- the Christmas quest line: Detective Jenny (North Pole, then the trap in the Grinch's hideout),
+    -- Rundolph and the Grinch stand only while Christmas runs, each where their quests expect them
+    do
+        for _, entry in ipairs(ChristmasEvent.QUEST_NPCS) do
+            local npc = getNpcAtPosition(entry.pos, entry.name) or doCreateNpc(entry.name, entry.pos, false, 1)
+            local at = npc and getCreaturePosition(npc)
+            check("Christmas quests: " .. entry.name .. " stands at " .. string.format("%d,%d,%d", entry.pos.x, entry.pos.y, entry.pos.z),
+                at and getSamePosition(at, entry.pos), at and string.format("%d,%d,%d", at.x, at.y, at.z) or "not created")
+            if (npc and not EventCalendar.isActive("christmas")) then
+                doRemoveCreature(npc)
+            end
+        end
+        for _, quest in ipairs(QUESTS["Detective Jenny"]) do
+            local found = false
+            for _, entry in ipairs(ChristmasEvent.QUEST_NPCS) do
+                found = found or (entry.name == "Detective Jenny" and getSamePosition(entry.pos, quest.startPosition))
+            end
+            check("Christmas quests: Detective Jenny stands where quest " .. quest.storage .. " starts", found)
+        end
+        local have, need = QUESTS["Santa Claus"][1].progress(cid)
+        check("Christmas quests: Santa's quest counts the deliveries", need == 45 and have >= 0, tostring(have) .. "/" .. tostring(need))
+    end
+
     local raids = read("data/raids/raids.xml") or ""
     -- the raids that come to the towns (the others have their own arenas)
     local townRaids = { ["Halloween"] = true, ["christmasStolenPresent"] = true, ["christmasRocketBots"] = true,

@@ -13,6 +13,9 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
 	if (getCreatureStorage(cid, QUEST_STORAGE) ~= QUEST_STATUS.FINISHED) then
 		doCreatureSetStorage(cid, QUEST_STORAGE, QUEST_STATUS.FINISHED)
 	end
+	if (getCreatureStorage(cid, 8649) == QUEST_STATUS.STARTED) then
+		doCreatureSetStorage(cid, 8649, QUEST_STATUS.FINISHED) -- the clue search, in the quest log
+	end
 
 	local grinchPos = {x = 3930, y = 327, z = 10}
 	if (not getAlreadyNpcAround(grinchPos, "Grinch")) then
