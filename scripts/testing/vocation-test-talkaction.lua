@@ -2669,6 +2669,17 @@ local function testHalloween(cid)
         doTeleportThing(cid, from, false)
     end
 
+    -- New Year: fireworks at midnight server time on January 1, not before
+    do
+        NewYear.stopShow()
+        NewYear.onThink(os.time({ year = 2026, month = 12, day = 31, hour = 23, min = 59, sec = 55 }))
+        check("New Year: no fireworks before midnight", not NewYear.isShowing())
+        NewYear.onThink(os.time({ year = 2027, month = 1, day = 1, hour = 0, min = 0, sec = 1 }))
+        check("New Year: the fireworks start at midnight on January 1", NewYear.isShowing())
+        NewYear.stopShow()
+        check("New Year: and stop", not NewYear.isShowing())
+    end
+
     -- the Christmas quest line: Detective Jenny (North Pole, then the trap in the Grinch's hideout),
     -- Rundolph and the Grinch stand only while Christmas runs, each where their quests expect them
     do
