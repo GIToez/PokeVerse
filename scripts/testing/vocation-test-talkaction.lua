@@ -2715,14 +2715,19 @@ local function testHalloween(cid)
                 doRemoveCreature(npc)
             end
         end
-        for _, quest in ipairs(QUESTS["Detective Jenny"]) do
+        for _, storage in ipairs({ 8563, 8641 }) do
+            local entry = Quests.getEntry(storage)
+            local quest = entry and entry.quest
             local found = false
-            for _, entry in ipairs(ChristmasEvent.QUEST_NPCS) do
-                found = found or (entry.name == "Detective Jenny" and getSamePosition(entry.pos, quest.startPosition))
+            for _, spot in ipairs(ChristmasEvent.QUEST_NPCS) do
+                found = found or (quest and spot.name == "Detective Jenny" and getSamePosition(spot.pos, quest.startPosition))
             end
-            check("Christmas quests: Detective Jenny stands where quest " .. quest.storage .. " starts", found)
+            check("Christmas quests: Detective Jenny stands where quest " .. storage .. " starts", found)
+            check("Christmas quests: quest " .. storage .. " is under Events in the quest log", entry and entry.category == "Events",
+                entry and tostring(entry.category))
         end
-        local have, need = QUESTS["Santa Claus"][1].progress(cid)
+        local santa = Quests.getEntry(8639)
+        local have, need = Quests.progress(cid, santa and santa.quest)
         check("Christmas quests: Santa's quest counts the deliveries", need == 45 and have >= 0, tostring(have) .. "/" .. tostring(need))
     end
 
