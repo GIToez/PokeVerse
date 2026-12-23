@@ -103,8 +103,15 @@ def doodad_ids():
     return out
 
 
+DECORATION_LAYOUTS = os.path.join(ROOT, 'core', 'server', 'data', 'lib', 'ps', 'config', 'decorationLayouts.lua')
+
+
 def spawn_points(path):
+    """Tiles nothing blocking may go on: every spawned monster and NPC, and every spot the holiday
+    decorations put a prop on (decorationLayouts.lua)."""
     pts = set()
+    for m in re.finditer(r'x = (\d+), y = (\d+), z = (\d+)', open(DECORATION_LAYOUTS).read()):
+        pts.add((int(m.group(1)), int(m.group(2)), int(m.group(3))))
     s = open(path, encoding='utf-8').read()
     for m in re.finditer(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</spawn>', s, re.S):
         cx, cy, cz = int(m.group(1)), int(m.group(2)), int(m.group(3))
