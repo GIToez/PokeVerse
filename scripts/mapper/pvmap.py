@@ -492,3 +492,96 @@ def write_sprites(path, out, sprites):
         for sid, off in offsets.items():
             dst.seek(8 + (sid - 1) * 4)
             dst.write(struct.pack('<I', off))
+
+
+def area_index(data):
+    """[(x, y, z, node_start, node_end)] for every tile area node: one pass over the file, so
+    read_areas can then read a box by walking only the areas that overlap it."""
+    out = []
+    open_area = None
+    for ev, t, depth, a, b, _ in walk(data):
+        if t != TILE_AREA:
+            continue
+        if ev == 'open':
+            x, y, z = struct.unpack_from('<HHB', unescape(data[a:b]), 0)
+            open_area = (x, y, z, a - 2)
+        else:
+            out.append(open_area + (b,))
+    return out
+
+
+_BUCKETS = {}
+
+
+def _areas_in(index, x0, y0, x1, y1):
+    """The index's areas whose 256-tile cell overlaps the box (areas start on such a cell)."""
+    key = id(index)
+    if key not in _BUCKETS:
+        _BUCKETS.clear()
+        b = {}
+        for a in index:
+            b.setdefault((a[0] >> 8, a[1] >> 8), []).append(a)
+        _BUCKETS[key] = b
+    b = _BUCKETS[key]
+    out = []
+    for cx in range(max(x0 - 255, 0) >> 8, (x1 >> 8) + 1):
+        for cy in range(max(y0 - 255, 0) >> 8, (y1 >> 8) + 1):
+            out.extend(b.get((cx, cy), ()))
+    return out
+
+
+def read_areas(data, index, x0, y0, x1, y1, floors=range(16)):
+    """read_region, walking only the tile areas (from area_index) that can hold the box."""
+    floors = set(floors)
+    tiles = {}
+    view = memoryview(data)
+    for ax, ay, az, s, e in _areas_in(index, x0, y0, x1, y1):
+        if az not in floors or ax > x1 or ay > y1 or ax + 255 < x0 or ay + 255 < y0:
+            continue
+        cur = None
+        for ev, t, depth, a, b, _ in walk(view[:e], s):
+            if ev != 'open':
+                if t in (TILE, HOUSETILE):
+                    cur = None
+                continue
+            if t in (TILE, HOUSETILE):
+                p = unescape(bytes(view[a:b]))
+                x, y = ax + p[0], ay + p[1]
+                if x0 <= x <= x1 and y0 <= y <= y1:
+                    item = parse_tile_props(p, t == HOUSETILE)[4]
+                    cur = tiles.setdefault((x, y, az), [])
+                    if item is not None:
+                        cur.append(item)
+                else:
+                    cur = None
+            elif t == ITEM and cur is not None and depth == 2:
+                cur.append(struct.unpack_from('<H', unescape(bytes(view[a:a + 4])), 0)[0])
+    return tiles
+
+
+def read_areas_raw(data, index, keys):
+    """{(x, y, z): RawTile} for the stored tiles among `keys`, walking only the areas they're in."""
+    keys = set(keys)
+    if not keys:
+        return {}
+    cells = {(x >> 6, y >> 6, z) for x, y, z in keys}
+    tiles = {}
+    view = memoryview(data)
+    for ax, ay, az, s, e in index:
+        if not any((cx, cy, az) in cells for cx in range(ax >> 6, ((ax + 255) >> 6) + 1)
+                   for cy in range(ay >> 6, ((ay + 255) >> 6) + 1)):
+            continue
+        cur = None
+        for ev, t, depth, a, b, _ in walk(view[:e], s):
+            if ev == 'open' and t in (TILE, HOUSETILE):
+                p = unescape(bytes(view[a:b]))
+                k = (ax + p[0], ay + p[1], az)
+                cur = None
+                if k in keys:
+                    _, _, house, flags, item = parse_tile_props(p, t == HOUSETILE)
+                    cur = RawTile(house, flags, item, b)
+                    tiles[k] = cur
+            elif ev == 'close' and t in (TILE, HOUSETILE) and cur is not None:
+                cur.children = bytes(view[cur.children:b - 1])
+                cur = None
+    return tiles

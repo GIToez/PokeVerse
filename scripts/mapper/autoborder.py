@@ -16,6 +16,7 @@ DATA = os.path.join(ROOT, 'mapper', 'RME', 'data', '854')
 ALL = object()
 NONE = None
 NEIGHBOURS = ((-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1))
+INVISIBLE = set(range(80, 88))
 DIAGONAL_FALLBACK = {'dnw': ('w', 'n'), 'dne': ('e', 'n'), 'dsw': ('s', 'w'), 'dse': ('s', 'e')}
 
 
@@ -223,4 +224,6 @@ class Brushes:
                     pieces.extend(border.items[e] for e in DIAGONAL_FALLBACK[edge] if e in border.items)
             # RME inserts each piece at the front of the tile's items.
             out.extend(reversed(pieces))
-        return out
+        # (border 50, "invisible", is snow's inner border to ice: its pieces 80-87 are no items at
+        # all, only RME's way of saying "no border here")
+        return [i for i in out if i not in INVISIBLE]
