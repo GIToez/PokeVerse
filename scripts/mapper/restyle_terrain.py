@@ -86,6 +86,7 @@ ROCKY_REACH = 4         # on the floors above the ground, grass this close to a 
 ROCKY_SHARE = 0.45      # ... where the patch noise says so (Kanto's rocky ledges round Mt. Moon)
 ROCKY_LEDGES = False    # tried: the patches came out as thin grey slivers along the cliffs
 CONVERT_SNOW_CLIFFS = False  # tried: Kanto's snow cliffs (the Seafoam Islands) are snowy mountain too
+SNOW_SPECK_SHARE = 0.3  # specks on snow: this share of the small things' density (more reads as gravel)
 SNOW_SPECKS = (6715, 6716, 6717, 6718)  # 'floating ice': the grey specks Kanto scatters over its snow
 SNOWY = ('snow', 'frozen mud', 'ice')
 
@@ -323,6 +324,7 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 block[iy, ix] = True
                 n += 1
 
+        desert_kinds = {i: 1 for n in ('sand dune', 'sand pile', 'sand gravel', 'small rocks') for i in D.get(n, ())}
         small_kinds = collections.defaultdict(collections.Counter)
         for (ix, iy), ids in items.items():
             for i in ids[1:]:
@@ -334,6 +336,9 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
             if gname in SNOWY:
                 # Kanto's snow: clusters of grey specks, no grass tufts or flowers on it
                 kinds = collections.Counter({i: 1 for i in SNOW_SPECKS})
+            elif gname == 'sand' and desert_kinds:
+                # the desert: drifts, sand piles and pebbles, so it isn't a bare yellow floor
+                kinds = collections.Counter(desert_kinds)
             if not kinds or not cand.any():
                 continue
             ks = list(kinds.keys())
@@ -344,6 +349,8 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 if (ix, iy) in placed:
                     continue
                 chance = SMALL_IN_PATCH if patch[iy, ix] > patch_cut else 0.01
+                if gname in SNOWY:
+                    chance *= SNOW_SPECK_SHARE
                 if rng.random() < chance:
                     placed[(ix, iy)] = int(rng.choice(ks, p=kw))
         # stones and rubble along the cliffs
@@ -432,8 +439,9 @@ def main():
     # work in chunks; each band of chunks is read from the map in one pass
     CH = 192
     all_changes = {}
+    index = pvmap.area_index(data)
     for cy in range(box[1], box[3] + 1, CH):
-        band = pvmap.read_region(None, box[0] - 1, cy - 1, box[2] + 1, min(cy + CH, box[3] + 1), range(f0, f1 + 1), data=data)
+        band = pvmap.read_areas(data, index, box[0] - 1, cy - 1, box[2] + 1, min(cy + CH, box[3] + 1), range(f0, f1 + 1))
         for cx in range(box[0], box[2] + 1, CH):
             sub = (cx, cy, min(cx + CH - 1, box[2]), min(cy + CH - 1, box[3]))
             if any(a <= sub[0] and sub[2] <= c and b_ <= sub[1] and sub[3] <= d for a, b_, c, d in NEVER):
