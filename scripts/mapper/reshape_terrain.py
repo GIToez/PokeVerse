@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds the snow country's and the deserts' hills with Kanto's tiles, and freezes their lakes.
+"""Rebuilds the generated regions' hills with Kanto's tiles, and freezes the snow's lakes.
 
     scripts/mapper/reshape_terrain.py --region unova johto hoenn sinnoh [--map mapper/map/dev.otbm]
     scripts/mapper/reshape_terrain.py --box x0 y0 x1 y1 [--preview out.png] [--out other.otbm] [--dry-run]
@@ -7,14 +7,15 @@
 build_region.py drew the snowy hills' cliffs in "snowy mountain", whose icy edge reads as a strip
 of water along every terrace, and left the deserts' hills thin rings of rock on bare sand. Here,
 chunk by chunk (CHUNK tiles, worked with OVERLAP of their neighbours so the seams agree), for the
-snow country and the inland sand (nothing built on it, no stairs or ramps within RESERVE tiles):
+snow country, the inland sand and the green country (GREEN) (nothing built on it, no stairs or ramps within RESERVE tiles):
 
-  * the heights stay as they were (the layout is the one players know; RESHAPE_NEW_LAYOUT=1 puts the
-    hills on every second floor instead), but a hill or pit too small or thin to read as one is
-    levelled, so there are no rings of cliff round a few raised tiles;
+  * the heights stay exactly as they were (TILES_ONLY: the layout is the one players know); with
+    RESHAPE_HEIGHTS=1 the older experiments come back (tiny hills levelled, Kanto-style ledges,
+    RESHAPE_NEW_LAYOUT=1 for hills on every second floor);
   * every floor is rebuilt: the hill's rock (Kanto's "mountain", with its cliff face and gravel
-    borders) under its top, a band of rock of wandering width at the foot of each cliff, RME's
-    borders all round;
+    borders) under its top, a line of rock along each cliff (a broader rocky foot only here and
+    there: APRON), RME's borders all round; the generator's flat grey rock tops become the ground
+    round them;
   * on the snow, frozen lakes in the flat hollows and frozen streams winding between them (ice,
     with the snow's edge over it), clear of the cliffs, anything built and the spawns.
 
@@ -48,6 +49,11 @@ DESERT_INLAND = 14   # sand this far from water is desert
 CHUNK = 160          # tiles per side of a chunk
 OVERLAP = 12         # each chunk is worked with this much of its neighbours round it
 CTX = 12             # and read with this much more
+TILES_ONLY = os.environ.get('RESHAPE_HEIGHTS') != '1'   # heights untouched: only the tiles are redone
+KANTO_SLOPES = not TILES_ONLY and os.environ.get('RESHAPE_FLAT_SLOPES') != '1'   # Kanto's narrow ledges (kanto_slopes)
+RELIEF = 1.8         # Kanto's hills stand higher than the generator's
+MAX_LEVEL = 6
+LEDGE = 1.2          # tiles per floor where a hill climbs
 STEP = 2             # floors per cliff
 HEIGHT_BLUR = 3.0    # how far the height is smoothed before it is stepped, tiles
 LAKE_FROM_CLIFF = 4  # frozen water keeps this far off a cliff
@@ -60,7 +66,9 @@ RIVER_SMALLEST = 30
 HILL_MIN = 90         # tiles: a smaller hill (or pit) is levelled
 HILL_CORE = 3.5      # and so is one with no tile this deep inside it
 SMALLEST = 40        # tiles: a smaller plateau or pit is levelled
-APRON = 0.4          # the rock band's width at a cliff's foot, tiles
+APRON = -0.5         # the rock band's width at a cliff's foot, tiles (below 0: only here and there,
+                     # Kanto's cliffs are a line of rock, not a grey band)
+GREEN = ['grass', 'lawn', 'dirt', 'mountain', 'mountain top ground', 'jungle grass', 'dried grass', 'earth']
 APRON_WANDER = 0.9
 WOBBLE = 1.3         # how far the new edges wander from the smoothed line, tiles
 MARGIN = 4           # the box's outer tiles keep their height
@@ -133,6 +141,8 @@ def levels(tiles, box, B, fc_ids, deco_ok):
 
 
 def reshape(level, fixed, rng, origin=(0, 0)):
+    if TILES_ONLY:
+        return level.copy()
     H, W = level.shape
     keep = ndimage.binary_dilation(fixed, structure=disk(RESERVE))
     keep[:MARGIN, :] = keep[-MARGIN:, :] = True
@@ -195,7 +205,26 @@ def reshape(level, fixed, rng, origin=(0, 0)):
                 out = np.where(sel, j - 1 if up else np.maximum(out, j), out)
         if (out == before).all():
             break
+    if KANTO_SLOPES:
+        out = kanto_slopes(out, keep, level, origin)
     return out
+
+
+def kanto_slopes(out, keep, level, origin):
+    """Kanto's mountains: higher (RELIEF times the generator's heights) and climbing in narrow
+    ledges, one floor every LEDGE to LEDGE+1 tiles inward from the foot, so a drop of several floors
+    reads on screen as one tall rock wall with grass ledges on it (on screen each floor is drawn a
+    tile up and left of the one below), not as rings of one-floor terraces far apart."""
+    H, W = out.shape
+    target = np.where(keep, out, np.clip(np.round(out * RELIEF), 0, MAX_LEVEL)).astype(int)
+    width = LEDGE + np.clip(wnoise(origin[0], origin[1], H, W, 3, 21) * 0.8 + 0.5, 0, 1.6)
+    tier = target >= 1
+    result = tier.astype(int)
+    for L in range(2, int(target.max()) + 1):
+        inside = ndimage.distance_transform_edt(tier)
+        tier = (target >= L) & (inside > width)
+        result += tier
+    return np.where(keep, level, result)
 
 
 def frozen_water(nl, snowy, open_, fixed, spawn_cols, rng, origin=(0, 0)):
@@ -258,6 +287,8 @@ def process(tiles, box, ctx, rng):
     snowland = np.isin(top, ['snow', 'snowy mountain', 'ice', 'frozen mud'])
     water = np.isin(top, ['sea', 'walkable sea', 'clear water', 'swamp', 'dark swamp']) | (top == '')
     snowland |= (top == 'sand') & (ndimage.distance_transform_edt(~water) >= DESERT_INLAND)
+    # and the green country too: its hills were drawn the same way (flat grey rock round them)
+    snowland |= np.isin(top, GREEN)
     if not snowland.any():
         return None
     hold = fixed | ndimage.binary_dilation(~snowland, structure=disk(3))
