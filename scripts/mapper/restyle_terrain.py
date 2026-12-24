@@ -81,8 +81,12 @@ SMALL_SHARE = 0.22
 SMALL_IN_PATCH = 0.30
 DENSER = [False]        # set by --denser
 GREEN_GROUNDS = ('grass', 'lawn', 'jungle grass', 'dirt')
-TREE_BOOST = 1.4        # Kanto has about 1.4 times the trees and bushes of the generated regions
-SMALL_BOOST = 1.6       # and 1.6 times the grass tufts
+FALLEN = {2711}         # RME's "green trees" fallen log: not for a line of trees
+KANTO_TUFTS = 0.2        # with --denser, the least share of open grass with a tuft or flower
+KANTO_TREES = 0.05       # trees and bushes per open grass tile in Kanto
+TREE_BOOST = 1.0        # (KANTO_TREES and KANTO_TUFTS give Kanto's density; a boost would compound run after run)
+SMALL_BOOST = 1.0
+CLIFF_LINE = 0.4        # with --denser, this share of the tiles along a cliff gets a tree too
 CLIFF_HUG = 6.0         # trees this many times likelier along a cliff's top and foot (Kanto's)
 CLIFF_HUG_REACH = 2
 ROCK_NEAR_CLIFF = 0.16  # chance of a stone on open ground next to a cliff
@@ -306,7 +310,12 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
             sides = sum(open_[i] for i in (1, 3, 5, 7))
             return groups <= 1 and sides >= 2
 
-        for gname, count in old_trees.items():
+        tree_plan = dict(old_trees)
+        if DENSER[0]:
+            for gname in GREEN_GROUNDS:
+                if (name == gname).any():
+                    tree_plan.setdefault(gname, 0)
+        for gname, count in tree_plan.items():
             cand = eligible & (name == gname) & ~no_block & ~(cliff & ~hug_ok)
             if not cand.any():
                 continue
@@ -318,6 +327,10 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
             p = weights[ys, xs] / weights[ys, xs].sum()
             order = rng.choice(len(ys), size=len(ys), replace=False, p=p)
             kinds = list(biome_trees[gname].keys())
+            if not kinds:   # (a rebuilt hilltop: the trees of the green ground round it)
+                for g in GREEN_GROUNDS:
+                    biome_trees[gname].update(biome_trees.get(g, {}))
+                kinds = list(biome_trees[gname].keys()) or sorted(D.get('green trees', ()))[:4]
             # snowy trees on snow and green ones elsewhere (the generator mixed them)
             fit = [k for k in kinds if (k in snowy_trees) == (gname in SNOWY)]
             if fit:
@@ -327,7 +340,9 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
             kw = np.array([biome_trees[gname][k] if k in biome_trees[gname] else 1 for k in kinds], float)
             kw /= kw.sum()
             if gname in GREEN_GROUNDS and DENSER[0]:
-                count = int(round(count * TREE_BOOST))   # Kanto's green country is denser
+                # Kanto's green country is denser; and a hill whose top was rebuilt lost its trees,
+                # so at least Kanto's share of the open ground gets one (KANTO_TREES)
+                count = max(int(round(count * TREE_BOOST)), int(round(cand.sum() * KANTO_TREES)))
             n = 0
             for j in order:
                 if n >= count:
@@ -339,14 +354,55 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 block[iy, ix] = True
                 n += 1
 
+        if DENSER[0]:
+            # and Kanto's line of trees along the cliffs, over and above the count
+            # (a tile already closed by the cliff's gravel border can take a tree: it closes nothing)
+            edge_closed = np.zeros((H, W), bool)
+            for (ix, iy), ids in items.items():
+                if block[iy, ix] and (ix, iy) not in placed and not otb.blocks(ids[0]) and all(
+                        i in border_ids or not otb.blocks(i) for i in ids[1:]):
+                    edge_closed[iy, ix] = True
+            line = hug & eligible & ~no_block & np.isin(name, GREEN_GROUNDS) & (~block | edge_closed)
+            green_kinds = collections.Counter()
+            standing = (set(D.get('green trees', ())) | set(D.get('bushes', ()))) - FALLEN   # no logs
+            for g in GREEN_GROUNDS:
+                green_kinds.update({k: v for k, v in biome_trees.get(g, {}).items() if k in standing})
+            kinds = list(green_kinds) or sorted(D.get('green trees', ()))[:4]
+            kw = np.array([green_kinds.get(k, 1) for k in kinds], float)
+            kw /= kw.sum()
+            ys, xs = np.nonzero(line & (rng.random((H, W)) < CLIFF_LINE))
+            if os.environ.get('RESTYLE_DEBUG'):
+                print('  line %d, hug&eligible %d, ~no_block %d, green %d, ~block %d, kinds %s, ways %d' % (
+                    line.sum(), (hug & eligible).sum(), (hug & eligible & ~no_block).sum(),
+                    (hug & eligible & np.isin(name, GREEN_GROUNDS)).sum(), (hug & ~block).sum(), kinds[:3],
+                    sum(keeps_ways_open(ix, iy) for ix, iy in zip(xs, ys))))
+            for ix, iy in zip(xs, ys):
+                if not edge_closed[iy, ix] and (block[iy, ix] or not keeps_ways_open(ix, iy)):
+                    continue
+                placed[(ix, iy)] = int(rng.choice(kinds, p=kw))
+                block[iy, ix] = True
+        if os.environ.get('RESTYLE_DEBUG'):
+            ph = sum(1 for (ix, iy) in placed if hug[iy, ix])
+            print('z%d hug %d (eligible %d, cliff %d, near_built %d) placed %d, in hug %d' % (
+                z, hug.sum(), (hug & eligible).sum(), (hug & cliff).sum(), (hug & near_built).sum(), len(placed), ph))
         desert_kinds = {i: 1 for n in ('sand dune', 'sand pile', 'sand gravel', 'small rocks') for i in D.get(n, ())}
         small_kinds = collections.defaultdict(collections.Counter)
         for (ix, iy), ids in items.items():
             for i in ids[1:]:
                 if (i in small_ids or i in rock_ids) and not otb.blocks(i):
                     small_kinds[name[iy, ix]][i] += 1
-        for gname, count in old_small.items():
-            kinds = small_kinds.get(gname)
+        small_plan = dict(old_small)
+        green_small = collections.Counter()
+        for g in GREEN_GROUNDS:
+            green_small.update(small_kinds.get(g, {}))
+        if DENSER[0]:
+            for g in GREEN_GROUNDS:
+                if (name == g).any():
+                    small_plan.setdefault(g, 0)
+        for gname, count in small_plan.items():
+            kinds = small_kinds.get(gname) or (green_small if gname in GREEN_GROUNDS else None)
+            if not kinds and gname in GREEN_GROUNDS and DENSER[0]:
+                kinds = collections.Counter({i: 1 for i in D.get('grass tufts', ())})
             cand = eligible & (name == gname)
             if gname in SNOWY:
                 # Kanto's snow: clusters of grey specks, no grass tufts or flowers on it
@@ -367,7 +423,8 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 if gname in SNOWY:
                     chance *= SNOW_SPECK_SHARE
                 elif gname in GREEN_GROUNDS and DENSER[0]:
-                    chance = min(1.0, chance * SMALL_BOOST)
+                    # Kanto's grass has tufts all over, thicker in patches
+                    chance = min(1.0, max(chance * SMALL_BOOST, KANTO_TUFTS))
                 if rng.random() < chance:
                     placed[(ix, iy)] = int(rng.choice(ks, p=kw))
         # stones and rubble along the cliffs
@@ -443,8 +500,8 @@ def main():
     ap.add_argument('--floor', type=int, default=7, help='the floor the preview looks at (floors above drawn over it)')
     ap.add_argument('--scale', type=float, default=0.5)
     ap.add_argument('--denser', action='store_true',
-                    help="Kanto's density in the green country: TREE_BOOST times the trees, SMALL_BOOST the tufts "
-                         '(once per area: it multiplies what is there)')
+                    help="Kanto's density in the green country: at least KANTO_TREES trees and KANTO_TUFTS tufts per open tile, "
+                         'and a line of trees along the cliffs (CLIFF_LINE)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     DENSER[0] = args.denser
