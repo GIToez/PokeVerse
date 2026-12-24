@@ -49,7 +49,10 @@ DESERT_INLAND = 14   # sand this far from water is desert
 CHUNK = 160          # tiles per side of a chunk
 OVERLAP = 12         # each chunk is worked with this much of its neighbours round it
 CTX = 12             # and read with this much more
-TILES_ONLY = os.environ.get('RESHAPE_HEIGHTS') != '1'   # heights untouched: only the tiles are redone
+RAISE = os.environ.get('RESHAPE_FLAT') != '1'   # the generator's hills raised, its bare-rock bands made ridges (raise_heights)
+MTN_LEDGE = 1.5      # tiles per floor where a rock band climbs into a ridge
+MTN_MAX = 4          # floors a ridge rises above the ground round it
+TILES_ONLY = os.environ.get('RESHAPE_HEIGHTS') != '1'   # (without RAISE) heights untouched: only the tiles are redone
 KANTO_SLOPES = not TILES_ONLY and os.environ.get('RESHAPE_FLAT_SLOPES') != '1'   # Kanto's narrow ledges (kanto_slopes)
 RELIEF = 1.8         # Kanto's hills stand higher than the generator's
 MAX_LEVEL = 6
@@ -210,6 +213,47 @@ def reshape(level, fixed, rng, origin=(0, 0)):
     return out
 
 
+def raise_heights(level, rock, fixed, origin):
+    """The heights the generator meant: its hills stand RELIEF times higher (at most MAX_LEVEL
+    floors), and its flat bands of bare rock, which were never raised at all, are raised too.
+    A band round a hilltop is the hill's side (it takes the hilltop's height); only a band with
+    nothing higher round it becomes a ridge. Both climb in Kanto's narrow ledges (kanto_slopes), so a high cliff reads as one tall wall."""
+    H, W = level.shape
+    keep = ndimage.binary_dilation(fixed, structure=disk(RESERVE))
+    keep[:MARGIN, :] = keep[-MARGIN:, :] = True
+    keep[:, :MARGIN] = keep[:, -MARGIN:] = True
+    rock = rock & ~keep
+    lab, n = ndimage.label(rock)
+    if n:   # (a lone rock tile or two is no mountain)
+        size = ndimage.sum(rock, lab, index=np.arange(1, n + 1))
+        rock = np.isin(lab, np.nonzero(size >= 6)[0] + 1)
+    base = np.clip(np.round(level * RELIEF), 0, MAX_LEVEL).astype(int)
+    # the rock band is the hill's side: it takes the height of the highest ground it touches (the
+    # hilltop it rings), so the hill reaches out over it and its cliff stands where the bare rock
+    # lay, then climbs in ledges from the foot (below)
+    fill = np.where(rock, -1, base)
+    for _ in range(64):
+        grown = ndimage.grey_dilation(fill, size=(3, 3))
+        new = np.where(rock & (fill < 0), grown, fill)
+        if (new == fill).all():
+            break
+        fill = new
+    # a band with nothing higher round it (bare rock on flat ground) becomes a ridge of its own
+    inside = ndimage.distance_transform_edt(rock)
+    ridge = np.clip(np.ceil(inside / MTN_LEDGE), 0, MTN_MAX).astype(int)
+    flat = rock & (fill <= ndimage.grey_dilation(np.where(rock, 0, base), size=(3, 3)))
+    target = np.where(rock, np.maximum(fill, 0), base)
+    target = np.where(flat, np.minimum(np.maximum(fill, 0) + ridge, MAX_LEVEL), target)
+    target = np.where(keep, level, target)
+    tier = target >= 1
+    result = tier.astype(int)
+    width = LEDGE + np.clip(wnoise(origin[0], origin[1], H, W, 3, 21) * 0.8 + 0.5, 0, 1.6)
+    for L in range(2, int(target.max()) + 1):
+        tier = (target >= L) & (ndimage.distance_transform_edt(tier) > width)
+        result += tier
+    return np.where(keep, level, result).astype(int)
+
+
 def kanto_slopes(out, keep, level, origin):
     """Kanto's mountains: higher (RELIEF times the generator's heights) and climbing in narrow
     ledges, one floor every LEDGE to LEDGE+1 tiles inward from the foot, so a drop of several floors
@@ -292,7 +336,10 @@ def process(tiles, box, ctx, rng):
     if not snowland.any():
         return None
     hold = fixed | ndimage.binary_dilation(~snowland, structure=disk(3))
-    new_level = reshape(level, hold, rng, (x0, y0))
+    if RAISE:
+        new_level = raise_heights(level, top == 'mountain', hold, (x0, y0))
+    else:
+        new_level = reshape(level, hold, rng, (x0, y0))
     ground_brush, snowy_col = compose(top, B)
     spawn_cols = np.zeros(level.shape, bool)
     for sx, sy, _sz in spawns:
@@ -349,6 +396,11 @@ def process(tiles, box, ctx, rng):
                 ground = b.items[0][0] if len(b.items) == 1 else int(rng.choice([i for i, _ in b.items],
                     p=np.array([w for _, w in b.items], float) / sum(w for _, w in b.items)))
                 keep_items = []
+            if nl[iy, ix] == j and level[iy, ix] != j and b.name != 'mountain':
+                # a top that moved floors takes its trees and stones along from the old top
+                was = tiles.get((x, y, Z - int(level[iy, ix])))
+                if was and B.by_item.get(was[0]) is not None and B.by_item[was[0]].name not in ('mountain', 'snowy mountain'):
+                    keep_items = [i for i in was[1:] if i not in B.border_item_ids and i in deco_ok]
             if b.name != 'mountain':
                 # a top's open side is the cliff's edge: bordered as against rock
                 nb = [n if n is not None else B['mountain'] for n in nb]
