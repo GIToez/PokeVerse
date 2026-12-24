@@ -51,12 +51,15 @@ CHUNK = 160          # tiles per side of a chunk
 OVERLAP = 12         # each chunk is worked with this much of its neighbours round it
 CTX = 12             # and read with this much more
 RAISE = os.environ.get('RESHAPE_RAISE') == '1'   # the generator's hills raised, its bare-rock bands made ridges (raise_heights)
+SAME_FLOOR_REACH = 16  # how far a raised column looks for its plateau's ground (compose)
+LEDGE_MIN_WALK = 3   # a ledge between two cliffs is at least this wide, or merged into one wall
+STEP_BLOCK = 2       # cliffs step every this many tiles or more (blocky_steps)
 MTN_LEDGE = 1.5      # tiles per floor where a rock band climbs into a ridge
 MTN_MAX = 4          # floors a ridge rises above the ground round it
 TILES_ONLY = os.environ.get('RESHAPE_HEIGHTS') != '1'   # (without RAISE) heights untouched: only the tiles are redone
 KANTO_SLOPES = not TILES_ONLY and os.environ.get('RESHAPE_FLAT_SLOPES') != '1'   # Kanto's narrow ledges (kanto_slopes)
 RELIEF = 1.8         # Kanto's hills stand higher than the generator's
-MAX_LEVEL = 6
+MAX_LEVEL = 5
 LEDGE = 1.2          # tiles per floor where a hill climbs
 STEP = 2             # floors per cliff
 HEIGHT_BLUR = 3.0    # how far the height is smoothed before it is stepped, tiles
@@ -70,7 +73,7 @@ RIVER_SMALLEST = 30
 HILL_MIN = 90         # tiles: a smaller hill (or pit) is levelled
 HILL_CORE = 3.5      # and so is one with no tile this deep inside it
 SMALLEST = 40        # tiles: a smaller plateau or pit is levelled
-APRON = -0.5         # the rock band's width at a cliff's foot, tiles (below 0: only here and there,
+APRON = -99          # the rock band's width at a cliff's foot, tiles (below 0: only here and there,
                      # Kanto's cliffs are a line of rock, not a grey band)
 GREEN = ['grass', 'lawn', 'dirt', 'mountain', 'mountain top ground', 'jungle grass', 'dried grass', 'earth']
 APRON_WANDER = 0.9
@@ -252,7 +255,46 @@ def raise_heights(level, rock, fixed, origin):
     for L in range(2, int(target.max()) + 1):
         tier = (target >= L) & (ndimage.distance_transform_edt(tier) > width)
         result += tier
+    result = blocky_steps(result, keep, origin)
+    result = walkable_ledges(result, keep)
     return np.where(keep, level, result).astype(int)
+
+
+def walkable_ledges(height, keep):
+    """Room to walk: every ledge is at least LEDGE_MIN_WALK tiles wide. Where a cliff stands closer
+    than that to the cliff below it, it is pushed back (the ground there stays at the ledge's
+    floor), so each cliff stays one floor tall and there is always a path along its foot."""
+    h = height.copy()
+    for L in range(2, int(h.max()) + 1):
+        lower = h < L - 1                     # the ground below the ledge's own cliff
+        if not lower.any():
+            continue
+        near = ndimage.distance_transform_edt(~lower) <= LEDGE_MIN_WALK
+        push = near & (h >= L) & ~keep
+        h = np.where(push, L - 1, h)
+    return h
+
+
+def blocky_steps(height, keep, origin):
+    """Kanto's cliffs step every 2 tiles or more: a cliff's boulders are 2 tiles wide, and on a
+    staircase of 1-tile steps each one is drawn over (cut in half) by the next step up. Every
+    floor's outline is squared off onto a grid of STEP_BLOCK-tile cells, the grid fixed to world
+    coordinates so neighbouring chunks agree (a cell is raised when half of it or more is)."""
+    H, W = height.shape
+    k = STEP_BLOCK
+    ox, oy = (-origin[0]) % k, (-origin[1]) % k
+    out = np.zeros_like(height)
+    prev = None
+    for L in range(1, int(height.max()) + 1):
+        m = np.pad(height >= L, ((oy, k), (ox, k)), mode='edge').astype(float)
+        hh, ww = (m.shape[0] // k) * k, (m.shape[1] // k) * k
+        cells = m[:hh, :ww].reshape(hh // k, k, ww // k, k).mean(axis=(1, 3)) >= 0.5
+        big = np.repeat(np.repeat(cells, k, axis=0), k, axis=1)[oy:oy + H, ox:ox + W]
+        if prev is not None:
+            big &= prev
+        prev = big
+        out += big
+    return np.where(keep, height, out)
 
 
 def kanto_slopes(out, keep, level, origin):
@@ -306,12 +348,23 @@ def frozen_water(nl, snowy, open_, fixed, spawn_cols, rng, origin=(0, 0)):
     return water
 
 
-def compose(top, B):
+def compose(top, B, level=None, new_level=None):
     """Each column's top-ground brush (its own top, or the nearest open top's where the top was
-    rock) and whether it is snow country."""
+    rock) and whether it is snow country. A column that moved floors (or was rock) takes the
+    ground of the nearest unchanged open top on its new floor, the plateau it joined, so raised
+    ground keeps the snow (or grass) of its own hill, not the next country's."""
     open_top = np.isin(top, [n for n in NATURAL if n not in ('mountain', 'snowy mountain')])
     idx = ndimage.distance_transform_edt(~open_top, return_distances=False, return_indices=True)
     ground_name = top[idx[0], idx[1]]
+    if new_level is not None:
+        moved = (new_level != level) | ~open_top
+        for L in np.unique(new_level[moved]):
+            src = open_top & ~moved & (new_level == L)
+            if not src.any():
+                continue
+            d, (iy, ix) = ndimage.distance_transform_edt(~src, return_indices=True)
+            take = moved & (new_level == L) & (d <= SAME_FLOOR_REACH)
+            ground_name = np.where(take, top[iy, ix], ground_name)
     snowy = np.isin(ground_name, ['snow', 'ice', 'frozen mud'])
 
     def ground_brush(ix, iy):
@@ -338,10 +391,10 @@ def process(tiles, box, ctx, rng):
         return None
     hold = fixed | ndimage.binary_dilation(~snowland, structure=disk(3))
     if RAISE:
-        new_level = raise_heights(level, top == 'mountain', hold, (x0, y0))
+        new_level = raise_heights(level, np.isin(top, ['mountain', 'snowy mountain']), hold, (x0, y0))
     else:
         new_level = reshape(level, hold, rng, (x0, y0))
-    ground_brush, snowy_col = compose(top, B)
+    ground_brush, snowy_col = compose(top, B, level, new_level)
     spawn_cols = np.zeros(level.shape, bool)
     for sx, sy, _sz in spawns:
         if x0 <= sx <= x1 and y0 <= sy <= y1:
