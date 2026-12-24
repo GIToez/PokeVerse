@@ -10,7 +10,9 @@ floor, on open grass with nothing built within RESERVE tiles:
   * the lawn's and the light tall grass's square blocks go, and both come back as soft patches
     where a slow noise is high;
   * dirt patches of a few tiles, blotchy and a little stretched, where a quick noise is high
-    never next to a road, a building or a cliff edge.
+    never next to a road, a building or a cliff edge;
+  * where grass meets sand or snow on one floor, the edge wanders up to EDGE_BAND tiles either way
+    instead of following the generator's staircase.
 
 All noise is tied to world coordinates. Changed tiles and their neighbours get RME's borders again;
 whatever stands on them (trees, stones) stays.
@@ -35,8 +37,22 @@ PAD = 16
 RESERVE = 3
 LAWN_CUT = 1.15     # noise above this (std 1) is lawn: about 12% of the grass
 DIRT_CUT = 1.45     # and above this dirt: about 7%
+EDGE_BAND = 3       # how far a grass-sand or grass-snow edge may wander, tiles
 TALL_CUT = 1.35     # and the light tall grass ("jungle grass"): about 9%
 FLOORS = range(0, 8)
+
+
+def pick(brush, x, y):
+    """One of the brush's grounds by its weights (never a weight-0 one: those are edge pieces),
+    the same for a tile every run."""
+    items = [(i, w) for i, w in brush.items if w > 0] or brush.items[:1]
+    total = sum(w for _, w in items) or 1
+    r = ((x * 73856093) ^ (y * 19349663)) % 1000003 / 1000003.0 * total
+    for i, w in items:
+        r -= w
+        if r < 0:
+            return i
+    return items[-1][0]
 
 
 def main():
@@ -89,12 +105,25 @@ def main():
                     green = np.isin(name, ('grass', 'lawn', 'jungle grass')) & clean
                     if not green.any():
                         continue
+                    new = name.copy()
+                    # grass against sand or snow: the staircase line wanders into a natural edge
+                    for other in ('sand', 'snow'):
+                        o = (name == other) & clean
+                        if not o.any():
+                            continue
+                        band = (ndimage.distance_transform_edt(~o) <= EDGE_BAND) & (ndimage.distance_transform_edt(o) <= EDGE_BAND)
+                        band &= (green | o) & ~ndimage.binary_dilation((name != '') & ~clean, structure=RT.disk(RESERVE))
+                        band &= ~ndimage.binary_dilation(np.isin(name, ('', 'mountain', 'snowy mountain')), structure=np.ones((3, 3)))
+                        soft = ndimage.gaussian_filter(o.astype(float), 2.0) + RT.wnoise(x0, y0, H, W, 1.8, 77 + len(other)) * 0.2
+                        new[band & (soft > 0.5)] = other
+                        new[band & (soft <= 0.5) & o] = 'grass'
+                    edged = new != name
                     built = (name != '') & ~clean
                     free = green & ~ndimage.binary_dilation(built, structure=RT.disk(RESERVE))
                     # keep off cliff edges: grass whose neighbour on this floor is missing or rock
                     rockish = np.isin(name, ('', 'mountain', 'snowy mountain'))
                     free &= ~ndimage.binary_dilation(rockish, structure=np.ones((3, 3)))
-                    new = name.copy()
+                    free &= ~edged
                     new[free & np.isin(name, ('lawn', 'jungle grass'))] = 'grass'
                     lawn = free & (lawn_n > LAWN_CUT)
                     lawn = ndimage.binary_opening(lawn, structure=RT.disk(1))
@@ -123,8 +152,7 @@ def main():
                         old = t[(x, y, z)]
                         ground = old[0]
                         if changed[iy, ix]:
-                            items = b.items
-                            ground = items[0][0] if len(items) == 1 else items[(x * 7 + y * 13) % len(items)][0]
+                            ground = pick(b, x, y)
                         keep = [i for i in old[1:] if i not in B.border_item_ids]
                         nb = []
                         for dx, dy in autoborder.NEIGHBOURS:
