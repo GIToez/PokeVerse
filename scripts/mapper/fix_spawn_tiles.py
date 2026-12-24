@@ -21,7 +21,7 @@ import walkcheck  # noqa: E402
 
 GRAVEL = set(range(4468, 4480))
 SPAWN = re.compile(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</spawn>', re.S)
-MONSTER = re.compile(r'<monster name="([^"]+)" x="(-?\d+)" y="(-?\d+)" z="(\d+)"')
+MONSTER = re.compile(r'<(monster|npc) name="([^"]+)" x="(-?\d+)" y="(-?\d+)" z="(\d+)"')
 
 
 def main():
@@ -39,12 +39,12 @@ def main():
     for m in SPAWN.finditer(open(args.old_spawns, encoding='utf-8').read()):
         cx, cy = int(m.group(1)), int(m.group(2))
         for mm in MONSTER.finditer(m.group(4)):
-            old_pts.add((cx + int(mm.group(2)), cy + int(mm.group(3)), int(mm.group(4))))
+            old_pts.add((cx + int(mm.group(3)), cy + int(mm.group(4)), int(mm.group(5))))
     pts = []
     for m in SPAWN.finditer(text):
         cx, cy = int(m.group(1)), int(m.group(2))
         for mm in MONSTER.finditer(m.group(4)):
-            p = (cx + int(mm.group(2)), cy + int(mm.group(3)), int(mm.group(4)))
+            p = (cx + int(mm.group(3)), cy + int(mm.group(4)), int(mm.group(5)))
             if p[2] <= RT.Z and any(a <= p[0] <= c and b <= p[1] <= d for a, b, c, d in RS.REGIONS.values()) \
                     and not any(a <= p[0] <= c and b <= p[1] <= d for a, b, c, d in RS.NEVER):
                 pts.append(p)
@@ -102,11 +102,22 @@ def main():
             cx, cy = int(m.group(1)), int(m.group(2))
 
             def mon(mm):
-                p = (cx + int(mm.group(2)), cy + int(mm.group(3)), int(mm.group(4)))
+                p = (cx + int(mm.group(3)), cy + int(mm.group(4)), int(mm.group(5)))
                 nx, ny, nz = moved.get(p, p)
-                return '<monster name="%s" x="%d" y="%d" z="%d"' % (mm.group(1), nx - cx, ny - cy, nz)
+                return '<%s name="%s" x="%d" y="%d" z="%d"' % (mm.group(1), mm.group(2), nx - cx, ny - cy, nz)
             return MONSTER.sub(mon, m.group(0))
         text = SPAWN.sub(fix, text)
+        # a spawn of one creature: its centre goes with it
+        def centre(m):
+            ms = list(MONSTER.finditer(m.group(4)))
+            if len(ms) != 1:
+                return m.group(0)
+            mm = ms[0]
+            x, y, z = int(m.group(1)) + int(mm.group(3)), int(m.group(2)) + int(mm.group(4)), int(mm.group(5))
+            out = m.group(0).replace('centerx="%s" centery="%s" centerz="%s"' % (m.group(1), m.group(2), m.group(3)),
+                                     'centerx="%d" centery="%d" centerz="%d"' % (x, y, z), 1)
+            return out.replace(mm.group(0), '<%s name="%s" x="0" y="0" z="%d"' % (mm.group(1), mm.group(2), z), 1)
+        text = SPAWN.sub(centre, text)
         for path in (RS.SPAWNS, os.path.join(RT.ROOT, 'core', 'server', 'data', 'world', 'map-spawn.xml')):
             open(path, 'w', encoding='utf-8').write(text)
 

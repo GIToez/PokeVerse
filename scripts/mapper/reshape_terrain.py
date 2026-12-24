@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds the snow country's and the deserts' hills with Kanto's tiles, and freezes their lakes.
+"""Rebuilds the generated regions' hills with Kanto's tiles, and freezes the snow's lakes.
 
     scripts/mapper/reshape_terrain.py --region unova johto hoenn sinnoh [--map mapper/map/dev.otbm]
     scripts/mapper/reshape_terrain.py --box x0 y0 x1 y1 [--preview out.png] [--out other.otbm] [--dry-run]
@@ -7,14 +7,15 @@
 build_region.py drew the snowy hills' cliffs in "snowy mountain", whose icy edge reads as a strip
 of water along every terrace, and left the deserts' hills thin rings of rock on bare sand. Here,
 chunk by chunk (CHUNK tiles, worked with OVERLAP of their neighbours so the seams agree), for the
-snow country and the inland sand (nothing built on it, no stairs or ramps within RESERVE tiles):
+snow country, the inland sand and the green country (GREEN) (nothing built on it, no stairs or ramps within RESERVE tiles):
 
   * the heights stay as they were (the layout is the one players know; RESHAPE_NEW_LAYOUT=1 puts the
     hills on every second floor instead), but a hill or pit too small or thin to read as one is
     levelled, so there are no rings of cliff round a few raised tiles;
   * every floor is rebuilt: the hill's rock (Kanto's "mountain", with its cliff face and gravel
-    borders) under its top, a band of rock of wandering width at the foot of each cliff, RME's
-    borders all round;
+    borders) under its top, a line of rock along each cliff (a broader rocky foot only here and
+    there: APRON), RME's borders all round; the generator's flat grey rock tops become the ground
+    round them;
   * on the snow, frozen lakes in the flat hollows and frozen streams winding between them (ice,
     with the snow's edge over it), clear of the cliffs, anything built and the spawns.
 
@@ -60,7 +61,9 @@ RIVER_SMALLEST = 30
 HILL_MIN = 90         # tiles: a smaller hill (or pit) is levelled
 HILL_CORE = 3.5      # and so is one with no tile this deep inside it
 SMALLEST = 40        # tiles: a smaller plateau or pit is levelled
-APRON = 0.4          # the rock band's width at a cliff's foot, tiles
+APRON = -0.5         # the rock band's width at a cliff's foot, tiles (below 0: only here and there,
+                     # Kanto's cliffs are a line of rock, not a grey band)
+GREEN = ['grass', 'lawn', 'dirt', 'mountain', 'mountain top ground', 'jungle grass', 'dried grass', 'earth']
 APRON_WANDER = 0.9
 WOBBLE = 1.3         # how far the new edges wander from the smoothed line, tiles
 MARGIN = 4           # the box's outer tiles keep their height
@@ -258,6 +261,8 @@ def process(tiles, box, ctx, rng):
     snowland = np.isin(top, ['snow', 'snowy mountain', 'ice', 'frozen mud'])
     water = np.isin(top, ['sea', 'walkable sea', 'clear water', 'swamp', 'dark swamp']) | (top == '')
     snowland |= (top == 'sand') & (ndimage.distance_transform_edt(~water) >= DESERT_INLAND)
+    # and the green country too: its hills were drawn the same way (flat grey rock round them)
+    snowland |= np.isin(top, GREEN)
     if not snowland.any():
         return None
     hold = fixed | ndimage.binary_dilation(~snowland, structure=disk(3))
