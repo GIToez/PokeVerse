@@ -103,9 +103,10 @@ def main():
         src = open(spawn_file, encoding='latin-1').read()
         for m in re.finditer(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>/]*>(.*?)</spawn>', src, re.S):
             cx, cy, cz = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            for c in re.finditer(r'<(monster|npc) name="([^"]+)" x="(-?\d+)" y="(-?\d+)"', m.group(4)):
+            for c in re.finditer(r'<(monster|npc) name="([^"]+)" x="(-?\d+)" y="(-?\d+)"(?: z="(\d+)")?', m.group(4)):
                 n_spawns += 1
-                p = (cx + int(c.group(3)), cy + int(c.group(4)), cz)
+                # the server places each creature on its own z (spawn.cpp), the centre's only if it has none
+                p = (cx + int(c.group(3)), cy + int(c.group(4)), int(c.group(5)) if c.group(5) else cz)
                 if p not in seen or p in blocking:
                     bad_spawns.append((c.group(2), p))
     print('%d tiles, %d towns, %d houses with tiles, %d spawned creatures' % (tiles, len(towns), len(house_tiles), n_spawns))

@@ -49,6 +49,10 @@ DESERT_INLAND = 14   # sand this far from water is desert
 CHUNK = 160          # tiles per side of a chunk
 OVERLAP = 12         # each chunk is worked with this much of its neighbours round it
 CTX = 12             # and read with this much more
+KANTO_SLOPES = os.environ.get('RESHAPE_FLAT_SLOPES') != '1'   # Kanto's narrow ledges (kanto_slopes)
+RELIEF = 1.8         # Kanto's hills stand higher than the generator's
+MAX_LEVEL = 6
+LEDGE = 1.2          # tiles per floor where a hill climbs
 STEP = 2             # floors per cliff
 HEIGHT_BLUR = 3.0    # how far the height is smoothed before it is stepped, tiles
 LAKE_FROM_CLIFF = 4  # frozen water keeps this far off a cliff
@@ -198,7 +202,26 @@ def reshape(level, fixed, rng, origin=(0, 0)):
                 out = np.where(sel, j - 1 if up else np.maximum(out, j), out)
         if (out == before).all():
             break
+    if KANTO_SLOPES:
+        out = kanto_slopes(out, keep, level, origin)
     return out
+
+
+def kanto_slopes(out, keep, level, origin):
+    """Kanto's mountains: higher (RELIEF times the generator's heights) and climbing in narrow
+    ledges, one floor every LEDGE to LEDGE+1 tiles inward from the foot, so a drop of several floors
+    reads on screen as one tall rock wall with grass ledges on it (on screen each floor is drawn a
+    tile up and left of the one below), not as rings of one-floor terraces far apart."""
+    H, W = out.shape
+    target = np.where(keep, out, np.clip(np.round(out * RELIEF), 0, MAX_LEVEL)).astype(int)
+    width = LEDGE + np.clip(wnoise(origin[0], origin[1], H, W, 3, 21) * 0.8 + 0.5, 0, 1.6)
+    tier = target >= 1
+    result = tier.astype(int)
+    for L in range(2, int(target.max()) + 1):
+        inside = ndimage.distance_transform_edt(tier)
+        tier = (target >= L) & (inside > width)
+        result += tier
+    return np.where(keep, level, result)
 
 
 def frozen_water(nl, snowy, open_, fixed, spawn_cols, rng, origin=(0, 0)):

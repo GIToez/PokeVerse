@@ -79,6 +79,12 @@ TREE_IN_WOOD = 0.42     # chance of a tree on a tile in a wood (before matching 
 SMALL_SCALE = 4.0
 SMALL_SHARE = 0.22
 SMALL_IN_PATCH = 0.30
+DENSER = [False]        # set by --denser
+GREEN_GROUNDS = ('grass', 'lawn', 'jungle grass', 'dirt')
+TREE_BOOST = 1.4        # Kanto has about 1.4 times the trees and bushes of the generated regions
+SMALL_BOOST = 1.6       # and 1.6 times the grass tufts
+CLIFF_HUG = 6.0         # trees this many times likelier along a cliff's top and foot (Kanto's)
+CLIFF_HUG_REACH = 2
 ROCK_NEAR_CLIFF = 0.16  # chance of a stone on open ground next to a cliff
 ROCK_ELSEWHERE = 0.004
 BUILT_MARGIN = 2
@@ -276,6 +282,11 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
         no_block |= (name == 'dirt') | (name == 'light dirt')
         no_block = ndimage.binary_dilation(no_block, iterations=1) & ~(name == 'dirt') | no_block
 
+        # the tiles along a cliff: next to rock on this floor (a cliff's foot) or next to nothing
+        # (a raised top's edge)
+        edge_of = rockg_after | ~present
+        hug = (ndimage.distance_transform_edt(~edge_of) <= CLIFF_HUG_REACH) & present & ~rockg_after
+        hug_ok = hug & (rng.random((H, W)) < 0.5)   # half the tiles right at the rock may hold a tree too
         placed = {}
         block = blocked_now.copy()
         walk = walk_before.copy()
@@ -296,11 +307,13 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
             return groups <= 1 and sides >= 2
 
         for gname, count in old_trees.items():
-            cand = eligible & (name == gname) & ~no_block & ~cliff
+            cand = eligible & (name == gname) & ~no_block & ~(cliff & ~hug_ok)
             if not cand.any():
                 continue
             weights = np.where(wood > wood_cut, 1.0, 0.04) * cand
             weights *= np.clip(wood - wood.min(), 0.05, None)
+            # Kanto's cliffs are lined with trees along their tops and feet
+            weights = np.where(hug, np.maximum(weights, 0.3) * CLIFF_HUG, weights) * cand
             ys, xs = np.nonzero(weights)
             p = weights[ys, xs] / weights[ys, xs].sum()
             order = rng.choice(len(ys), size=len(ys), replace=False, p=p)
@@ -313,6 +326,8 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 kinds = [2698, 7023, 8139]
             kw = np.array([biome_trees[gname][k] if k in biome_trees[gname] else 1 for k in kinds], float)
             kw /= kw.sum()
+            if gname in GREEN_GROUNDS and DENSER[0]:
+                count = int(round(count * TREE_BOOST))   # Kanto's green country is denser
             n = 0
             for j in order:
                 if n >= count:
@@ -351,6 +366,8 @@ def restyle(tiles, box, rng, spawns, B, otb, D):
                 chance = SMALL_IN_PATCH if patch[iy, ix] > patch_cut else 0.01
                 if gname in SNOWY:
                     chance *= SNOW_SPECK_SHARE
+                elif gname in GREEN_GROUNDS and DENSER[0]:
+                    chance = min(1.0, chance * SMALL_BOOST)
                 if rng.random() < chance:
                     placed[(ix, iy)] = int(rng.choice(ks, p=kw))
         # stones and rubble along the cliffs
@@ -425,8 +442,12 @@ def main():
     ap.add_argument('--preview', help='write a before/after picture here instead of the map')
     ap.add_argument('--floor', type=int, default=7, help='the floor the preview looks at (floors above drawn over it)')
     ap.add_argument('--scale', type=float, default=0.5)
+    ap.add_argument('--denser', action='store_true',
+                    help="Kanto's density in the green country: TREE_BOOST times the trees, SMALL_BOOST the tufts "
+                         '(once per area: it multiplies what is there)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
+    DENSER[0] = args.denser
     box = tuple(args.box) if args.box else REGIONS[args.region]
     f0, f1 = (int(a) for a in args.floors.split('-'))
     B = autoborder.Brushes()

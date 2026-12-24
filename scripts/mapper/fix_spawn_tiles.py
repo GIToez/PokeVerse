@@ -31,6 +31,9 @@ def main():
     ap.add_argument('--old-spawns', required=True)
     args = ap.parse_args()
     otb = pvmap.Otb(RS.ITEMS_OTB)
+    deco = set(RS.EXTRA_TREES) | set(RS.EXTRA_SMALL)
+    for ids in RS.doodad_ids().values():
+        deco |= set(ids)
     new = open(args.map, 'rb').read()
     old = open(args.old, 'rb').read()
     nidx, oidx = pvmap.area_index(new), pvmap.area_index(old)
@@ -64,11 +67,12 @@ def main():
         to = pvmap.read_areas(old, oidx, x0, y0, x0 + 265, y0 + 265, range(0, RT.Z + 1))
         wo = walkcheck.Walker(to, otb)
         for p in bad:
-            if not wo.standable(p) and p in old_pts:
-                continue   # it was stuck before too: not this pass's doing
+            if not wo.standable(p) and p in old_pts and p in to:
+                continue   # it was stuck there before too: not this pass's doing
             ids = t.get(p)
-            if ids and not any(otb.blocks(i) for i in ids if i not in GRAVEL):
-                ungravel[p] = [i for i in ids if i not in GRAVEL]
+            if ids and not otb.blocks(ids[0]) and not any(otb.blocks(i) for i in ids[1:] if i not in GRAVEL and i not in deco):
+                # only a gravel border or a tree or stone in the way: it comes off the spawn's tile
+                ungravel[p] = [ids[0]] + [i for i in ids[1:] if not ((i in GRAVEL or i in deco) and otb.blocks(i))]
                 continue
             best = None
             for r in range(0, 5):
@@ -107,13 +111,17 @@ def main():
                 return '<%s name="%s" x="%d" y="%d" z="%d"' % (mm.group(1), mm.group(2), nx - cx, ny - cy, nz)
             return MONSTER.sub(mon, m.group(0))
         text = SPAWN.sub(fix, text)
-        # a spawn of one creature: its centre goes with it
+        # a spawn of one creature that moved: its centre goes with it
+        targets = set(moved.values())
+
         def centre(m):
             ms = list(MONSTER.finditer(m.group(4)))
             if len(ms) != 1:
                 return m.group(0)
             mm = ms[0]
             x, y, z = int(m.group(1)) + int(mm.group(3)), int(m.group(2)) + int(mm.group(4)), int(mm.group(5))
+            if (x, y, z) not in targets:
+                return m.group(0)
             out = m.group(0).replace('centerx="%s" centery="%s" centerz="%s"' % (m.group(1), m.group(2), m.group(3)),
                                      'centerx="%d" centery="%d" centerz="%d"' % (x, y, z), 1)
             return out.replace(mm.group(0), '<%s name="%s" x="0" y="0" z="%d"' % (mm.group(1), mm.group(2), z), 1)
