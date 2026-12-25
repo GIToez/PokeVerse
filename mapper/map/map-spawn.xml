@@ -16710,7 +16710,7 @@
   </spawn>
   <spawn centerx="425" centery="1826" centerz="6" radius="1"/>
   <spawn centerx="2879" centery="1826" centerz="6" radius="1">
-    <monster name="Weepinbell" x="1" y="0"z="6" spawntime="60" level="0"/>
+    <monster name="Weepinbell" x="1" y="0" z="6" spawntime="60" level="0"/>
   </spawn>
   <spawn centerx="2870" centery="1828" centerz="6" radius="1">
     <monster name="Bayleef" x="1" y="-1" z="6" spawntime="60" level="0"/>
