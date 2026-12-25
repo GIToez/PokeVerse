@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds the snow country's and the deserts' hills with Kanto's tiles, and freezes their lakes.
+"""Rebuilds the generated regions' hills with Kanto's tiles, and freezes the snow's lakes.
 
     scripts/mapper/reshape_terrain.py --region unova johto hoenn sinnoh [--map mapper/map/dev.otbm]
     scripts/mapper/reshape_terrain.py --box x0 y0 x1 y1 [--preview out.png] [--out other.otbm] [--dry-run]
@@ -7,14 +7,15 @@
 build_region.py drew the snowy hills' cliffs in "snowy mountain", whose icy edge reads as a strip
 of water along every terrace, and left the deserts' hills thin rings of rock on bare sand. Here,
 chunk by chunk (CHUNK tiles, worked with OVERLAP of their neighbours so the seams agree), for the
-snow country and the inland sand (nothing built on it, no stairs or ramps within RESERVE tiles):
+snow country, the inland sand and the green country (GREEN) (nothing built on it, no stairs or ramps within RESERVE tiles):
 
-  * the heights stay as they were (the layout is the one players know; RESHAPE_NEW_LAYOUT=1 puts the
-    hills on every second floor instead), but a hill or pit too small or thin to read as one is
-    levelled, so there are no rings of cliff round a few raised tiles;
+  * the heights stay exactly as they were (TILES_ONLY: the layout is the one players know); with
+    RESHAPE_HEIGHTS=1 the older experiments come back (tiny hills levelled, Kanto-style ledges,
+    RESHAPE_NEW_LAYOUT=1 for hills on every second floor);
   * every floor is rebuilt: the hill's rock (Kanto's "mountain", with its cliff face and gravel
-    borders) under its top, a band of rock of wandering width at the foot of each cliff, RME's
-    borders all round;
+    borders) under its top, a line of rock along each cliff (a broader rocky foot only here and
+    there: APRON), RME's borders all round; the generator's flat grey rock tops become the ground
+    round them;
   * on the snow, frozen lakes in the flat hollows and frozen streams winding between them (ice,
     with the snow's edge over it), clear of the cliffs, anything built and the spawns.
 
@@ -36,7 +37,8 @@ import autoborder  # noqa: E402
 import johto_edit  # noqa: E402
 import pvmap  # noqa: E402
 import restyle_terrain as RS
-import build_johto as J  # noqa: E402
+import build_johto as J
+import fix_cliff_gravel  # noqa: E402
 import walkcheck  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -48,6 +50,17 @@ DESERT_INLAND = 14   # sand this far from water is desert
 CHUNK = 160          # tiles per side of a chunk
 OVERLAP = 12         # each chunk is worked with this much of its neighbours round it
 CTX = 12             # and read with this much more
+RAISE = os.environ.get('RESHAPE_RAISE') == '1'   # the generator's hills raised, its bare-rock bands made ridges (raise_heights)
+SAME_FLOOR_REACH = 16  # how far a raised column looks for its plateau's ground (compose)
+LEDGE_MIN_WALK = 3   # a ledge between two cliffs is at least this wide, or merged into one wall
+STEP_BLOCK = 2       # cliffs step every this many tiles or more (blocky_steps)
+MTN_LEDGE = 1.5      # tiles per floor where a rock band climbs into a ridge
+MTN_MAX = 4          # floors a ridge rises above the ground round it
+TILES_ONLY = os.environ.get('RESHAPE_HEIGHTS') != '1'   # (without RAISE) heights untouched: only the tiles are redone
+KANTO_SLOPES = not TILES_ONLY and os.environ.get('RESHAPE_FLAT_SLOPES') != '1'   # Kanto's narrow ledges (kanto_slopes)
+RELIEF = 1.8         # Kanto's hills stand higher than the generator's
+MAX_LEVEL = 5
+LEDGE = 1.2          # tiles per floor where a hill climbs
 STEP = 2             # floors per cliff
 HEIGHT_BLUR = 3.0    # how far the height is smoothed before it is stepped, tiles
 LAKE_FROM_CLIFF = 4  # frozen water keeps this far off a cliff
@@ -60,7 +73,9 @@ RIVER_SMALLEST = 30
 HILL_MIN = 90         # tiles: a smaller hill (or pit) is levelled
 HILL_CORE = 3.5      # and so is one with no tile this deep inside it
 SMALLEST = 40        # tiles: a smaller plateau or pit is levelled
-APRON = 0.4          # the rock band's width at a cliff's foot, tiles
+APRON = -99          # the rock band's width at a cliff's foot, tiles (below 0: only here and there,
+                     # Kanto's cliffs are a line of rock, not a grey band)
+GREEN = ['grass', 'lawn', 'dirt', 'mountain', 'mountain top ground', 'jungle grass', 'dried grass', 'earth']
 APRON_WANDER = 0.9
 WOBBLE = 1.3         # how far the new edges wander from the smoothed line, tiles
 MARGIN = 4           # the box's outer tiles keep their height
@@ -133,6 +148,8 @@ def levels(tiles, box, B, fc_ids, deco_ok):
 
 
 def reshape(level, fixed, rng, origin=(0, 0)):
+    if TILES_ONLY:
+        return level.copy()
     H, W = level.shape
     keep = ndimage.binary_dilation(fixed, structure=disk(RESERVE))
     keep[:MARGIN, :] = keep[-MARGIN:, :] = True
@@ -195,7 +212,106 @@ def reshape(level, fixed, rng, origin=(0, 0)):
                 out = np.where(sel, j - 1 if up else np.maximum(out, j), out)
         if (out == before).all():
             break
+    if KANTO_SLOPES:
+        out = kanto_slopes(out, keep, level, origin)
     return out
+
+
+def raise_heights(level, rock, fixed, origin):
+    """The heights the generator meant: its hills stand RELIEF times higher (at most MAX_LEVEL
+    floors), and its flat bands of bare rock, which were never raised at all, are raised too.
+    A band round a hilltop is the hill's side (it takes the hilltop's height); only a band with
+    nothing higher round it becomes a ridge. Both climb in Kanto's narrow ledges (kanto_slopes), so a high cliff reads as one tall wall."""
+    H, W = level.shape
+    keep = ndimage.binary_dilation(fixed, structure=disk(RESERVE))
+    keep[:MARGIN, :] = keep[-MARGIN:, :] = True
+    keep[:, :MARGIN] = keep[:, -MARGIN:] = True
+    rock = rock & ~keep
+    lab, n = ndimage.label(rock)
+    if n:   # (a lone rock tile or two is no mountain)
+        size = ndimage.sum(rock, lab, index=np.arange(1, n + 1))
+        rock = np.isin(lab, np.nonzero(size >= 6)[0] + 1)
+    base = np.clip(np.round(level * RELIEF), 0, MAX_LEVEL).astype(int)
+    # the rock band is the hill's side: it takes the height of the highest ground it touches (the
+    # hilltop it rings), so the hill reaches out over it and its cliff stands where the bare rock
+    # lay, then climbs in ledges from the foot (below)
+    fill = np.where(rock, -1, base)
+    for _ in range(64):
+        grown = ndimage.grey_dilation(fill, size=(3, 3))
+        new = np.where(rock & (fill < 0), grown, fill)
+        if (new == fill).all():
+            break
+        fill = new
+    # a band with nothing higher round it (bare rock on flat ground) becomes a ridge of its own
+    inside = ndimage.distance_transform_edt(rock)
+    ridge = np.clip(np.ceil(inside / MTN_LEDGE), 0, MTN_MAX).astype(int)
+    flat = rock & (fill <= ndimage.grey_dilation(np.where(rock, 0, base), size=(3, 3)))
+    target = np.where(rock, np.maximum(fill, 0), base)
+    target = np.where(flat, np.minimum(np.maximum(fill, 0) + ridge, MAX_LEVEL), target)
+    target = np.where(keep, level, target)
+    tier = target >= 1
+    result = tier.astype(int)
+    width = LEDGE + np.clip(wnoise(origin[0], origin[1], H, W, 3, 21) * 0.8 + 0.5, 0, 1.6)
+    for L in range(2, int(target.max()) + 1):
+        tier = (target >= L) & (ndimage.distance_transform_edt(tier) > width)
+        result += tier
+    result = blocky_steps(result, keep, origin)
+    result = walkable_ledges(result, keep)
+    return np.where(keep, level, result).astype(int)
+
+
+def walkable_ledges(height, keep):
+    """Room to walk: every ledge is at least LEDGE_MIN_WALK tiles wide. Where a cliff stands closer
+    than that to the cliff below it, it is pushed back (the ground there stays at the ledge's
+    floor), so each cliff stays one floor tall and there is always a path along its foot."""
+    h = height.copy()
+    for L in range(2, int(h.max()) + 1):
+        lower = h < L - 1                     # the ground below the ledge's own cliff
+        if not lower.any():
+            continue
+        near = ndimage.distance_transform_edt(~lower) <= LEDGE_MIN_WALK
+        push = near & (h >= L) & ~keep
+        h = np.where(push, L - 1, h)
+    return h
+
+
+def blocky_steps(height, keep, origin):
+    """Kanto's cliffs step every 2 tiles or more: a cliff's boulders are 2 tiles wide, and on a
+    staircase of 1-tile steps each one is drawn over (cut in half) by the next step up. Every
+    floor's outline is squared off onto a grid of STEP_BLOCK-tile cells, the grid fixed to world
+    coordinates so neighbouring chunks agree (a cell is raised when half of it or more is)."""
+    H, W = height.shape
+    k = STEP_BLOCK
+    ox, oy = (-origin[0]) % k, (-origin[1]) % k
+    out = np.zeros_like(height)
+    prev = None
+    for L in range(1, int(height.max()) + 1):
+        m = np.pad(height >= L, ((oy, k), (ox, k)), mode='edge').astype(float)
+        hh, ww = (m.shape[0] // k) * k, (m.shape[1] // k) * k
+        cells = m[:hh, :ww].reshape(hh // k, k, ww // k, k).mean(axis=(1, 3)) >= 0.5
+        big = np.repeat(np.repeat(cells, k, axis=0), k, axis=1)[oy:oy + H, ox:ox + W]
+        if prev is not None:
+            big &= prev
+        prev = big
+        out += big
+    return np.where(keep, height, out)
+
+
+def kanto_slopes(out, keep, level, origin):
+    """Kanto's mountains: higher (RELIEF times the generator's heights) and climbing in narrow
+    ledges, one floor every LEDGE to LEDGE+1 tiles inward from the foot, so a drop of several floors
+    reads on screen as one tall rock wall with grass ledges on it (on screen each floor is drawn a
+    tile up and left of the one below), not as rings of one-floor terraces far apart."""
+    H, W = out.shape
+    target = np.where(keep, out, np.clip(np.round(out * RELIEF), 0, MAX_LEVEL)).astype(int)
+    width = LEDGE + np.clip(wnoise(origin[0], origin[1], H, W, 3, 21) * 0.8 + 0.5, 0, 1.6)
+    tier = target >= 1
+    result = tier.astype(int)
+    for L in range(2, int(target.max()) + 1):
+        inside = ndimage.distance_transform_edt(tier)
+        tier = (target >= L) & (inside > width)
+        result += tier
+    return np.where(keep, level, result)
 
 
 def frozen_water(nl, snowy, open_, fixed, spawn_cols, rng, origin=(0, 0)):
@@ -232,12 +348,23 @@ def frozen_water(nl, snowy, open_, fixed, spawn_cols, rng, origin=(0, 0)):
     return water
 
 
-def compose(top, B):
+def compose(top, B, level=None, new_level=None):
     """Each column's top-ground brush (its own top, or the nearest open top's where the top was
-    rock) and whether it is snow country."""
+    rock) and whether it is snow country. A column that moved floors (or was rock) takes the
+    ground of the nearest unchanged open top on its new floor, the plateau it joined, so raised
+    ground keeps the snow (or grass) of its own hill, not the next country's."""
     open_top = np.isin(top, [n for n in NATURAL if n not in ('mountain', 'snowy mountain')])
     idx = ndimage.distance_transform_edt(~open_top, return_distances=False, return_indices=True)
     ground_name = top[idx[0], idx[1]]
+    if new_level is not None:
+        moved = (new_level != level) | ~open_top
+        for L in np.unique(new_level[moved]):
+            src = open_top & ~moved & (new_level == L)
+            if not src.any():
+                continue
+            d, (iy, ix) = ndimage.distance_transform_edt(~src, return_indices=True)
+            take = moved & (new_level == L) & (d <= SAME_FLOOR_REACH)
+            ground_name = np.where(take, top[iy, ix], ground_name)
     snowy = np.isin(ground_name, ['snow', 'ice', 'frozen mud'])
 
     def ground_brush(ix, iy):
@@ -258,11 +385,16 @@ def process(tiles, box, ctx, rng):
     snowland = np.isin(top, ['snow', 'snowy mountain', 'ice', 'frozen mud'])
     water = np.isin(top, ['sea', 'walkable sea', 'clear water', 'swamp', 'dark swamp']) | (top == '')
     snowland |= (top == 'sand') & (ndimage.distance_transform_edt(~water) >= DESERT_INLAND)
+    # and the green country too: its hills were drawn the same way (flat grey rock round them)
+    snowland |= np.isin(top, GREEN)
     if not snowland.any():
         return None
     hold = fixed | ndimage.binary_dilation(~snowland, structure=disk(3))
-    new_level = reshape(level, hold, rng, (x0, y0))
-    ground_brush, snowy_col = compose(top, B)
+    if RAISE:
+        new_level = raise_heights(level, np.isin(top, ['mountain', 'snowy mountain']), hold, (x0, y0))
+    else:
+        new_level = reshape(level, hold, rng, (x0, y0))
+    ground_brush, snowy_col = compose(top, B, level, new_level)
     spawn_cols = np.zeros(level.shape, bool)
     for sx, sy, _sz in spawns:
         if x0 <= sx <= x1 and y0 <= sy <= y1:
@@ -318,12 +450,17 @@ def process(tiles, box, ctx, rng):
                 ground = b.items[0][0] if len(b.items) == 1 else int(rng.choice([i for i, _ in b.items],
                     p=np.array([w for _, w in b.items], float) / sum(w for _, w in b.items)))
                 keep_items = []
+            if nl[iy, ix] == j and level[iy, ix] != j and b.name != 'mountain':
+                # a top that moved floors takes its trees and stones along from the old top
+                was = tiles.get((x, y, Z - int(level[iy, ix])))
+                if was and B.by_item.get(was[0]) is not None and B.by_item[was[0]].name not in ('mountain', 'snowy mountain'):
+                    keep_items = [i for i in was[1:] if i not in B.border_item_ids and i in deco_ok]
             if b.name != 'mountain':
-                # a top's open side is the cliff's edge: bordered as against rock
-                nb = [n if n is not None else B['mountain'] for n in nb]
-            optional = b.name not in ('mountain', 'snowy mountain') and any(
-                n is not None and n.name in ('mountain', 'snowy mountain') for n in nb)
-            ids = [ground] + B.borders_for(b, nb, optional=optional) + keep_items
+                # a top's open side gets the thin rock rim, the boulders (gravel) only towards real
+                # rock on this floor, as build_region.py and Kanto have it (fix_cliff_gravel.py)
+                ids = [ground] + fix_cliff_gravel.cliff_borders(B, b, nb, Z - j) + keep_items
+            else:
+                ids = [ground] + B.borders_for(b, nb) + keep_items
             if old != ids:
                 after[k] = ids
     return after, remove, new_level, level, work
